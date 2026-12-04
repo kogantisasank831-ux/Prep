@@ -3,12 +3,12 @@ layout: week
 week: 21
 phase: 5
 status: approved
-version: 1.0.0
-last_reviewed: 2026-11-12
+version: 1.1.0
+last_reviewed: 2026-12-04
 estimated_hours: 8
 permalink: /weeks/week-21/beginner/
 title: "Make an AI answer faster and cheaper without making it worse"
-description: Learn model routing, token budgets, safe trimming, caching, parallel calls and streaming through one local simulator.
+description: Learn model routing, token budgets, safe trimming, caching, thinking budgets, parallel calls and streaming through one local simulator.
 summary: Measure the same jobs before and after each change, and keep quality as a pass/fail gate.
 kicker_primary: Beginner path
 kicker_secondary: Four requests, two model sizes and one honest comparison
@@ -16,6 +16,14 @@ current_label: Beginner version
 alternate_label: Production version
 alternate_url: /weeks/week-21/
 ---
+
+## Why this matters
+
+AI models charge by the amount of text they read and write, and long answers
+take time. An assistant that sends every request to the biggest model can work
+well and still be too slow and too expensive. This week you learn safe ways to
+speed things up and save money, and—just as important—how to prove you did not
+make the answers worse.
 
 ## Before you start
 
@@ -51,14 +59,62 @@ below the floor, the request moves to the large station. That is model routing.
 
 The lab uses made-up units so results stay stable. They are not prices.
 
+## Where the cost and waiting come from
+
+A model reads the whole input fairly quickly, then writes the answer **one
+token at a time**. So:
+
+- long answers are slow, because each word waits for the one before it;
+- writing usually costs more per token than reading; and
+- very long inputs (many documents) cost a lot even for short answers.
+
+Before changing anything, ask: is this request expensive because of what it
+reads, or because of what it writes?
+
+## Run the experiment first
+
+~~~shell
+python -m labs.week_21.demo compare
+python -m labs.week_21.demo smoke
+python -m pytest tests/test_week21_optimization.py -q
+~~~
+
+The simulator runs four requests two ways. Its results:
+
+| Strategy | Cost (made-up units) | Average quality | Total wait |
+| --- | --- | --- | --- |
+| Everything on the large model | 12,280 | 94.8% | 11.7 s |
+| Routed (small model where possible) | 6,051 | 89.1% | 8.6 s |
+
+Routing about halved the cost and saved three seconds. Quality dropped by
+almost six points—but look closer: the difficult recommendation stayed on the
+large model and did not change at all. The drop came from the two extraction
+requests.
+
+**Check yourself:** Is the routed strategy better? It depends on the quality
+floor. If extracted fields go straight into payments, the drop may be too much
+and those requests should move back to the large model. If a person checks
+every extraction, the saving may be worth it. The numbers alone cannot decide.
+
 ## Trim only what you can lose
 
 Mark context as required or optional before trimming it. A repeated low-ranked
 passage may be optional. The output schema, safety instruction and supporting
 clause may be required. The simulator removes only declared optional tokens.
 
+In the lab, one extraction arrives with 5,000 tokens of input, 1,000 of them
+optional. The simulator trims those 1,000 and adds a warning so anyone can see
+that the input changed.
+
 **Check yourself:** if removing a passage could change the correct answer, do
 not call it optional without evaluation evidence.
+
+## Thinking costs extra
+
+Some models can “think” before answering, writing hidden reasoning first. That
+can improve hard answers, but the hidden reasoning is billed like output and
+makes users wait longer. Turn it on only for the kinds of request where tests
+show it helps, and set a limit on how much thinking each request may do.
 
 ## Two calls can sometimes run together
 
@@ -69,6 +125,9 @@ recommendation needs the extracted address, it must wait.
 Parallel work still uses capacity. A real service needs a limit so a traffic
 burst does not start thousands of calls at once.
 
+In the lab, the recommendation alone takes about 6.6 seconds. Speeding up the
+other requests barely changes the total, because the slowest step decides it.
+
 ## Cache with the full identity of the answer
 
 The same text can mean different things for different tenants, prompt versions
@@ -78,29 +137,40 @@ for tenant A cannot be returned to tenant B.
 Recommendations are not cached in the demo. Real semantic caches need even more
 care because “similar” questions are not always equivalent.
 
+### A second kind of cache: the start of the prompt
+
+Many requests begin with the same long instructions. Some AI providers and
+servers can remember the processed start of a prompt and reuse it, which makes
+those repeated instructions much cheaper and faster. This is called **prompt
+caching**.
+
+It only works if the beginning is **exactly** the same every time. So put fixed
+instructions first and the changing question last. Putting today's date or a
+request number at the very top breaks the cache for every request.
+
 ## Streaming changes the wait you notice
 
 Streaming shows the beginning of an answer early. That improves TTFT, but the
 full answer may still take the same time. Report both numbers. Do not label a
 stream as complete before validation finishes.
 
-## Run the experiment
+## Common beginner mistakes
 
-~~~shell
-python -m labs.week_21.demo compare
-python -m labs.week_21.demo smoke
-python -m pytest tests/test_week21_optimization.py -q
-~~~
-
-Find the four routed decisions in the JSON. Explain why the complex
-recommendation uses the large model, why one extraction loses only optional
-context and why the second exact cache lookup costs zero synthetic units.
+- Celebrating a cost saving without checking quality for each kind of request.
+- Trimming text that the answer actually needed.
+- Forgetting the tenant in a cache key.
+- Putting changing details at the start of a prompt.
+- Letting a model think at length about simple tasks.
 
 ## Completion checklist
 
 - Explain tokens, TTFT and completion latency in your own words.
+- Say whether a request is expensive because of input or output.
 - Route by task and keep a quality floor.
+- Check quality per request type, not only the average.
 - Trim only declared optional context.
+- Limit thinking to requests where it helps.
 - Run independent calls together only when safe.
 - Include tenant and versions in a cache key.
+- Put fixed instructions first so prompt caching can work.
 - Say clearly that fixture values are not real prices or benchmarks.

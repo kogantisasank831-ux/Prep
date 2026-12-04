@@ -1,0 +1,12 @@
+# Optional GPU/CPU training stretch for Weeks 25-30. Not used by CI.
+# Versions verified together on 2026-12-04 (CPU smoke run with a tiny local model).
+torch==2.15.0
+transformers==5.26.0
+peft==0.22.0
+trl==1.19.0
+datasets==5.2.0
+accelerate==1.16.0
+# QLoRA only (CUDA GPU):
+# bitsandbytes==0.50.2
+# Serving (Week 30) belongs in a separate environment because vLLM pins its own torch:
+# vllm==0.34.0
