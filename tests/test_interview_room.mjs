@@ -37,6 +37,20 @@ test("inline formatting escapes HTML before allowing code and bold", () => {
   );
 });
 
+test("model answers render paragraphs and fenced code safely", () => {
+  assert.equal(
+    call('formatAnswer("First <b>point</b> with `x`.\\n\\n```sql\\nSELECT 1 < 2;\\n```\\n\\nLast.")'),
+    "<p>First &lt;b&gt;point&lt;/b&gt; with <code>x</code>.</p><pre><code>SELECT 1 &lt; 2;</code></pre><p>Last.</p>",
+  );
+});
+
+test("every deck question carries a model answer and a follow-up answer", () => {
+  for (const question of deck.questions) {
+    assert.ok(question.answer.length > 200, question.id);
+    assert.ok(question.follow_answer.length > 20, question.id);
+  }
+});
+
 test("dates roll over months and years in local day keys", () => {
   assert.equal(call('addDays("2026-12-30", 3)'), "2027-01-02");
   assert.equal(call('addDays("2026-02-27", 2)'), "2026-03-01");
@@ -98,7 +112,7 @@ test("the review queue puts due questions first and caps new ones per day", () =
 
 test("filters combine role, topic, depth, search, and progress state", () => {
   const roleOnly = call('filterQuestions(deck.questions, { role: "DSTL", topic: "all", depth: "all" }).length', { deck });
-  assert.equal(roleOnly, 180);
+  assert.equal(roleOnly, 200);
   const narrow = call('filterQuestions(deck.questions, { role: "AIE", topic: "python", depth: "all" })', { deck });
   assert.ok(narrow.length > 0);
   assert.ok(narrow.every((question) => question.role === "AIE" && question.topic === "python"));
@@ -132,6 +146,6 @@ test("progress summary counts every status", () => {
     "AIE-B1-03": { rating: "shaky", interval: 2, streak: 0, due: "2026-12-09", last: "2026-12-07", reviews: 1 },
   };
   assert.deepEqual(call('summariseProgress(deck.questions, cards, "2026-12-07")', { deck, cards }), {
-    total: 540, new: 537, due: 1, learning: 1, nailed: 1,
+    total: 600, new: 597, due: 1, learning: 1, nailed: 1,
   });
 });

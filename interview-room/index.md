@@ -10,11 +10,11 @@ toc_heading: "Practice sections"
 pagination_label: "Interview preparation"
 pagination_url: "/interview-prep/"
 title: "Interview Room"
-description: "Practise 540 approved interview questions with spaced daily review, timed mock rounds with follow-up probes, solo rehearsal, and searchable browsing."
-summary: "Answer out loud, reveal the strong-answer signals, and rate your recall. Questions you miss come back sooner; progress stays in this browser."
+description: "Practise 600 approved interview questions with model answers with spaced daily review, timed mock rounds with follow-up probes, solo rehearsal, and searchable browsing."
+summary: "Answer out loud, reveal the strong-answer signals and a model answer, and rate your recall. Questions you miss come back sooner; progress stays in this browser."
 permalink: "/interview-room/"
 kicker_primary: "Practice and rehearsal"
-kicker_secondary: "540 questions · review · mocks · rehearsal"
+kicker_secondary: "600 questions · review · mocks · rehearsal"
 source_repository: "deepankarkotnala/interview_prep"
 source_commit: "b487032a09e7ae3e0630cf1da660b62a3d988b4a"
 source_url: "https://deepankarkotnala.github.io/interview_prep/"
@@ -62,9 +62,9 @@ source_url: "https://deepankarkotnala.github.io/interview_prep/"
 | Today’s review | Questions that are due come back first, then up to 10 new questions a day. Reveal the guidance and rate yourself **Blank** (back tomorrow), **Shaky** (back in two days), or **Nailed** (back in three days, then progressively further apart). |
 | Mock round | Three, five, or eight questions from different topics. Each answer has a 1:30 target, then the panel asks the follow-up probe with a 0:45 target. You can optionally record your answers and replay them at the end; audio never leaves the browser tab. |
 | Rehearsal | One random question and a timer for practising spoken delivery without notes. |
-| Browse all | Search every question and its answer signals, filter by your progress, and rate any question directly. |
+| Browse all | Search every question, its answer signals, and its model answer, filter by your progress, and rate any question directly. |
 
-Every question comes from the approved [Interview prep role banks]({{ '/interview-prep/' | relative_url }}): 180 questions each for Agentic AI Engineer, Data Science Technical Lead, and Senior Data Scientist. Ratings are saved only in this browser, so clearing site data or switching devices starts fresh.
+Every question comes from the approved [Interview prep role banks]({{ '/interview-prep/' | relative_url }}): 200 questions each, with model answers, for Agentic AI Engineer, Data Science Technical Lead, and Senior Data Scientist. Ratings are saved only in this browser, so clearing site data or switching devices starts fresh.
 
 ## Recommended weekly rhythm
 

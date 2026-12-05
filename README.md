@@ -54,6 +54,12 @@ linear-algebra/calculus/optimization guide and adds separate unsupervised and
 dimensionality-reduction, anomaly and rare-event, and model-assurance guides.
 It adds 20 role-specific questions per bank, bringing each approved bank to 180.
 
+Batch 10 adds 20 Foundation and Applied questions per bank, focused on hands-on
+Python, SQL, and probability/statistics practice, bringing each bank to 200.
+Every question now also carries a spoken-style model answer and an answer to its
+follow-up probe. Answers were drafted and then checked by a separate reviewer
+model; SQL and Python in Batch 10 answers were executed against sample data.
+
 ## Cheat sheets
 
 The dedicated [Cheat Sheets hub](cheat-sheets/index.md) links 40 canonical
@@ -74,7 +80,7 @@ current browser's `localStorage`; no account or backend is required.
 ## Interview Room
 
 The [Interview Room](interview-room/index.md) is Prep's built-in practice room
-for the 540 approved role-bank questions. It offers spaced daily review
+for the 600 approved role-bank questions. It offers spaced daily review
 (Blank / Shaky / Nailed ratings), timed mock rounds with the follow-up probe and
 optional in-tab audio recording, solo rehearsal with a timer, and searchable
 browsing filtered by role, topic, depth, and progress. Ratings are stored only
