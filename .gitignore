@@ -217,3 +217,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Real training stretch outputs (labs/real_training)
+/data/procurement/
+/runs/
+.venv-train/
