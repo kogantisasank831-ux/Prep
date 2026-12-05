@@ -106,7 +106,7 @@ Grain also decides how I aggregate, how I partition window functions, and how I 
 
 **Follow-up probe:** Give an example where two valid tables have incompatible grains.
 
-**Follow-up answer:** A daily account-balance snapshot is one row per account per day; a transactions table is one row per transaction. Both are valid, but joining them on account alone multiplies balances. You aggregate transactions to account-day first, or join on account and date.
+**Follow-up answer:** A daily account-balance snapshot is one row per account per day; a transactions table is one row per transaction. Both are valid, but joining them on account alone multiplies balances. You aggregate transactions to account-day first, then join on account and date.
 
 **Revision links:** [SQL]({{ '/interview-prep/cheat-sheets/sql/' | relative_url }})
 
@@ -664,7 +664,7 @@ Operational: knowing which model and data versions are live, a tested rollback, 
 
 I'd frame it around the decision first, say routing support tickets to the right team, and get a named taxonomy owner on the business side, because the labels will keep changing. Together we'd decide whether items can carry multiple labels, how unknown or out-of-scope text is handled, the annotation policy for ambiguous cases, and an escalation path when annotators disagree.
 
-Before anything fancy I'd build a classical baseline, like TF-IDF with logistic regression, evaluated on splits that reflect reality: later time periods, each source system, and each language. I'd audit label quality by double-labelling a sample; if annotators agree only 70% of the time on some classes, that's the ceiling for the model there.
+Before anything fancy I'd build a classical baseline, like TF-IDF with logistic regression, evaluated on splits that reflect reality: later time periods, each source system, and each language. I'd audit label quality by double-labelling a sample; if annotators agree only 70% of the time on some classes, that label noise roughly caps the measurable performance there.
 
 Because labels evolve, I'd version the taxonomy and keep mappings when classes split or merge, so historical data can be migrated. In production I'd monitor the unknown rate, clusters of low-confidence items that may be new intents, and reviewer disagreement. The main risk is blaming the model for what is really a taxonomy problem.
 
@@ -1307,7 +1307,7 @@ Each boundary needs measurable contracts for quality, latency, cost, safety, own
 
 **Follow-up probe:** Which architecture gap is most likely to appear only after the first production incident?
 
-**Follow-up answer:** Silent fallbacks and missing deletion paths. When retrieval fails, the model quietly answers from its own memory, or a deleted source lingers in caches. Neither shows up in happy-path testing; they surface during an outage or a legal deletion request.
+**Follow-up answer:** Silent fallbacks: when retrieval fails, the model quietly answers from its own memory, and happy-path testing never shows it; it surfaces during an outage. Missing deletion paths are the runner-up, surfacing at the first legal deletion request.
 
 **Revision links:** [RAG architecture]({{ '/interview-prep/cheat-sheets/rag-architecture-retrieval-generation/' | relative_url }})
 
@@ -2406,7 +2406,7 @@ The response depends on the cause. A pipeline bug needs data repair, not retrain
 
 **Follow-up probe:** Which type of drift cannot be established without labels or outcome evidence?
 
-**Follow-up answer:** Concept drift, a change in P(y|x), can't be established without labels or outcome evidence, because the inputs may look identical while the correct answer has changed. Input statistics alone only reveal covariate or traffic shifts.
+**Follow-up answer:** Concept drift, and prior or label shift in P(y), need labels or outcome evidence; concept drift, a change in P(y|x), is the clearest case, because the inputs may look identical while the correct answer has changed. Input statistics alone only reveal covariate or traffic shifts.
 
 **Revision links:** [AI production operations]({{ '/interview-prep/cheat-sheets/ai-production-monitoring-cost-capacity/' | relative_url }})
 
@@ -2474,7 +2474,7 @@ My first move would be to confirm the signals are real, declare an incident with
 
 Alongside that, I'd preserve evidence: the exact release, model and routing configuration in place, and recent changes, before anyone "fixes" things and destroys the trail. I'd coordinate the model, platform, provider, product and security owners with one incident lead, and send regular user-facing updates on impact and expected recovery.
 
-For recovery, I'd reconcile incomplete or duplicated work, such as half-finished agent actions, then restore traffic gradually while watching queue depth and error rates. In a past incident of this kind, say fallback traffic hit 60% and cost tripled in an hour; capping retries cut load enough to recover within 30 minutes. Afterwards, the blameless review would address capacity, fallback design, alert thresholds, cost guardrails and change management, with recurrence tests proving each fix. The risk to manage is restoring too fast and triggering the same loop.
+For recovery, I'd reconcile incomplete or duplicated work, such as half-finished agent actions, then restore traffic gradually while watching queue depth and error rates. For example, if fallback traffic reached 60% and cost tripled in an hour, capping retries would cut load enough to recover within about 30 minutes. Afterwards, the blameless review would address capacity, fallback design, alert thresholds, cost guardrails and change management, with recurrence tests proving each fix. The risk to manage is restoring too fast and triggering the same loop.
 
 **Follow-up probe:** Which signals show that the fallback is protecting availability but violating quality or budget?
 
@@ -3202,7 +3202,7 @@ Where feasible I'd recommend a stronger design: randomized encouragement, like o
 
 **Model answer**
 
-I'd treat the platform as a product whose core contracts make results trustworthy, and build those before dashboards. The first layer is identity resolution, eligibility, deterministic hash-based assignment, versioned configuration, exposure logging at the point the user actually sees the treatment, central metric definitions, power planning, automatic SRM checks and reproducible analysis. If those are right, a simple t-test is trustworthy; if they're wrong, no advanced statistics will save it.
+I'd treat the platform as a product whose core contracts make results trustworthy, and build those before dashboards. The first layer is identity resolution, eligibility, deterministic hash-based assignment, versioned configuration, exposure logging at the point the user actually sees the treatment, central metric definitions, power planning, automatic SRM checks and reproducible analysis. If those are right, a simple, design-consistent estimator is trustworthy; if they're wrong, no advanced statistics will save it.
 
 Architecturally, I'd separate the control plane, which configures and assigns, from the data plane, which logs and computes metrics, so analysis failures can't break the product. That includes permissions on who can launch, audit lineage, support for cluster randomization and long-term holdouts, and layering rules so experiments on the same surface don't contaminate each other.
 
@@ -3254,7 +3254,7 @@ Definitions and lineage are versioned, and quality is reported by slice, because
 
 I'd start by mapping where labels come from and why they're missing. For each outcome I want the source, how long it takes to mature, censoring for cases still open, and selective labels created by our own interventions: if we block a transaction or approve only some loans, we never see what would have happened to the rest. Alongside that, the annotator rubric, disagreement rates, and the real cost of false positives versus false negatives, so we know where label quality matters most.
 
-Then I'd build a layered set. The foundation is a gold set sampled randomly from the full population, not just flagged cases, and adjudicated by experts. For example, reviewing a random 500 cases a month at about 30 minutes each is affordable and gives an unbiased evaluation baseline. Around that, weak supervision or active learning scales labels cheaply, with provenance recorded, and evaluation is corrected for selection, for example with inverse-propensity weights.
+Then I'd build a layered set. The foundation is a gold set sampled randomly from the full population, not just flagged cases, and adjudicated by experts. For example, about 600 random cases a month gives roughly ±4 points at 95% confidence on a key rate near 50%; at 30 minutes each that's about 300 reviewer-hours, nearly two full-time reviewers, so I'd budget for that unbiased baseline explicitly. Around that, weak supervision or active learning scales labels cheaply, with provenance recorded, and evaluation is corrected for selection, for example with inverse-propensity weights.
 
 Finally I'd plan for delay: monitor early proxies and matured outcomes separately, agree feedback SLAs with reviewers, and keep a small exploration or holdout group where ethical, with uncertainty reported. The risk I'm guarding against is optimizing only for the outcomes our current policy lets us observe.
 
@@ -4378,7 +4378,7 @@ I'd govern uncertainty by tying each kind to the action it changes and validatin
 
 First we defined which uncertainty affects which action: calibrated probabilities drove prioritisation, prediction sets decided whether a case could be auto-routed, and abstention sent cases to clinicians. We separated epistemic uncertainty from limited data or novel inputs, irreducible noise in the data, and operational uncertainty such as missing fields.
 
-Validation used reliability diagrams, Brier score and log loss, conformal coverage and set size, and selective risk at each abstention rate, all split by time and relevant groups. We stated assumptions plainly: split conformal gives marginal coverage under exchangeability, say 90% on average, not 90% for each individual or subgroup, and drift can break it. Abstention rates were sized to review capacity, with clear user-facing wording and a fallback when the queue overflowed. Revalidation triggered on population, label, threshold or model changes. As an example outcome, coverage stayed within two points of target for a year. The risk is coverage silently degrading under drift, so we monitored it continuously.
+Validation centred on two checks: selective risk at each abstention rate, which showed what error we avoided for each point of deferral, and conformal coverage and set size split by time period and relevant groups, with reliability diagrams and Brier score covering calibration. We stated assumptions plainly: split conformal gives marginal coverage under exchangeability, say 90% on average, not 90% for each individual or subgroup, and drift can break it. Abstention rates were sized to review capacity, with clear user-facing wording and a fallback when the queue overflowed. Revalidation triggered on population, label, threshold or model changes. As an example outcome, coverage stayed within two points of target for a year. The risk is coverage silently degrading under drift, so we monitored it continuously.
 
 **Follow-up probe:** What business harm occurs if abstention grows during drift but human review capacity stays fixed?
 
@@ -4400,7 +4400,7 @@ Validation used reliability diagrams, Brier score and log loss, conformal covera
 
 I'd build a risk-tiered evidence chain that follows each model from intended use to retirement, automating checks where possible and reserving human judgement for what matters. In a previous role, a team I led rolled this out across about ten modeling teams.
 
-Each release linked intended use, data, model and runtime identity, overall and slice performance, explanation limits, uncertainty, fairness harms, security and privacy review, and named approvals. Low-risk models went through mostly machine-verifiable artifacts: lineage hashes, test results and metric thresholds checked in CI. High-impact models also required independent review. Exceptions had owners and expiry dates, and every model had monitoring, an appeal path, rollback and re-review triggers.
+Tiering was decided by impact: whether a model makes or materially shapes decisions about people, money or safety, and how reversible those decisions are. For high-tier models, three pieces of evidence blocked release: slice performance against agreed thresholds on affected groups, an independent review of the validation, and a tested monitoring and rollback plan with a named owner. Low-risk models went through mostly machine-verifiable artifacts: lineage hashes, test results and metric thresholds checked in CI. Exceptions had owners and expiry dates, and every model had monitoring, an appeal path, rollback and re-review triggers.
 
 We measured whether the controls worked rather than whether documents existed: escapes prevented before production, freshness of evidence, time to decision, and incident and appeal outcomes. As an example outcome, median approval time for low-risk models dropped from three weeks to four days, while review caught two high-impact issues before release. The main risk is a box-ticking culture, so we audited a sample of approvals each quarter for real evidence quality.
 
@@ -4864,7 +4864,7 @@ Accuracy is 98.1% and 99.2%, while flagging nothing scores 99%, so accuracy is u
 
 **Revision links:** [Machine learning]({{ '/interview-prep/cheat-sheets/machine-learning/' | relative_url }})
 
-### DSTL-B10-15 — Write scikit-learn code to cross-validate a churn classifier on `df`, which has several monthly rows per `customer_id`, and explain why plain shuffled KFold would give a misleading score.
+### DSTL-B10-15 — Write scikit-learn code to cross-validate a churn classifier on `df`, which has several monthly rows per `customer_id`, features `f1` to `f3` and a binary target `churned`, and explain why plain shuffled KFold would give a misleading score.
 
 **Round:** Machine learning · **Depth:** Applied
 
@@ -4998,7 +4998,7 @@ For consistency, the rubric has four dimensions scored 1 to 4 with anchored desc
 
 **Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B10-20 — You have 12 weeks of team capacity. Requests: lead scoring (value $150k/yr, 2 weeks, 80% success odds), churn model ($400k, 8 weeks, 50%), demand forecast ($600k, 20 weeks, 40%). Compute a ranking and decide.
+### DSTL-B10-20 — You have 12 weeks of team capacity. Requests: lead scoring (value $150k/yr, 2 weeks, 80% success odds), churn model ($400k, 8 weeks, 50%), demand forecast ($600k, 20 weeks, 40%). Compute expected value and expected value per week for each, rank them, and decide.
 
 **Round:** Behavioral · **Depth:** Applied
 

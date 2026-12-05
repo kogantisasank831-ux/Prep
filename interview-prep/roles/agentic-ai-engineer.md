@@ -246,7 +246,7 @@ I'd report the interval alongside the point estimate, plus key slices like task 
 
 PR-AUC is more useful when positives are rare, because it focuses on how trustworthy the alerts are, while ROC-AUC can look excellent even when most alerts are false.
 
-The issue is that ROC uses the false-positive rate, which is divided by a huge number of negatives. As an example, say 0.1% of 1,000,000 agent actions are unsafe, so 1,000 positives. A detector with 90% recall at a 1% false-positive rate sounds great on a ROC curve, but that's 9,990 false alarms against 900 true catches, so precision is about 8%. The PR curve shows that directly. I'd also remember that a random classifier's PR-AUC baseline equals prevalence, so 0.1 here is strong, not weak.
+The issue is that ROC uses the false-positive rate, which is divided by a huge number of negatives. As an example, say 0.1% of 1,000,000 agent actions are unsafe, so 1,000 positives. A detector with 90% recall at a 1% false-positive rate sounds great on a ROC curve, but that's 9,990 false alarms against 900 true catches, so precision is about 8%. The PR curve shows that directly. I'd also remember that a random classifier's PR-AUC baseline equals prevalence, 0.001 here, so even a PR-AUC of 0.1 is far above chance.
 
 But neither curve picks the operating point. I'd choose the threshold from the cost of a missed unsafe action, the required minimum recall, and how many alerts the review team can actually handle per day. The trade-off is that PR-AUC is noisier with few positives, so I'd report confidence intervals and check it on a recent, labelled sample.
 
@@ -546,7 +546,7 @@ The optimizer, say AdamW, then uses those gradients to update parameters. In PyT
 
 **Follow-up probe:** What symptom would you see if gradients were never cleared?
 
-**Follow-up answer:** Gradients would keep summing across steps, so updates grow larger and larger in effect, behaving like an ever-increasing learning rate. You'd typically see loss fall briefly then become erratic or diverge, and gradient norms climbing step by step.
+**Follow-up answer:** Stale gradients from every earlier step would keep summing, so the update direction is wrong and, with plain SGD, the effective step keeps growing. You'd typically see loss fall briefly then become erratic or diverge, and gradient norms climbing step by step.
 
 **Revision links:** [Deep learning]({{ '/interview-prep/cheat-sheets/deep-learning-neural-networks/' | relative_url }})
 
@@ -734,7 +734,7 @@ I'd set the rejection threshold based on the cost of a misroute versus the cost 
 
 I'd evaluate at the entity level, with precision, recall, and F1 under clearly declared matching rules, rather than relying on token accuracy.
 
-The default is exact match: an entity counts only if both the span boundaries and the type are correct. If partial matches matter, I'd declare that rule upfront, for example counting overlap with the correct type as partial credit, and report it separately. I'd also define how we handle nested entities, like an organization inside a location, discontinuous spans, and what the annotation guidelines say, because inconsistent labels make the metrics meaningless.
+The default is exact match: an entity counts only if both the span boundaries and the type are correct. If partial matches matter, I'd declare that rule upfront, for example counting overlap with the correct type as partial credit, and report it separately. I'd also define how we handle nested entities, like a location inside an organization, such as "Paris" in "Bank of Paris", discontinuous spans, and what the annotation guidelines say, because inconsistent labels make the metrics meaningless.
 
 Then I'd audit errors by entity type, source, language, and document length. For example, if overall F1 is 0.88 but drug names in clinical notes are at 0.65, that matters far more if those entities drive downstream decisions. I'd separate boundary errors from type errors, since they have different fixes. The main risk is optimising a metric that doesn't match the downstream use, so I'd weigh errors by their consequences.
 
@@ -1468,11 +1468,11 @@ Traces must make incidents reproducible. Each request carries a trace ID with co
 
 **Model answer**
 
-No, not as it stands. A regression on a high-risk slice is a release blocker even if the averages improve. In a previous role, my team built a new index that cut p95 latency by about 40%, but one slice, regulatory questions in a compliance assistant, dropped from 92% to 78% correct on our eval.
+No, not as it stands. A regression on a high-risk slice is a release blocker even if the averages improve. In a previous role, my team built a new index that cut p95 latency a lot, but one slice, regulatory questions in a compliance assistant, dropped sharply on our eval, say from 92% to 78% correct as an illustration.
 
 First, I made sure the result was real. We reran paired comparisons on the same queries with both indexes, which confirmed the drop, and then traced it to the stage responsible. It turned out the new chunking split long clauses, so retrieval missed key qualifiers. I then agreed an explicit acceptance threshold with the compliance product owner: that slice had to be at or above the old index's score.
 
-We kept the old index serving and ran the new one in shadow mode only, since exposing users to wrong compliance answers was not safe. After fixing the chunking for that document type, the slice scored 93% and we released through a canary with instant rollback. I documented the decision, the residual risk and the new slice gate, so this check became part of every future release.
+We kept the old index serving and ran the new one in shadow mode only, since exposing users to wrong compliance answers was not safe. After fixing the chunking for that document type, the slice scored at or above the old index and we released through a canary with instant rollback. I documented the decision, the residual risk and the new slice gate, so this check became part of every future release.
 
 **Follow-up probe:** What evidence would justify a narrowly scoped exception rather than a full rollback?
 
@@ -1492,9 +1492,9 @@ We kept the old index serving and ran the new one in shadow mode only, since exp
 
 **Model answer**
 
-My first move is to stabilize users, and only then diagnose. In a previous role, a team I led saw answer quality drop sharply after a retrieval deployment, while the generator was unchanged. Within the first 30 minutes I rolled back the retrieval config, and for the queries still affected we switched to a stricter abstention threshold so the system said "I don't know" instead of answering wrongly.
+My first move is to stabilize users, and only then diagnose. In a previous role, a team I led saw answer quality drop sharply after a retrieval deployment, while the generator was unchanged. Within the first half hour or so, I pointed the index alias back to the previous index version, and for the queries still affected we switched to a stricter abstention threshold so the system said "I don't know" instead of answering wrongly.
 
-Then we diagnosed systematically, comparing before and after: source freshness and ingestion lag, deletion state, embedding model and index versions, metadata filters, ANN parameters, and query-transformation changes. We preserved traces and candidate sets from affected requests, which showed that a reindex job had used a different embedding model version for about 30% of documents. That defined the blast radius: one product line's content.
+Then we diagnosed systematically, comparing before and after: source freshness and ingestion lag, deletion state, embedding model and index versions, metadata filters, ANN parameters, and query-transformation changes. We preserved traces and candidate sets from affected requests, which showed that a reindex job had used a different embedding model version for a sizeable share of documents, say around 30% in an incident like this. That defined the blast radius: one product line's content.
 
 I kept stakeholders updated on a fixed cadence with impact, mitigation and next update time. After fixing and re-embedding, recall@10 on our eval set returned to baseline. The lasting outcome was a reconciliation check that blocks any index containing mixed embedding versions, and a regression test from the failing queries. That prevented a repeat in later releases.
 
@@ -1642,7 +1642,7 @@ When the budget runs out, the agent shouldn't quietly guess. It returns its part
 
 I'd design the state as a typed schema with clear ownership, using reducers for anything parallel workers write to. The immutable request context, such as the user question, tenant, and constraints, is set once at the start and never updated by workers. Evolving fields are separate: an evidence list, an errors list, budget counters, and finally the decision fields like `final_answer` and `status`, which only the synthesizer node writes.
 
-Fields that several researchers update in the same step need an explicit reducer. In LangGraph that means an `Annotated` type, such as `Annotated[list[Evidence], operator.add]` or a custom merge that deduplicates by source ID. The reducer should give the same result regardless of the order updates arrive, so I avoid relying on ordering. Budget counters use a summing reducer rather than overwrite.
+Fields that several researchers update in the same step need an explicit reducer. In LangGraph that means an `Annotated` type, such as `Annotated[list[Evidence], operator.add]` or a custom merge that deduplicates by source ID. The reducer must be associative, and since list concatenation still depends on arrival order, I make ordering deterministic by deduplicating and sorting by source ID. Budget counters use a summing reducer rather than overwrite.
 
 I keep checkpoints small. Workers store full documents in object storage or the vector store and put a stable reference in state, with URL, version, chunk ID and a short excerpt for provenance. For example, five researchers each returning ten 20 KB documents would bloat every checkpoint. The trade-off is an extra lookup when synthesizing, which is cheap.
 
@@ -1818,7 +1818,7 @@ Then I run a bake-off: the same tool call, a structured-output task, and a failu
 
 **Follow-up probe:** Why is counting built-in integrations a weak selection method?
 
-**Follow-up answer:** Integration counts measure breadth, not quality or fit. Most connectors are thin wrappers you could write in an hour, many are poorly maintained, and you'll use only a few. What matters is how the core loop, state, errors and testing work on your hardest scenario.
+**Follow-up answer:** Integration counts measure breadth, but say nothing about each connector's depth, maintenance or fit for us, and we'll likely use only a few. What matters is how the core loop, state, errors and testing work on your hardest scenario.
 
 **Revision links:** [Framework comparison]({{ '/interview-prep/cheat-sheets/agent-frameworks-libraries-comparison/' | relative_url }})
 
@@ -1980,11 +1980,11 @@ For fuzzy criteria like answer quality I use an LLM judge, but I calibrate it ag
 
 **Model answer**
 
-My priority is to protect the caller and its users first, then restore the dependency gradually. In a previous role, a team I led owned an assistant that called a downstream planning agent, which started timing out on about 15% of requests and dragged our p95 latency past 20 seconds.
+My priority is to protect the caller and its users first, then restore the dependency gradually. In a previous role, a team I led owned an assistant that called a downstream planning agent, which started timing out on a meaningful share of requests, say around 15% as an example, and dragged our p95 latency far past its target.
 
 First we stopped the bleeding. We set a strict deadline per call, capped concurrent requests to the dependency, added backpressure so excess requests were queued or rejected quickly, and put a circuit breaker in front of it. We also cancelled downstream work once the user's request had already timed out, since it no longer helped anyone.
 
-Then we chose degradation by risk. Low-risk requests got a simpler fallback answer from a local model, while requests needing fresh plans were queued with a "we'll notify you" response instead of a guess. Tracing every attempt with the dependency version showed the failures were saturation from our own retries, not functional bugs. We removed the nested retries and reopened traffic through half-open probes and a 10% canary. p95 fell back under 4 seconds within a day, and retry budgets became a standard review item.
+Then we chose degradation by risk. Low-risk requests got a simpler fallback answer from a local model, while requests needing fresh plans were queued with a "we'll notify you" response instead of a guess. Tracing every attempt with the dependency version showed the failures were saturation from our own retries, not functional bugs. We removed the nested retries and reopened traffic through half-open probes and a 10% canary. p95 returned to its normal range within a day, and retry budgets became a standard review item.
 
 **Follow-up probe:** What measurements tell you whether retries are amplifying the outage?
 
@@ -2102,11 +2102,11 @@ For publication, I build a new index version alongside the old one, validate com
 
 **Model answer**
 
-I'd design degradation per failure type, decided in advance and tested, not improvised. First I classify the failure: retrieval down, model provider slow or erroring, or a tool unavailable. Each gets a reduced-capability path, such as serving a cached answer, showing retrieval-only results without generation, switching to a smaller approved model, queuing the request, abstaining clearly, or escalating to a human.
+I'd design degradation per failure type, decided in advance and tested, not improvised. First I classify the failure: retrieval down, model provider slow or erroring, or a tool unavailable. Each gets a reduced-capability path, such as a cached answer, retrieval-only results, a smaller approved model, a queue, or escalation to a human.
 
-Degraded paths must still respect the same rules. Authorization checks and output schemas stay enforced, the fallback must meet a minimum quality bar, and the user should be told when they're getting reduced service. I never automatically retry unsafe or non-idempotent work, or work whose deadline has passed. For example, if a payment tool times out, I don't retry blindly; I mark the outcome unknown and reconcile.
+Degraded paths must still respect the same rules. Authorization checks and output schemas stay enforced, if a fallback can't meet the minimum quality, freshness or authorization bar for a request, I abstain clearly or escalate instead, and users are told when service is reduced. I never automatically retry unsafe or non-idempotent work, or work whose deadline has passed. For example, if a payment tool times out, I don't retry blindly; I mark the outcome unknown and reconcile.
 
-Mechanically, I use per-dependency deadlines, circuit breakers so a failing provider is skipped quickly, bulkheads so one tool's backlog can't starve others, and bounded queues. Say the provider error rate passes 20% for a minute: the breaker opens and traffic moves to the fallback model. Every fallback is monitored, and a named owner holds the kill switch. The risk is that fallbacks rot unused, so I exercise them in game days.
+Mechanically, I use per-dependency deadlines, circuit breakers, bulkheads so one tool's backlog can't starve others, and bounded queues. Say the provider error rate passes 20% for a minute: the breaker opens and traffic moves to the fallback model. Every fallback is monitored, and the on-call owner for the service may flip the kill switch to roll back without further approval if, say, fallback traffic stays above 30% for ten minutes or quality checks fail. The risk is that fallbacks rot unused, so I exercise them in game days.
 
 **Follow-up probe:** When is returning no answer safer than using a technically available fallback?
 
@@ -2154,7 +2154,7 @@ Before touching scheduler or batch limits, I'd reproduce production's arrival pa
 
 I'd do a back-of-envelope bound first, then confirm under load. Weights are parameters times bytes per parameter: a 70B model is about 140 GB in FP16, or roughly 35 to 40 GB at 4-bit once you add quantization scales. On top I add runtime overhead, activations, CUDA workspaces, any LoRA adapters, fragmentation, and a safety margin of around 10%.
 
-KV cache is the part people underestimate. Per token it's 2 × layers × KV heads × head dimension × bytes per element. As an example, with 80 layers, 8 KV heads under GQA, head dimension 128, and FP16, that's about 320 KB per token. If I need 32 concurrent sequences at 8,000 tokens, that's 256,000 tokens, around 80 GB of KV cache. GQA or MQA shrinks this a lot compared with full multi-head attention, and tensor parallelism splits both weights and KV across GPUs.
+KV cache is the part people underestimate. Per token it's 2 × layers × KV heads × head dimension × bytes per element. As an example, with 80 layers, 8 KV heads under GQA, head dimension 128, and FP16, that's about 328 KB per token. If I need 32 concurrent sequences at 8,000 tokens, that's 256,000 tokens, about 84 GB of KV cache. So 70B in FP16 plus this KV is around 225 GB before overhead, which needs roughly four 80 GB GPUs with tensor parallelism, not two. GQA or MQA shrinks this a lot compared with full multi-head attention, and tensor parallelism splits both weights and KV across GPUs.
 
 I treat this as a feasibility check, not proof. Real traffic has mixed lengths, so I'd run a load test with production-like distributions and watch for OOMs, preemptions, latency, and goodput at the target concurrency. If the margin is thin, I'd lower max context or concurrency rather than ship.
 
@@ -2420,7 +2420,7 @@ Alerts cover duplicate actions for the same operation ID, actions without a vali
 
 **Model answer**
 
-I'd size from measured safe goodput, not theoretical throughput. For each input and output length class, I load test one replica and find the highest request rate that still meets the latency SLO and the quality bar. That's the per-replica capacity. Then I divide forecast peak demand by it and add headroom for bursts, losing a zone, and maintenance. For example, if one replica safely serves 6 requests per second for our mix and peak is 90, that's 15 replicas, and with zone and burst headroom I'd plan for about 22.
+I'd size from measured safe goodput, not theoretical throughput. For each input and output length class, I load test one replica and find the highest request rate that still meets the latency SLO and the quality bar. That's the per-replica capacity. Then I divide forecast peak demand by it and add headroom for bursts, losing a zone, and maintenance. For example, if one replica safely serves 6 requests per second for our mix and peak is 90, that's 15 replicas. Adding 20% for bursts gives 18, and to survive losing one of three zones those 18 must fit in two zones, so 9 per zone and 27 in total.
 
 Autoscaling triggers on leading signals: queue or token backlog, queue age, TTFT SLO burn, active sequences, and KV-cache pressure. I'd keep a warm minimum, set maximum bounds that the cluster's GPU capacity can actually satisfy, and add cooldowns to prevent flapping.
 
@@ -2590,7 +2590,7 @@ Then I keep both sides honest. I sample entities and reconcile online values aga
 
 **Model answer**
 
-I'd start from memory. Per GPU I estimate weights, gradients, optimizer state, activations, and batch. With mixed precision and Adam, that's roughly 16 bytes per parameter before activations, so a 7B model needs about 112 GB of training state. If everything fits on one GPU, I use DDP because it's simplest and fastest. If replicated state doesn't fit, I shard it with FSDP or ZeRO, often combined with activation checkpointing.
+I'd start from memory. Per GPU I estimate weights, gradients, optimizer state, activations, and batch. With mixed precision and Adam, that's roughly 16 bytes per parameter before activations, so a 7B model needs about 112 GB of training state. On 80 GB GPUs, replicated DDP doesn't fit, while sharding with FSDP or ZeRO-3 across 8 GPUs leaves about 14 GB of state per GPU before activations. If everything fits on one GPU, I use DDP because it's simplest and fastest. If replicated state doesn't fit, I shard it with FSDP or ZeRO, often combined with activation checkpointing.
 
 Tensor or pipeline parallelism comes in only when a single layer or the model still doesn't fit, or FSDP communication becomes the bottleneck at very large scale. Tensor parallelism needs fast intra-node links like NVLink because of its frequent collectives. Pipeline parallelism adds bubbles and is sensitive to stragglers. Both change the checkpoint format, so I'd plan for resharding and recovery.
 
@@ -2764,13 +2764,13 @@ I pitched one vertical slice for one region, with an owner, a risk tier, success
 
 In a previous role, I led the decision on whether to keep a managed model API, buy a vendor platform, or self-host open-weight models. I started by agreeing on criteria with product, security, and finance: quality on our tasks, privacy and residency, latency, demand shape, reliability, observability, support, team skills, delivery time, and how hard each option would be to exit.
 
-I then modelled total cost of ownership rather than price per token. For self-hosting that included GPUs, idle capacity at night, two engineers' time, security work, upgrades, and licences; for managed, usage growth, migration risk, and provider outages. With our spiky traffic, self-hosting only broke even above roughly 60% sustained GPU utilization, which we didn't have.
+I then modelled total cost of ownership rather than price per token. For self-hosting that included GPUs, idle capacity at night, two engineers' time, security work, upgrades, and licences; for managed, usage growth, migration risk, and provider outages. For our GPU and API prices, model and spiky traffic, self-hosting only broke even above roughly 60% sustained GPU utilization, which we didn't have.
 
 We ran a two-week benchmark on representative traffic and a risk review. The decision was to stay on a managed API with an EU-region endpoint, behind our own gateway interface so we could switch later, with an open-weight fallback for outages. I documented assumptions and revisit triggers and assigned a lifecycle owner. Over the next six months costs tracked within 10% of the model, and the gateway let us add a second provider in under a week.
 
 **Follow-up probe:** At what utilization or risk threshold would you revisit the selected option?
 
-**Follow-up answer:** I'd revisit if sustained utilization of an equivalent self-hosted fleet would exceed about 60%, if monthly spend crossed a set threshold, if residency or contractual requirements changed, or if the provider breached its SLA or deprecated a model we depend on.
+**Follow-up answer:** I'd revisit if sustained utilization of an equivalent self-hosted fleet would exceed our measured break-even, about 60% here, if monthly spend crossed a set threshold, if residency or contractual requirements changed, or if the provider breached its SLA or deprecated a model we depend on.
 
 **Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
@@ -2910,7 +2910,7 @@ Finally I'd address attribution. Was it a controlled experiment or phased rollou
 
 In a previous role, my team shipped an agent that updated customer account records from support emails. I assumed that the CRM's update API would reject invalid field combinations, so I didn't add our own validation. It didn't, and for nine days the agent marked about 300 accounts with the wrong renewal status. Users found it before our monitoring did, which was my detection gap and my responsibility.
 
-I contained it by switching the agent to draft-only mode, told support leadership and affected account managers what we knew and what we were doing, and preserved the exact release manifest and traces. The root mechanism was the agent mapping "cancel auto-renew" to a status that also closed the account. We reconciled every write from the window against CRM audit logs, corrected the records with the account team, and verified each fix.
+I contained it the same day it was reported by switching the agent to draft-only mode, told support leadership and affected account managers what we knew and what we were doing, and preserved the exact release manifest and traces. The root mechanism was the agent mapping "cancel auto-renew" to a status that also closed the account. We reconciled every write from the window against CRM audit logs, and the account team lead approved each correction before we applied and verified it. Account managers then notified every customer whose renewal status had been wrong.
 
 The durable changes were a typed tool contract with server-side validation, evaluation cases for ambiguous intents, human approval for status changes, and a monitor comparing agent writes against expected status distributions. Over the next two quarters, the monitor caught two smaller mapping issues within hours, and we had no repeat incidents.
 
@@ -2984,7 +2984,7 @@ Throughout, I'd preserve quality, tenant isolation, security, observability, and
 
 I'd use five axes: batch B, sequence T, model width d_model, heads h, and head width d_k = d_model / h. Input [B, T, d_model] is projected by [d_model, d_model] weights into Q, K and V, each reshaped and transposed to [B, h, T, d_k]. Scores are a batched matmul Q·Kᵀ giving [B, h, T, T], scaled by 1/√d_k. The mask is broadcast-added, softmax runs over the last axis, and multiplying by V gives [B, h, T, d_k], which I concatenate back to [B, T, d_model] and project.
 
-Projections and score products are batched matmuls; scaling and masking are elementwise broadcasts, where bugs hide. A padding mask should be [B, 1, 1, T]; if I build it as [1, 1, 1, T] from one sequence, it broadcasts silently across the whole batch.
+Projections and score products are batched matmuls; scaling and masking are elementwise broadcasts, where bugs hide. A padding mask should be [B, 1, 1, T]; if I build it as [1, 1, 1, T] from one sequence, it broadcasts silently across the whole batch. In a decoder it must also be combined with a causal mask of shape [T, T] or [1, 1, T, T]; if that's missing or flipped, position i attends to later positions and the future leaks into training.
 
 The [T, T] score matrix is the quadratic cost: for example at T = 32k, one head holds about a billion scores. I'd choose grouped-query attention, chunked or flash kernels, or sliding windows only after profiling whether memory, KV cache or latency is the real bottleneck.
 
@@ -3014,7 +3014,7 @@ Then I'd validate empirically on labeled retrieval slices, for example recall@10
 
 **Follow-up probe:** What failure appears if documents are normalized at indexing but queries are not?
 
-**Follow-up answer:** With dot product, query norm scales every score equally, so ranking survives but absolute scores and thresholds break; cutoffs and hybrid-fusion weights misfire. With Euclidean distance, an unnormalized query sits far from all unit-sphere documents and ranking itself distorts. Either way, monitoring should show a shift in score distribution.
+**Follow-up answer:** For one query, ranking survives under dot product, cosine and Euclidean, since the query norm only scales scores or adds a per-query constant. What breaks is absolute scores, so thresholds, cutoffs and hybrid-fusion weights misfire. Real ranking damage comes when the document side is unnormalized. Monitoring should show a shift in score distribution.
 
 **Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
 
@@ -3130,7 +3130,7 @@ Before reading results I'd run an A/A test and sample-ratio-mismatch checks to c
 
 For shared business accounts, I'd default to randomizing at the account level, unless I can show that user-level contamination is small enough to justify the extra power.
 
-First I map how the treatment travels. Users within an account often share devices and logins, see the same account-level inventory, and the recommender may learn from co-workers' clicks, so a treated user's behaviour can change what control colleagues see. Persistent assignment also matters: if someone logs in as two users, they could flip arms. If that interference is real, user randomization biases the estimate toward zero, so account or a cluster of related accounts is the safer unit. The analysis must then happen at the assignment unit. Recommendation events within an account are correlated, so treating them as independent gives falsely narrow confidence intervals. I'd use cluster-robust errors or aggregate to accounts, and inflate the sample size by the design effect, 1 + (m − 1)·ICC. For example, 20 active users per account with ICC 0.05 roughly doubles the required sample.
+First I map how the treatment travels. Users within an account often share devices and logins, see the same account-level inventory, and the recommender may learn from co-workers' clicks, so a treated user's behaviour can change what control colleagues see. Persistent assignment also matters: if someone logs in as two users, they could flip arms. If that interference is real, user randomization typically biases the estimate toward zero, though the direction depends on the interference, so account or a cluster of related accounts is the safer unit. The analysis must then happen at the assignment unit. Recommendation events within an account are correlated, so treating them as independent gives falsely narrow confidence intervals. I'd use cluster-robust errors or aggregate to accounts, and inflate the sample size by the design effect, 1 + (m − 1)·ICC. For example, 20 active users per account with ICC 0.05 roughly doubles the required sample.
 
 I'd keep eligibility, assignment, exposure and metric joins auditable, measure contamination directly, and choose the smallest unit that keeps it acceptably bounded.
 
@@ -4066,9 +4066,9 @@ For safety, I'd add non-finite and divergence stops, checkpoint optimizer moment
 
 In a previous role, a team I led owned a feature transform that solved a small least-squares system per batch. After a partner added new, highly correlated inputs, downstream scores started swinging wildly between nearly identical requests.
 
-I first reproduced the exact matrix and scaling path from logged inputs. The singular values showed the problem: the condition number had jumped from about 10³ to around 10¹², because two new columns were near-duplicates of existing ones after unit conversion. I separated that collinearity from a coincidental dtype change in the same week by rerunning in float64; the instability persisted, so data was the root cause. The code also called an explicit matrix inverse, which magnifies that ill-conditioning.
+I first reproduced the exact matrix and scaling path from logged inputs. The singular values showed the problem: the condition number had jumped, say from about 10³ to around 10¹² in an example like this, because two new columns were near-duplicates of existing ones after unit conversion. I separated that collinearity from a coincidental dtype change in the same week by rerunning in float64; the instability persisted, so data was the root cause. The code also called an explicit matrix inverse, which magnifies that ill-conditioning.
 
-I quarantined the new inputs and rolled back to the previous feature basis within a day. The fix replaced the inverse with an SVD-based solve using ridge regularization, with the strength chosen by measuring downstream score sensitivity under small perturbations. We versioned the feature basis and tolerance, and added gates for condition number, finite outputs and perturbation stability, plus drift alerts on new column correlations. Score variance on repeated requests dropped by over 90%. The trade-off was a small bias from regularization, which we documented and accepted.
+I quarantined the new inputs and rolled back to the previous feature basis within a day. The fix replaced the inverse with an SVD-based solve using ridge regularization, with the strength chosen by measuring downstream score sensitivity under small perturbations. We versioned the feature basis and tolerance, and added gates for condition number, finite outputs and perturbation stability, plus drift alerts on new column correlations. Score variance on repeated requests dropped sharply, for illustration by around 90%. The trade-off was a small bias from regularization, which we documented and accepted.
 
 **Follow-up probe:** Why can a system have a mathematically unique solution yet still be unreliable in floating-point arithmetic?
 
@@ -4284,7 +4284,7 @@ In production I log scores, thresholds, eligibility, review decisions and mature
 
 **Model answer**
 
-I'd turn the budget into an explicit policy rather than a fixed score cut-off. Starting from capacity, say 200 investigations a day, the expected cost of an event, the cost of a miss and the response SLA, I'd choose either top-k per day or a calibrated risk threshold with a capacity cap. Ties break deterministically, for example by score then event time, and overload has a defined rule, such as carrying the highest-risk items over and dropping the rest with a log entry.
+I'd turn the budget into an explicit policy rather than a fixed score cut-off. Starting from capacity, say 200 investigations a day, the expected cost of an event, the cost of a miss and the response SLA, I'd choose either top-k per day or a calibrated risk threshold with a capacity cap. Ties break deterministically, for example by score then event time, and overload has a defined rule, such as carrying unreviewed items over in risk order up to a cap of, say, one day's capacity, and expiring any item past its response SLA, each with a log entry.
 
 I'd tune on out-of-time data, measuring event-level precision and recall, detection delay, and alerts per entity and per day, so one noisy account can't eat the budget. Thresholds can be checked by segment, but only where there's enough evidence, and with fairness constraints so one group doesn't absorb all scrutiny.
 
@@ -4715,7 +4715,7 @@ All four cases pass. If I had more time I'd add a test that input and output pri
 
 **Revision links:** [Python]({{ '/interview-prep/cheat-sheets/python/' | relative_url }})
 
-### AIE-B10-08 — Given `count_tokens(text)`, write a Python function that trims a chat history to fit a token budget, always keeping the system message and as many of the most recent messages as fit.
+### AIE-B10-08 — Given `count_tokens(text)` and messages as dicts with `role` and `content`, with the system message first, write a Python function that trims a chat history to fit a token budget, always keeping the system message and as many of the most recent messages as fit.
 
 **Round:** Coding · **Depth:** Applied
 
@@ -4727,7 +4727,7 @@ All four cases pass. If I had more time I'd add a test that input and output pri
 
 **Model answer**
 
-I'd reserve the system message first, then add messages from newest to oldest until the next one would overflow, and reverse that list back into chronological order.
+Assuming the system message comes first and each message is a dict with `content`, I'd reserve the system message, then add messages from newest to oldest until the next one would overflow, and reverse that list back into chronological order.
 
 ```python
 def fit_history(messages, budget, count_tokens):
@@ -4852,7 +4852,7 @@ ORDER BY call_date;
 
 The aggregation has to happen first because the window function runs after grouping, and I want one row per day. The first day gets NULL for both changes, since there's no previous row. `NULLIF(..., 0)` turns a zero previous spend into NULL instead of a division error. On sample data, $0.47 then $0.61 gave a change of $0.14, which is about +29.8%.
 
-The main trap is gaps. `LAG` looks at the previous row, not the previous calendar day, so if 3 March had no calls, 4 March is compared with 2 March and the label "day-over-day" is wrong. In my sample that showed as −91.8% against a two-day-old value. For dashboards I'd join to a date spine so every day has a row, with spend as zero, or I'd add a check that the dates are consecutive.
+The main trap is gaps. `LAG` looks at the previous row, not the previous calendar day, so if 3 March had no calls, 4 March is compared with 2 March and the label "day-over-day" is wrong. In my sample, a $0.05 day after a gap was compared with the $0.61 day two days earlier and showed −91.8%. For dashboards I'd join to a date spine so every day has a row, with spend as zero, or I'd add a check that the dates are consecutive.
 
 **Follow-up probe:** How would you make sure a day with zero calls appears in the output?
 
@@ -4860,7 +4860,7 @@ The main trap is gaps. `LAG` looks at the previous row, not the previous calenda
 
 **Revision links:** [SQL]({{ '/interview-prep/cheat-sheets/sql/' | relative_url }})
 
-### AIE-B10-12 — Compute the probability that an agent completes a 5-step workflow when each tool call independently succeeds 98% of the time, and again if each step gets one retry.
+### AIE-B10-12 — Compute the probability that an agent completes a 5-step workflow when each tool call independently succeeds 98% of the time, and again if each step gets one retry, meaning up to two attempts per step.
 
 **Round:** Statistics · **Depth:** Foundation
 
@@ -4926,7 +4926,7 @@ Yes. The z statistic is about 2.25 and the two-sided p-value is about 0.024, so 
 
 The arithmetic: A is 0.42 and B is 0.47, a difference of 0.05. Under the null hypothesis both share a pooled rate of (420 + 470) / 2,000 = 0.445. The standard error is √(0.445 × 0.555 × (1/1000 + 1/1000)) = √(0.24698 × 0.002) = √0.000494 ≈ 0.0222. Then z = 0.05 / 0.0222 ≈ 2.25, above 1.96. A 95% confidence interval for the difference, using the unpooled error, is roughly 0.6 to 9.4 points.
 
-Two cautions. The test assumes independent samples, which fits here because the cases are different, but it's fragile if the cases came from different distributions, say one set with harder tickets. And the interval is wide, so the true gain could be under a point. I'd confirm B on a fresh held-out set, and weigh the gain against any latency or cost increase before switching.
+Two cautions. The test assumes independent samples, which fits here because the cases are different; if the same cases had been used, I'd use McNemar's test instead. It's fragile if the cases came from different distributions, say one set with harder tickets. And the interval is wide, so the true gain could be under a point. I'd confirm B on a fresh held-out set, and weigh the gain against any latency or cost increase before switching.
 
 **Follow-up probe:** If both prompts were run on the same 1,000 cases, which test would you use instead and why?
 
@@ -4998,7 +4998,7 @@ Top-p 0.9 keeps the first three tokens and drops the 0.05 one, and temperature 0
 
 Top-p sorts tokens by probability and keeps the smallest set whose cumulative probability reaches 0.9. The running totals are 0.50, 0.80, 0.95, so we stop at the third token. Renormalizing by 0.95 gives about 0.526, 0.316 and 0.158.
 
-Temperature divides the logits by T before the softmax. Dividing logits by 0.5 is the same as squaring the probabilities and renormalizing: 0.25, 0.09, 0.0225, 0.0025, summing to 0.365, which gives about 0.685, 0.247, 0.062 and 0.007. Low temperature makes outputs more predictable; high temperature flattens the distribution and adds variety.
+Temperature divides the logits by T before the softmax. Dividing logits by 0.5 is the same as squaring the probabilities and renormalizing: 0.25, 0.09, 0.0225, 0.0025, summing to 0.365, which gives about 0.685, 0.247, 0.062 and 0.007. T approaching 0 is effectively greedy decoding; high temperature flattens the distribution and adds variety.
 
 For agents, I use low temperature for tool calls and structured extraction, and higher for drafting. Low temperature doesn't make answers correct, though, only more consistent, so I'd still evaluate several samples.
 
@@ -5008,7 +5008,7 @@ For agents, I use low temperature for tool calls and structured extraction, and 
 
 **Revision links:** [LLM and Generative AI]({{ '/interview-prep/cheat-sheets/llm-generative-ai/' | relative_url }})
 
-### AIE-B10-18 — Explain what a token is and compute the monthly cost of 50,000 requests a day, each with 1,500 input and 300 output tokens, at $3 per million input and $15 per million output tokens.
+### AIE-B10-18 — Explain what a token is and compute the monthly cost of 50,000 requests a day, each with 1,500 input and 300 output tokens, at $3 per million input and $15 per million output tokens. Assume a 30-day month.
 
 **Round:** LLMs and NLP · **Depth:** Foundation
 
@@ -5024,7 +5024,7 @@ A token is the unit the model actually reads and writes: a subword piece produce
 
 For the cost: input is 50,000 × 1,500 = 75 million tokens a day, at $3 per million that's $225. Output is 50,000 × 300 = 15 million tokens, at $15 per million that's also $225. So $450 a day, or about $13,500 over a 30-day month.
 
-The useful insight is that output is only a sixth of the tokens but half the bill, because it's priced five times higher. I'd check these assumptions against real logs, since token counts depend on the specific model's tokenizer and traffic varies by day.
+The useful insight is that output is only a sixth of the tokens but half the bill, because it's priced five times higher. I'd check these against real logs, since token counts depend on the tokenizer. The first levers to cut it are prompt caching on the shared prefix and caps on output length.
 
 **Follow-up probe:** Which single change would you try first to cut this bill, and why?
 

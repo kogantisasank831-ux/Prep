@@ -620,7 +620,7 @@ Importantly, this only computes gradients; the optimizer decides the update sepa
 
 They all fight overfitting, but they act on different things, so I pick based on the failure mode. Weight decay shrinks weights toward zero, keeping the function simpler; with Adam I use decoupled weight decay, AdamW, because an L2 penalty inside Adam doesn't behave the same way. Dropout randomly zeroes activations during training, so the network can't rely on any single unit, which acts like a cheap ensemble.
 
-Early stopping limits training time: I monitor a validation metric and keep the best checkpoint, so it uses validation evidence directly. Data augmentation is different in kind: it encodes domain knowledge through label-preserving transformations, like crops and flips for natural photos,, often the biggest win when data are scarce.
+Early stopping limits training time: I monitor a validation metric and keep the best checkpoint, so it uses validation evidence directly. Data augmentation is different in kind: it encodes domain knowledge through label-preserving transformations, like crops and flips for natural photos, often the biggest win when data are scarce.
 
 None of them is universally right. In large transformers, dropout is often small or zero, and weight decay plus lots of data does most of the work. So I tune them on validation data for the specific dataset and architecture, and I make sure early stopping isn't just selecting on a noisy validation set.
 
@@ -1190,7 +1190,7 @@ Third, I report duplicate prevalence and run two evaluations: one on the dedupli
 
 **Follow-up probe:** How can duplicated chunks inflate both retrieval and generation scores?
 
-**Follow-up answer:** In retrieval, five copies of one relevant passage make precision and recall look high although only one piece of evidence was found. In generation, repeated context makes answers look confidently grounded, and leaked copies of evaluation content let the system succeed by matching rather than genuinely retrieving and reasoning.
+**Follow-up answer:** In retrieval, five copies of one relevant passage inflate precision@K and per-chunk hit counts, while the distinct evidence found is just one. In generation, repeated context makes answers look confidently grounded, and leaked copies of evaluation content let the system succeed by matching rather than genuinely retrieving and reasoning.
 
 **Revision links:** [Ingestion, chunking, and indexing]({{ '/interview-prep/cheat-sheets/document-ingestion-chunking-indexing/' | relative_url }})
 
@@ -1500,11 +1500,11 @@ I version the attack set and the controls, add adaptive variants that rephrase o
 
 **Model answer**
 
-In a previous role, a team I led saw the grounded-answer rate of an internal assistant fall from about 88% to 80% over two weeks, and my first decision was to stop debating the aggregate and decompose it. We broke the metric down by query type, tenant, language, source system, document type and every version tag. The drop was concentrated in one business unit's queries, mostly about documents from a single wiki source. That narrowed the trace. Checking ingestion freshness, we found the wiki connector had been failing silently after an authentication change, so recent pages were missing and stale versions were being retrieved. Retrieval recall on our probe set for that source had fallen, and context composition showed old pages dominating.
+When a quality metric drops, my first move is to stop debating the aggregate and decompose it: break it down by query type, tenant, language, source system, document type and every version tag, trace the concentrated slice through the pipeline, and separately rule out a measurement change.
 
-I also insisted we rule out measurement change, since the judge model had been updated the same month. We re-scored a frozen sample of preserved outputs with the old and new judge, the scores matched, so the decline was real. Replaying failing cases with preserved artifacts against a known-good index snapshot restored grounded answers.
+For instance, take a case like this: an internal assistant's grounded-answer rate falls from about 88% to 80% over two weeks. The breakdown shows the drop concentrated in one business unit's queries, mostly about documents from a single wiki source. That narrows the trace. Checking ingestion freshness reveals the wiki connector has been failing silently after an authentication change, so recent pages are missing and stale versions are retrieved. Retrieval recall on a probe set for that source has fallen, and context composition shows old pages dominating.
 
-After the connector fix, the rate was back to 87% within a week. I owned the follow-up: per-source freshness alerts and version tags on every evaluation record.
+Because the judge model was updated the same month, I'd re-score a frozen sample of preserved outputs with the old and new judge; if the scores match, the decline is real. Replaying failing cases against a known-good index snapshot should restore grounded answers. After the connector fix, I'd confirm the rate returns to baseline, and I'd own the follow-up: per-source freshness alerts and version tags on every evaluation record.
 
 **Follow-up probe:** What evidence would show that the evaluator, not the RAG system, caused the apparent decline?
 
@@ -1988,11 +1988,11 @@ Every failure found becomes a permanent regression case, and the suite reruns on
 
 **Model answer**
 
-In a previous role, I led evaluation for an agent release that looked better on average, and my decision was to ship it only for part of the traffic because it failed one high-risk gate. Before running anything, we predefined the plan: task success as the primary metric, a practical threshold of two points to count as a real gain, critical slices including account changes and refunds, a non-inferiority bound of zero additional safety violations on those slices, and a multiple-comparison correction for secondary metrics. We ran both versions on the same 800 cases, three runs each because of stochasticity, and analysed paired differences with bootstrap confidence intervals.
+I'd predefine the evaluation plan, compare versions on paired cases, and let high-risk gates override an average gain, so an agent that looks better overall may ship only for part of the traffic. Before running anything I'd fix task success as the primary metric, a practical threshold of, say, two points to count as a real gain, critical slices such as account changes and refunds, a non-inferiority bound of zero additional safety violations on those slices, and a multiple-comparison correction for secondary metrics. I'd run both versions on the same cases, for example 800 cases with three runs each because of stochasticity, and analyse paired differences with bootstrap confidence intervals.
 
-The result was a 4-point overall gain with an interval of about 2 to 6 points, but on refund cases the new version made two unauthorized tool calls where the old one made none. The average gain did not override the gate. I owned that call: we shipped the new version for low-risk intents behind a canary, kept shadow evaluation on the rest, and the team fixed the refund issue.
+As an illustration, suppose the result is a 4-point overall gain with an interval of about 2 to 6 points, but on refund cases the new version makes two unauthorized tool calls where the old one makes none. The average gain doesn't override the gate. I'd own that call: ship the new version for low-risk intents behind a canary, keep shadow evaluation on the rest, and have the team fix the refund issue.
 
-Two weeks later the fix passed the same gate, and the canary confirmed the offline gain, with resolution rate up about three points.
+The fixed version then has to pass the same gate before wider rollout, and the canary should confirm the offline gain in live resolution rate.
 
 **Follow-up probe:** When would a paired bootstrap be more useful than comparing two aggregate means?
 
@@ -2160,7 +2160,7 @@ Statistically, I replay the same request sequence against both arms, repeat runs
 
 **Model answer**
 
-I'd treat each precision as a distinct candidate artifact and accept it only if it's non-inferior on the slices that matter, not just faster on average. First, compatibility: FP8 needs hardware with native support, like Hopper-class GPUs or newer, and each engine supports particular INT4 schemes such as AWQ or GPTQ. I record the calibration data and method and the exact checkpoint hash, because two INT4 files can behave very differently.
+I'd treat each precision as a distinct candidate artifact and accept it only if it's non-inferior on the slices that matter, not just faster on average. First, compatibility: FP8 needs hardware with native support, like Hopper, Ada or newer GPUs, and each engine supports particular INT4 schemes such as AWQ or GPTQ. I record the calibration data and method and the exact checkpoint hash, because two INT4 files can behave very differently.
 
 Then I compare against BF16 on the domain task and its critical slices, structured output and tool-call validity, long-context and numerically sensitive cases, plus memory, TTFT, TPOT, throughput and stability under load. For example, say INT4 matches BF16 on overall accuracy but drops JSON schema validity from 99.5% to 97% on long documents; that's a real failure.
 
@@ -2528,7 +2528,7 @@ I'd prefer the smallest boundary that's reliable, then write down migration trig
 
 I'd build it around the prediction time: each row is an entity at a moment, with only data available then, and a label observed over a defined window afterwards. I define prediction time, event time, when each source actually becomes available, the label window and maturation rule, entity keys, how corrections and duplicates are handled, and what missingness means. Streaming sources often arrive late, so availability time, not event time, governs what can be joined.
 
-Construction uses as-of joins against versioned source snapshots, transformations fitted only on training data, group and time-aware splits so entities don't straddle train and test, deduplication, and an immutable test set. For example, if a stream lags up to 15 minutes, a feature for a 10:00 prediction only includes events that landed by 10:00, even if they happened at 9:58.
+Construction uses as-of joins against versioned source snapshots, transformations fitted only on training data, group and time-aware splits so entities don't straddle train and test, deduplication, and an immutable test set. For example, if a stream lags up to 15 minutes, a feature for a 10:00 prediction only includes events that landed by 10:00, so an event that happened at 9:58 but lands at 10:05 is excluded from the 10:00 row.
 
 Then I test it: compare offline features to logged online features for the same requests, replay late events and backfills to confirm they don't rewrite history, plant leakage canaries such as a feature equal to the label that should fail validation, check freshness and distributions by slice, and rebuild the exact dataset from its manifest. The trade-off is more storage and complexity in exchange for trustworthy evaluation.
 
@@ -2868,7 +2868,7 @@ The accountable owner chose to launch for established-history applicants with th
 
 **Model answer**
 
-My headline would be: "I led the modeling for a demand forecast that let a retail team cut stockouts on fast-moving items by about 18% across 400 stores, versus their spreadsheet baseline, over two quarters." That gives the decision, scale, result and my role in one breath.
+My headline would be: "I led the modeling for a demand forecast that let a retail team cut stockouts by about 18% on eligible fast-moving items in 120 rollout stores versus matched controls on the spreadsheet baseline, over 26 weeks, before scaling to all 400 stores." That gives the decision, scale, result and my role in one breath.
 
 The two-minute version follows the same order. The business decision was weekly replenishment, the baseline was planner-adjusted moving averages, and the constraints were a nightly batch window and planners who needed to override. I owned problem framing, the model and evaluation; data engineering built the pipelines and a product manager ran adoption. ML was justified because seasonality and promotions varied by store in ways rules couldn't capture. We used rolling-origin backtests, started with gradient-boosted models instead of deep learning, and rolled out in phases with shadow runs, then a store-level comparison.
 
@@ -3600,11 +3600,11 @@ I attach bootstrap intervals to policy value and check subgroup support, since e
 
 **Model answer**
 
-I hand-engineer a feature when it encodes a mechanism the model family can't easily learn from the data I have, and I keep it only if an ablation shows it earns its cost. The model matters. A linear or logistic model needs explicit transforms like log income, splines or interaction terms, because it can only add effects. Gradient-boosted trees are unaffected by monotone transforms, so log-scaling does nothing for them, but they approximate ratios and products with many axis-aligned splits. Domain mechanisms point to the right candidates: claims per policy-year, spend per visit, debt over income.
+I hand-engineer a feature when it encodes a mechanism the model family can't easily learn from the data I have, and I keep it only if an ablation shows it earns its cost. A linear or logistic model needs explicit transforms like log income, splines or interaction terms, because it can only add effects. Gradient-boosted trees are unaffected by monotone transforms, so log-scaling does nothing for them, but they approximate ratios and products with many axis-aligned splits. Domain mechanisms point to the right candidates: claims per policy-year, spend per visit, debt over income.
 
-Construction needs care. Ratios need rules for near-zero denominators, for example a minimum exposure plus a missing flag, rather than producing infinities. Skewed inputs get `log1p`, winsorizing or quantile transforms, and every fitted parameter, such as clip limits, quantiles or spline knots, comes from the training fold only. I record units, lineage and whether the serving path can compute the feature identically.
+Ratios need rules for near-zero denominators, for example a minimum exposure plus a missing flag, rather than producing infinities. Skewed inputs get `log1p`, winsorizing or quantile transforms, and every fitted parameter, such as clip limits, quantiles or spline knots, comes from the training fold only. I record units, lineage and whether the serving path can compute the feature identically.
 
-Then I test: train with and without the feature group under a time-based split, repeated across folds. Say three ratios lift PR-AUC from 0.41 to 0.43 with a fold spread of about ±0.005; that's worth keeping. If the gain sits inside the noise, or it needs a new real-time join, I drop it, because every derived feature adds training–serving skew risk.
+Then I test: train with and without the feature group under time-based folds, and check calibration and key slices, not just PR-AUC. Say three ratios lift PR-AUC from 0.41 to 0.43 with a fold spread of about ±0.005; that's worth keeping. If the gain sits inside the noise, or it needs a new real-time join, I drop it, because every derived feature adds training–serving skew risk.
 
 **Follow-up probe:** Why can a gradient-boosted tree still benefit from an explicit ratio feature when both raw inputs are available?
 
@@ -3648,7 +3648,7 @@ I evaluate on time or group holdouts, check calibration and rare-category slices
 
 **Model answer**
 
-When missingness may depend on the unobserved value itself, I can't fix it from the data alone, so I reason about the mechanism and test how sensitive conclusions are. I start with the collection process: is the value structurally absent, like spouse income for single applicants; censored, like a lab value below the detection limit; missing because of an outage; or missing because of behaviour, like people with high debt skipping the question? Observed data can make MAR look implausible, but it can't confirm or rule out MNAR.
+When missingness may depend on the unobserved value itself, I can't fix it from the data alone, so I reason about the mechanism and test how sensitive conclusions are. I start with the collection process: is the value structurally absent, like spouse income for single applicants; censored, like a lab value below the detection limit; missing because of an outage; or missing because of behaviour, like people with high debt skipping the question? Observed data can reject MCAR, but it can't distinguish MAR from MNAR.
 
 Then I compare treatments, each fitted inside training folds. Explicit unknown or not-applicable categories work well when the reason is structural. Missingness indicators let a predictive model use informative missingness. Model-based or multiple imputation is fine under MAR. For MNAR I add sensitivity scenarios, for example delta adjustment: impute under MAR, then shift the imputed values by plausible amounts.
 
@@ -4070,7 +4070,7 @@ I'd verify with a numerical solver and by perturbing B, checking that the change
 
 **Follow-up probe:** What does a zero multiplier on a constraint tell you at the optimum?
 
-**Follow-up answer:** It usually means the constraint is slack: the optimum sits strictly inside it, so relaxing it slightly wouldn't change the objective. For a budget, λ = 0 means money is left unspent because no channel's marginal return is positive. Occasionally a binding constraint has a zero multiplier, a degenerate case worth checking.
+**Follow-up answer:** It usually means the constraint is slack: the optimum sits strictly inside it, so relaxing it slightly wouldn't change the objective. For a budget, λ = 0 means money is left unspent: funded channels have fᵢ′ = 0, so extra budget adds nothing. Occasionally a binding constraint has a zero multiplier, a degenerate case worth checking.
 
 **Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
 
@@ -4340,7 +4340,7 @@ I'd verify by checking stability across refits, seeds and background datasets, t
 
 **Follow-up probe:** Why can two strongly correlated features each appear less important under permutation than they are together?
 
-**Follow-up answer:** Because the two features carry the same information. Under conditional permutation or drop-and-refit, the other feature compensates, so each shows little unique importance even though the pair matters. Under plain marginal permutation the result depends on how the model split its reliance, so grouped importance gives the honest answer.
+**Follow-up answer:** Because the two features carry the same information. Under conditional permutation or drop-and-refit, the other feature compensates, so each shows little unique importance even though the pair matters. Under plain marginal permutation, if the model uses both, permuting one leaves the other carrying the signal, so each drop is small; grouped importance gives the honest answer.
 
 **Revision links:** [Explainability, fairness, uncertainty, and model governance]({{ '/interview-prep/cheat-sheets/explainability-fairness-uncertainty-model-governance/' | relative_url }})
 
@@ -4432,7 +4432,7 @@ I keep these three apart because they answer different questions: attribution ex
 
 We rebuilt it as constrained recourse. Immutable and protected attributes were locked, changes had to be actionable and realistic in size and direction, and we modeled downstream effects, such as paying off a card also changing utilization. We tested robustness: a recommendation had to still flip the decision after a retrain and under alternative reference sets.
 
-The outcome was measurable. We checked recourse availability and cost by group with bootstrap intervals, found one group needed roughly 40% larger changes, and fixed the feature driving it. Domain reviewers approved the wording, we added an appeal route, and the text told users plainly that this changes the model's decision, not a guaranteed real-world result. In that example, explanation-related complaints fell by about a third the following quarter.
+The outcome was measurable. We checked recourse availability and cost by group with bootstrap intervals, found one group needed markedly larger changes, and fixed the feature driving it. Domain reviewers approved the wording, we added an appeal route, and the text told users plainly that this changes the model's decision, not a guaranteed real-world result. We then tracked explanation-related complaints and appeals as the outcome measure.
 
 **Follow-up probe:** Why can changing a feature in the model input fail to produce the claimed real-world outcome?
 
@@ -4449,7 +4449,7 @@ The outcome was measurable. We checked recourse availability and cost by group w
 
 ## Batch 10 · Fundamentals and hands-on practice
 
-### SDS-B10-01 — Write a SQL query for day-7 retention by daily signup cohort, given users(user_id, signup_day) and events(user_id, event_day), where both days are integer day numbers.
+### SDS-B10-01 — Write a SQL query for day-7 retention (active exactly on signup_day + 7) by daily signup cohort, given users(user_id, signup_day) and events(user_id, event_day), where both days are integer day numbers. Treat the latest event_day as today.
 
 **Round:** SQL · **Depth:** Applied
 
@@ -4486,7 +4486,7 @@ I'd also pin down the definition, because exact day 7 is stricter than "any acti
 
 **Revision links:** [SQL]({{ '/interview-prep/cheat-sheets/sql/' | relative_url }})
 
-### SDS-B10-02 — Given events(user_id, event_name, event_ts), write a SQL query counting users who viewed, then added to cart, then purchased, requiring each step to happen after the previous one.
+### SDS-B10-02 — Given events(user_id, event_name, event_ts), where event_name is 'view', 'add_to_cart' or 'purchase' and event_ts is epoch seconds, write a SQL query counting users who viewed, then added to cart, then purchased, requiring each step to happen after the previous one.
 
 **Round:** SQL · **Depth:** Applied
 
@@ -4520,7 +4520,7 @@ For example, with 4 viewers, 3 carting in order and 2 purchasing, I'd report 75%
 
 **Follow-up probe:** How would you require the purchase to happen within 24 hours of the first view?
 
-**Follow-up answer:** Carry the view timestamp `v.v` through the `c` CTE and add `AND e.event_ts <= v.v + 86400` to the purchase join, assuming epoch seconds. That ties the window to the first view; if users can restart the journey, I'd define attempts per view instead.
+**Follow-up answer:** Carry the view timestamp `v.v` through the `c` CTE and add `AND e.event_ts <= v.v + 86400` to the purchase join, since event_ts is epoch seconds. That ties the window to the first view; if users can restart the journey, I'd define attempts per view instead.
 
 **Revision links:** [SQL]({{ '/interview-prep/cheat-sheets/sql/' | relative_url }})
 
