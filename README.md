@@ -71,14 +71,26 @@ The hub includes client-side title/focus search, topic-batch and revision-state
 filters, and per-sheet revision tracking. Completion IDs are stored only in the
 current browser's `localStorage`; no account or backend is required.
 
-## Interview Room companion
+## Interview Room
 
-The [Interview Room companion](interview-room/index.md) provides an attributed
-route into the external `deepankarkotnala/interview_prep` practice library. It
-maps daily review, timed mock and rehearsal modes, round and employer browsing,
-visual explanations, and 21 topic banks without republishing the external
-question text. Prep does not treat those external answers as validated course
-content; time-sensitive claims still require source review.
+The [Interview Room](interview-room/index.md) is Prep's built-in practice room
+for the 540 approved role-bank questions. It offers spaced daily review
+(Blank / Shaky / Nailed ratings), timed mock rounds with the follow-up probe and
+optional in-tab audio recording, solo rehearsal with a timer, and searchable
+browsing filtered by role, topic, depth, and progress. Ratings are stored only
+in the current browser's `localStorage`.
+
+The question deck `interview-room/questions.json` is generated from
+`interview-prep/roles/*.md`. After editing a role bank, run:
+
+```powershell
+python scripts/build_interview_room.py
+```
+
+CI runs `python scripts/build_interview_room.py --check` through the interview
+regression tests, so a stale deck fails the build. The external
+`deepankarkotnala/interview_prep` library is linked only as attributed further
+practice; its question text is not republished.
 
 ## Run locally
 
