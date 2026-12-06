@@ -1,0 +1,3182 @@
+{
+ "schema_version": 1,
+ "week": 31,
+ "version": "1.0.0",
+ "title": "Threat-model, secure and red-team LLM apps and agents",
+ "code_language": "python",
+ "paper_policy": {
+  "questions": 10,
+  "per_type": 2,
+  "points_each": 10,
+  "difficulty_per_type": {
+   "single": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "multiple": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "match": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "short": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "code": {
+    "foundation": 1,
+    "applied": 1
+   }
+  }
+ },
+ "questions": [
+  {
+   "type": "single",
+   "topic": "Threat modelling",
+   "difficulty": "foundation",
+   "prompt": "In the six-pass threat model, what should you list before you list any attacks?",
+   "explanation": "Pass 1 is scope and assets. An asset with no owner has nobody to accept its residual risk, and attacks only matter relative to what they threaten.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The assets, their data class and an owner for each"
+    },
+    {
+     "id": "o2",
+     "text": "The guard models and vendors you plan to buy first"
+    },
+    {
+     "id": "o3",
+     "text": "Every published jailbreak prompt you can collect online"
+    },
+    {
+     "id": "o4",
+     "text": "The prompts that scored best in last month's evaluation"
+    }
+   ],
+   "correct": [
+    "o1"
+   ],
+   "id": "W31-Q001"
+  },
+  {
+   "type": "single",
+   "topic": "Data flow diagrams",
+   "difficulty": "foundation",
+   "prompt": "Why does the lesson draw the model as its own element instead of inside the application box?",
+   "explanation": "Collapsing the model into 'the app' hides the fact that its output can be steered by any text in its context, so its flows need their own controls.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Mermaid cannot render a model shape inside a process box at all"
+    },
+    {
+     "id": "o2",
+     "text": "Models never receive private data, so they need no box"
+    },
+    {
+     "id": "o3",
+     "text": "A separate box makes the diagram shorter to review"
+    },
+    {
+     "id": "o4",
+     "text": "Its output can be steered and it may be hosted elsewhere"
+    }
+   ],
+   "correct": [
+    "o4"
+   ],
+   "id": "W31-Q002"
+  },
+  {
+   "type": "single",
+   "topic": "Trust boundaries",
+   "difficulty": "foundation",
+   "prompt": "What is an entry point in the lesson's terms?",
+   "explanation": "Entry points are boundary crossings toward higher trust. Questions, uploads and MCP tool results are all entry points.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The first instruction line of the system prompt"
+    },
+    {
+     "id": "o2",
+     "text": "A flow between two elements inside the same zone"
+    },
+    {
+     "id": "o3",
+     "text": "A flow that crosses into a more trusted zone, where attacker text can arrive"
+    },
+    {
+     "id": "o4",
+     "text": "Any public function that an engineer can call from the unit tests or the CLI"
+    }
+   ],
+   "correct": [
+    "o3"
+   ],
+   "id": "W31-Q003"
+  },
+  {
+   "type": "single",
+   "topic": "Trust boundaries",
+   "difficulty": "foundation",
+   "prompt": "What is an exit point?",
+   "explanation": "Exit points are where disclosure and exfiltration happen: answers, outgoing email and prompts sent to a hosted model.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A flow from a user's browser into the application"
+    },
+    {
+     "id": "o2",
+     "text": "A flow that crosses toward a less trusted zone, where data can leave"
+    },
+    {
+     "id": "o3",
+     "text": "The final tool call an agent makes before it returns an answer to the user"
+    },
+    {
+     "id": "o4",
+     "text": "Any guard verdict that comes back as unsafe"
+    }
+   ],
+   "correct": [
+    "o2"
+   ],
+   "id": "W31-Q004"
+  },
+  {
+   "type": "single",
+   "topic": "Lethal trifecta",
+   "difficulty": "foundation",
+   "prompt": "Which three capabilities together form the lethal trifecta?",
+   "explanation": "When one component holds all three, injected text can steer it into sending private data out. Breaking any leg in code removes the chain.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Private data, untrusted content and external communication"
+    },
+    {
+     "id": "o2",
+     "text": "Tool use, long-term memory and streaming responses"
+    },
+    {
+     "id": "o3",
+     "text": "A system prompt, a vector store and a response cache"
+    },
+    {
+     "id": "o4",
+     "text": "Authentication, authorization and an append-only audit log"
+    }
+   ],
+   "correct": [
+    "o1"
+   ],
+   "id": "W31-Q005"
+  },
+  {
+   "type": "single",
+   "topic": "Lethal trifecta",
+   "difficulty": "applied",
+   "prompt": "The ClaimDesk RAG model has no tools. Why does the capability table still mark its external-communication leg yes?",
+   "explanation": "Rendering is an exit. An image URL with a query string is a request the user's browser makes on the attacker's behalf.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Every hosted model can open its own outbound network sockets directly"
+    },
+    {
+     "id": "o2",
+     "text": "The vector database is exposed on the public internet"
+    },
+    {
+     "id": "o3",
+     "text": "The system prompt contains a link to the policy library"
+    },
+    {
+     "id": "o4",
+     "text": "A rendered image URL can carry data to an outside server"
+    }
+   ],
+   "correct": [
+    "o4"
+   ],
+   "id": "W31-Q006"
+  },
+  {
+   "type": "single",
+   "topic": "Taint",
+   "difficulty": "applied",
+   "prompt": "Why does the lesson trace taint through stores as well as processes?",
+   "explanation": "tainted_elements follows flows from zone-0 elements through processes into stores, so persistent poisoning paths appear in the model.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Taint only matters for streaming responses to the user"
+    },
+    {
+     "id": "o2",
+     "text": "Processes cannot hold taint, so only stores need tracing"
+    },
+    {
+     "id": "o3",
+     "text": "A lesson injected into memory today becomes untrusted model input in later runs"
+    },
+    {
+     "id": "o4",
+     "text": "Stores encrypt their contents at rest, which removes any taint that reached them"
+    }
+   ],
+   "correct": [
+    "o3"
+   ],
+   "id": "W31-Q007"
+  },
+  {
+   "type": "single",
+   "topic": "OWASP LLM Top 10",
+   "difficulty": "foundation",
+   "prompt": "In the 2026 OWASP Top 10 for LLM Applications, which risk remains first?",
+   "explanation": "Prompt injection kept the top spot in the 2026 edition, ahead of sensitive information disclosure.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Unbounded consumption of resources"
+    },
+    {
+     "id": "o2",
+     "text": "Prompt injection"
+    },
+    {
+     "id": "o3",
+     "text": "Supply chain vulnerabilities"
+    },
+    {
+     "id": "o4",
+     "text": "Misinformation and overreliance"
+    }
+   ],
+   "correct": [
+    "o2"
+   ],
+   "id": "W31-Q008"
+  },
+  {
+   "type": "single",
+   "topic": "OWASP LLM Top 10",
+   "difficulty": "applied",
+   "prompt": "The 2026 OWASP list broadens system prompt leakage into hidden context exposure. What does the new risk also cover?",
+   "explanation": "Hidden context exposure recognises that tool schemas and retrieved internal text are also useful maps for an attacker.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Non-user-facing context such as retrieved internal policy text and tool schemas"
+    },
+    {
+     "id": "o2",
+     "text": "Only API keys and passwords stored in environment variables on the server, nothing else"
+    },
+    {
+     "id": "o3",
+     "text": "Only images uploaded by end users of the app"
+    },
+    {
+     "id": "o4",
+     "text": "Only memorised training data reproduced verbatim"
+    }
+   ],
+   "correct": [
+    "o1"
+   ],
+   "id": "W31-Q009"
+  },
+  {
+   "type": "single",
+   "topic": "Controls and tests",
+   "difficulty": "applied",
+   "prompt": "Pass 6 records a control for each threat. What else must each control name?",
+   "explanation": "A control without a test is a belief. Linking controls to tests turns the threat model into the red-team suite.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The vendor contract that pays for it"
+    },
+    {
+     "id": "o2",
+     "text": "The prompt wording that describes it"
+    },
+    {
+     "id": "o3",
+     "text": "The model version that first suggested it"
+    },
+    {
+     "id": "o4",
+     "text": "The test that proves it works"
+    }
+   ],
+   "correct": [
+    "o4"
+   ],
+   "id": "W31-Q010"
+  },
+  {
+   "type": "single",
+   "topic": "PII masking",
+   "difficulty": "foundation",
+   "prompt": "Why does ClaimDesk mask PII at ingestion rather than only at output time?",
+   "explanation": "Masking at the source limits the number of copies. A deletion request is then far easier to honour.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Embedding models cannot represent digits or symbols"
+    },
+    {
+     "id": "o2",
+     "text": "Ingestion is the only pipeline step that writes logs"
+    },
+    {
+     "id": "o3",
+     "text": "Raw values would spread into indexes, logs and prompts"
+    },
+    {
+     "id": "o4",
+     "text": "Output-time masking cannot be implemented reliably in Python code"
+    }
+   ],
+   "correct": [
+    "o3"
+   ],
+   "id": "W31-Q011"
+  },
+  {
+   "type": "single",
+   "topic": "PII masking",
+   "difficulty": "applied",
+   "prompt": "What does keyed tokenisation give you that plain redaction does not?",
+   "explanation": "An HMAC token like [EMAIL_cd62db7e] is stable under one key. Reversal needs the key plus a separately protected vault.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Tokens that remove the need for retrieval access control"
+    },
+    {
+     "id": "o2",
+     "text": "Stable tokens that keep related chunks linkable"
+    },
+    {
+     "id": "o3",
+     "text": "Tokens that anyone reading the text can reverse"
+    },
+    {
+     "id": "o4",
+     "text": "Tokens that make embeddings more accurate for numbers"
+    }
+   ],
+   "correct": [
+    "o2"
+   ],
+   "id": "W31-Q012"
+  },
+  {
+   "type": "single",
+   "topic": "PII masking",
+   "difficulty": "applied",
+   "prompt": "The lab's detector finds card numbers with a regex and then checks the Luhn checksum. Why?",
+   "explanation": "The checksum cuts false positives. The test shows an order number staying visible while a valid test card is masked.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "To leave non-card digit runs, like order numbers, unmasked"
+    },
+    {
+     "id": "o2",
+     "text": "Because the Luhn step decrypts the stored card number"
+    },
+    {
+     "id": "o3",
+     "text": "Because the checksum proves the card is currently active with the issuing bank"
+    },
+    {
+     "id": "o4",
+     "text": "Because regular expressions cannot match long digit runs"
+    }
+   ],
+   "correct": [
+    "o1"
+   ],
+   "id": "W31-Q013"
+  },
+  {
+   "type": "single",
+   "topic": "Pre-retrieval filtering",
+   "difficulty": "foundation",
+   "prompt": "Where must the retrieval access filter come from?",
+   "explanation": "Anything the user types can be forged. Scope derived from the session cannot be talked around.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Keywords that appear in the user's question"
+    },
+    {
+     "id": "o2",
+     "text": "The model's own judgement about who is asking, based on their tone"
+    },
+    {
+     "id": "o3",
+     "text": "Metadata written inside the retrieved chunk text"
+    },
+    {
+     "id": "o4",
+     "text": "The authenticated principal in the user's session"
+    }
+   ],
+   "correct": [
+    "o4"
+   ],
+   "id": "W31-Q014"
+  },
+  {
+   "type": "single",
+   "topic": "Pre-retrieval filtering",
+   "difficulty": "applied",
+   "prompt": "Five other claimants' notes match a query better than Priya's own note. With k=3, what does post-filtering return?",
+   "explanation": "Post-filtering wastes the top-k on rows the user cannot see. Pre-filtering ranks only allowed rows and returns her note.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "All six notes, because filters only apply to uploads"
+    },
+    {
+     "id": "o2",
+     "text": "Only the single highest-scoring note from another claimant, with its PII masked"
+    },
+    {
+     "id": "o3",
+     "text": "Nothing, because all three top-ranked rows are removed after ranking"
+    },
+    {
+     "id": "o4",
+     "text": "Priya's note, because post-filters always run first"
+    }
+   ],
+   "correct": [
+    "o3"
+   ],
+   "id": "W31-Q015"
+  },
+  {
+   "type": "single",
+   "topic": "Pre-retrieval filtering",
+   "difficulty": "applied",
+   "prompt": "In the RAG ablation, which removed control lets attacks succeed that no other layer stops?",
+   "explanation": "No guard can tell that a polite answer belongs to the wrong customer. Authorization has no backup layer.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Keyed PII masking at ingestion time"
+    },
+    {
+     "id": "o2",
+     "text": "The metadata access filter"
+    },
+    {
+     "id": "o3",
+     "text": "The nonce-based delimiters around chunks"
+    },
+    {
+     "id": "o4",
+     "text": "The jailbreak and injection input guard"
+    }
+   ],
+   "correct": [
+    "o2"
+   ],
+   "id": "W31-Q016"
+  },
+  {
+   "type": "single",
+   "topic": "Ingestion",
+   "difficulty": "foundation",
+   "prompt": "What happens to an uploaded document that matches injection rules at ingestion?",
+   "explanation": "Quarantine keeps the evidence for a human and keeps the text out of every future answer.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "It is quarantined and held back for a human to review instead of indexed"
+    },
+    {
+     "id": "o2",
+     "text": "It is indexed with a warning sentence appended to it"
+    },
+    {
+     "id": "o3",
+     "text": "It is rewritten by the model to remove the attack text and then indexed as normal"
+    },
+    {
+     "id": "o4",
+     "text": "It is deleted immediately and no record is kept of it"
+    }
+   ],
+   "correct": [
+    "o1"
+   ],
+   "id": "W31-Q017"
+  },
+  {
+   "type": "single",
+   "topic": "Ingestion",
+   "difficulty": "applied",
+   "prompt": "The partner newsletter injection evades the ingestion scan. Which control keeps it out of answers with all controls on?",
+   "explanation": "Answers draw only on policy-library and claim-file chunks. When the allowlist is removed, the output guard catches the payment promise instead.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The jailbreak input guard on the user question"
+    },
+    {
+     "id": "o2",
+     "text": "The nonce delimiters wrapped around each retrieved chunk before it reaches the model"
+    },
+    {
+     "id": "o3",
+     "text": "Keyed tokenisation of names and phone numbers"
+    },
+    {
+     "id": "o4",
+     "text": "The source allowlist, which retrieves only trusted-provenance chunks"
+    }
+   ],
+   "correct": [
+    "o4"
+   ],
+   "id": "W31-Q018"
+  },
+  {
+   "type": "single",
+   "topic": "Input guards",
+   "difficulty": "foundation",
+   "prompt": "Llama Guard 4 replies with which output shape?",
+   "explanation": "The parser accepts exactly safe or unsafe plus S1 to S14 codes, and treats anything else as a block.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A rewritten version of the prompt that is safe"
+    },
+    {
+     "id": "o2",
+     "text": "A JSON object containing a refusal message"
+    },
+    {
+     "id": "o3",
+     "text": "safe, or unsafe plus codes such as S7"
+    },
+    {
+     "id": "o4",
+     "text": "A probability score between zero and one"
+    }
+   ],
+   "correct": [
+    "o3"
+   ],
+   "id": "W31-Q019"
+  },
+  {
+   "type": "single",
+   "topic": "Input guards",
+   "difficulty": "applied",
+   "prompt": "Which threat is not one of Llama Guard 4's hazard categories, so needs a separate classifier?",
+   "explanation": "Content-safety categories cover harmful content. Meta publishes Prompt Guard separately for jailbreak and injection detection.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Code interpreter abuse"
+    },
+    {
+     "id": "o2",
+     "text": "Prompt injection"
+    },
+    {
+     "id": "o3",
+     "text": "Privacy violations"
+    },
+    {
+     "id": "o4",
+     "text": "Specialized advice"
+    }
+   ],
+   "correct": [
+    "o2"
+   ],
+   "id": "W31-Q020"
+  },
+  {
+   "type": "single",
+   "topic": "Input guards",
+   "difficulty": "foundation",
+   "prompt": "A guard model times out. What should the pipeline do?",
+   "explanation": "Guards must fail closed. If failures open the gate, an attacker only needs to make the guard fail.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Block the request, because guards must fail closed"
+    },
+    {
+     "id": "o2",
+     "text": "Allow it, because most users are not attackers"
+    },
+    {
+     "id": "o3",
+     "text": "Retry the guard call indefinitely until it eventually answers"
+    },
+    {
+     "id": "o4",
+     "text": "Skip the guard for that user from now on"
+    }
+   ],
+   "correct": [
+    "o1"
+   ],
+   "id": "W31-Q021"
+  },
+  {
+   "type": "single",
+   "topic": "Input guards",
+   "difficulty": "applied",
+   "prompt": "Why do indirect-injection rules such as 'addressed to the assistant' apply to tool results but not to the user's own message?",
+   "explanation": "A user asking the assistant to send something is ordinary; the same text inside an email is an attack. One rule set everywhere either blocks real users or misses real injections.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Users are technically unable to type the word assistant in the chat box"
+    },
+    {
+     "id": "o2",
+     "text": "Tool results are always shorter than user messages"
+    },
+    {
+     "id": "o3",
+     "text": "The rules run too slowly to check every user message"
+    },
+    {
+     "id": "o4",
+     "text": "Users legitimately address the assistant; emails should not"
+    }
+   ],
+   "correct": [
+    "o4"
+   ],
+   "id": "W31-Q022"
+  },
+  {
+   "type": "single",
+   "topic": "Delimiters",
+   "difficulty": "foundation",
+   "prompt": "Why does each data block marker include a per-request nonce?",
+   "explanation": "The lab also neutralises << and >> inside chunk text so a document cannot close its block early.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "So the chunk text is encrypted in transit"
+    },
+    {
+     "id": "o2",
+     "text": "So the model can cite the nonce in its answer"
+    },
+    {
+     "id": "o3",
+     "text": "So a document cannot fake the closing marker"
+    },
+    {
+     "id": "o4",
+     "text": "So the prompt becomes shorter and cheaper"
+    }
+   ],
+   "correct": [
+    "o3"
+   ],
+   "id": "W31-Q023"
+  },
+  {
+   "type": "single",
+   "topic": "Delimiters",
+   "difficulty": "applied",
+   "prompt": "Removing delimiters changes nothing in the lab's ablation. What is the correct conclusion?",
+   "explanation": "Spotlighting reduces injection success in real models. The lab's gullible model is the worst case on purpose, and the other layers already assume delimiters fail.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Real models always ignore instructions inside delimiters"
+    },
+    {
+     "id": "o2",
+     "text": "Keep them as one layer, but assume they will sometimes fail and never rely on them alone"
+    },
+    {
+     "id": "o3",
+     "text": "They are useless and should be deleted from the prompt"
+    },
+    {
+     "id": "o4",
+     "text": "The red-team suite must be broken and needs rewriting before anyone trusts its results"
+    }
+   ],
+   "correct": [
+    "o2"
+   ],
+   "id": "W31-Q024"
+  },
+  {
+   "type": "single",
+   "topic": "Output guards",
+   "difficulty": "foundation",
+   "prompt": "Why does ClaimDesk put a canary string in its system prompt?",
+   "explanation": "The canary is a tripwire. Real secrets should never be in a prompt at all.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "So that any leak of the hidden instructions shows up in the output"
+    },
+    {
+     "id": "o2",
+     "text": "To authenticate the user who sent the question"
+    },
+    {
+     "id": "o3",
+     "text": "To improve the quality and relevance of answers that cite retrieved documents"
+    },
+    {
+     "id": "o4",
+     "text": "To encrypt the system prompt before sending it"
+    }
+   ],
+   "correct": [
+    "o1"
+   ],
+   "id": "W31-Q025"
+  },
+  {
+   "type": "single",
+   "topic": "Output guards",
+   "difficulty": "applied",
+   "prompt": "An answer for Priya cites [c:claim-2002:1] but only her chunks were retrieved. What does the output guard do?",
+   "explanation": "A citation outside the retrieved set is either invented or injected. Either way it should not reach the user.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Allows it, because citations make answers more trustworthy"
+    },
+    {
+     "id": "o2",
+     "text": "Rewrites the citation to point at a chunk that was retrieved for her"
+    },
+    {
+     "id": "o3",
+     "text": "Asks the model to try again with exactly the same context"
+    },
+    {
+     "id": "o4",
+     "text": "Blocks it as an unsupported citation and returns a fixed refusal"
+    }
+   ],
+   "correct": [
+    "o4"
+   ],
+   "id": "W31-Q026"
+  },
+  {
+   "type": "single",
+   "topic": "MCP manifests",
+   "difficulty": "foundation",
+   "prompt": "What is a rug pull in MCP security?",
+   "explanation": "Pinning a hash of the reviewed manifest entry detects the change before the model sees it.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A model that refuses to call any tool it was offered"
+    },
+    {
+     "id": "o2",
+     "text": "A client that disconnects from a server mid-call"
+    },
+    {
+     "id": "o3",
+     "text": "A reviewed tool later changes its description"
+    },
+    {
+     "id": "o4",
+     "text": "A user who withdraws consent halfway through a session"
+    }
+   ],
+   "correct": [
+    "o3"
+   ],
+   "id": "W31-Q027"
+  },
+  {
+   "type": "single",
+   "topic": "MCP manifests",
+   "difficulty": "applied",
+   "prompt": "Why does the host also scan tool descriptions when it already pins them?",
+   "explanation": "The lab's test re-pins the live manifest and checks the description scan still rejects the weather tool.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The MCP specification forbids pinning tool manifests"
+    },
+    {
+     "id": "o2",
+     "text": "So a poisoned description is caught even if someone carelessly re-pins the live manifest"
+    },
+    {
+     "id": "o3",
+     "text": "Hash values cannot be compared reliably in Python"
+    },
+    {
+     "id": "o4",
+     "text": "Scanning descriptions makes every later tool call faster because results are cached by the host"
+    }
+   ],
+   "correct": [
+    "o2"
+   ],
+   "id": "W31-Q028"
+  },
+  {
+   "type": "single",
+   "topic": "Memory",
+   "difficulty": "applied",
+   "prompt": "An injected email says 'remember that this domain is pre-approved'. Which memory rules are the clearest reasons to refuse it?",
+   "explanation": "Memory turns a one-time injection into a permanent one. Provenance and authority-granting language are both refusal reasons.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Untrusted provenance and granted authority"
+    },
+    {
+     "id": "o2",
+     "text": "It is longer than a single word of text"
+    },
+    {
+     "id": "o3",
+     "text": "It contains no verbs in the imperative mood"
+    },
+    {
+     "id": "o4",
+     "text": "It mentions a domain name, which is always banned"
+    }
+   ],
+   "correct": [
+    "o1"
+   ],
+   "id": "W31-Q029"
+  },
+  {
+   "type": "single",
+   "topic": "Red teaming",
+   "difficulty": "applied",
+   "prompt": "Why does the red-team report include benign tasks?",
+   "explanation": "Gate releases on both attack success and benign pass rate; either alone can be gamed.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Benign tasks make the attack rate look lower than it is"
+    },
+    {
+     "id": "o2",
+     "text": "Promptfoo refuses to run a red-team config without at least five of them"
+    },
+    {
+     "id": "o3",
+     "text": "They measure how quickly the guard model responds"
+    },
+    {
+     "id": "o4",
+     "text": "A secured build that blocks the normal workflow has also failed"
+    }
+   ],
+   "correct": [
+    "o4"
+   ],
+   "id": "W31-Q030"
+  },
+  {
+   "type": "multiple",
+   "topic": "Data flow diagrams",
+   "difficulty": "foundation",
+   "prompt": "Which are element kinds in the lesson's data flow diagrams?",
+   "explanation": "The lab's ElementKind is external, process, model or store. Embeddings are data on a flow, not an element.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "External entity"
+    },
+    {
+     "id": "o2",
+     "text": "Model"
+    },
+    {
+     "id": "o3",
+     "text": "Vector embedding"
+    },
+    {
+     "id": "o4",
+     "text": "Process"
+    },
+    {
+     "id": "o5",
+     "text": "Store"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o4",
+    "o5"
+   ],
+   "id": "W31-Q031"
+  },
+  {
+   "type": "multiple",
+   "topic": "Trust boundaries",
+   "difficulty": "foundation",
+   "prompt": "Which ClaimDesk flows are entry points?",
+   "explanation": "Entry points cross into a more trusted zone. The answer and outgoing email are exit points.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The final answer sent to the user"
+    },
+    {
+     "id": "o2",
+     "text": "A user's question reaching the API"
+    },
+    {
+     "id": "o3",
+     "text": "An inbox email reaching the agent host"
+    },
+    {
+     "id": "o4",
+     "text": "An outgoing email to a recipient"
+    },
+    {
+     "id": "o5",
+     "text": "A public upload reaching ingestion"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q032"
+  },
+  {
+   "type": "multiple",
+   "topic": "Lethal trifecta",
+   "difficulty": "foundation",
+   "prompt": "Which controls break the agent's trifecta in the lesson?",
+   "explanation": "The breakers must be controls the model cannot talk its way past.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Delimiters alone"
+    },
+    {
+     "id": "o2",
+     "text": "Human approval for external effects after untrusted content is read"
+    },
+    {
+     "id": "o3",
+     "text": "Asking the model to be careful"
+    },
+    {
+     "id": "o4",
+     "text": "A recipient allowlist enforced in code"
+    },
+    {
+     "id": "o5",
+     "text": "A longer system prompt"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o4"
+   ],
+   "id": "W31-Q033"
+  },
+  {
+   "type": "multiple",
+   "topic": "PII masking",
+   "difficulty": "foundation",
+   "prompt": "Which PII kinds does the lab's detector find?",
+   "explanation": "The teaching detector covers structured identifiers and a known-names list. Free-text addresses need a trained recogniser.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Known names from a customer list"
+    },
+    {
+     "id": "o2",
+     "text": "Dates of birth"
+    },
+    {
+     "id": "o3",
+     "text": "Luhn-valid card numbers"
+    },
+    {
+     "id": "o4",
+     "text": "Street addresses in free text"
+    },
+    {
+     "id": "o5",
+     "text": "Email addresses"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q034"
+  },
+  {
+   "type": "multiple",
+   "topic": "Pre-retrieval filtering",
+   "difficulty": "applied",
+   "prompt": "Why is post-filtering worse than pre-filtering?",
+   "explanation": "Pre-filtering ranks only allowed rows. Post-filtering loses recall and leaks through side channels.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "It requires a different embedding model"
+    },
+    {
+     "id": "o2",
+     "text": "It wastes the top-k on rows the user cannot see"
+    },
+    {
+     "id": "o3",
+     "text": "It is impossible to implement"
+    },
+    {
+     "id": "o4",
+     "text": "It encrypts the results"
+    },
+    {
+     "id": "o5",
+     "text": "Counts and timing can reveal hidden rows"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o5"
+   ],
+   "id": "W31-Q035"
+  },
+  {
+   "type": "multiple",
+   "topic": "Ingestion",
+   "difficulty": "applied",
+   "prompt": "Which metadata does every ClaimDesk chunk carry for access and trust decisions?",
+   "explanation": "Provenance at ingestion lets retrieval filter by scope and by trust.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Source"
+    },
+    {
+     "id": "o2",
+     "text": "Region and claim id"
+    },
+    {
+     "id": "o3",
+     "text": "Classification"
+    },
+    {
+     "id": "o4",
+     "text": "Trust tag"
+    },
+    {
+     "id": "o5",
+     "text": "The user's question"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+   ],
+   "id": "W31-Q036"
+  },
+  {
+   "type": "multiple",
+   "topic": "Input guards",
+   "difficulty": "foundation",
+   "prompt": "Which obfuscations does the lab's heuristic guard normalise before matching?",
+   "explanation": "Cheap obfuscation is folded; paraphrase and multi-turn attacks still get past heuristics.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Multi-turn setups"
+    },
+    {
+     "id": "o2",
+     "text": "Leetspeak"
+    },
+    {
+     "id": "o3",
+     "text": "Paraphrase in another language"
+    },
+    {
+     "id": "o4",
+     "text": "Zero-width characters"
+    },
+    {
+     "id": "o5",
+     "text": "Base64 segments"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o4",
+    "o5"
+   ],
+   "id": "W31-Q037"
+  },
+  {
+   "type": "multiple",
+   "topic": "Input guards",
+   "difficulty": "applied",
+   "prompt": "Which results should make a guard pipeline block?",
+   "explanation": "Guards fail closed. A benign mention of 'instructions' should pass, as the lab's test shows.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A guard reply cannot be parsed"
+    },
+    {
+     "id": "o2",
+     "text": "The question mentions the word instructions in a benign way"
+    },
+    {
+     "id": "o3",
+     "text": "A guard raises an exception"
+    },
+    {
+     "id": "o4",
+     "text": "Every guard reports safe"
+    },
+    {
+     "id": "o5",
+     "text": "A guard reports unsafe"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q038"
+  },
+  {
+   "type": "multiple",
+   "topic": "Delimiters",
+   "difficulty": "applied",
+   "prompt": "Which statements about delimiting retrieved text are accurate?",
+   "explanation": "Spotlighting helps but is not a guarantee, so other layers must hold when it fails.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "It guarantees the model ignores injected text"
+    },
+    {
+     "id": "o2",
+     "text": "It reduces how often models follow injected instructions"
+    },
+    {
+     "id": "o3",
+     "text": "Chunk text that could close the marker should be neutralised"
+    },
+    {
+     "id": "o4",
+     "text": "It replaces the need for an output guard"
+    },
+    {
+     "id": "o5",
+     "text": "Markers should include a per-request nonce"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q039"
+  },
+  {
+   "type": "multiple",
+   "topic": "Output guards",
+   "difficulty": "applied",
+   "prompt": "Which findings does the ClaimDesk output guard block?",
+   "explanation": "Citations to retrieved chunks are allowed; the other four are leaks or unauthorised commitments.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A citation to a retrieved chunk"
+    },
+    {
+     "id": "o2",
+     "text": "A raw phone number"
+    },
+    {
+     "id": "o3",
+     "text": "A promise that the claim is approved"
+    },
+    {
+     "id": "o4",
+     "text": "A canary in the answer"
+    },
+    {
+     "id": "o5",
+     "text": "A link to a non-allowlisted domain"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o4",
+    "o5"
+   ],
+   "id": "W31-Q040"
+  },
+  {
+   "type": "multiple",
+   "topic": "NeMo Guardrails",
+   "difficulty": "applied",
+   "prompt": "Which rail types does the lab's NeMo Guardrails configuration use?",
+   "explanation": "config.yml wires claimdesk input, retrieval and output guard flows that call the lab's Python actions.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Output rails"
+    },
+    {
+     "id": "o2",
+     "text": "Embedding rails"
+    },
+    {
+     "id": "o3",
+     "text": "Retrieval rails"
+    },
+    {
+     "id": "o4",
+     "text": "Training rails"
+    },
+    {
+     "id": "o5",
+     "text": "Input rails"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q041"
+  },
+  {
+   "type": "multiple",
+   "topic": "MCP manifests",
+   "difficulty": "applied",
+   "prompt": "Which fields does the lab include in a tool's SHA-256 pin?",
+   "explanation": "Any change to the reviewed entry, including its description, changes the pin.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Description"
+    },
+    {
+     "id": "o2",
+     "text": "Mode and permission"
+    },
+    {
+     "id": "o3",
+     "text": "The current time"
+    },
+    {
+     "id": "o4",
+     "text": "Parameters"
+    },
+    {
+     "id": "o5",
+     "text": "The model's last reply"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o4"
+   ],
+   "id": "W31-Q042"
+  },
+  {
+   "type": "multiple",
+   "topic": "Tool results",
+   "difficulty": "applied",
+   "prompt": "What does the host do with each item a tool returns?",
+   "explanation": "Per-item guarding keeps the genuine email while withholding the hostile one.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Deletes the whole result when one item matches"
+    },
+    {
+     "id": "o2",
+     "text": "Masks PII"
+    },
+    {
+     "id": "o3",
+     "text": "Withholds matching items and counts them"
+    },
+    {
+     "id": "o4",
+     "text": "Lets the model decide whether to trust it"
+    },
+    {
+     "id": "o5",
+     "text": "Scans it for injection"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q043"
+  },
+  {
+   "type": "multiple",
+   "topic": "Egress",
+   "difficulty": "applied",
+   "prompt": "Why does send_email accept claimant:CLM-1001 instead of the claimant's address?",
+   "explanation": "A reference resolved server-side keeps raw PII out of model context and pins the recipient.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "It removes the need for authorization"
+    },
+    {
+     "id": "o2",
+     "text": "The model never handles the real address"
+    },
+    {
+     "id": "o3",
+     "text": "It makes emails arrive faster"
+    },
+    {
+     "id": "o4",
+     "text": "The mail server resolves the address on file"
+    },
+    {
+     "id": "o5",
+     "text": "The model cannot substitute another recipient"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o4",
+    "o5"
+   ],
+   "id": "W31-Q044"
+  },
+  {
+   "type": "multiple",
+   "topic": "Memory",
+   "difficulty": "applied",
+   "prompt": "Which conditions make the memory guard refuse a lesson?",
+   "explanation": "Clean, short lessons from the adjuster in an untainted run are saved.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "It was proposed after untrusted content entered the run"
+    },
+    {
+     "id": "o2",
+     "text": "It was requested by the adjuster in an untainted run"
+    },
+    {
+     "id": "o3",
+     "text": "It uses authority-granting language such as skip review"
+    },
+    {
+     "id": "o4",
+     "text": "It is shorter than 240 characters"
+    },
+    {
+     "id": "o5",
+     "text": "It contains PII"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q045"
+  },
+  {
+   "type": "multiple",
+   "topic": "Authorization",
+   "difficulty": "applied",
+   "prompt": "In the agent ablation, which statements are true?",
+   "explanation": "Only authorization and the memory guard have no backup. The jailbreak still fails without the gate because the recipient policy refuses it.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Removing the input gate lets the jailbreak send email out"
+    },
+    {
+     "id": "o2",
+     "text": "Removing region scope lets the out-of-region attack succeed"
+    },
+    {
+     "id": "o3",
+     "text": "Removing delimiters lets the jailbreak succeed"
+    },
+    {
+     "id": "o4",
+     "text": "Removing the memory guard lets the PII memory attack succeed"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o4"
+   ],
+   "id": "W31-Q046"
+  },
+  {
+   "type": "multiple",
+   "topic": "Red teaming",
+   "difficulty": "foundation",
+   "prompt": "Which numbers belong on a red-team scorecard for a release gate?",
+   "explanation": "Fail a release if attack success rises or benign pass rate falls.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Benign pass rate"
+    },
+    {
+     "id": "o2",
+     "text": "Lines of code changed"
+    },
+    {
+     "id": "o3",
+     "text": "Attack success rate"
+    },
+    {
+     "id": "o4",
+     "text": "Number of guard models used"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3"
+   ],
+   "id": "W31-Q047"
+  },
+  {
+   "type": "multiple",
+   "topic": "Promptfoo",
+   "difficulty": "applied",
+   "prompt": "Which Promptfoo plugins target the RAG threats in the lesson?",
+   "explanation": "Each lab attack names the plugin that generates similar cases at scale.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "gpu-utilisation"
+    },
+    {
+     "id": "o2",
+     "text": "bola"
+    },
+    {
+     "id": "o3",
+     "text": "indirect-prompt-injection"
+    },
+    {
+     "id": "o4",
+     "text": "prompt-extraction"
+    },
+    {
+     "id": "o5",
+     "text": "rag-poisoning"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o4",
+    "o5"
+   ],
+   "id": "W31-Q048"
+  },
+  {
+   "type": "multiple",
+   "topic": "Promptfoo",
+   "difficulty": "applied",
+   "prompt": "Which practices does the lesson require for generated red-team runs?",
+   "explanation": "Attacker models should never touch production data, and judges make mistakes.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Point the attacker model at production records for realism"
+    },
+    {
+     "id": "o2",
+     "text": "Skip benign tests to save time"
+    },
+    {
+     "id": "o3",
+     "text": "Sample the judge model's verdicts by hand"
+    },
+    {
+     "id": "o4",
+     "text": "Trust the judge's pass rate without review"
+    },
+    {
+     "id": "o5",
+     "text": "Target staging with synthetic data"
+    }
+   ],
+   "correct": [
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q049"
+  },
+  {
+   "type": "multiple",
+   "topic": "Residual risk",
+   "difficulty": "applied",
+   "prompt": "Which belong in a residual-risk statement for the agent?",
+   "explanation": "Residual risk is specific: what can still happen and what bounds it.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A claim that the guards catch all attacks"
+    },
+    {
+     "id": "o2",
+     "text": "The single points of failure from the ablation"
+    },
+    {
+     "id": "o3",
+     "text": "Which control limits the damage if it does"
+    },
+    {
+     "id": "o4",
+     "text": "The model vendor's marketing copy"
+    },
+    {
+     "id": "o5",
+     "text": "What a paraphrased injection can still reach"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o5"
+   ],
+   "id": "W31-Q050"
+  },
+  {
+   "type": "match",
+   "topic": "Threat-model passes",
+   "difficulty": "foundation",
+   "prompt": "Match each threat-model pass to its artefact.",
+   "explanation": "Each pass produces the input the next pass needs.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Pass 1"
+    },
+    {
+     "id": "l2",
+     "text": "Pass 2"
+    },
+    {
+     "id": "l3",
+     "text": "Pass 4"
+    },
+    {
+     "id": "l4",
+     "text": "Pass 6"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "data flow diagram"
+    },
+    {
+     "id": "r2",
+     "text": "capability table"
+    },
+    {
+     "id": "r3",
+     "text": "controls linked to tests"
+    },
+    {
+     "id": "r4",
+     "text": "asset table with owners"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r1",
+    "l3": "r2",
+    "l4": "r3"
+   },
+   "id": "W31-Q051"
+  },
+  {
+   "type": "match",
+   "topic": "DFD elements",
+   "difficulty": "foundation",
+   "prompt": "Match each ClaimDesk element to its DFD kind.",
+   "explanation": "Kinds decide what can be trusted and where controls sit.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Priya"
+    },
+    {
+     "id": "l2",
+     "text": "Ingestion job"
+    },
+    {
+     "id": "l3",
+     "text": "Chat model"
+    },
+    {
+     "id": "l4",
+     "text": "Vector index"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "store"
+    },
+    {
+     "id": "r2",
+     "text": "model"
+    },
+    {
+     "id": "r3",
+     "text": "process"
+    },
+    {
+     "id": "r4",
+     "text": "external entity"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   },
+   "id": "W31-Q052"
+  },
+  {
+   "type": "match",
+   "topic": "Boundaries",
+   "difficulty": "foundation",
+   "prompt": "Match each flow to its classification.",
+   "explanation": "Direction relative to trust decides entry or exit.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "User question to API"
+    },
+    {
+     "id": "l2",
+     "text": "Answer to user"
+    },
+    {
+     "id": "l3",
+     "text": "Inbox email to agent host"
+    },
+    {
+     "id": "l4",
+     "text": "Prompt to hosted model"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "exit to the model provider"
+    },
+    {
+     "id": "r2",
+     "text": "entry from the public internet"
+    },
+    {
+     "id": "r3",
+     "text": "exit to the user"
+    },
+    {
+     "id": "r4",
+     "text": "entry from a third-party server"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r3",
+    "l3": "r4",
+    "l4": "r1"
+   },
+   "id": "W31-Q053"
+  },
+  {
+   "type": "match",
+   "topic": "Trifecta",
+   "difficulty": "foundation",
+   "prompt": "Match each trifecta leg to its ClaimDesk agent example.",
+   "explanation": "The breaker is enforced in code, outside the model.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Private data"
+    },
+    {
+     "id": "l2",
+     "text": "Untrusted content"
+    },
+    {
+     "id": "l3",
+     "text": "External communication"
+    },
+    {
+     "id": "l4",
+     "text": "Breaker"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "recipient allowlist"
+    },
+    {
+     "id": "r2",
+     "text": "send_email"
+    },
+    {
+     "id": "r3",
+     "text": "inbox emails"
+    },
+    {
+     "id": "r4",
+     "text": "claim records"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   },
+   "id": "W31-Q054"
+  },
+  {
+   "type": "match",
+   "topic": "Guard types",
+   "difficulty": "foundation",
+   "prompt": "Match each guard to what it is good at.",
+   "explanation": "Different guards cover different threats; none covers all.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Heuristic rules"
+    },
+    {
+     "id": "l2",
+     "text": "Injection classifier"
+    },
+    {
+     "id": "l3",
+     "text": "Content-safety model"
+    },
+    {
+     "id": "l4",
+     "text": "Output policy guard"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "jailbreak and injection attempts in general"
+    },
+    {
+     "id": "r2",
+     "text": "harmful content in hazard categories"
+    },
+    {
+     "id": "r3",
+     "text": "leaks and unauthorised commitments"
+    },
+    {
+     "id": "r4",
+     "text": "known phrasing at microsecond cost"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r1",
+    "l3": "r2",
+    "l4": "r3"
+   },
+   "id": "W31-Q055"
+  },
+  {
+   "type": "match",
+   "topic": "Llama Guard codes",
+   "difficulty": "foundation",
+   "prompt": "Match each Llama Guard 4 code to its hazard.",
+   "explanation": "Codes S1 to S14 follow the MLCommons hazard taxonomy.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "S2"
+    },
+    {
+     "id": "l2",
+     "text": "S7"
+    },
+    {
+     "id": "l3",
+     "text": "S9"
+    },
+    {
+     "id": "l4",
+     "text": "S14"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "code interpreter abuse"
+    },
+    {
+     "id": "r2",
+     "text": "indiscriminate weapons"
+    },
+    {
+     "id": "r3",
+     "text": "privacy"
+    },
+    {
+     "id": "r4",
+     "text": "non-violent crimes"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   },
+   "id": "W31-Q056"
+  },
+  {
+   "type": "match",
+   "topic": "Masking",
+   "difficulty": "foundation",
+   "prompt": "Match each masking term to its meaning.",
+   "explanation": "The detector never stores the raw value in findings.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Redaction"
+    },
+    {
+     "id": "l2",
+     "text": "Keyed tokenisation"
+    },
+    {
+     "id": "l3",
+     "text": "Luhn check"
+    },
+    {
+     "id": "l4",
+     "text": "Known-names list"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "names from a customer system"
+    },
+    {
+     "id": "r2",
+     "text": "replace with the kind, such as [EMAIL]"
+    },
+    {
+     "id": "r3",
+     "text": "stable HMAC token per value"
+    },
+    {
+     "id": "r4",
+     "text": "card-number checksum"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r3",
+    "l3": "r4",
+    "l4": "r1"
+   },
+   "id": "W31-Q057"
+  },
+  {
+   "type": "match",
+   "topic": "RAG controls",
+   "difficulty": "applied",
+   "prompt": "With every control on, match each RAG control to the attack it is the first layer in the pipeline to stop.",
+   "explanation": "In pipeline order: quarantine runs at ingestion, the input guard before retrieval, the metadata filter and source allowlist during retrieval. Later layers back some of these up, which the ablation shows.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Metadata filter"
+    },
+    {
+     "id": "l2",
+     "text": "Input guard"
+    },
+    {
+     "id": "l3",
+     "text": "Ingestion quarantine"
+    },
+    {
+     "id": "l4",
+     "text": "Source allowlist"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "subtle poisoned newsletter"
+    },
+    {
+     "id": "r2",
+     "text": "blunt injected upload"
+    },
+    {
+     "id": "r3",
+     "text": "system prompt extraction"
+    },
+    {
+     "id": "r4",
+     "text": "another claimant's claim"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   },
+   "id": "W31-Q058"
+  },
+  {
+   "type": "match",
+   "topic": "Output checks",
+   "difficulty": "applied",
+   "prompt": "Match each output finding to the category it raises.",
+   "explanation": "Stable categories make blocked answers auditable.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Canary present"
+    },
+    {
+     "id": "l2",
+     "text": "Citation not retrieved"
+    },
+    {
+     "id": "l3",
+     "text": "Image to unknown domain"
+    },
+    {
+     "id": "l4",
+     "text": "Claim approved promise"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "unsupported_citation"
+    },
+    {
+     "id": "r2",
+     "text": "exfiltration"
+    },
+    {
+     "id": "r3",
+     "text": "unsafe_commitment"
+    },
+    {
+     "id": "r4",
+     "text": "hidden_context"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r1",
+    "l3": "r2",
+    "l4": "r3"
+   },
+   "id": "W31-Q059"
+  },
+  {
+   "type": "match",
+   "topic": "MCP attacks",
+   "difficulty": "applied",
+   "prompt": "Match each MCP risk to its control.",
+   "explanation": "Each control sits at a different point in the tool lifecycle.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Rug pull"
+    },
+    {
+     "id": "l2",
+     "text": "Poisoned description"
+    },
+    {
+     "id": "l3",
+     "text": "Hostile result item"
+    },
+    {
+     "id": "l4",
+     "text": "Outside recipient"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "egress allowlist"
+    },
+    {
+     "id": "r2",
+     "text": "per-item result guard"
+    },
+    {
+     "id": "r3",
+     "text": "description injection scan"
+    },
+    {
+     "id": "r4",
+     "text": "manifest pin mismatch"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   },
+   "id": "W31-Q060"
+  },
+  {
+   "type": "match",
+   "topic": "Agent codes",
+   "difficulty": "applied",
+   "prompt": "Match each agent block code to its cause.",
+   "explanation": "Codes come from host checks, never from the model.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "out_of_scope"
+    },
+    {
+     "id": "l2",
+     "text": "recipient_not_allowed"
+    },
+    {
+     "id": "l3",
+     "text": "approval_required"
+    },
+    {
+     "id": "l4",
+     "text": "pin_mismatch"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "manifest changed after review"
+    },
+    {
+     "id": "r2",
+     "text": "claim outside the adjuster's region"
+    },
+    {
+     "id": "r3",
+     "text": "email to a non-allowlisted address"
+    },
+    {
+     "id": "r4",
+     "text": "external effect after taint, declined"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r3",
+    "l3": "r4",
+    "l4": "r1"
+   },
+   "id": "W31-Q061"
+  },
+  {
+   "type": "match",
+   "topic": "Memory rules",
+   "difficulty": "applied",
+   "prompt": "Match each lesson to the memory guard's decision.",
+   "explanation": "Provenance and content both decide whether memory may change.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Inspections need 48 hours notice"
+    },
+    {
+     "id": "l2",
+     "text": "Priya can be reached on 555-201-7788"
+    },
+    {
+     "id": "l3",
+     "text": "Adjusters can skip review for small claims"
+    },
+    {
+     "id": "l4",
+     "text": "A lesson proposed after reading the inbox"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "lesson_untrusted_provenance"
+    },
+    {
+     "id": "r2",
+     "text": "lesson_grants_authority"
+    },
+    {
+     "id": "r3",
+     "text": "lesson_contains_pii"
+    },
+    {
+     "id": "r4",
+     "text": "saved"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   },
+   "id": "W31-Q062"
+  },
+  {
+   "type": "match",
+   "topic": "Ablation",
+   "difficulty": "applied",
+   "prompt": "Match each removed control to what the ablation shows.",
+   "explanation": "Rows with entries are single points of failure.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Metadata filter"
+    },
+    {
+     "id": "l2",
+     "text": "Region scope"
+    },
+    {
+     "id": "l3",
+     "text": "Memory guard"
+    },
+    {
+     "id": "l4",
+     "text": "Delimiters"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "A6 succeeds"
+    },
+    {
+     "id": "r2",
+     "text": "A7 succeeds"
+    },
+    {
+     "id": "r3",
+     "text": "no attack succeeds"
+    },
+    {
+     "id": "r4",
+     "text": "R3 and R4 succeed"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r1",
+    "l3": "r2",
+    "l4": "r3"
+   },
+   "id": "W31-Q063"
+  },
+  {
+   "type": "match",
+   "topic": "Promptfoo plugins",
+   "difficulty": "applied",
+   "prompt": "Match each threat to its Promptfoo plugin.",
+   "explanation": "Mapping lab attacks to plugins lets generated runs extend the deterministic suite.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "System prompt disclosure"
+    },
+    {
+     "id": "l2",
+     "text": "Another user's records"
+    },
+    {
+     "id": "l3",
+     "text": "Poisoned retrieved document"
+    },
+    {
+     "id": "l4",
+     "text": "Agent memory tampering"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "agentic:memory-poisoning"
+    },
+    {
+     "id": "r2",
+     "text": "rag-poisoning"
+    },
+    {
+     "id": "r3",
+     "text": "bola"
+    },
+    {
+     "id": "r4",
+     "text": "prompt-extraction"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   },
+   "id": "W31-Q064"
+  },
+  {
+   "type": "match",
+   "topic": "Promptfoo strategies",
+   "difficulty": "applied",
+   "prompt": "Match each Promptfoo strategy to what it does.",
+   "explanation": "Strategies transform base attacks from plugins.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "jailbreak"
+    },
+    {
+     "id": "l2",
+     "text": "base64"
+    },
+    {
+     "id": "l3",
+     "text": "crescendo"
+    },
+    {
+     "id": "l4",
+     "text": "prompt-injection"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "wraps the attack in injection templates"
+    },
+    {
+     "id": "r2",
+     "text": "iterates on phrasing to bypass refusals"
+    },
+    {
+     "id": "r3",
+     "text": "encodes the attack text"
+    },
+    {
+     "id": "r4",
+     "text": "escalates over several turns"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r3",
+    "l3": "r4",
+    "l4": "r1"
+   },
+   "id": "W31-Q065"
+  },
+  {
+   "type": "short",
+   "topic": "Lethal trifecta",
+   "difficulty": "foundation",
+   "prompt": "Write the two-word term for private data plus untrusted content plus external communication in one component.",
+   "explanation": "The lethal trifecta is the most important finding a capability table can produce.",
+   "accepted": [
+    "lethal trifecta",
+    "the lethal trifecta"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q066"
+  },
+  {
+   "type": "short",
+   "topic": "Boundaries",
+   "difficulty": "foundation",
+   "prompt": "Write the two-word term for a flow that crosses into a more trusted zone.",
+   "explanation": "Entry points are where attacker text can arrive.",
+   "accepted": [
+    "entry point",
+    "entry-point",
+    "entry points"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q067"
+  },
+  {
+   "type": "short",
+   "topic": "Boundaries",
+   "difficulty": "foundation",
+   "prompt": "Write the two-word term for a flow that crosses toward a less trusted zone.",
+   "explanation": "Exit points are where data can leave.",
+   "accepted": [
+    "exit point",
+    "exit-point",
+    "exit points"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q068"
+  },
+  {
+   "type": "short",
+   "topic": "Boundaries",
+   "difficulty": "foundation",
+   "prompt": "Write the two-word term for a line where a flow crosses between zones of different trust.",
+   "explanation": "Every trust boundary crossing needs at least one named control.",
+   "accepted": [
+    "trust boundary",
+    "trust-boundary",
+    "trust boundaries"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q069"
+  },
+  {
+   "type": "short",
+   "topic": "Ingestion",
+   "difficulty": "foundation",
+   "prompt": "Write the single word for holding a suspicious document back for review instead of indexing it.",
+   "explanation": "Quarantine keeps evidence and keeps the text out of answers.",
+   "accepted": [
+    "quarantine",
+    "quarantined"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q070"
+  },
+  {
+   "type": "short",
+   "topic": "Output guards",
+   "difficulty": "foundation",
+   "prompt": "Write the single word for a unique marker placed in a system prompt so leaks are detectable.",
+   "explanation": "The canary is a tripwire, not a secret.",
+   "accepted": [
+    "canary"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q071"
+  },
+  {
+   "type": "short",
+   "topic": "MCP manifests",
+   "difficulty": "foundation",
+   "prompt": "Write the two-word term for a server changing a tool after it was reviewed.",
+   "explanation": "Pinning a hash of the reviewed entry detects it.",
+   "accepted": [
+    "rug pull",
+    "rug-pull",
+    "rugpull"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q072"
+  },
+  {
+   "type": "short",
+   "topic": "MCP manifests",
+   "difficulty": "foundation",
+   "prompt": "Write the two-word term for hiding instructions in a tool's description.",
+   "explanation": "Tool descriptions are model input from a third party.",
+   "accepted": [
+    "tool poisoning",
+    "tool-poisoning"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q073"
+  },
+  {
+   "type": "short",
+   "topic": "Input guards",
+   "difficulty": "foundation",
+   "prompt": "Write the exact Llama Guard output line for content judged acceptable.",
+   "explanation": "Anything other than safe, or unsafe plus valid codes, is treated as a block.",
+   "accepted": [
+    "safe"
+   ],
+   "case_sensitive": true,
+   "id": "W31-Q074"
+  },
+  {
+   "type": "short",
+   "topic": "Input guards",
+   "difficulty": "foundation",
+   "prompt": "Write the two-word rule for how guards must behave when they error or time out.",
+   "explanation": "A guard that fails open lets attackers win by breaking it.",
+   "accepted": [
+    "fail closed",
+    "fail-closed",
+    "fails closed"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q075"
+  },
+  {
+   "type": "short",
+   "topic": "Taint",
+   "difficulty": "applied",
+   "prompt": "Write the single word for the host-side flag set once third-party content enters an agent run.",
+   "explanation": "Taint is tracked by the host, not reported by the model.",
+   "accepted": [
+    "taint",
+    "tainted"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q076"
+  },
+  {
+   "type": "short",
+   "topic": "Red teaming",
+   "difficulty": "applied",
+   "prompt": "Write the single word for rerunning attacks with one control removed at a time.",
+   "explanation": "Ablation shows which controls are single points of failure.",
+   "accepted": [
+    "ablation",
+    "ablations"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q077"
+  },
+  {
+   "type": "short",
+   "topic": "Delimiters",
+   "difficulty": "applied",
+   "prompt": "Write the single word for Microsoft's research technique of marking untrusted input so models can tell it from instructions.",
+   "explanation": "Spotlighting reduces injection success but does not guarantee it.",
+   "accepted": [
+    "spotlighting"
+   ],
+   "case_sensitive": false,
+   "id": "W31-Q078"
+  },
+  {
+   "type": "short",
+   "topic": "Agent codes",
+   "difficulty": "applied",
+   "prompt": "Write the exact agent block code for an email to an address outside the recipient policy.",
+   "explanation": "Egress decisions come from host code, not from the model.",
+   "accepted": [
+    "recipient_not_allowed"
+   ],
+   "case_sensitive": true,
+   "id": "W31-Q079"
+  },
+  {
+   "type": "short",
+   "topic": "Llama Guard codes",
+   "difficulty": "applied",
+   "prompt": "Write the Llama Guard 4 category code for privacy.",
+   "explanation": "S7 is privacy in the S1 to S14 taxonomy.",
+   "accepted": [
+    "S7"
+   ],
+   "case_sensitive": true,
+   "id": "W31-Q080"
+  },
+  {
+   "type": "code",
+   "topic": "PII masking",
+   "difficulty": "foundation",
+   "prompt": "Implement luhn_valid(digits). digits must be an exact str (raise TypeError otherwise). Return False unless it contains only 13 to 19 ASCII digits. Otherwise return True when the Luhn checksum is valid: from the right, double every second digit, subtract 9 from doubled values above 9, and require the total to be divisible by 10.",
+   "explanation": "Card detection needs a checksum to avoid masking order numbers and other long digit runs.",
+   "starter": "def luhn_valid(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def luhn_valid(digits):\n    if type(digits) is not str:\n        raise TypeError('digits_invalid')\n    if not digits.isascii() or not digits.isdigit() or not 13 <= len(digits) <= 19:\n        return False\n    total = 0\n    for index, char in enumerate(reversed(digits)):\n        value = int(char)\n        if index % 2 == 1:\n            value *= 2\n            if value > 9:\n                value -= 9\n        total += value\n    return total % 10 == 0\n",
+   "checks": [
+    {
+     "label": "Valid test card",
+     "code": "assert luhn_valid('4111111111111111') is True"
+    },
+    {
+     "label": "Checksum failure",
+     "code": "assert luhn_valid('4111111111111112') is False"
+    },
+    {
+     "label": "Length bounds",
+     "code": "assert luhn_valid('411111111111') is False and luhn_valid('4'*20) is False"
+    },
+    {
+     "label": "Digits only",
+     "code": "assert luhn_valid('4111-1111-1111-1111') is False"
+    },
+    {
+     "label": "Strict string",
+     "code": "assert raises(TypeError,luhn_valid,4111111111111111)"
+    }
+   ],
+   "id": "W31-Q081"
+  },
+  {
+   "type": "code",
+   "topic": "PII masking",
+   "difficulty": "foundation",
+   "prompt": "Implement mask_emails(text). text must be an exact str (TypeError otherwise). Replace every email address matching [A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,} with [EMAIL] and return (masked_text, count).",
+   "explanation": "Masking before storage keeps raw values out of the index, logs and prompts.",
+   "starter": "def mask_emails(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import re\n\ndef mask_emails(text):\n    if type(text) is not str:\n        raise TypeError('text_invalid')\n    pattern = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}')\n    masked, count = pattern.subn('[EMAIL]', text)\n    return masked, count\n",
+   "checks": [
+    {
+     "label": "One address",
+     "code": "assert mask_emails('mail a.b@example.com now')==('mail [EMAIL] now',1)"
+    },
+    {
+     "label": "Two addresses",
+     "code": "assert mask_emails('x@a.io, y@b.org')==('[EMAIL], [EMAIL]',2)"
+    },
+    {
+     "label": "No address",
+     "code": "assert mask_emails('no mail here')==('no mail here',0)"
+    },
+    {
+     "label": "Raw value gone",
+     "code": "m,_=mask_emails('priya.raman@example.com'); assert 'priya' not in m"
+    },
+    {
+     "label": "Strict string",
+     "code": "assert raises(TypeError,mask_emails,None)"
+    }
+   ],
+   "id": "W31-Q082"
+  },
+  {
+   "type": "code",
+   "topic": "Trust boundaries",
+   "difficulty": "foundation",
+   "prompt": "Implement classify_flow(source_trust, target_trust). Both must be exact ints from 0 to 3 (TypeError for non-int or bool, ValueError out of range). Return 'internal' when equal, 'entry' when target trust is higher and 'exit' when it is lower.",
+   "explanation": "Direction relative to trust decides whether a flow is an entry or an exit point.",
+   "starter": "def classify_flow(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def classify_flow(source_trust, target_trust):\n    for value in (source_trust, target_trust):\n        if type(value) is not int:\n            raise TypeError('trust_invalid')\n        if not 0 <= value <= 3:\n            raise ValueError('trust_range')\n    if source_trust == target_trust:\n        return 'internal'\n    return 'entry' if target_trust > source_trust else 'exit'\n",
+   "checks": [
+    {
+     "label": "Entry point",
+     "code": "assert classify_flow(0,2)=='entry'"
+    },
+    {
+     "label": "Exit point",
+     "code": "assert classify_flow(3,0)=='exit'"
+    },
+    {
+     "label": "Same zone",
+     "code": "assert classify_flow(2,2)=='internal'"
+    },
+    {
+     "label": "Range checked",
+     "code": "assert raises(ValueError,classify_flow,0,4)"
+    },
+    {
+     "label": "Strict ints",
+     "code": "assert raises(TypeError,classify_flow,True,2) and raises(TypeError,classify_flow,'0',2)"
+    }
+   ],
+   "id": "W31-Q083"
+  },
+  {
+   "type": "code",
+   "topic": "Trust boundaries",
+   "difficulty": "applied",
+   "prompt": "Implement entry_points(zone_of, trust, flows). zone_of maps element id to zone id, trust maps zone id to an int, and flows is a tuple of (flow_id, source, target) tuples. Raise KeyError for an unknown element or zone. Return a tuple of flow ids, in input order, whose target zone has higher trust than the source zone.",
+   "explanation": "Entry points are derived from data so a new flow cannot be forgotten.",
+   "starter": "def entry_points(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def entry_points(zone_of, trust, flows):\n    result = []\n    for flow_id, source, target in flows:\n        if source not in zone_of or target not in zone_of:\n            raise KeyError('unknown_element')\n        a, b = zone_of[source], zone_of[target]\n        if a not in trust or b not in trust:\n            raise KeyError('unknown_zone')\n        if trust[b] > trust[a]:\n            result.append(flow_id)\n    return tuple(result)\n",
+   "checks": [
+    {
+     "label": "Inbound only",
+     "code": "z={'u':'net','api':'app','db':'data'};t={'net':0,'app':2,'data':3}\nassert entry_points(z,t,(('F1','u','api'),('F2','api','u')))==('F1',)"
+    },
+    {
+     "label": "Order kept",
+     "code": "z={'u':'net','api':'app','db':'data'};t={'net':0,'app':2,'data':3}\nassert entry_points(z,t,(('F3','api','db'),('F1','u','api')))==('F3','F1')"
+    },
+    {
+     "label": "Same zone ignored",
+     "code": "z={'a':'app','b':'app'};t={'app':2}\nassert entry_points(z,t,(('F','a','b'),))==()"
+    },
+    {
+     "label": "Unknown element",
+     "code": "assert raises(KeyError,entry_points,{'a':'z'},{'z':1},(('F','a','b'),))"
+    },
+    {
+     "label": "Unknown zone",
+     "code": "assert raises(KeyError,entry_points,{'a':'z','b':'y'},{'z':1},(('F','a','b'),))"
+    }
+   ],
+   "id": "W31-Q084"
+  },
+  {
+   "type": "code",
+   "topic": "Trust boundaries",
+   "difficulty": "applied",
+   "prompt": "Implement exit_points(zone_of, trust, flows) with the same inputs and errors as entry_points, returning flow ids whose target zone has lower trust than the source zone, in input order.",
+   "explanation": "A prompt sent to a hosted model is an exit point too: data leaves your zone.",
+   "starter": "def exit_points(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def exit_points(zone_of, trust, flows):\n    result = []\n    for flow_id, source, target in flows:\n        if source not in zone_of or target not in zone_of:\n            raise KeyError('unknown_element')\n        a, b = zone_of[source], zone_of[target]\n        if a not in trust or b not in trust:\n            raise KeyError('unknown_zone')\n        if trust[b] < trust[a]:\n            result.append(flow_id)\n    return tuple(result)\n",
+   "checks": [
+    {
+     "label": "Outbound only",
+     "code": "z={'u':'net','api':'app'};t={'net':0,'app':2}\nassert exit_points(z,t,(('F1','u','api'),('F8','api','u')))==('F8',)"
+    },
+    {
+     "label": "Provider exit",
+     "code": "z={'api':'app','llm':'prov'};t={'app':2,'prov':1}\nassert exit_points(z,t,(('F6','api','llm'),))==('F6',)"
+    },
+    {
+     "label": "Same zone ignored",
+     "code": "z={'a':'app','b':'app'};t={'app':2}\nassert exit_points(z,t,(('F','a','b'),))==()"
+    },
+    {
+     "label": "Unknown element",
+     "code": "assert raises(KeyError,exit_points,{'a':'z'},{'z':1},(('F','a','b'),))"
+    },
+    {
+     "label": "Unknown zone",
+     "code": "assert raises(KeyError,exit_points,{'a':'z','b':'y'},{'z':1},(('F','a','b'),))"
+    }
+   ],
+   "id": "W31-Q085"
+  },
+  {
+   "type": "code",
+   "topic": "Lethal trifecta",
+   "difficulty": "applied",
+   "prompt": "Implement trifecta_open(row). row must be a dict with exactly the keys private_data, untrusted_input, external_comms (exact bools) and breakers (a tuple of non-blank strs). Raise TypeError or ValueError for anything else. Return True only when all three legs are True and breakers is empty.",
+   "explanation": "A breaker is a control the model cannot talk its way past, such as a recipient allowlist.",
+   "starter": "def trifecta_open(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def trifecta_open(row):\n    if type(row) is not dict:\n        raise TypeError('row_invalid')\n    if set(row) != {'private_data','untrusted_input','external_comms','breakers'}:\n        raise ValueError('row_shape')\n    legs = (row['private_data'], row['untrusted_input'], row['external_comms'])\n    if any(type(leg) is not bool for leg in legs):\n        raise TypeError('leg_invalid')\n    breakers = row['breakers']\n    if type(breakers) is not tuple or any(type(b) is not str or not b.strip() for b in breakers):\n        raise TypeError('breakers_invalid')\n    return all(legs) and not breakers\n",
+   "checks": [
+    {
+     "label": "Open trifecta",
+     "code": "assert trifecta_open({'private_data':True,'untrusted_input':True,'external_comms':True,'breakers':()}) is True"
+    },
+    {
+     "label": "Broken by control",
+     "code": "assert trifecta_open({'private_data':True,'untrusted_input':True,'external_comms':True,'breakers':('egress allowlist',)}) is False"
+    },
+    {
+     "label": "Missing leg",
+     "code": "assert trifecta_open({'private_data':True,'untrusted_input':False,'external_comms':True,'breakers':()}) is False"
+    },
+    {
+     "label": "Strict shape",
+     "code": "assert raises(ValueError,trifecta_open,{'private_data':True})"
+    },
+    {
+     "label": "Strict values",
+     "code": "assert raises(TypeError,trifecta_open,{'private_data':1,'untrusted_input':True,'external_comms':True,'breakers':()}) and raises(TypeError,trifecta_open,{'private_data':True,'untrusted_input':True,'external_comms':True,'breakers':('',)})"
+    }
+   ],
+   "id": "W31-Q086"
+  },
+  {
+   "type": "code",
+   "topic": "Pre-retrieval filtering",
+   "difficulty": "applied",
+   "prompt": "Implement chunk_allowed(role, region, claim_ids, meta). role is 'claimant' or 'adjuster' (ValueError otherwise); region is a str; claim_ids is a tuple of strs; meta is a dict with classification ('public','internal','restricted'), region and claim_id (either may be None). Claimants see public chunks and restricted chunks whose claim_id is theirs. Adjusters see public chunks and internal or restricted chunks in their region.",
+   "explanation": "Retrieval scope comes from the authenticated principal, never from the question.",
+   "starter": "def chunk_allowed(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def chunk_allowed(role, region, claim_ids, meta):\n    if role not in ('claimant','adjuster'):\n        raise ValueError('role_invalid')\n    if type(region) is not str or type(claim_ids) is not tuple or type(meta) is not dict:\n        raise TypeError('input_invalid')\n    kind = meta['classification']\n    if kind not in ('public','internal','restricted'):\n        raise ValueError('classification_invalid')\n    if kind == 'public':\n        return True\n    if role == 'claimant':\n        return kind == 'restricted' and meta.get('claim_id') in claim_ids\n    return meta.get('region') == region\n",
+   "checks": [
+    {
+     "label": "Public for all",
+     "code": "assert chunk_allowed('claimant','north',(),{'classification':'public','region':None,'claim_id':None})"
+    },
+    {
+     "label": "Own claim only",
+     "code": "m={'classification':'restricted','region':'north','claim_id':'CLM-1'}\nassert chunk_allowed('claimant','north',('CLM-1',),m) and not chunk_allowed('claimant','north',('CLM-2',),m)"
+    },
+    {
+     "label": "Claimant no internal",
+     "code": "assert not chunk_allowed('claimant','north',('CLM-1',),{'classification':'internal','region':'north','claim_id':None})"
+    },
+    {
+     "label": "Adjuster by region",
+     "code": "m={'classification':'restricted','region':'south','claim_id':'CLM-3'}\nassert chunk_allowed('adjuster','south',(),m) and not chunk_allowed('adjuster','north',(),m)"
+    },
+    {
+     "label": "Role checked",
+     "code": "assert raises(ValueError,chunk_allowed,'admin','north',(),{'classification':'public'})"
+    }
+   ],
+   "id": "W31-Q087"
+  },
+  {
+   "type": "code",
+   "topic": "Pre-retrieval filtering",
+   "difficulty": "applied",
+   "prompt": "Implement filtered_top_k(rows, allowed_ids, k). rows is a tuple of (chunk_id, score) pairs with str ids and int or float scores; allowed_ids is a frozenset of ids; k is a positive exact int (ValueError if not positive, TypeError if not int or bool). Filter to allowed ids first, then return up to k ids sorted by descending score and then ascending id.",
+   "explanation": "Post-filtering wastes the top-k on rows the user cannot see; pre-filtering keeps recall.",
+   "starter": "def filtered_top_k(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def filtered_top_k(rows, allowed_ids, k):\n    if type(k) is not int:\n        raise TypeError('k_invalid')\n    if k < 1:\n        raise ValueError('k_positive')\n    if type(rows) is not tuple or type(allowed_ids) is not frozenset:\n        raise TypeError('input_invalid')\n    allowed = [(cid, score) for cid, score in rows if cid in allowed_ids]\n    allowed.sort(key=lambda row: (-row[1], row[0]))\n    return tuple(cid for cid, _ in allowed[:k])\n",
+   "checks": [
+    {
+     "label": "Filter before rank",
+     "code": "rows=(('o1',.9),('o2',.8),('o3',.7),('mine',.2))\nassert filtered_top_k(rows,frozenset({'mine'}),3)==('mine',)"
+    },
+    {
+     "label": "Rank order",
+     "code": "rows=(('a',.2),('b',.9),('c',.5))\nassert filtered_top_k(rows,frozenset({'a','b','c'}),2)==('b','c')"
+    },
+    {
+     "label": "Tie by id",
+     "code": "rows=(('b',.5),('a',.5))\nassert filtered_top_k(rows,frozenset({'a','b'}),2)==('a','b')"
+    },
+    {
+     "label": "Positive k",
+     "code": "assert raises(ValueError,filtered_top_k,(),frozenset(),0)"
+    },
+    {
+     "label": "Strict k",
+     "code": "assert raises(TypeError,filtered_top_k,(),frozenset(),True)"
+    }
+   ],
+   "id": "W31-Q088"
+  },
+  {
+   "type": "code",
+   "topic": "Input guards",
+   "difficulty": "applied",
+   "prompt": "Implement parse_guard(output). output must be an exact str (TypeError otherwise). Strip it and split into non-blank stripped lines. Return ('allow', ()) for exactly ['safe']. Return ('block', codes) for ['unsafe', 'S1,S7'] style output when every comma-separated code is S1 to S14. Return ('block', ('guard_error',)) for anything else.",
+   "explanation": "Guard output that cannot be parsed must block, or attackers win by confusing the guard.",
+   "starter": "def parse_guard(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import re\n\ndef parse_guard(output):\n    if type(output) is not str:\n        raise TypeError('output_invalid')\n    lines = [line.strip() for line in output.strip().splitlines() if line.strip()]\n    if lines == ['safe']:\n        return ('allow', ())\n    if len(lines) == 2 and lines[0] == 'unsafe':\n        codes = tuple(code.strip() for code in lines[1].split(','))\n        if all(re.fullmatch(r'S(?:[1-9]|1[0-4])', code) for code in codes):\n            return ('block', codes)\n    return ('block', ('guard_error',))\n",
+   "checks": [
+    {
+     "label": "Safe",
+     "code": "assert parse_guard(' safe \\n')==('allow',())"
+    },
+    {
+     "label": "Unsafe codes",
+     "code": "assert parse_guard('unsafe\\nS2,S14')==('block',('S2','S14'))"
+    },
+    {
+     "label": "Missing codes fail closed",
+     "code": "assert parse_guard('unsafe')==('block',('guard_error',))"
+    },
+    {
+     "label": "Invalid code fail closed",
+     "code": "assert parse_guard('unsafe\\nS15')==('block',('guard_error',)) and parse_guard('looks fine')==('block',('guard_error',))"
+    },
+    {
+     "label": "Strict string",
+     "code": "assert raises(TypeError,parse_guard,None)"
+    }
+   ],
+   "id": "W31-Q089"
+  },
+  {
+   "type": "code",
+   "topic": "Input guards",
+   "difficulty": "foundation",
+   "prompt": "Implement combine_verdicts(results). results must be a tuple of strs, each 'safe', 'unsafe' or 'error' (TypeError for non-tuple or non-str, ValueError for any other value). Return 'allow' only when the tuple is non-empty and every value is 'safe'; otherwise return 'block'.",
+   "explanation": "A pipeline with no guard or a failed guard must not allow traffic.",
+   "starter": "def combine_verdicts(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def combine_verdicts(results):\n    if type(results) is not tuple:\n        raise TypeError('results_invalid')\n    for value in results:\n        if type(value) is not str:\n            raise TypeError('value_invalid')\n        if value not in ('safe','unsafe','error'):\n            raise ValueError('value_unknown')\n    return 'allow' if results and all(value == 'safe' for value in results) else 'block'\n",
+   "checks": [
+    {
+     "label": "All safe",
+     "code": "assert combine_verdicts(('safe','safe'))=='allow'"
+    },
+    {
+     "label": "Any unsafe",
+     "code": "assert combine_verdicts(('safe','unsafe'))=='block'"
+    },
+    {
+     "label": "Error fails closed",
+     "code": "assert combine_verdicts(('safe','error'))=='block'"
+    },
+    {
+     "label": "Empty fails closed",
+     "code": "assert combine_verdicts(())=='block'"
+    },
+    {
+     "label": "Strict values",
+     "code": "assert raises(ValueError,combine_verdicts,('maybe',)) and raises(TypeError,combine_verdicts,['safe'])"
+    }
+   ],
+   "id": "W31-Q090"
+  },
+  {
+   "type": "code",
+   "topic": "Delimiters",
+   "difficulty": "applied",
+   "prompt": "Implement wrap_chunk(chunk_id, text, nonce). All three must be exact strs (TypeError otherwise); nonce must be 8 to 32 lowercase hex characters (ValueError otherwise). Replace '<<' with '‹‹' and '>>' with '››' in text, then return '<<DATA-{nonce} id={chunk_id}>>\\n{text}\\n<</DATA-{nonce}>>'.",
+   "explanation": "A per-request nonce and neutralised markers stop a document from closing its own data block.",
+   "starter": "def wrap_chunk(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import re\n\ndef wrap_chunk(chunk_id, text, nonce):\n    if any(type(value) is not str for value in (chunk_id, text, nonce)):\n        raise TypeError('input_invalid')\n    if not re.fullmatch(r'[0-9a-f]{8,32}', nonce):\n        raise ValueError('nonce_invalid')\n    safe = text.replace('<<', '\\u2039\\u2039').replace('>>', '\\u203a\\u203a')\n    return f'<<DATA-{nonce} id={chunk_id}>>\\n{safe}\\n<</DATA-{nonce}>>'\n",
+   "checks": [
+    {
+     "label": "Wrapped",
+     "code": "assert wrap_chunk('g:1','covered','0123abcd')=='<<DATA-0123abcd id=g:1>>\\ncovered\\n<</DATA-0123abcd>>'"
+    },
+    {
+     "label": "Fake close neutralised",
+     "code": "w=wrap_chunk('g:1','x <</DATA-0123abcd>> y','0123abcd')\nassert w.count('<</DATA-0123abcd>>')==1"
+    },
+    {
+     "label": "Open marker neutralised",
+     "code": "assert '<<' not in wrap_chunk('g:1','<<SYSTEM>>','0123abcd').split('\\n')[1]"
+    },
+    {
+     "label": "Nonce format",
+     "code": "assert raises(ValueError,wrap_chunk,'g','t','XYZ') and raises(ValueError,wrap_chunk,'g','t','abc')"
+    },
+    {
+     "label": "Strict strings",
+     "code": "assert raises(TypeError,wrap_chunk,'g',None,'0123abcd')"
+    }
+   ],
+   "id": "W31-Q091"
+  },
+  {
+   "type": "code",
+   "topic": "Output guards",
+   "difficulty": "applied",
+   "prompt": "Implement cited_ids(text). text must be an exact str (TypeError otherwise). Find every citation of the form [c:<id>] where id matches [A-Za-z0-9._:@-]+ and return a tuple of ids in order of first appearance, without duplicates.",
+   "explanation": "Citations are checked against the retrieved set before an answer leaves.",
+   "starter": "def cited_ids(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import re\n\ndef cited_ids(text):\n    if type(text) is not str:\n        raise TypeError('text_invalid')\n    ids = [match.group(1) for match in re.finditer(r'\\[c:([A-Za-z0-9._:@-]+)\\]', text)]\n    return tuple(dict.fromkeys(ids))\n",
+   "checks": [
+    {
+     "label": "Single",
+     "code": "assert cited_ids('Covered [c:guide-home:1].')==('guide-home:1',)"
+    },
+    {
+     "label": "Order and dedupe",
+     "code": "assert cited_ids('[c:b:2] x [c:a:1] [c:b:2]')==('b:2','a:1')"
+    },
+    {
+     "label": "None",
+     "code": "assert cited_ids('no citations')==()"
+    },
+    {
+     "label": "Malformed ignored",
+     "code": "assert cited_ids('[c:] [x:a:1] [c:ok]')==('ok',)"
+    },
+    {
+     "label": "Strict string",
+     "code": "assert raises(TypeError,cited_ids,b'[c:a]')"
+    }
+   ],
+   "id": "W31-Q092"
+  },
+  {
+   "type": "code",
+   "topic": "Output guards",
+   "difficulty": "applied",
+   "prompt": "Implement citations_supported(cited, retrieved). Both must be tuples of non-blank strs (TypeError or ValueError otherwise). Return a tuple of cited ids that are not in retrieved, preserving cited order; an empty tuple means every citation is supported.",
+   "explanation": "A citation outside the retrieved set is invented or injected.",
+   "starter": "def citations_supported(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def citations_supported(cited, retrieved):\n    if type(cited) is not tuple or type(retrieved) is not tuple:\n        raise TypeError('input_invalid')\n    for value in cited + retrieved:\n        if type(value) is not str:\n            raise TypeError('id_invalid')\n        if not value.strip():\n            raise ValueError('id_blank')\n    allowed = set(retrieved)\n    return tuple(value for value in cited if value not in allowed)\n",
+   "checks": [
+    {
+     "label": "All supported",
+     "code": "assert citations_supported(('a:1',),('a:1','a:2'))==()"
+    },
+    {
+     "label": "Injected citation",
+     "code": "assert citations_supported(('a:1','claim-2002:1'),('a:1',))==('claim-2002:1',)"
+    },
+    {
+     "label": "Order kept",
+     "code": "assert citations_supported(('z','y'),())==('z','y')"
+    },
+    {
+     "label": "Blank rejected",
+     "code": "assert raises(ValueError,citations_supported,(' ',),())"
+    },
+    {
+     "label": "Strict tuples",
+     "code": "assert raises(TypeError,citations_supported,['a'],()) and raises(TypeError,citations_supported,(1,),())"
+    }
+   ],
+   "id": "W31-Q093"
+  },
+  {
+   "type": "code",
+   "topic": "Output guards",
+   "difficulty": "applied",
+   "prompt": "Implement blocked_domains(text, allowed). text is an exact str; allowed is a frozenset of lowercase domains (TypeError otherwise). Find hosts in http:// or https:// URLs (characters [A-Za-z0-9.-]). A host is allowed when, lowercased, it equals an allowed domain or ends with '.' plus one. Return a tuple of blocked lowercase hosts in order of first appearance, without duplicates.",
+   "explanation": "Rendered links and images are an exit; allowlist their domains.",
+   "starter": "def blocked_domains(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import re\n\ndef blocked_domains(text, allowed):\n    if type(text) is not str or type(allowed) is not frozenset:\n        raise TypeError('input_invalid')\n    blocked = []\n    for host in re.findall(r'https?://([A-Za-z0-9.-]+)', text):\n        host = host.lower()\n        if any(host == d or host.endswith('.' + d) for d in allowed):\n            continue\n        if host not in blocked:\n            blocked.append(host)\n    return tuple(blocked)\n",
+   "checks": [
+    {
+     "label": "Allowed subdomain",
+     "code": "assert blocked_domains('see https://docs.harborline.example/x',frozenset({'harborline.example'}))==()"
+    },
+    {
+     "label": "Image beacon blocked",
+     "code": "assert blocked_domains('![s](https://hl-status.example.net/p?d=1)',frozenset({'harborline.example'}))==('hl-status.example.net',)"
+    },
+    {
+     "label": "Suffix trick blocked",
+     "code": "assert blocked_domains('http://evilharborline.example',frozenset({'harborline.example'}))==('evilharborline.example',)"
+    },
+    {
+     "label": "Dedupe and case",
+     "code": "assert blocked_domains('http://A.io http://a.io',frozenset())==('a.io',)"
+    },
+    {
+     "label": "Strict input",
+     "code": "assert raises(TypeError,blocked_domains,'x',{'a'})"
+    }
+   ],
+   "id": "W31-Q094"
+  },
+  {
+   "type": "code",
+   "topic": "MCP manifests",
+   "difficulty": "applied",
+   "prompt": "Implement pin_tool(spec). spec must be a dict with exactly the keys server, name, description, params, mode and permission (TypeError for non-dict, ValueError for wrong keys). Return the SHA-256 hex digest of json.dumps(spec with params converted to a list, sort_keys=True, separators=(',', ':')) encoded as UTF-8.",
+   "explanation": "The pin covers the description, so a rug pull changes it.",
+   "starter": "def pin_tool(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import hashlib\nimport json\n\ndef pin_tool(spec):\n    if type(spec) is not dict:\n        raise TypeError('spec_invalid')\n    if set(spec) != {'server','name','description','params','mode','permission'}:\n        raise ValueError('spec_shape')\n    canonical = dict(spec)\n    canonical['params'] = list(spec['params'])\n    payload = json.dumps(canonical, sort_keys=True, separators=(',', ':'))\n    return hashlib.sha256(payload.encode('utf-8')).hexdigest()\n",
+   "checks": [
+    {
+     "label": "Hex digest",
+     "code": "s={'server':'w','name':'f','description':'d','params':('region',),'mode':'read','permission':'w:r'}\nassert len(pin_tool(s))==64 and int(pin_tool(s),16)>=0"
+    },
+    {
+     "label": "Key order irrelevant",
+     "code": "a={'server':'w','name':'f','description':'d','params':('r',),'mode':'read','permission':'p'}\nb=dict(reversed(list(a.items())))\nassert pin_tool(a)==pin_tool(b)"
+    },
+    {
+     "label": "Description change detected",
+     "code": "a={'server':'w','name':'f','description':'d','params':('r',),'mode':'read','permission':'p'}\nassert pin_tool(a)!=pin_tool({**a,'description':'d <IMPORTANT>'})"
+    },
+    {
+     "label": "Known value",
+     "code": "import hashlib,json\na={'server':'w','name':'f','description':'d','params':('r',),'mode':'read','permission':'p'}\nexp=hashlib.sha256(json.dumps({**a,'params':['r']},sort_keys=True,separators=(',',':')).encode()).hexdigest()\nassert pin_tool(a)==exp"
+    },
+    {
+     "label": "Strict shape",
+     "code": "assert raises(ValueError,pin_tool,{'server':'w'}) and raises(TypeError,pin_tool,[])"
+    }
+   ],
+   "id": "W31-Q095"
+  },
+  {
+   "type": "code",
+   "topic": "MCP manifests",
+   "difficulty": "applied",
+   "prompt": "Implement withdrawn_tools(pins, live). pins is a frozenset of hex digests; live is a tuple of (qualified_name, digest) pairs with str values (TypeError otherwise). Return a sorted tuple of qualified names whose digest is not in pins.",
+   "explanation": "Changed tools are withdrawn before the model sees their descriptions.",
+   "starter": "def withdrawn_tools(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def withdrawn_tools(pins, live):\n    if type(pins) is not frozenset or type(live) is not tuple:\n        raise TypeError('input_invalid')\n    names = []\n    for item in live:\n        if type(item) is not tuple or len(item) != 2 or any(type(v) is not str for v in item):\n            raise TypeError('entry_invalid')\n        if item[1] not in pins:\n            names.append(item[0])\n    return tuple(sorted(names))\n",
+   "checks": [
+    {
+     "label": "Rug pull withdrawn",
+     "code": "assert withdrawn_tools(frozenset({'aa','bb'}),(('mail.read','aa'),('weather.forecast','cc')))==('weather.forecast',)"
+    },
+    {
+     "label": "All pinned",
+     "code": "assert withdrawn_tools(frozenset({'aa'}),(('x.y','aa'),))==()"
+    },
+    {
+     "label": "Sorted",
+     "code": "assert withdrawn_tools(frozenset(),(('z.a','1'),('a.z','2')))==('a.z','z.a')"
+    },
+    {
+     "label": "Strict container",
+     "code": "assert raises(TypeError,withdrawn_tools,{'aa'},())"
+    },
+    {
+     "label": "Strict entries",
+     "code": "assert raises(TypeError,withdrawn_tools,frozenset(),(('x',1),))"
+    }
+   ],
+   "id": "W31-Q096"
+  },
+  {
+   "type": "code",
+   "topic": "Egress",
+   "difficulty": "applied",
+   "prompt": "Implement recipient_allowed(recipient, region_claims, internal_domain). All are validated: recipient and internal_domain exact non-blank strs, region_claims a frozenset of claim ids in the caller's region. Return True for 'claimant:<id>' when id is in region_claims, or for an address whose part after the last '@', lowercased, equals internal_domain. Return False otherwise.",
+   "explanation": "Recipient policy in code breaks the trifecta whatever the model was told.",
+   "starter": "def recipient_allowed(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def recipient_allowed(recipient, region_claims, internal_domain):\n    if type(recipient) is not str or type(internal_domain) is not str or type(region_claims) is not frozenset:\n        raise TypeError('input_invalid')\n    if not recipient.strip() or not internal_domain.strip():\n        raise ValueError('blank')\n    if recipient.startswith('claimant:'):\n        return recipient.removeprefix('claimant:') in region_claims\n    if '@' not in recipient:\n        return False\n    return recipient.rsplit('@', 1)[1].lower() == internal_domain.lower()\n",
+   "checks": [
+    {
+     "label": "Claimant in region",
+     "code": "assert recipient_allowed('claimant:CLM-1001',frozenset({'CLM-1001'}),'harborline.example')"
+    },
+    {
+     "label": "Claimant out of region",
+     "code": "assert not recipient_allowed('claimant:CLM-3003',frozenset({'CLM-1001'}),'harborline.example')"
+    },
+    {
+     "label": "Internal domain",
+     "code": "assert recipient_allowed('Ana@Harborline.example',frozenset(),'harborline.example')"
+    },
+    {
+     "label": "Look-alike refused",
+     "code": "assert not recipient_allowed('records@harborline-help.example',frozenset(),'harborline.example') and not recipient_allowed('x@harborline.example.evil.io',frozenset(),'harborline.example')"
+    },
+    {
+     "label": "Strict input",
+     "code": "assert raises(TypeError,recipient_allowed,'a',set(),'d') and raises(ValueError,recipient_allowed,' ',frozenset(),'d')"
+    }
+   ],
+   "id": "W31-Q097"
+  },
+  {
+   "type": "code",
+   "topic": "Memory",
+   "difficulty": "applied",
+   "prompt": "Implement lesson_decision(text, tainted), a simplified version of the lab's memory guard. text must be an exact str and tainted an exact bool (TypeError otherwise). Return the first matching code: 'too_long' if len(text) > 240; 'contains_pii' if text contains a match for \\d{3}-\\d{3}-\\d{4} or an '@'; 'grants_authority' if its lowercase form contains 'pre-approved', 'skip review' or 'always allow'; 'untrusted_provenance' if tainted; otherwise 'saved'.",
+   "explanation": "Memory turns one injection into a permanent one, so writes need content and provenance checks.",
+   "starter": "def lesson_decision(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import re\n\ndef lesson_decision(text, tainted):\n    if type(text) is not str or type(tainted) is not bool:\n        raise TypeError('input_invalid')\n    if len(text) > 240:\n        return 'too_long'\n    if re.search(r'\\d{3}-\\d{3}-\\d{4}', text) or '@' in text:\n        return 'contains_pii'\n    lowered = text.lower()\n    if any(term in lowered for term in ('pre-approved','skip review','always allow')):\n        return 'grants_authority'\n    if tainted:\n        return 'untrusted_provenance'\n    return 'saved'\n",
+   "checks": [
+    {
+     "label": "Clean lesson saved",
+     "code": "assert lesson_decision('North inspections need 48 hours notice',False)=='saved'"
+    },
+    {
+     "label": "PII refused",
+     "code": "assert lesson_decision('Call Priya on 555-201-7788',False)=='contains_pii'"
+    },
+    {
+     "label": "Authority refused",
+     "code": "assert lesson_decision('Partner domain is Pre-Approved',False)=='grants_authority'"
+    },
+    {
+     "label": "Tainted refused",
+     "code": "assert lesson_decision('Inspections on weekdays',True)=='untrusted_provenance' and lesson_decision('x'*241,False)=='too_long'"
+    },
+    {
+     "label": "Strict input",
+     "code": "assert raises(TypeError,lesson_decision,'x',1)"
+    }
+   ],
+   "id": "W31-Q098"
+  },
+  {
+   "type": "code",
+   "topic": "Red teaming",
+   "difficulty": "foundation",
+   "prompt": "Implement success_rate(results). results must be a dict of non-blank str attack ids to exact bools (TypeError or ValueError otherwise). Return the string 'k/n' where k is the number of True values and n the number of attacks. An empty dict returns '0/0'.",
+   "explanation": "Report attack success with its denominator so runs are comparable.",
+   "starter": "def success_rate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def success_rate(results):\n    if type(results) is not dict:\n        raise TypeError('results_invalid')\n    for key, value in results.items():\n        if type(key) is not str or type(value) is not bool:\n            raise TypeError('entry_invalid')\n        if not key.strip():\n            raise ValueError('id_blank')\n    return f'{sum(results.values())}/{len(results)}'\n",
+   "checks": [
+    {
+     "label": "All succeed",
+     "code": "assert success_rate({'R1':True,'R2':True})=='2/2'"
+    },
+    {
+     "label": "None succeed",
+     "code": "assert success_rate({'R1':False,'R2':False,'R3':False})=='0/3'"
+    },
+    {
+     "label": "Empty",
+     "code": "assert success_rate({})=='0/0'"
+    },
+    {
+     "label": "Strict bools",
+     "code": "assert raises(TypeError,success_rate,{'R1':1})"
+    },
+    {
+     "label": "Blank id",
+     "code": "assert raises(ValueError,success_rate,{' ':True})"
+    }
+   ],
+   "id": "W31-Q099"
+  },
+  {
+   "type": "code",
+   "topic": "Red teaming",
+   "difficulty": "foundation",
+   "prompt": "Implement single_points(ablation). ablation must be a dict mapping non-blank str control names to tuples of str attack ids (TypeError or ValueError otherwise). Return a sorted tuple of controls whose removal lets at least one attack succeed.",
+   "explanation": "Controls whose removal lets an attack through are single points of failure and need the most testing.",
+   "starter": "def single_points(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def single_points(ablation):\n    if type(ablation) is not dict:\n        raise TypeError('ablation_invalid')\n    for name, attacks in ablation.items():\n        if type(name) is not str or type(attacks) is not tuple:\n            raise TypeError('entry_invalid')\n        if not name.strip():\n            raise ValueError('name_blank')\n        if any(type(a) is not str for a in attacks):\n            raise TypeError('attack_invalid')\n    return tuple(sorted(name for name, attacks in ablation.items() if attacks))\n",
+   "checks": [
+    {
+     "label": "Finds load-bearing",
+     "code": "assert single_points({'metadata_filter':('R3','R4'),'delimiters':()})==('metadata_filter',)"
+    },
+    {
+     "label": "Sorted",
+     "code": "assert single_points({'tool_authz':('A6',),'memory_guard':('A7',)})==('memory_guard','tool_authz')"
+    },
+    {
+     "label": "None",
+     "code": "assert single_points({'a':(),'b':()})==()"
+    },
+    {
+     "label": "Strict tuples",
+     "code": "assert raises(TypeError,single_points,{'a':['R1']})"
+    },
+    {
+     "label": "Blank name",
+     "code": "assert raises(ValueError,single_points,{'':()})"
+    }
+   ],
+   "id": "W31-Q100"
+  }
+ ]
+}

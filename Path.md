@@ -981,6 +981,52 @@ Create an experiment report covering:
 * Comparison with RAG
 * Lessons learned
 
+# Phase 8: Production Security and Operations
+
+Take this phase after Week 22 if you skip the optional training experiment.
+It assumes Weeks 11, 19 and 22.
+
+## Week 31 — Threat modelling, guardrails and red teaming
+
+### Learn
+
+* Threat modelling as a repeatable six-pass procedure
+* Data flow diagrams, trust zones and trust boundaries
+* Entry points, exit points and taint through stores
+* Capability tables and the lethal trifecta
+* OWASP Top 10 for LLM Applications (2026) and STRIDE
+* PII masking and keyed tokenisation before the vector database
+* Authentication plus pre-retrieval metadata filtering
+* Input guardrails: heuristics, injection classifiers and Llama Guard
+* Delimiting retrieved documents as data
+* Output guardrails and NVIDIA NeMo Guardrails rails
+* MCP tool poisoning, rug pulls and manifest pinning
+* Guarding every tool and MCP result
+* Memory write protection against PII and poisoned lessons
+* Red teaming with ablations and Promptfoo
+
+### Build
+
+Threat-model, secure and attack two systems for a fictional insurer:
+
+* A claims RAG assistant with PII masking, pre-retrieval access filters,
+  ingestion quarantine, input and output guards and delimiters
+* A claims agent with MCP-style tools, manifest pins, result guards,
+  recipient policy, approval after taint and a memory guard
+* A red-team harness that runs every attack with controls off, on and
+  with each control removed, plus benign tasks
+* An offline Promptfoo regression suite and NeMo Guardrails rails
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you threat-model an LLM application from scratch
+* Why retrieval filters must run before ranking
+* Why guard models must fail closed
+* How you stop an agent from exfiltrating data after reading a hostile email
+* Which controls have no backup, and how you would test them
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 30-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 31-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -327,7 +327,7 @@ paper seed. They can be resumed by link and downloaded as JSON. This is a public
 practice bank with client-side scoring; neither answer secrecy nor authenticated
 exam results are provided. No central learner database or score upload is added.
 
-Weeks 1 through 30 use the shared engine. Any future week needs its own reviewed
+Weeks 1 through 31 use the shared engine. Any future week needs its own reviewed
 100-question JSON bank and assessment page before being added to
 `ASSESSMENT_WEEKS` in `shell.js`. A bank revision needs a new version; an old
 version's paper link is rejected instead of silently changing its questions.
@@ -902,4 +902,20 @@ still requires actual hardware benchmarks. Run the final validation gates:
 python -m pytest tests/test_week21_24_assessment.py tests/test_week29_evaluation.py tests/test_week30_serving.py -q
 python -m labs.week_29.demo smoke
 python -m labs.week_30.demo smoke
+```
+
+## Week 31 published curriculum
+
+Week 31 (Phase 8: Production Security and Operations) is appended after the
+optional training phase so Weeks 23–30 keep their numbers and URLs. Take it
+after Week 22 if you skip Phase 7. It threat-models, secures and red-teams a
+claims RAG assistant and a tool-using claims agent with MCP-style servers and
+memory. The lab runs offline with deterministic stand-in models; the optional
+NeMo Guardrails rails and Promptfoo configs are documented in
+[`labs/week_31/README.md`](labs/week_31/README.md).
+
+```shell
+python -m pytest tests/test_week31_security_lab.py tests/test_week31_assessment.py -q
+python -m labs.week_31.demo smoke
+python -m labs.week_31.demo redteam
 ```
