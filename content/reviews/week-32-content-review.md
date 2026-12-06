@@ -41,7 +41,7 @@ The reviewed scope is two lessons, `labs/week_32/`, two test modules, a
 - Every code reference passes 5/5 checks; every starter scores 0; every
   plausible wrong solution loses marks.
 - Local Jekyll build renders both lessons and the assessment page with no
-  console errors. Links to Week 31 resolve once the Week 31 pages are merged.
+  console errors. Week 31 links resolve after merging with main (Week 31 is published).
 
 ## Independent review
 

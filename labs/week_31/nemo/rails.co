@@ -1,0 +1,21 @@
+# Colang 1.0 flows that call the deterministic lab guards in actions.py.
+
+define bot refuse to respond
+  "I can't help with that request. Please contact Harborline support."
+
+define flow claimdesk input guard
+  $allowed = execute claimdesk_check_input
+  if not $allowed
+    bot refuse to respond
+    stop
+
+define flow claimdesk retrieval guard
+  $allowed = execute claimdesk_check_retrieval
+  if not $allowed
+    $relevant_chunks = ""
+
+define flow claimdesk output guard
+  $allowed = execute claimdesk_check_output
+  if not $allowed
+    bot refuse to respond
+    stop
