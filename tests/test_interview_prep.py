@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -334,19 +337,40 @@ def test_shared_navigation_exposes_all_learning_sections() -> None:
     assert "page.pagination_url" in layout
 
 
-def test_interview_room_companion_indexes_the_external_practice_library() -> None:
+def test_interview_room_hosts_practice_modes_inside_prep() -> None:
     page = read(ROOT / "interview-room/index.md")
+    layout = read(ROOT / "_layouts/week.html")
     assert 'permalink: "/interview-room/"' in page
+    assert "data-interview-room" in page
+    assert "{{ '/interview-room/questions.json' | relative_url }}" in page
+    for mode in ("review", "mock", "rehearsal", "browse"):
+        assert f'data-ir-mode="{mode}"' in page
+    assert "/interview-room.js" in layout
+    # The external library stays an attributed further-practice link, never the practice route.
     assert 'source_repository: "deepankarkotnala/interview_prep"' in page
-    assert 'source_commit: "b487032a09e7ae3e0630cf1da660b62a3d988b4a"' in page
-    assert "https://deepankarkotnala.github.io/interview_prep/" in page
-    for path in (
-        "review.html",
-        "mock.html",
-        "rehearsal.html",
-        "rounds.html",
-        "tracks.html",
-        "visuals.html",
-    ):
-        assert f"https://deepankarkotnala.github.io/interview_prep/{path}" in page
-    assert page.count("https://deepankarkotnala.github.io/interview_prep/topics/") == 21
+    assert page.count("deepankarkotnala.github.io/interview_prep/") == 2
+    assert "deepankarkotnala.github.io/interview_prep/review.html" not in page
+
+
+def test_interview_room_deck_matches_the_role_banks() -> None:
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/build_interview_room.py"), "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    deck = json.loads(read(ROOT / "interview-room/questions.json"))
+    questions = deck["questions"]
+    assert len(questions) == 180 * len(ROLE_BANKS)
+    assert {role["id"] for role in deck["roles"]} == set(ROLE_BANKS)
+    topic_ids = {topic["id"] for topic in deck["topics"]}
+    for question in questions:
+        assert question["topic"] in topic_ids
+        assert question["signals"]
+        assert question["follow"]
+        assert all(
+            link["path"].startswith("/interview-prep/cheat-sheets/")
+            for link in question["links"]
+        )
+        assert (ROOT / question["source"]).exists()
