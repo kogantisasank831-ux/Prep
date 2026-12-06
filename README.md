@@ -60,6 +60,14 @@ Every question now also carries a spoken-style model answer and an answer to its
 follow-up probe. Answers were drafted and then checked by a separate reviewer
 model; SQL and Python in Batch 10 answers were executed against sample data.
 
+Each bank also has role-specific sections. The Agentic AI Engineer bank covers async
+backends, Kubernetes and GPU platforms, testing and release quality, fine-tuning,
+multimodal systems, context engineering, and architecture mocks. The Technical Lead
+bank covers hiring and mentoring, roadmaps and stakeholders, delivery, and data
+strategy and ROI. The Senior Data Scientist bank covers observational causal
+inference, Bayesian and survival modeling, product metric design, and decision
+optimization.
+
 ## Cheat sheets
 
 The dedicated [Cheat Sheets hub](cheat-sheets/index.md) links 40 canonical

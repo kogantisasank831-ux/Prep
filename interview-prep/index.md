@@ -21,11 +21,11 @@ current_label: "Interview prep hub"
 
 | Role bank | Best for | Current coverage |
 | --- | --- | --- |
-| [Agentic AI Engineer]({{ '/interview-prep/roles/agentic-ai-engineer/' | relative_url }}) | AI Engineer, GenAI Engineer, Agentic AI Engineer | Production AI, numerical reliability, unsupervised and rare-event systems, model assurance, security and incidents |
-| [Data Science Technical Lead]({{ '/interview-prep/roles/data-science-technical-lead/' | relative_url }}) | Data Science Lead, Technical Lead, Applied AI Lead | Framing, ML/LLM and optimization decisions, unsupervised and rare-event products, uncertainty, fairness and governance |
-| [Senior Data Scientist]({{ '/interview-prep/roles/senior-data-scientist/' | relative_url }}) | Senior Data Scientist, Applied Scientist | Statistics, mathematical derivation, unsupervised and rare-event modeling, calibration, fairness, monitoring and impact |
+| [Agentic AI Engineer]({{ '/interview-prep/roles/agentic-ai-engineer/' | relative_url }}) | AI Engineer, GenAI Engineer, Agentic AI Engineer | Production LLM, RAG and agent engineering, backends, GPU platforms, testing, fine-tuning, multimodal and architecture mocks |
+| [Data Science Technical Lead]({{ '/interview-prep/roles/data-science-technical-lead/' | relative_url }}) | Data Science Lead, Technical Lead, Applied AI Lead | Hiring and mentoring, roadmaps and stakeholders, delivery, data strategy and ROI, plus ML/LLM decisions and governance |
+| [Senior Data Scientist]({{ '/interview-prep/roles/senior-data-scientist/' | relative_url }}) | Senior Data Scientist, Applied Scientist | Statistics, experimentation, causal and Bayesian methods, survival analysis, product metrics, optimization and impact |
 
-Each role bank now contains 200 guided questions across Batches 1–10, with strong-answer signals, a spoken model answer, a deeper follow-up probe with its answer, and direct revision links. Batch 10 adds Foundation and hands-on Python, SQL, and statistics practice. All ten batches are approved. Stable IDs let you track weak areas and support later random-paper conversion.
+Each role bank now contains 200 guided questions across Batches 1–10, with strong-answer signals, a spoken model answer, a deeper follow-up probe with its answer, and direct revision links. Batch 10 adds Foundation and hands-on Python, SQL, and statistics practice. Each role also has its own sections: engineering platforms and multimodal systems for the Agentic AI Engineer, people, roadmap, delivery, and ROI leadership for the Technical Lead, and causal, Bayesian, survival, metric-design, and optimization work for the Senior Data Scientist. All ten batches are approved. Stable IDs let you track weak areas and support later random-paper conversion.
 
 The complete 40-topic revision collection now has its own [Cheat Sheets hub]({{ '/cheat-sheets/' | relative_url }}), grouped into 10 batches from core foundations through specialized modeling and AI platform engineering.
 
