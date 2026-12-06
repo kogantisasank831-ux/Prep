@@ -1,0 +1,56 @@
+# Local LLMOps stack: the API, Prometheus, Node Exporter and Grafana.
+#   docker compose -f labs/week_32/deploy/compose.yml up --build
+# Grafana: http://localhost:3032 (admin password from GRAFANA_ADMIN_PASSWORD)
+# Prometheus: http://localhost:9090   API: http://localhost:8032
+
+name: prep-week32
+
+services:
+  api:
+    build:
+      context: ../../..
+      dockerfile: labs/week_32/deploy/Dockerfile
+    image: prep-week32-api:local
+    environment:
+      W32_EXPERIMENT: champion
+    ports:
+      - "127.0.0.1:8032:8032"
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:v1.10.2
+    command:
+      - "--path.rootfs=/host"
+    volumes:
+      - "/:/host:ro"
+    pid: host
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on: [api, node-exporter]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-locally}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3032:3000"
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:

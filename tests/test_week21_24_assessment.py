@@ -157,4 +157,4 @@ def test_all_reviewed_weeks_are_public(set_name: str) -> None:
     match = re.search(rf"window\.{set_name} = new Set\(\[([^]]+)\]\)", shell)
     assert match is not None
     published = {int(value.strip()) for value in match.group(1).split(",")}
-    assert published == set(range(1, 32))
+    assert published == set(range(1, 33))

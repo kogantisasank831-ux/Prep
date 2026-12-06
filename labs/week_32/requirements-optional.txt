@@ -1,0 +1,8 @@
+# Optional integrations for Week 32. The lab, its tests and CI run without these.
+# Install the ones you want to try against real services:
+langfuse>=3        # prompt management and tracing (LangfusePromptSource, LangfuseTracer)
+deepeval           # synthetic goldens and judge-based metrics (needs a model key)
+mlflow>=3          # experiment tracking (MLflowTracker; use a sqlite:/// or server URI)
+chromadb>=1        # vector store (ChromaStore)
+streamlit          # chat front end (streamlit_app.py)
+guardrails-ai      # library validators wrapped by guards.ExternalValidator

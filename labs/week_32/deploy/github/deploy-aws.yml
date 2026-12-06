@@ -1,0 +1,75 @@
+# Template: build, push to Amazon ECR and deploy to EC2 with AWS CodeDeploy.
+# Runs only after the evaluation gates pass on main. Uses GitHub OIDC, so no
+# long-lived AWS keys are stored in GitHub.
+#
+# One-time AWS setup (outside this file):
+#   - an ECR repository named week32-api
+#   - an IAM role trusted by token.actions.githubusercontent.com for this repo,
+#     allowed to push to that repository, upload to the bundle bucket and
+#     create CodeDeploy deployments
+#   - EC2 instance(s) with Docker, the CodeDeploy agent and an instance role
+#     that can pull from ECR
+#   - a CodeDeploy application and deployment group with automatic rollback
+name: deploy-aws
+
+on:
+  workflow_run:
+    workflows: [llmops-eval]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  id-token: write   # required for OIDC
+  contents: read
+
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: false   # never cancel a deployment half-way
+
+env:
+  AWS_REGION: eu-west-1
+  ECR_REPOSITORY: week32-api
+  BUNDLE_BUCKET: my-week32-deploy-bundles
+  CODEDEPLOY_APP: week32
+  CODEDEPLOY_GROUP: week32-prod
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    environment: production   # add required reviewers in repository settings
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push an immutable image
+        id: image
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          TAG: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          docker build -f labs/week_32/deploy/Dockerfile -t "$REGISTRY/$ECR_REPOSITORY:$TAG" .
+          docker push "$REGISTRY/$ECR_REPOSITORY:$TAG"
+          DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "$REGISTRY/$ECR_REPOSITORY:$TAG")
+          echo "uri=$DIGEST" >> "$GITHUB_OUTPUT"
+      - name: Bundle and start a CodeDeploy deployment
+        env:
+          IMAGE_URI: ${{ steps.image.outputs.uri }}
+          KEY: week32/${{ github.event.workflow_run.head_sha }}.zip
+        run: |
+          cd labs/week_32/deploy/codedeploy
+          echo "IMAGE_URI=$IMAGE_URI" > image.env
+          zip -r ../bundle.zip appspec.yml scripts image.env
+          aws s3 cp ../bundle.zip "s3://$BUNDLE_BUCKET/$KEY"
+          DEPLOYMENT=$(aws deploy create-deployment \
+            --application-name "$CODEDEPLOY_APP" \
+            --deployment-group-name "$CODEDEPLOY_GROUP" \
+            --s3-location bucket="$BUNDLE_BUCKET",key="$KEY",bundleType=zip \
+            --query deploymentId --output text)
+          aws deploy wait deployment-successful --deployment-id "$DEPLOYMENT"

@@ -2,7 +2,7 @@
 
 ## Project boundary
 
-Prep is a static GitHub Pages learning site for a 31-week Applied GenAI roadmap. It contains production-depth and beginner lessons, deterministic weekly assessments, runnable labs, role-focused interview preparation, and a 40-sheet interview revision collection.
+Prep is a static GitHub Pages learning site for a 32-week Applied GenAI roadmap. It contains production-depth and beginner lessons, deterministic weekly assessments, runnable labs, role-focused interview preparation, and a 40-sheet interview revision collection.
 
 - Limit work to this repository and the files required by the requested change.
 - Preserve unrelated user changes and existing public URLs.
@@ -12,7 +12,7 @@ Prep is a static GitHub Pages learning site for a 31-week Applied GenAI roadmap.
 
 ## Sources of truth
 
-- `Path.md`: the published 31-week roadmap and week titles.
+- `Path.md`: the published 32-week roadmap and week titles.
 - `content/weeks/`: reviewed lesson sources and publication decisions.
 - `weeks/`: public production-depth and beginner lesson pages.
 - `assessments/`: public assessment pages and 100-question JSON banks.
@@ -30,7 +30,7 @@ There is no authoritative `Design/` directory. Do not invent one or apply requir
 
 ### Weekly curriculum
 
-- The roadmap contains exactly 31 published weeks unless the owner explicitly approves an extension. The owner approved Week 31 (security) on 2026-12-06; Weeks 23–30 keep their numbers and URLs, so new weeks are appended rather than inserted.
+- The roadmap contains exactly 32 published weeks unless the owner explicitly approves an extension. The owner approved Week 31 (security) and Week 32 (LLMOps) on 2026-12-06; Weeks 23–30 keep their numbers and URLs, so new weeks are appended rather than inserted.
 - Each published week keeps both production-depth and beginner lesson links.
 - Extend `PUBLISHED_WEEKS` only after the corresponding public lesson pages are approved.
 - Keep lesson front matter valid under `strict_front_matter: true`, including unique permalinks and accurate review metadata.

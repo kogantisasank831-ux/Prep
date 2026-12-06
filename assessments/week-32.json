@@ -1,0 +1,3102 @@
+{
+  "schema_version": 1,
+  "week": 32,
+  "version": "1.0.0",
+  "title": "Operating LLM applications (LLMOps)",
+  "source_lesson": "/weeks/week-32/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W32-Q001",
+      "type": "single",
+      "topic": "LLMOps scope",
+      "difficulty": "foundation",
+      "prompt": "Which statement best describes LLMOps?",
+      "explanation": "LLMOps is an operating discipline around an LLM application. Most teams never train a model; they version prompts, data and config, evaluate changes and watch production.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The practices that keep an LLM application reliable after the first demo: versioning, evaluation, gating, deployment and monitoring"
+        },
+        {
+          "id": "o2",
+          "text": "A single library that replaces evaluation with automatic prompt tuning"
+        },
+        {
+          "id": "o3",
+          "text": "Choosing the cheapest model provider each month"
+        },
+        {
+          "id": "o4",
+          "text": "Training a new foundation model from scratch for every product"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q002",
+      "type": "single",
+      "topic": "LLMOps versus MLOps",
+      "difficulty": "foundation",
+      "prompt": "Which difference between LLM applications and classic ML models makes fixed pass marks unreliable?",
+      "explanation": "Sampling, provider batching and judge variance make scores move between identical runs, so thresholds must account for measured noise.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Identical runs of an LLM application can produce different outputs and scores"
+        },
+        {
+          "id": "o2",
+          "text": "LLM applications never use training data"
+        },
+        {
+          "id": "o3",
+          "text": "LLM applications cannot be tested with pytest"
+        },
+        {
+          "id": "o4",
+          "text": "Classic ML models cannot be deployed in containers"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q003",
+      "type": "single",
+      "topic": "Prompt versions",
+      "difficulty": "foundation",
+      "prompt": "In a prompt registry, what should happen when someone edits the production prompt text?",
+      "explanation": "Versions are immutable so past runs stay reproducible. Labels are the movable pointers used for release and rollback.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A new immutable version is created and a label can later be moved to it"
+        },
+        {
+          "id": "o2",
+          "text": "The old version is deleted to avoid confusion"
+        },
+        {
+          "id": "o3",
+          "text": "The existing version is overwritten so the label stays valid"
+        },
+        {
+          "id": "o4",
+          "text": "The prompt name is changed so both can coexist"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q004",
+      "type": "single",
+      "topic": "Prompt labels",
+      "difficulty": "foundation",
+      "prompt": "What does rolling back a prompt release mean when prompts are managed with labels?",
+      "explanation": "Rollback is a label move. The bad version stays in history for analysis; nothing needs to be rebuilt or redeployed.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Deleting every version newer than the old one"
+        },
+        {
+          "id": "o2",
+          "text": "Pointing the production label back at the previous version"
+        },
+        {
+          "id": "o3",
+          "text": "Redeploying the application from an older commit"
+        },
+        {
+          "id": "o4",
+          "text": "Editing the new version until it matches the old one"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W32-Q005",
+      "type": "single",
+      "topic": "Golden dataset",
+      "difficulty": "foundation",
+      "prompt": "What is a golden dataset in LLM evaluation?",
+      "explanation": "A golden dataset is the stable test set. Its quality limits the quality of every decision made from offline scores.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The prompts with the highest user ratings"
+        },
+        {
+          "id": "o2",
+          "text": "A fixed, reviewed set of inputs with reference answers and supporting evidence used to score every change"
+        },
+        {
+          "id": "o3",
+          "text": "The documents in the vector store"
+        },
+        {
+          "id": "o4",
+          "text": "Every production log ever recorded"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W32-Q006",
+      "type": "single",
+      "topic": "Synthetic data",
+      "difficulty": "foundation",
+      "prompt": "Why must synthetic golden cases be reviewed before use?",
+      "explanation": "A model that drafts questions can invent answers, paraphrase evidence or produce questions with more than one valid answer. Review catches what mechanical checks miss.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The generator can produce wrong, ungrounded or ambiguous references"
+        },
+        {
+          "id": "o2",
+          "text": "Synthetic cases are always too difficult"
+        },
+        {
+          "id": "o3",
+          "text": "Synthetic cases cannot be stored as JSON"
+        },
+        {
+          "id": "o4",
+          "text": "Review makes the dataset smaller and therefore cheaper"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q007",
+      "type": "single",
+      "topic": "Retriever versus generator",
+      "difficulty": "foundation",
+      "prompt": "Why score the retriever and the generator separately?",
+      "explanation": "Separate scores point at the fix: a retrieval miss needs search work, while a grounded but incomplete answer needs prompt or model work.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Retrievers are only evaluated in production"
+        },
+        {
+          "id": "o2",
+          "text": "It halves evaluation cost"
+        },
+        {
+          "id": "o3",
+          "text": "Generators do not need evaluation"
+        },
+        {
+          "id": "o4",
+          "text": "A single end-to-end score cannot show which stage lost the answer"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q008",
+      "type": "single",
+      "topic": "Experiment tracking",
+      "difficulty": "foundation",
+      "prompt": "Which set best describes what to record for every evaluation run?",
+      "explanation": "Without parameters and fingerprints, two scores cannot be compared or reproduced; without per-case artefacts, failures cannot be read.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Parameters, metrics, tags such as dataset and prompt fingerprints and commit, and artefacts such as per-case results"
+        },
+        {
+          "id": "o2",
+          "text": "Only the final aggregate score"
+        },
+        {
+          "id": "o3",
+          "text": "The developer's name and the date"
+        },
+        {
+          "id": "o4",
+          "text": "Only the prompt text"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q009",
+      "type": "single",
+      "topic": "Regression gate",
+      "difficulty": "foundation",
+      "prompt": "What question does a regression gate answer?",
+      "explanation": "Regression is 'no worse'. Every change must pass it, including refactors and dependency bumps.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Has the prompt been reviewed by legal?"
+        },
+        {
+          "id": "o2",
+          "text": "Did this change make any tracked metric worse beyond its tolerance?"
+        },
+        {
+          "id": "o3",
+          "text": "Is the challenger clearly better than the champion?"
+        },
+        {
+          "id": "o4",
+          "text": "Is the server CPU below 80 percent?"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W32-Q010",
+      "type": "single",
+      "topic": "Infrastructure monitoring",
+      "difficulty": "foundation",
+      "prompt": "Which tool in the Week 32 stack exposes host CPU, memory and disk metrics?",
+      "explanation": "Node Exporter reads host metrics and exposes them for Prometheus to scrape. Grafana only visualises; MLflow tracks experiments; Streamlit is a UI.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Streamlit"
+        },
+        {
+          "id": "o2",
+          "text": "MLflow"
+        },
+        {
+          "id": "o3",
+          "text": "Node Exporter"
+        },
+        {
+          "id": "o4",
+          "text": "Grafana"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q011",
+      "type": "single",
+      "topic": "Noise",
+      "difficulty": "applied",
+      "prompt": "Five identical champion runs score correctness 0.72, 0.72, 0.83, 0.69 and 0.78. A teammate proposes failing any build below 0.75. What is the main problem?",
+      "explanation": "The fixed mark sits inside the run-to-run spread. Measure the spread and derive the tolerance from it instead.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Three of the champion's own identical runs would fail, so the gate would be flaky"
+        },
+        {
+          "id": "o2",
+          "text": "The mean of these runs is above 0.8"
+        },
+        {
+          "id": "o3",
+          "text": "Correctness should never be gated"
+        },
+        {
+          "id": "o4",
+          "text": "0.75 is too low for any production system"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q012",
+      "type": "single",
+      "topic": "Noise-based threshold",
+      "difficulty": "applied",
+      "prompt": "The champion's correctness has mean 0.80 and sample standard deviation 0.03. With k = 2 and a minimum tolerance of 0.01, what is the regression floor?",
+      "explanation": "allowed drop = max(2 × 0.03, 0.01) = 0.06, so the floor is 0.80 − 0.06 = 0.74.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "0.79"
+        },
+        {
+          "id": "o2",
+          "text": "0.77"
+        },
+        {
+          "id": "o3",
+          "text": "0.86"
+        },
+        {
+          "id": "o4",
+          "text": "0.74"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q013",
+      "type": "single",
+      "topic": "Promotion gate",
+      "difficulty": "applied",
+      "prompt": "Champion correctness mean 0.75 (stdev 0.05), challenger mean 0.79 (stdev 0.05), min_gain 0.02, k = 2. Should the challenger be promoted on correctness?",
+      "explanation": "Pooled stdev is 0.05, so required = 0.75 + max(0.02, 0.10) = 0.85. A 0.04 gain is within noise.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "No, because it needs at least 0.85 and only reached 0.79"
+        },
+        {
+          "id": "o2",
+          "text": "Yes, because the gain exceeds min_gain"
+        },
+        {
+          "id": "o3",
+          "text": "Yes, because 0.79 is higher than 0.75"
+        },
+        {
+          "id": "o4",
+          "text": "No, because the challenger's stdev is not zero"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q014",
+      "type": "single",
+      "topic": "Paired comparison",
+      "difficulty": "applied",
+      "prompt": "A challenger raises mean correctness enough to pass, but on the same cases it newly fixes four and newly breaks three previously passing cases. With max_losses = 1, what should the promotion gate do?",
+      "explanation": "The paired check protects users who relied on cases that used to work. A mean can rise while real behaviour gets worse for some users.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Block, because three previously passing cases now fail"
+        },
+        {
+          "id": "o2",
+          "text": "Ignore paired results when the mean passes"
+        },
+        {
+          "id": "o3",
+          "text": "Promote, because the mean improved"
+        },
+        {
+          "id": "o4",
+          "text": "Promote, because wins exceed losses"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q015",
+      "type": "single",
+      "topic": "Prompt fingerprint",
+      "difficulty": "applied",
+      "prompt": "Two runs both say prompt_label = production but score very differently. What should you check first?",
+      "explanation": "A label is a pointer. Recording the fingerprint shows whether the same template actually ran.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The Grafana dashboard"
+        },
+        {
+          "id": "o2",
+          "text": "Whether the runs used the same Docker base image"
+        },
+        {
+          "id": "o3",
+          "text": "Whether their prompt fingerprints match, since the label may have moved between runs"
+        },
+        {
+          "id": "o4",
+          "text": "The number of CPU cores"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q016",
+      "type": "single",
+      "topic": "Dataset fingerprint",
+      "difficulty": "applied",
+      "prompt": "Run A scored 0.82 and run B scored 0.88 on 'the golden set'. Their dataset fingerprints differ. What can you conclude?",
+      "explanation": "Different fingerprints mean different cases. Re-run both candidates on the same dataset version before comparing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "B is better by 0.06"
+        },
+        {
+          "id": "o2",
+          "text": "Fingerprints never affect scores"
+        },
+        {
+          "id": "o3",
+          "text": "A had a bug"
+        },
+        {
+          "id": "o4",
+          "text": "The scores are not directly comparable because the datasets differ"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q017",
+      "type": "single",
+      "topic": "Failure stages",
+      "difficulty": "applied",
+      "prompt": "A case retrieves its source document, the answer uses only retrieved text, but it misses the reference answer. Which stage label fits?",
+      "explanation": "Retrieval succeeded and the answer is grounded, so the generator picked the wrong content: an incomplete answer.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "incomplete_answer"
+        },
+        {
+          "id": "o2",
+          "text": "unfaithful_answer"
+        },
+        {
+          "id": "o3",
+          "text": "guarded"
+        },
+        {
+          "id": "o4",
+          "text": "retrieval_miss"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q018",
+      "type": "single",
+      "topic": "Failure stages",
+      "difficulty": "applied",
+      "prompt": "The question says 'vendor' and 'framework agreement'; the documents only say 'supplier' and 'framework contract'. The source chunk is not retrieved. Which fix is most direct?",
+      "explanation": "This is a retrieval miss caused by vocabulary mismatch. Generation changes cannot fix context that never arrives.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Lower the temperature"
+        },
+        {
+          "id": "o2",
+          "text": "Shorten the answer"
+        },
+        {
+          "id": "o3",
+          "text": "Add a citation instruction"
+        },
+        {
+          "id": "o4",
+          "text": "Add hybrid search or synonyms so retrieval matches the user's vocabulary"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q019",
+      "type": "single",
+      "topic": "Curation",
+      "difficulty": "applied",
+      "prompt": "A synthetic case asks 'Within how many days is it done?' with answer '30 days'. Two policies contain '30 days'. Why reject it?",
+      "explanation": "When the answer appears in another document and the question names nothing distinctive, the case punishes correct behaviour.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Numbers cannot appear in golden answers"
+        },
+        {
+          "id": "o2",
+          "text": "A correct system could legitimately answer from either policy, so the reference is ambiguous"
+        },
+        {
+          "id": "o3",
+          "text": "Synthetic cases must never mention days"
+        },
+        {
+          "id": "o4",
+          "text": "The answer is too short"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W32-Q020",
+      "type": "single",
+      "topic": "Configuration",
+      "difficulty": "applied",
+      "prompt": "An experiment file contains topk = 3 instead of top_k = 3. With extra='forbid' on the Pydantic config, what happens?",
+      "explanation": "Forbidding unknown keys turns typos into loud failures instead of silent wrong experiments.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The value is ignored until production"
+        },
+        {
+          "id": "o2",
+          "text": "The run silently uses the default top_k"
+        },
+        {
+          "id": "o3",
+          "text": "Loading fails with a validation error before any work starts"
+        },
+        {
+          "id": "o4",
+          "text": "Pydantic renames the key automatically"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q021",
+      "type": "single",
+      "topic": "CI design",
+      "difficulty": "applied",
+      "prompt": "Which change should trigger the full evaluation gate in CI?",
+      "explanation": "Anything that can change an answer (prompts, retrieval, model ids, config, dependencies) should run the evaluation; path filters keep it off docs-only changes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A change to the retrieval top_k in the experiment config"
+        },
+        {
+          "id": "o2",
+          "text": "A new screenshot in docs"
+        },
+        {
+          "id": "o3",
+          "text": "A typo fix in README"
+        },
+        {
+          "id": "o4",
+          "text": "A comment change in a test helper"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q022",
+      "type": "single",
+      "topic": "CI secrets",
+      "difficulty": "applied",
+      "prompt": "Your evaluation uses a judge model API key in GitHub Actions. Where should the key live?",
+      "explanation": "Encrypted secrets keep keys out of the repository and logs. Scope them to the step that needs them; forks do not receive them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "In an encrypted repository secret exposed only to the evaluation step"
+        },
+        {
+          "id": "o2",
+          "text": "Hard-coded in the workflow YAML"
+        },
+        {
+          "id": "o3",
+          "text": "In experiments.toml so it is versioned"
+        },
+        {
+          "id": "o4",
+          "text": "In the Docker image"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W32-Q023",
+      "type": "single",
+      "topic": "Deploy by digest",
+      "difficulty": "applied",
+      "prompt": "Why should CodeDeploy pull repository@sha256:... rather than repository:latest?",
+      "explanation": "Tags are mutable pointers. Deploying by digest guarantees the evaluated artefact is what runs.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "ECR does not support tags"
+        },
+        {
+          "id": "o2",
+          "text": "The digest identifies exactly the image that passed the gates; a tag can move"
+        },
+        {
+          "id": "o3",
+          "text": "latest is reserved for Docker Hub"
+        },
+        {
+          "id": "o4",
+          "text": "Digests download faster"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W32-Q024",
+      "type": "single",
+      "topic": "OIDC",
+      "difficulty": "applied",
+      "prompt": "What does GitHub OIDC with aws-actions/configure-aws-credentials and role-to-assume remove from the deployment?",
+      "explanation": "The workflow exchanges a short-lived identity token for temporary role credentials, so no static keys sit in GitHub.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The health check"
+        },
+        {
+          "id": "o2",
+          "text": "Long-lived AWS access keys stored as GitHub secrets"
+        },
+        {
+          "id": "o3",
+          "text": "The CodeDeploy agent on instances"
+        },
+        {
+          "id": "o4",
+          "text": "The need for an ECR repository"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W32-Q025",
+      "type": "single",
+      "topic": "CodeDeploy hooks",
+      "difficulty": "applied",
+      "prompt": "In the lab's appspec.yml, which hook should fail the deployment if the service never answers /health?",
+      "explanation": "ValidateService runs last. A non-zero exit fails the deployment, which can trigger automatic rollback.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "ApplicationStart"
+        },
+        {
+          "id": "o2",
+          "text": "ApplicationStop"
+        },
+        {
+          "id": "o3",
+          "text": "ValidateService"
+        },
+        {
+          "id": "o4",
+          "text": "AfterInstall"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q026",
+      "type": "single",
+      "topic": "Knowledge base updates",
+      "difficulty": "applied",
+      "prompt": "One policy document changed. What does an incremental sync do?",
+      "explanation": "Content hashes let the store skip unchanged chunks. The knowledge change should still trigger re-evaluation.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Deletes the collection and recreates it"
+        },
+        {
+          "id": "o2",
+          "text": "Re-embeds every chunk in the store"
+        },
+        {
+          "id": "o3",
+          "text": "Waits for the next weekly rebuild"
+        },
+        {
+          "id": "o4",
+          "text": "Upserts only chunks whose content hash changed or is new, and deletes chunks that disappeared"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q027",
+      "type": "single",
+      "topic": "Prometheus histograms",
+      "difficulty": "applied",
+      "prompt": "Why does the service expose latency as a histogram rather than a single average gauge?",
+      "explanation": "Cumulative buckets plus sum and count support histogram_quantile, so tail latency is visible.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Grafana cannot plot gauges"
+        },
+        {
+          "id": "o2",
+          "text": "Buckets let Prometheus estimate percentiles such as p95 across instances"
+        },
+        {
+          "id": "o3",
+          "text": "Histograms use less memory than counters"
+        },
+        {
+          "id": "o4",
+          "text": "Averages are not allowed in PromQL"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W32-Q028",
+      "type": "single",
+      "topic": "Alerting",
+      "difficulty": "applied",
+      "prompt": "Why do the lab's alert rules include a for: clause, such as for: 10m?",
+      "explanation": "for: requires the condition to hold continuously, which reduces noisy pages.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "To delay all alerts until business hours"
+        },
+        {
+          "id": "o2",
+          "text": "To make alerts resolve faster"
+        },
+        {
+          "id": "o3",
+          "text": "So a single bad scrape or brief spike does not page anyone"
+        },
+        {
+          "id": "o4",
+          "text": "Because Prometheus requires it"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q029",
+      "type": "single",
+      "topic": "Guardrails operations",
+      "difficulty": "applied",
+      "prompt": "The share of requests blocked by guardrails jumps from 2 percent to 25 percent after a release. What is the best first interpretation?",
+      "explanation": "A block-rate change is a symptom. Compare by release and check false refusals on normal questions before concluding.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Users suddenly became malicious"
+        },
+        {
+          "id": "o2",
+          "text": "Prometheus is misconfigured"
+        },
+        {
+          "id": "o3",
+          "text": "The guard is working perfectly"
+        },
+        {
+          "id": "o4",
+          "text": "An operational signal to investigate: possible abuse, or a bad release causing false refusals"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q030",
+      "type": "single",
+      "topic": "Online evaluation",
+      "difficulty": "applied",
+      "prompt": "How does a low-scoring production trace improve the next release?",
+      "explanation": "Feeding reviewed production failures back into the golden set is what turns monitoring into an improvement loop.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is used to retrain the foundation model automatically"
+        },
+        {
+          "id": "o2",
+          "text": "It raises the regression threshold"
+        },
+        {
+          "id": "o3",
+          "text": "It is deleted to keep dashboards clean"
+        },
+        {
+          "id": "o4",
+          "text": "After review and removal of personal data, it is added to the golden set so future changes are gated against it"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q031",
+      "type": "multiple",
+      "topic": "Change types",
+      "difficulty": "foundation",
+      "prompt": "Which changes can alter an LLM application's answers without any change to its Python code?",
+      "explanation": "Prompts, provider models and knowledge can all change behaviour outside the repository, so each needs versioning or monitoring.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A prompt edited in a prompt-management service"
+        },
+        {
+          "id": "o2",
+          "text": "A provider updating the model behind the same name"
+        },
+        {
+          "id": "o3",
+          "text": "A policy document updated in the knowledge base"
+        },
+        {
+          "id": "o4",
+          "text": "Renaming a local variable"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q032",
+      "type": "multiple",
+      "topic": "Prompt registry rules",
+      "difficulty": "foundation",
+      "prompt": "Which rules make a prompt registry safe to operate?",
+      "explanation": "Immutable versions plus movable labels give release and rollback; fingerprints make runs comparable.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The production prompt is edited in place to save storage"
+        },
+        {
+          "id": "o2",
+          "text": "Versions are immutable"
+        },
+        {
+          "id": "o3",
+          "text": "Every run records the prompt fingerprint"
+        },
+        {
+          "id": "o4",
+          "text": "Labels such as production can move between versions"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q033",
+      "type": "multiple",
+      "topic": "Golden case fields",
+      "difficulty": "foundation",
+      "prompt": "Which fields should a golden RAG case carry?",
+      "explanation": "Question, reference and evidence let you score retrieval and check grounding. Past model outputs are run artefacts, not the reference.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The question"
+        },
+        {
+          "id": "o2",
+          "text": "A reference answer"
+        },
+        {
+          "id": "o3",
+          "text": "The model's answer from last week"
+        },
+        {
+          "id": "o4",
+          "text": "The source and evidence that support the reference"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q034",
+      "type": "multiple",
+      "topic": "Retriever metrics",
+      "difficulty": "foundation",
+      "prompt": "Which are retriever metrics?",
+      "explanation": "Hit rate, MRR and context recall score what was retrieved. Faithfulness scores the generated answer against that context.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Answer faithfulness"
+        },
+        {
+          "id": "o2",
+          "text": "Hit rate"
+        },
+        {
+          "id": "o3",
+          "text": "Context recall"
+        },
+        {
+          "id": "o4",
+          "text": "Mean reciprocal rank"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q035",
+      "type": "multiple",
+      "topic": "Monitoring stack",
+      "difficulty": "foundation",
+      "prompt": "Which statements about the Week 32 monitoring stack are correct?",
+      "explanation": "Prometheus stores time series; Grafana reads them; Node Exporter supplies host metrics.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Node Exporter reports host metrics"
+        },
+        {
+          "id": "o2",
+          "text": "Grafana stores the raw time series itself"
+        },
+        {
+          "id": "o3",
+          "text": "Grafana queries Prometheus to draw dashboards"
+        },
+        {
+          "id": "o4",
+          "text": "Prometheus scrapes /metrics endpoints on a schedule"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q036",
+      "type": "multiple",
+      "topic": "Experiment record",
+      "difficulty": "foundation",
+      "prompt": "Which belong in the tags of a tracked evaluation run?",
+      "explanation": "Identity information goes in tags; scores go in metrics.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Prompt fingerprint"
+        },
+        {
+          "id": "o2",
+          "text": "Git commit"
+        },
+        {
+          "id": "o3",
+          "text": "The aggregate correctness score"
+        },
+        {
+          "id": "o4",
+          "text": "Dataset fingerprint"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q037",
+      "type": "multiple",
+      "topic": "Deployment pipeline",
+      "difficulty": "foundation",
+      "prompt": "Which steps belong in the lab's AWS delivery template?",
+      "explanation": "OIDC, ECR and CodeDeploy form the path. Keys never go into images.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Copy long-lived AWS keys into the image"
+        },
+        {
+          "id": "o2",
+          "text": "Authenticate to AWS with GitHub OIDC"
+        },
+        {
+          "id": "o3",
+          "text": "Push the image to Amazon ECR"
+        },
+        {
+          "id": "o4",
+          "text": "Start a CodeDeploy deployment to EC2"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q038",
+      "type": "multiple",
+      "topic": "Curation rules",
+      "difficulty": "applied",
+      "prompt": "Which candidates should mechanical curation reject before human review?",
+      "explanation": "Ungrounded evidence, duplicates and ambiguous answers are mechanical rejects; human paraphrases are valuable cases.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An answer found in two documents when the question names nothing distinctive"
+        },
+        {
+          "id": "o2",
+          "text": "Evidence text that does not appear in the cited source"
+        },
+        {
+          "id": "o3",
+          "text": "A normalised duplicate of an earlier question"
+        },
+        {
+          "id": "o4",
+          "text": "A paraphrased question written by a person"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q039",
+      "type": "multiple",
+      "topic": "Noise handling",
+      "difficulty": "applied",
+      "prompt": "Which practices make an LLM evaluation gate robust to run-to-run noise?",
+      "explanation": "Measured spread, noise-based tolerance and bigger datasets all reduce false decisions. A single run with a fixed margin ignores noise.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Compare one run of each candidate with a fixed margin"
+        },
+        {
+          "id": "o2",
+          "text": "Repeat the champion several times to estimate the spread"
+        },
+        {
+          "id": "o3",
+          "text": "Set tolerances as a multiple of the measured standard deviation"
+        },
+        {
+          "id": "o4",
+          "text": "Use larger datasets so one flipped case moves the score less"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q040",
+      "type": "multiple",
+      "topic": "Promotion conditions",
+      "difficulty": "applied",
+      "prompt": "Which conditions does the lab's promotion gate require?",
+      "explanation": "Gain beyond noise, held guards and bounded paired losses. Version number is irrelevant to quality.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The challenger has the newest prompt version number"
+        },
+        {
+          "id": "o2",
+          "text": "Primary metric gain larger than max(min_gain, k × pooled stdev)"
+        },
+        {
+          "id": "o3",
+          "text": "Guard metrics such as faithfulness do not regress"
+        },
+        {
+          "id": "o4",
+          "text": "No more than max_losses previously passing cases now fail"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q041",
+      "type": "multiple",
+      "topic": "Regression versus promotion",
+      "difficulty": "applied",
+      "prompt": "A dependency upgrade is proposed. Which statements are correct?",
+      "explanation": "Upgrades need 'no worse', not 'better'. They still run evaluation because libraries can change tokenisation, parsing or defaults.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It should still run the evaluation because dependencies can change behaviour"
+        },
+        {
+          "id": "o2",
+          "text": "It must beat the champion by min_gain"
+        },
+        {
+          "id": "o3",
+          "text": "It must pass the regression gate"
+        },
+        {
+          "id": "o4",
+          "text": "It does not need to show an improvement to merge"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q042",
+      "type": "multiple",
+      "topic": "CI hygiene",
+      "difficulty": "applied",
+      "prompt": "Which are good practices for an LLM evaluation workflow in GitHub Actions?",
+      "explanation": "Filters control cost, evidence helps reviewers, and minimal permissions limit damage. Secrets must never be printed.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Path filters so docs-only changes skip expensive evaluation"
+        },
+        {
+          "id": "o2",
+          "text": "Upload evaluation evidence even when the job fails"
+        },
+        {
+          "id": "o3",
+          "text": "Least-privilege permissions such as contents: read"
+        },
+        {
+          "id": "o4",
+          "text": "Print the judge model API key for debugging"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q043",
+      "type": "multiple",
+      "topic": "Prompt service outage",
+      "difficulty": "applied",
+      "prompt": "Your app fetches its production prompt from Langfuse at run time. Which measures keep it answering if Langfuse is unreachable?",
+      "explanation": "Cache plus fallback keep service available, and logging keeps evidence honest. Total failure is rarely the right product choice.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A bundled fallback copy of the prompt"
+        },
+        {
+          "id": "o2",
+          "text": "Logging which copy was used so traces stay interpretable"
+        },
+        {
+          "id": "o3",
+          "text": "Client-side caching of the fetched prompt"
+        },
+        {
+          "id": "o4",
+          "text": "Failing every request until Langfuse returns"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q044",
+      "type": "multiple",
+      "topic": "Failure analysis",
+      "difficulty": "applied",
+      "prompt": "Champion results: retrieval_miss for two paraphrase cases, incomplete_answer for one case with a correct chunk. Which follow-ups make sense?",
+      "explanation": "Each stage gets its own fix, and more cases test whether a pattern is real. Higher temperature adds noise.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Raise temperature to make answers more varied"
+        },
+        {
+          "id": "o2",
+          "text": "Add more paraphrase cases to see whether the miss is systematic"
+        },
+        {
+          "id": "o3",
+          "text": "Try hybrid search or synonyms for the paraphrase cases"
+        },
+        {
+          "id": "o4",
+          "text": "Inspect the prompt or model for the incomplete case"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q045",
+      "type": "multiple",
+      "topic": "Observability layers",
+      "difficulty": "applied",
+      "prompt": "Which signals would you use to tell 'the server is healthy but answers got worse'?",
+      "explanation": "Quality signals and application outcomes reveal answer problems. Host memory only describes the machine.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Online judge scores on sampled traces by prompt version"
+        },
+        {
+          "id": "o2",
+          "text": "Host memory available"
+        },
+        {
+          "id": "o3",
+          "text": "Guardrail block rate split by outcome"
+        },
+        {
+          "id": "o4",
+          "text": "User feedback rates"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q046",
+      "type": "multiple",
+      "topic": "Chroma adapter",
+      "difficulty": "applied",
+      "prompt": "Why does the lab's ChromaStore pass embeddings explicitly?",
+      "explanation": "Explicit embeddings keep the two stores comparable and avoid a model download in locked-down environments.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Chroma and the in-memory store produce comparable results"
+        },
+        {
+          "id": "o2",
+          "text": "It works in build environments with no access to model hosts"
+        },
+        {
+          "id": "o3",
+          "text": "Chroma will not download its default embedding model"
+        },
+        {
+          "id": "o4",
+          "text": "Chroma cannot store documents without them"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q047",
+      "type": "multiple",
+      "topic": "CodeDeploy rollback",
+      "difficulty": "applied",
+      "prompt": "Which conditions let CodeDeploy roll back a bad EC2 release automatically?",
+      "explanation": "Rollback needs the setting, a failing hook and a known good revision. Tags do not matter.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A previous successful revision exists"
+        },
+        {
+          "id": "o2",
+          "text": "The deployment group has automatic rollback enabled"
+        },
+        {
+          "id": "o3",
+          "text": "A lifecycle hook such as ValidateService exits non-zero"
+        },
+        {
+          "id": "o4",
+          "text": "The image is tagged latest"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W32-Q048",
+      "type": "multiple",
+      "topic": "Agent capstone",
+      "difficulty": "applied",
+      "prompt": "When applying the same LLMOps loop to an agent, which change is appropriate?",
+      "explanation": "Agent evaluation needs trajectories and safety gates, and agents are usually noisier, not less noisy.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Monitoring adds steps per task and tool error rate"
+        },
+        {
+          "id": "o2",
+          "text": "Drop repeats because agents are deterministic"
+        },
+        {
+          "id": "o3",
+          "text": "Golden cases include expected tool routes and end states"
+        },
+        {
+          "id": "o4",
+          "text": "Gates add a zero-unsafe-action condition"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q049",
+      "type": "multiple",
+      "topic": "MLflow storage",
+      "difficulty": "applied",
+      "prompt": "Which statements about running MLflow tracking locally in recent releases are correct?",
+      "explanation": "Use a database or server backend, point at hosted servers with environment variables, and keep credentials out of code.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Hosted servers such as DagsHub can be targeted with MLFLOW_TRACKING_URI"
+        },
+        {
+          "id": "o2",
+          "text": "Credentials should be written into the tracking URI in code"
+        },
+        {
+          "id": "o3",
+          "text": "The plain ./mlruns file store is in maintenance mode"
+        },
+        {
+          "id": "o4",
+          "text": "A database URI such as sqlite:///mlflow.db is the recommended local store"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q050",
+      "type": "multiple",
+      "topic": "Guardrail evaluation",
+      "difficulty": "applied",
+      "prompt": "Which statements about guardrails in an LLMOps pipeline are correct?",
+      "explanation": "Guards are components with their own error rates. Handle failures gracefully, count them and measure both catches and false refusals.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A guard library removes the need to evaluate guards"
+        },
+        {
+          "id": "o2",
+          "text": "False refusals on normal questions must be measured"
+        },
+        {
+          "id": "o3",
+          "text": "Guard outcomes should be counted as metrics"
+        },
+        {
+          "id": "o4",
+          "text": "A failed check should return a fallback answer, not an unhandled error"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W32-Q051",
+      "type": "match",
+      "topic": "Tool roles",
+      "difficulty": "foundation",
+      "prompt": "Match each tool to its main job in the Week 32 stack.",
+      "explanation": "Each tool owns one layer: prompts and traces, experiments, metric storage and visualisation.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Langfuse"
+        },
+        {
+          "id": "l2",
+          "text": "MLflow"
+        },
+        {
+          "id": "l3",
+          "text": "Prometheus"
+        },
+        {
+          "id": "l4",
+          "text": "Grafana"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Experiment parameters, metrics and artefacts"
+        },
+        {
+          "id": "r2",
+          "text": "Dashboards and alerts over stored metrics"
+        },
+        {
+          "id": "r3",
+          "text": "Scrape and store time-series metrics"
+        },
+        {
+          "id": "r4",
+          "text": "Prompt versions, labels and traces"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W32-Q052",
+      "type": "match",
+      "topic": "Deploy tools",
+      "difficulty": "foundation",
+      "prompt": "Match each AWS or GitHub component to its role.",
+      "explanation": "CI decides, the registry stores, CodeDeploy orchestrates and EC2 runs.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "GitHub Actions"
+        },
+        {
+          "id": "l2",
+          "text": "Amazon ECR"
+        },
+        {
+          "id": "l3",
+          "text": "AWS CodeDeploy"
+        },
+        {
+          "id": "l4",
+          "text": "Amazon EC2"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Roll out a revision to EC2 instances with hooks"
+        },
+        {
+          "id": "r2",
+          "text": "Run tests and gates on each change"
+        },
+        {
+          "id": "r3",
+          "text": "Virtual machines that run the container"
+        },
+        {
+          "id": "r4",
+          "text": "Store container images"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W32-Q053",
+      "type": "match",
+      "topic": "Prompt terms",
+      "difficulty": "foundation",
+      "prompt": "Match each prompt-management term to its meaning.",
+      "explanation": "Versions are history, labels are release pointers, fingerprints are identity and compile renders the prompt.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Version"
+        },
+        {
+          "id": "l2",
+          "text": "Label"
+        },
+        {
+          "id": "l3",
+          "text": "Fingerprint"
+        },
+        {
+          "id": "l4",
+          "text": "Compile"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A movable pointer such as production"
+        },
+        {
+          "id": "r2",
+          "text": "Fill template variables with values"
+        },
+        {
+          "id": "r3",
+          "text": "A hash that identifies the exact template text"
+        },
+        {
+          "id": "r4",
+          "text": "An immutable saved copy of a template"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W32-Q054",
+      "type": "match",
+      "topic": "Gate types",
+      "difficulty": "foundation",
+      "prompt": "Match each gate or check to the question it answers.",
+      "explanation": "Each control answers a different decision question; together they make a defensible release rule.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Regression gate"
+        },
+        {
+          "id": "l2",
+          "text": "Promotion gate"
+        },
+        {
+          "id": "l3",
+          "text": "Paired comparison"
+        },
+        {
+          "id": "l4",
+          "text": "Noise estimate"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Is the challenger clearly better than the champion?"
+        },
+        {
+          "id": "r2",
+          "text": "Did anything get worse beyond tolerance?"
+        },
+        {
+          "id": "r3",
+          "text": "How much do identical runs vary?"
+        },
+        {
+          "id": "r4",
+          "text": "Which cases did the change newly fix or break?"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W32-Q055",
+      "type": "match",
+      "topic": "Metric families",
+      "difficulty": "foundation",
+      "prompt": "Match each metric to what it measures.",
+      "explanation": "Two retriever metrics and two generator metrics; mixing them up hides which stage failed.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Hit rate"
+        },
+        {
+          "id": "l2",
+          "text": "MRR"
+        },
+        {
+          "id": "l3",
+          "text": "Faithfulness"
+        },
+        {
+          "id": "l4",
+          "text": "Correctness"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "How high was the first relevant result?"
+        },
+        {
+          "id": "r2",
+          "text": "Was the source document retrieved at all?"
+        },
+        {
+          "id": "r3",
+          "text": "Does the answer contain the reference?"
+        },
+        {
+          "id": "r4",
+          "text": "Is the answer supported by retrieved context?"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W32-Q056",
+      "type": "match",
+      "topic": "Failure stages",
+      "difficulty": "applied",
+      "prompt": "Match each observation to its failure stage.",
+      "explanation": "The first stage that lost the answer determines the label and therefore the fix.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Source chunk never retrieved"
+        },
+        {
+          "id": "l2",
+          "text": "Answer adds a figure not in any chunk"
+        },
+        {
+          "id": "l3",
+          "text": "Grounded answer misses the reference"
+        },
+        {
+          "id": "l4",
+          "text": "Input contained an email address and was blocked"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "guarded"
+        },
+        {
+          "id": "r2",
+          "text": "retrieval_miss"
+        },
+        {
+          "id": "r3",
+          "text": "incomplete_answer"
+        },
+        {
+          "id": "r4",
+          "text": "unfaithful_answer"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r3",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W32-Q057",
+      "type": "match",
+      "topic": "CodeDeploy hooks",
+      "difficulty": "applied",
+      "prompt": "Match each CodeDeploy hook to the lab script's job.",
+      "explanation": "Hooks run in this order on each instance; ValidateService decides success.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "ApplicationStop"
+        },
+        {
+          "id": "l2",
+          "text": "AfterInstall"
+        },
+        {
+          "id": "l3",
+          "text": "ApplicationStart"
+        },
+        {
+          "id": "l4",
+          "text": "ValidateService"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Log in to ECR and pull the image digest"
+        },
+        {
+          "id": "r2",
+          "text": "Run the container with a restart policy"
+        },
+        {
+          "id": "r3",
+          "text": "Poll /health and fail if it never answers"
+        },
+        {
+          "id": "r4",
+          "text": "Remove the old container, tolerating a first install"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W32-Q058",
+      "type": "match",
+      "topic": "Golden case origins",
+      "difficulty": "applied",
+      "prompt": "Match each golden case origin to its main strength.",
+      "explanation": "A useful set mixes origins because each covers a different blind spot.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Synthetic from documents"
+        },
+        {
+          "id": "l2",
+          "text": "Human paraphrase"
+        },
+        {
+          "id": "l3",
+          "text": "Production failure"
+        },
+        {
+          "id": "l4",
+          "text": "Adversarial"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A real mistake users actually hit"
+        },
+        {
+          "id": "r2",
+          "text": "Realistic wording that tests retrieval"
+        },
+        {
+          "id": "r3",
+          "text": "Probes known weak or unsafe behaviour"
+        },
+        {
+          "id": "r4",
+          "text": "Broad coverage quickly"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r2",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W32-Q059",
+      "type": "match",
+      "topic": "Alert rules",
+      "difficulty": "applied",
+      "prompt": "Match each alert expression idea to what it detects.",
+      "explanation": "Two application alerts, one guardrail alert and one host alert cover different failure modes.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "up{job='rag-api'} == 0"
+        },
+        {
+          "id": "l2",
+          "text": "histogram_quantile(0.95, ...) > 1000"
+        },
+        {
+          "id": "l3",
+          "text": "guarded / total > 0.2"
+        },
+        {
+          "id": "l4",
+          "text": "MemAvailable / MemTotal < 0.1"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "The API stopped answering scrapes"
+        },
+        {
+          "id": "r2",
+          "text": "Tail latency above one second"
+        },
+        {
+          "id": "r3",
+          "text": "Host running out of memory"
+        },
+        {
+          "id": "r4",
+          "text": "Unusually high guardrail block rate"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W32-Q060",
+      "type": "match",
+      "topic": "Change and evidence",
+      "difficulty": "applied",
+      "prompt": "Match each change to the evidence it most needs before release.",
+      "explanation": "Different changes carry different risks; the gate should match the claim being made.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "New prompt meant to replace production"
+        },
+        {
+          "id": "l2",
+          "text": "Dependency upgrade"
+        },
+        {
+          "id": "l3",
+          "text": "Knowledge document edited"
+        },
+        {
+          "id": "l4",
+          "text": "New EC2 instance type"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Latency and host monitoring after rollout"
+        },
+        {
+          "id": "r2",
+          "text": "Promotion gate on the golden set"
+        },
+        {
+          "id": "r3",
+          "text": "Re-run evaluation and review affected reference answers"
+        },
+        {
+          "id": "r4",
+          "text": "Regression gate only"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r3",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W32-Q061",
+      "type": "match",
+      "topic": "Tracker fields",
+      "difficulty": "applied",
+      "prompt": "Match each value to where it belongs in a tracked run.",
+      "explanation": "Parameters are inputs, metrics are measurements, tags are identity and artefacts are files.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "top_k = 2"
+        },
+        {
+          "id": "l2",
+          "text": "correctness = 0.889"
+        },
+        {
+          "id": "l3",
+          "text": "dataset_fingerprint = 3fa1..."
+        },
+        {
+          "id": "l4",
+          "text": "cases.json with per-case results"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Metric"
+        },
+        {
+          "id": "r2",
+          "text": "Artefact"
+        },
+        {
+          "id": "r3",
+          "text": "Parameter"
+        },
+        {
+          "id": "r4",
+          "text": "Tag"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W32-Q062",
+      "type": "match",
+      "topic": "Serving endpoints",
+      "difficulty": "applied",
+      "prompt": "Match each endpoint of the Week 32 service to its purpose.",
+      "explanation": "Thin routes plus a client-only UI keep prompts and keys server-side.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "POST /v1/ask"
+        },
+        {
+          "id": "l2",
+          "text": "GET /health"
+        },
+        {
+          "id": "l3",
+          "text": "GET /metrics"
+        },
+        {
+          "id": "l4",
+          "text": "Streamlit page"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Report the process is up and which prompt loaded"
+        },
+        {
+          "id": "r2",
+          "text": "Expose Prometheus text-format metrics"
+        },
+        {
+          "id": "r3",
+          "text": "Chat UI that only calls the API"
+        },
+        {
+          "id": "r4",
+          "text": "Answer a question with sources and prompt version"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W32-Q063",
+      "type": "match",
+      "topic": "Noise arithmetic",
+      "difficulty": "applied",
+      "prompt": "Champion mean 0.80, stdev 0.04, k = 2, minimum tolerance 0.01. Match each quantity to its value.",
+      "explanation": "Drop = 2 × 0.04; floor = 0.80 − 0.08; pooled stdev = sqrt(0.04²/2) ≈ 0.028, so required ≈ 0.80 + 0.057; 1/20 = 0.05.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Allowed drop"
+        },
+        {
+          "id": "l2",
+          "text": "Regression floor"
+        },
+        {
+          "id": "l3",
+          "text": "Promotion requirement with zero challenger stdev and min_gain 0.02"
+        },
+        {
+          "id": "l4",
+          "text": "One flipped case in a 20-case set"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "0.72"
+        },
+        {
+          "id": "r2",
+          "text": "0.05"
+        },
+        {
+          "id": "r3",
+          "text": "about 0.857"
+        },
+        {
+          "id": "r4",
+          "text": "0.08"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W32-Q064",
+      "type": "match",
+      "topic": "Guard placement",
+      "difficulty": "applied",
+      "prompt": "Match each guard behaviour to where or when it happens.",
+      "explanation": "Guards sit at three points on the request path, with one fallback behaviour.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Block questions containing personal data"
+        },
+        {
+          "id": "l2",
+          "text": "Drop chunks with instruction-like text"
+        },
+        {
+          "id": "l3",
+          "text": "Require a bracketed source citation"
+        },
+        {
+          "id": "l4",
+          "text": "Return a fixed polite answer"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Retrieval stage"
+        },
+        {
+          "id": "r2",
+          "text": "Fallback after any failed check"
+        },
+        {
+          "id": "r3",
+          "text": "Output stage"
+        },
+        {
+          "id": "r4",
+          "text": "Input stage"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W32-Q065",
+      "type": "match",
+      "topic": "Delivery safety",
+      "difficulty": "applied",
+      "prompt": "Match each practice to the risk it reduces.",
+      "explanation": "Each control closes a specific path to a bad release.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Deploy by image digest"
+        },
+        {
+          "id": "l2",
+          "text": "GitHub OIDC role"
+        },
+        {
+          "id": "l3",
+          "text": "Concurrency group that never cancels deploys"
+        },
+        {
+          "id": "l4",
+          "text": "Required reviewers on the production environment"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A half-finished deployment"
+        },
+        {
+          "id": "r2",
+          "text": "Running an image that never passed the gates"
+        },
+        {
+          "id": "r3",
+          "text": "Leaked long-lived cloud keys"
+        },
+        {
+          "id": "r4",
+          "text": "An unreviewed release to users"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W32-Q066",
+      "type": "short",
+      "topic": "Prompt labels",
+      "difficulty": "foundation",
+      "prompt": "Name the label conventionally used for the prompt version that real users receive. One word.",
+      "explanation": "production is the label the application fetches by default; moving it is a release.",
+      "accepted": [
+        "production"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W32-Q067",
+      "type": "short",
+      "topic": "Langfuse SDK",
+      "difficulty": "foundation",
+      "prompt": "Complete the Langfuse SDK call: prompt = langfuse.____(\"rag-answer\", label=\"production\"). Method name only.",
+      "explanation": "get_prompt fetches a prompt by name and label or version; compile then fills variables.",
+      "accepted": [
+        "get_prompt"
+      ],
+      "case_sensitive": true
+    },
+    {
+      "id": "W32-Q068",
+      "type": "short",
+      "topic": "MLflow API",
+      "difficulty": "foundation",
+      "prompt": "Complete the MLflow call that records numeric results for a run: mlflow.____({\"correctness\": 0.89}). Function name only.",
+      "explanation": "log_metrics records metrics; log_params records configuration; set_tags records identity.",
+      "accepted": [
+        "log_metrics"
+      ],
+      "case_sensitive": true
+    },
+    {
+      "id": "W32-Q069",
+      "type": "short",
+      "topic": "Champion and challenger",
+      "difficulty": "foundation",
+      "prompt": "What is the conventional name for the current production version in a champion/challenger comparison? One word.",
+      "explanation": "The champion is what runs today; the challenger must beat it to be promoted.",
+      "accepted": [
+        "champion"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W32-Q070",
+      "type": "short",
+      "topic": "Host metrics",
+      "difficulty": "foundation",
+      "prompt": "Which Prometheus exporter, named in the lab's compose.yml, publishes CPU, memory and disk metrics for a Linux host? Two words.",
+      "explanation": "Node Exporter exposes host metrics on port 9100 for Prometheus to scrape.",
+      "accepted": [
+        "node exporter",
+        "node-exporter",
+        "node_exporter",
+        "nodeexporter"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W32-Q071",
+      "type": "short",
+      "topic": "Noise arithmetic",
+      "difficulty": "applied",
+      "prompt": "Champion correctness mean 0.75, sample stdev 0.05, k = 2, minimum tolerance 0.01. Enter the regression floor to two decimal places.",
+      "explanation": "allowed drop = max(2 × 0.05, 0.01) = 0.10, so floor = 0.75 − 0.10 = 0.65.",
+      "accepted": [
+        "0.65"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W32-Q072",
+      "type": "short",
+      "topic": "Reciprocal rank",
+      "difficulty": "applied",
+      "prompt": "The source document first appears at rank 4 in the retrieved list. Enter its reciprocal rank as a decimal.",
+      "explanation": "Reciprocal rank is 1 divided by the first relevant rank: 1/4 = 0.25.",
+      "accepted": [
+        "0.25",
+        ".25",
+        "1/4"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W32-Q073",
+      "type": "short",
+      "topic": "Failure stage",
+      "difficulty": "applied",
+      "prompt": "A case's source chunk was never retrieved. Enter the lab's failure label for it exactly.",
+      "explanation": "retrieval_miss is assigned when the source document is not among retrieved chunks.",
+      "accepted": [
+        "retrieval_miss"
+      ],
+      "case_sensitive": true
+    },
+    {
+      "id": "W32-Q074",
+      "type": "short",
+      "topic": "Image identity",
+      "difficulty": "applied",
+      "prompt": "Complete the immutable image reference: 123456789012.dkr.ecr.eu-west-1.amazonaws.com/week32-api@____:<64 hex characters>. Algorithm name only.",
+      "explanation": "Digests are written repository@sha256:<hex>, pinning exact image content.",
+      "accepted": [
+        "sha256"
+      ],
+      "case_sensitive": true
+    },
+    {
+      "id": "W32-Q075",
+      "type": "short",
+      "topic": "CodeDeploy",
+      "difficulty": "applied",
+      "prompt": "Which CodeDeploy lifecycle hook in the lab's appspec.yml runs validate.sh to poll /health? Hook name only.",
+      "explanation": "ValidateService runs after ApplicationStart; failure fails the deployment.",
+      "accepted": [
+        "ValidateService"
+      ],
+      "case_sensitive": true
+    },
+    {
+      "id": "W32-Q076",
+      "type": "short",
+      "topic": "GitHub Actions permissions",
+      "difficulty": "applied",
+      "prompt": "Complete the workflow permission needed for GitHub OIDC to AWS: id-token: ____. One word.",
+      "explanation": "id-token: write lets the job request an OIDC token that AWS exchanges for temporary credentials.",
+      "accepted": [
+        "write"
+      ],
+      "case_sensitive": true
+    },
+    {
+      "id": "W32-Q077",
+      "type": "short",
+      "topic": "PromQL",
+      "difficulty": "applied",
+      "prompt": "Complete the PromQL function used to estimate p95 latency from histogram buckets: ____(0.95, sum by (le) (rate(rag_request_latency_ms_bucket[5m]))). Function name only.",
+      "explanation": "histogram_quantile interpolates a quantile from cumulative bucket rates.",
+      "accepted": [
+        "histogram_quantile"
+      ],
+      "case_sensitive": true
+    },
+    {
+      "id": "W32-Q078",
+      "type": "short",
+      "topic": "Paired comparison",
+      "difficulty": "applied",
+      "prompt": "Champion passed cases {a, b, c}; challenger passed {b, c, d, e}. How many losses (cases newly failing)? Enter a number.",
+      "explanation": "Only a passed before and fails now, so losses = 1; wins are d and e.",
+      "accepted": [
+        "1"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W32-Q079",
+      "type": "short",
+      "topic": "Prometheus types",
+      "difficulty": "applied",
+      "prompt": "Which Prometheus metric type only increases and is read with rate()? One word.",
+      "explanation": "Counters only go up (or reset on restart); rate() turns them into per-second rates.",
+      "accepted": [
+        "counter"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W32-Q080",
+      "type": "short",
+      "topic": "Dataset identity",
+      "difficulty": "applied",
+      "prompt": "Two runs report different dataset fingerprints. In one word, are their scores directly comparable: yes or no?",
+      "explanation": "Different fingerprints mean different cases, so differences in score may come from the data rather than the system.",
+      "accepted": [
+        "no"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W32-Q081",
+      "type": "code",
+      "topic": "Prompt compile",
+      "difficulty": "foundation",
+      "prompt": "Implement compile_prompt(template, values). Replace every {{name}} placeholder (name is lowercase letters, digits or underscores, optional spaces inside the braces) with values[name]. Raise KeyError('missing') if a placeholder has no value and KeyError('unexpected') if values contains a key that is not a placeholder. Return the rendered string.",
+      "explanation": "The reference implements compile_prompt exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: prompt compile.",
+      "starter": "def compile_prompt(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef compile_prompt(template, values):\n    pattern = re.compile(r'\\{\\{\\s*([a-z0-9_]+)\\s*\\}\\}')\n    names = set(pattern.findall(template))\n    if names - set(values):\n        raise KeyError('missing')\n    if set(values) - names:\n        raise KeyError('unexpected')\n    return pattern.sub(lambda m: values[m.group(1)], template)\n",
+      "checks": [
+        {
+          "label": "Fills variables",
+          "code": "assert compile_prompt('Q: {{question}}', {'question': 'hi'}) == 'Q: hi'"
+        },
+        {
+          "label": "Spaces inside braces",
+          "code": "assert compile_prompt('{{ a }}-{{b}}', {'a': '1', 'b': '2'}) == '1-2'"
+        },
+        {
+          "label": "Repeated placeholder",
+          "code": "assert compile_prompt('{{x}}{{x}}', {'x': 'y'}) == 'yy'"
+        },
+        {
+          "label": "Missing value",
+          "code": "assert raises(KeyError, compile_prompt, '{{a}} {{b}}', {'a': '1'})"
+        },
+        {
+          "label": "Unexpected value",
+          "code": "assert raises(KeyError, compile_prompt, '{{a}}', {'a': '1', 'tone': 'x'})"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q082",
+      "type": "code",
+      "topic": "Prompt variables",
+      "difficulty": "foundation",
+      "prompt": "Implement template_variables(template). Return a tuple of placeholder names from {{name}} placeholders (lowercase letters, digits, underscores; optional inner spaces) in first-appearance order, each listed once.",
+      "explanation": "The reference implements template_variables exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: prompt variables.",
+      "starter": "def template_variables(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef template_variables(template):\n    found = re.findall(r'\\{\\{\\s*([a-z0-9_]+)\\s*\\}\\}', template)\n    return tuple(dict.fromkeys(found))\n",
+      "checks": [
+        {
+          "label": "Order kept",
+          "code": "assert template_variables('{{question}} then {{context}}') == ('question', 'context')"
+        },
+        {
+          "label": "Deduplicated",
+          "code": "assert template_variables('{{a}}{{b}}{{a}}') == ('a', 'b')"
+        },
+        {
+          "label": "Inner spaces",
+          "code": "assert template_variables('{{ q }}') == ('q',)"
+        },
+        {
+          "label": "No placeholders",
+          "code": "assert template_variables('plain text') == ()"
+        },
+        {
+          "label": "Returns tuple",
+          "code": "assert isinstance(template_variables('{{x}}'), tuple)"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q083",
+      "type": "code",
+      "topic": "Prompt labels",
+      "difficulty": "foundation",
+      "prompt": "Implement resolve_label(labels, versions, label). labels maps label names to version numbers; versions maps version numbers to template text. Return the template for label. The special label 'latest' always returns the highest version number's text. Raise LookupError for an unknown label or for a label that points to a missing version.",
+      "explanation": "The reference implements resolve_label exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: prompt labels.",
+      "starter": "def resolve_label(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def resolve_label(labels, versions, label):\n    if not versions:\n        raise LookupError('no_versions')\n    if label == 'latest':\n        return versions[max(versions)]\n    if label not in labels or labels[label] not in versions:\n        raise LookupError('label')\n    return versions[labels[label]]\n",
+      "checks": [
+        {
+          "label": "Production label",
+          "code": "assert resolve_label({'production': 1}, {1: 'v1', 2: 'v2'}, 'production') == 'v1'"
+        },
+        {
+          "label": "Latest is newest",
+          "code": "assert resolve_label({'production': 1}, {1: 'v1', 3: 'v3', 2: 'v2'}, 'latest') == 'v3'"
+        },
+        {
+          "label": "Moved label",
+          "code": "assert resolve_label({'production': 2}, {1: 'v1', 2: 'v2'}, 'production') == 'v2'"
+        },
+        {
+          "label": "Unknown label",
+          "code": "assert raises(LookupError, resolve_label, {'production': 1}, {1: 'v1'}, 'canary')"
+        },
+        {
+          "label": "Dangling label",
+          "code": "assert raises(LookupError, resolve_label, {'production': 5}, {1: 'v1'}, 'production')"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q084",
+      "type": "code",
+      "topic": "Prompt rollback",
+      "difficulty": "foundation",
+      "prompt": "Implement move_label(labels, label, version, known_versions). Return a NEW dict with label pointing at version; do not mutate labels. Raise ValueError if label is 'latest' or if version is not in known_versions.",
+      "explanation": "The reference implements move_label exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: prompt rollback.",
+      "starter": "def move_label(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def move_label(labels, label, version, known_versions):\n    if label == 'latest':\n        raise ValueError('reserved')\n    if version not in known_versions:\n        raise ValueError('unknown_version')\n    moved = dict(labels)\n    moved[label] = version\n    return moved\n",
+      "checks": [
+        {
+          "label": "Moves label",
+          "code": "assert move_label({'production': 1}, 'production', 2, {1, 2}) == {'production': 2}"
+        },
+        {
+          "label": "Adds label",
+          "code": "assert move_label({'production': 1}, 'staging', 2, {1, 2}) == {'production': 1, 'staging': 2}"
+        },
+        {
+          "label": "No mutation",
+          "code": "old = {'production': 1}\nmove_label(old, 'production', 2, {1, 2})\nassert old == {'production': 1}"
+        },
+        {
+          "label": "Reserved latest",
+          "code": "assert raises(ValueError, move_label, {}, 'latest', 1, {1})"
+        },
+        {
+          "label": "Unknown version",
+          "code": "assert raises(ValueError, move_label, {'production': 1}, 'production', 9, {1, 2})"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q085",
+      "type": "code",
+      "topic": "Grounded reference",
+      "difficulty": "foundation",
+      "prompt": "Implement is_grounded(expected, evidence). Strip both strings. Raise ValueError if expected is blank. Return True when expected appears in evidence ignoring case, otherwise False.",
+      "explanation": "The reference implements is_grounded exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: grounded reference.",
+      "starter": "def is_grounded(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def is_grounded(expected, evidence):\n    expected = expected.strip()\n    if not expected:\n        raise ValueError('blank')\n    return expected.lower() in evidence.strip().lower()\n",
+      "checks": [
+        {
+          "label": "Exact span",
+          "code": "assert is_grounded('45 days', 'Invoices are paid within 45 days.') is True"
+        },
+        {
+          "label": "Case-insensitive",
+          "code": "assert is_grounded('Treasury Team', 'approval from the treasury team') is True"
+        },
+        {
+          "label": "Not present",
+          "code": "assert is_grounded('60 days', 'paid within 45 days') is False"
+        },
+        {
+          "label": "Whitespace stripped",
+          "code": "assert is_grounded('  45 days ', 'within 45 days') is True"
+        },
+        {
+          "label": "Blank rejected",
+          "code": "assert raises(ValueError, is_grounded, '   ', 'anything')"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q086",
+      "type": "code",
+      "topic": "Deduplication",
+      "difficulty": "foundation",
+      "prompt": "Implement dedupe_questions(questions). Normalise each question by lower-casing, collapsing runs of whitespace to one space, stripping, and removing trailing '?' characters. Return a tuple of the ORIGINAL questions, keeping only the first occurrence of each normalised form, in input order.",
+      "explanation": "The reference implements dedupe_questions exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: deduplication.",
+      "starter": "def dedupe_questions(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def dedupe_questions(questions):\n    seen = set()\n    kept = []\n    for question in questions:\n        key = ' '.join(question.lower().split()).rstrip('?').strip()\n        if key not in seen:\n            seen.add(key)\n            kept.append(question)\n    return tuple(kept)\n",
+      "checks": [
+        {
+          "label": "Keeps distinct",
+          "code": "assert dedupe_questions(['A?', 'B?']) == ('A?', 'B?')"
+        },
+        {
+          "label": "Case and spacing",
+          "code": "assert dedupe_questions(['How  long?', 'how long?']) == ('How  long?',)"
+        },
+        {
+          "label": "Trailing question mark",
+          "code": "assert dedupe_questions(['Who pays', 'Who pays??']) == ('Who pays',)"
+        },
+        {
+          "label": "First kept",
+          "code": "assert dedupe_questions(['x', 'Y', 'X?'])[0] == 'x'"
+        },
+        {
+          "label": "Empty input",
+          "code": "assert dedupe_questions([]) == ()"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q087",
+      "type": "code",
+      "topic": "Retriever metrics",
+      "difficulty": "foundation",
+      "prompt": "Implement hit_and_rr(retrieved_doc_ids, source_id). retrieved_doc_ids is a ranked list. Return (hit, reciprocal_rank): hit is True if source_id appears; reciprocal_rank is 1/position of its FIRST appearance (positions start at 1), or 0.0 if absent.",
+      "explanation": "The reference implements hit_and_rr exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: retriever metrics.",
+      "starter": "def hit_and_rr(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def hit_and_rr(retrieved_doc_ids, source_id):\n    for position, doc_id in enumerate(retrieved_doc_ids, 1):\n        if doc_id == source_id:\n            return True, 1.0 / position\n    return False, 0.0\n",
+      "checks": [
+        {
+          "label": "First rank",
+          "code": "assert hit_and_rr(['a', 'b'], 'a') == (True, 1.0)"
+        },
+        {
+          "label": "Third rank",
+          "code": "assert hit_and_rr(['x', 'y', 'a'], 'a') == (True, 1 / 3)"
+        },
+        {
+          "label": "First appearance only",
+          "code": "assert hit_and_rr(['x', 'a', 'a'], 'a') == (True, 0.5)"
+        },
+        {
+          "label": "Miss",
+          "code": "assert hit_and_rr(['x', 'y'], 'a') == (False, 0.0)"
+        },
+        {
+          "label": "Empty list",
+          "code": "assert hit_and_rr([], 'a') == (False, 0.0)"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q088",
+      "type": "code",
+      "topic": "Token coverage",
+      "difficulty": "applied",
+      "prompt": "Implement token_coverage(reference, text). Tokens are lowercase runs of letters or digits (use re.findall(r'[a-z0-9]+', s.lower())). Return the share of DISTINCT reference tokens that also appear in text. If the reference has no tokens, return 1.0.",
+      "explanation": "The reference implements token_coverage exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: token coverage.",
+      "starter": "def token_coverage(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef token_coverage(reference, text):\n    wanted = set(re.findall(r'[a-z0-9]+', reference.lower()))\n    if not wanted:\n        return 1.0\n    have = set(re.findall(r'[a-z0-9]+', text.lower()))\n    return len(wanted & have) / len(wanted)\n",
+      "checks": [
+        {
+          "label": "Full coverage",
+          "code": "assert token_coverage('45 days', 'Paid within 45 days.') == 1.0"
+        },
+        {
+          "label": "Half coverage",
+          "code": "assert token_coverage('45 days', 'Paid within 45 weeks') == 0.5"
+        },
+        {
+          "label": "Distinct tokens",
+          "code": "assert token_coverage('days days 7', '7 hours') == 0.5"
+        },
+        {
+          "label": "Case-insensitive",
+          "code": "assert token_coverage('Legal Team', 'the legal team') == 1.0"
+        },
+        {
+          "label": "Empty reference",
+          "code": "assert token_coverage('...', 'anything') == 1.0"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q089",
+      "type": "code",
+      "topic": "Failure stages",
+      "difficulty": "applied",
+      "prompt": "Implement first_failure(guarded, hit, faithfulness, correctness). Return the first matching label in this order: 'guarded' if guarded; 'retrieval_miss' if not hit; 'unfaithful_answer' if faithfulness < 0.8; 'incomplete_answer' if correctness < 0.99; otherwise 'passed'.",
+      "explanation": "The reference implements first_failure exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: failure stages.",
+      "starter": "def first_failure(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def first_failure(guarded, hit, faithfulness, correctness):\n    if guarded:\n        return 'guarded'\n    if not hit:\n        return 'retrieval_miss'\n    if faithfulness < 0.8:\n        return 'unfaithful_answer'\n    if correctness < 0.99:\n        return 'incomplete_answer'\n    return 'passed'\n",
+      "checks": [
+        {
+          "label": "Passed",
+          "code": "assert first_failure(False, True, 1.0, 1.0) == 'passed'"
+        },
+        {
+          "label": "Guard first",
+          "code": "assert first_failure(True, False, 0.0, 0.0) == 'guarded'"
+        },
+        {
+          "label": "Retrieval before generation",
+          "code": "assert first_failure(False, False, 0.0, 0.0) == 'retrieval_miss'"
+        },
+        {
+          "label": "Unfaithful before incomplete",
+          "code": "assert first_failure(False, True, 0.5, 0.0) == 'unfaithful_answer'"
+        },
+        {
+          "label": "Incomplete boundary",
+          "code": "assert first_failure(False, True, 0.8, 0.98) == 'incomplete_answer'"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q090",
+      "type": "code",
+      "topic": "Noise estimate",
+      "difficulty": "applied",
+      "prompt": "Implement mean_stdev(values). Return (mean, sample standard deviation) of a list of numbers, using the n - 1 denominator. Raise ValueError if fewer than two values are given.",
+      "explanation": "The reference implements mean_stdev exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: noise estimate.",
+      "starter": "def mean_stdev(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef mean_stdev(values):\n    if len(values) < 2:\n        raise ValueError('need_two')\n    mean = sum(values) / len(values)\n    var = sum((v - mean) ** 2 for v in values) / (len(values) - 1)\n    return mean, math.sqrt(var)\n",
+      "checks": [
+        {
+          "label": "Known values",
+          "code": "m, s = mean_stdev([0.8, 0.9, 1.0])\nassert abs(m - 0.9) < 1e-9 and abs(s - 0.1) < 1e-9"
+        },
+        {
+          "label": "Zero spread",
+          "code": "assert mean_stdev([0.5, 0.5]) == (0.5, 0.0)"
+        },
+        {
+          "label": "Sample not population",
+          "code": "m, s = mean_stdev([1, 3])\nassert abs(s - 2 ** 0.5) < 1e-9"
+        },
+        {
+          "label": "Too few runs",
+          "code": "assert raises(ValueError, mean_stdev, [0.7])"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, mean_stdev, [])"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q091",
+      "type": "code",
+      "topic": "Regression floor",
+      "difficulty": "applied",
+      "prompt": "Implement regression_floor(mean, stdev, k, minimum). Return mean minus max(k * stdev, minimum). Raise ValueError if stdev, k or minimum is negative.",
+      "explanation": "The reference implements regression_floor exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: regression floor.",
+      "starter": "def regression_floor(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def regression_floor(mean, stdev, k, minimum):\n    if stdev < 0 or k < 0 or minimum < 0:\n        raise ValueError('negative')\n    return mean - max(k * stdev, minimum)\n",
+      "checks": [
+        {
+          "label": "Noise dominates",
+          "code": "assert abs(regression_floor(0.75, 0.05, 2, 0.01) - 0.65) < 1e-9"
+        },
+        {
+          "label": "Minimum dominates",
+          "code": "assert abs(regression_floor(1.0, 0.0, 2, 0.01) - 0.99) < 1e-9"
+        },
+        {
+          "label": "k scales",
+          "code": "assert abs(regression_floor(0.8, 0.02, 3, 0.01) - 0.74) < 1e-9"
+        },
+        {
+          "label": "Negative stdev",
+          "code": "assert raises(ValueError, regression_floor, 0.8, -0.1, 2, 0.01)"
+        },
+        {
+          "label": "Negative minimum",
+          "code": "assert raises(ValueError, regression_floor, 0.8, 0.1, 2, -0.01)"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q092",
+      "type": "code",
+      "topic": "Regression gate",
+      "difficulty": "applied",
+      "prompt": "Implement regression_failures(candidate, baseline, k). candidate maps metric name to value; baseline maps metric name to (mean, stdev). A metric fails if it is missing from candidate or below mean - max(k * stdev, 0.01). Return a sorted tuple of failing metric names.",
+      "explanation": "The reference implements regression_failures exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: regression gate.",
+      "starter": "def regression_failures(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def regression_failures(candidate, baseline, k):\n    failed = []\n    for metric, (mean, stdev) in baseline.items():\n        floor = mean - max(k * stdev, 0.01)\n        if metric not in candidate or candidate[metric] < floor:\n            failed.append(metric)\n    return tuple(sorted(failed))\n",
+      "checks": [
+        {
+          "label": "All pass",
+          "code": "assert regression_failures({'a': 0.7}, {'a': (0.75, 0.05)}, 2) == ()"
+        },
+        {
+          "label": "Below floor",
+          "code": "assert regression_failures({'a': 0.64}, {'a': (0.75, 0.05)}, 2) == ('a',)"
+        },
+        {
+          "label": "Missing metric fails",
+          "code": "assert regression_failures({}, {'a': (0.75, 0.05)}, 2) == ('a',)"
+        },
+        {
+          "label": "Minimum tolerance",
+          "code": "assert regression_failures({'f': 0.985}, {'f': (1.0, 0.0)}, 2) == ('f',)"
+        },
+        {
+          "label": "Sorted names",
+          "code": "assert regression_failures({'b': 0, 'a': 0}, {'b': (1, 0), 'a': (1, 0)}, 2) == ('a', 'b')"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q093",
+      "type": "code",
+      "topic": "Promotion gate",
+      "difficulty": "applied",
+      "prompt": "Implement promotion_required(champion_mean, champion_stdev, challenger_stdev, min_gain, k). Pooled stdev is sqrt((champion_stdev**2 + challenger_stdev**2) / 2). Return champion_mean + max(min_gain, k * pooled).",
+      "explanation": "The reference implements promotion_required exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: promotion gate.",
+      "starter": "def promotion_required(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef promotion_required(champion_mean, champion_stdev, challenger_stdev, min_gain, k):\n    pooled = math.sqrt((champion_stdev ** 2 + challenger_stdev ** 2) / 2)\n    return champion_mean + max(min_gain, k * pooled)\n",
+      "checks": [
+        {
+          "label": "Noise dominates",
+          "code": "assert abs(promotion_required(0.75, 0.05, 0.05, 0.02, 2) - 0.85) < 1e-9"
+        },
+        {
+          "label": "min_gain dominates",
+          "code": "assert abs(promotion_required(0.8, 0.0, 0.0, 0.02, 2) - 0.82) < 1e-9"
+        },
+        {
+          "label": "Pooled with zero challenger",
+          "code": "assert abs(promotion_required(0.75, 0.056, 0.0, 0.02, 2) - (0.75 + 2 * (0.056 ** 2 / 2) ** 0.5)) < 1e-9"
+        },
+        {
+          "label": "Asymmetric spreads",
+          "code": "assert abs(promotion_required(0.5, 0.03, 0.04, 0.0, 1) - (0.5 + ((0.03 ** 2 + 0.04 ** 2) / 2) ** 0.5)) < 1e-9"
+        },
+        {
+          "label": "k scales",
+          "code": "assert promotion_required(0.5, 0.1, 0.1, 0.0, 3) > promotion_required(0.5, 0.1, 0.1, 0.0, 2)"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q094",
+      "type": "code",
+      "topic": "Paired comparison",
+      "difficulty": "applied",
+      "prompt": "Implement paired_wins(before, after). Both map case id to True (passed) or False. Return (wins, losses): wins are cases False before and True after; losses are True before and False after. Raise ValueError if the two dicts do not have exactly the same keys.",
+      "explanation": "The reference implements paired_wins exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: paired comparison.",
+      "starter": "def paired_wins(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def paired_wins(before, after):\n    if set(before) != set(after):\n        raise ValueError('different_cases')\n    wins = sum(1 for k in before if after[k] and not before[k])\n    losses = sum(1 for k in before if before[k] and not after[k])\n    return wins, losses\n",
+      "checks": [
+        {
+          "label": "No change",
+          "code": "assert paired_wins({'a': True}, {'a': True}) == (0, 0)"
+        },
+        {
+          "label": "One win",
+          "code": "assert paired_wins({'a': False}, {'a': True}) == (1, 0)"
+        },
+        {
+          "label": "Mixed",
+          "code": "assert paired_wins({'a': True, 'b': False, 'c': True}, {'a': False, 'b': True, 'c': True}) == (1, 1)"
+        },
+        {
+          "label": "Both fail is not a loss",
+          "code": "assert paired_wins({'a': False}, {'a': False}) == (0, 0)"
+        },
+        {
+          "label": "Different cases",
+          "code": "assert raises(ValueError, paired_wins, {'a': True}, {'b': True})"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q095",
+      "type": "code",
+      "topic": "Dataset fingerprint",
+      "difficulty": "applied",
+      "prompt": "Implement dataset_fingerprint(cases). cases is a list of JSON-serialisable dicts. Serialise each with json.dumps(case, sort_keys=True), sort the strings, join them with newlines and return the SHA-256 hex digest of the UTF-8 bytes. Order of cases must not matter; any content change must change the result.",
+      "explanation": "The reference implements dataset_fingerprint exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: dataset fingerprint.",
+      "starter": "def dataset_fingerprint(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import hashlib\nimport json\ndef dataset_fingerprint(cases):\n    parts = sorted(json.dumps(case, sort_keys=True) for case in cases)\n    return hashlib.sha256('\\n'.join(parts).encode()).hexdigest()\n",
+      "checks": [
+        {
+          "label": "Hex digest",
+          "code": "fp = dataset_fingerprint([{'q': 'a'}])\nassert len(fp) == 64 and int(fp, 16) >= 0"
+        },
+        {
+          "label": "Order independent",
+          "code": "a, b = {'q': 'a'}, {'q': 'b'}\nassert dataset_fingerprint([a, b]) == dataset_fingerprint([b, a])"
+        },
+        {
+          "label": "Key order independent",
+          "code": "assert dataset_fingerprint([{'a': 1, 'b': 2}]) == dataset_fingerprint([{'b': 2, 'a': 1}])"
+        },
+        {
+          "label": "Content sensitive",
+          "code": "assert dataset_fingerprint([{'q': 'a'}]) != dataset_fingerprint([{'q': 'A'}])"
+        },
+        {
+          "label": "Matches spec",
+          "code": "import hashlib, json\nc = [{'q': 'x'}, {'q': 'w'}]\nexp = hashlib.sha256('\\n'.join(sorted(json.dumps(i, sort_keys=True) for i in c)).encode()).hexdigest()\nassert dataset_fingerprint(c) == exp"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q096",
+      "type": "code",
+      "topic": "Incremental sync",
+      "difficulty": "applied",
+      "prompt": "Implement sync_plan(current, incoming). Both map chunk id to content hash. Return (upserts, deletes, unchanged): upserts is a sorted tuple of ids that are new or whose hash changed; deletes is a sorted tuple of ids in current but not incoming; unchanged is the count of ids with identical hashes.",
+      "explanation": "The reference implements sync_plan exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: incremental sync.",
+      "starter": "def sync_plan(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def sync_plan(current, incoming):\n    upserts = tuple(sorted(k for k, h in incoming.items() if current.get(k) != h))\n    deletes = tuple(sorted(set(current) - set(incoming)))\n    unchanged = sum(1 for k, h in incoming.items() if current.get(k) == h)\n    return upserts, deletes, unchanged\n",
+      "checks": [
+        {
+          "label": "First load",
+          "code": "assert sync_plan({}, {'a': '1', 'b': '2'}) == (('a', 'b'), (), 0)"
+        },
+        {
+          "label": "Nothing changed",
+          "code": "assert sync_plan({'a': '1'}, {'a': '1'}) == ((), (), 1)"
+        },
+        {
+          "label": "Changed hash",
+          "code": "assert sync_plan({'a': '1'}, {'a': '2'}) == (('a',), (), 0)"
+        },
+        {
+          "label": "Removed chunk",
+          "code": "assert sync_plan({'a': '1', 'z': '9'}, {'a': '1'}) == ((), ('z',), 1)"
+        },
+        {
+          "label": "Mixed",
+          "code": "assert sync_plan({'a': '1', 'b': '2', 'c': '3'}, {'b': '2', 'c': 'x', 'd': '4'}) == (('c', 'd'), ('a',), 1)"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q097",
+      "type": "code",
+      "topic": "Prometheus counter",
+      "difficulty": "applied",
+      "prompt": "Implement counter_line(name, labels, value). Return one Prometheus text line: name, then labels in sorted key order as {k=\"v\",k2=\"v2\"} (omit braces entirely when labels is empty), a space, and value formatted with format(value, 'g'). Escape backslash as \\\\ and double quote as \\\" inside label values.",
+      "explanation": "The reference implements counter_line exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: prometheus counter.",
+      "starter": "def counter_line(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def counter_line(name, labels, value):\n    def esc(v):\n        return v.replace('\\\\', '\\\\\\\\').replace('\"', '\\\\\"')\n    body = ','.join(f'{k}=\"{esc(labels[k])}\"' for k in sorted(labels))\n    braces = '{' + body + '}' if labels else ''\n    return f'{name}{braces} {format(value, \"g\")}'\n",
+      "checks": [
+        {
+          "label": "No labels",
+          "code": "assert counter_line('requests_total', {}, 3) == 'requests_total 3'"
+        },
+        {
+          "label": "One label",
+          "code": "assert counter_line('r', {'outcome': 'ok'}, 1.0) == 'r{outcome=\"ok\"} 1'"
+        },
+        {
+          "label": "Sorted labels",
+          "code": "assert counter_line('r', {'b': '2', 'a': '1'}, 5) == 'r{a=\"1\",b=\"2\"} 5'"
+        },
+        {
+          "label": "Escaped quote",
+          "code": "assert counter_line('r', {'m': 'say \"hi\"'}, 1) == 'r{m=\"say \\\\\"hi\\\\\"\"} 1'"
+        },
+        {
+          "label": "Escaped backslash",
+          "code": "assert counter_line('r', {'p': 'a\\\\b'}, 2) == 'r{p=\"a\\\\\\\\b\"} 2'"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q098",
+      "type": "code",
+      "topic": "Prometheus histogram",
+      "difficulty": "applied",
+      "prompt": "Implement cumulative_buckets(observations, bounds). bounds is a sorted list of upper bounds. Return a tuple with one cumulative count per bound (observations less than or equal to that bound), followed by the total count for the +Inf bucket.",
+      "explanation": "The reference implements cumulative_buckets exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: prometheus histogram.",
+      "starter": "def cumulative_buckets(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def cumulative_buckets(observations, bounds):\n    counts = tuple(sum(1 for o in observations if o <= b) for b in bounds)\n    return counts + (len(observations),)\n",
+      "checks": [
+        {
+          "label": "Basic",
+          "code": "assert cumulative_buckets([5, 50, 500], [10, 100]) == (1, 2, 3)"
+        },
+        {
+          "label": "Boundary inclusive",
+          "code": "assert cumulative_buckets([10, 100], [10, 100]) == (1, 2, 2)"
+        },
+        {
+          "label": "All above",
+          "code": "assert cumulative_buckets([1000, 2000], [10, 100]) == (0, 0, 2)"
+        },
+        {
+          "label": "Empty",
+          "code": "assert cumulative_buckets([], [1, 2]) == (0, 0, 0)"
+        },
+        {
+          "label": "Monotonic",
+          "code": "r = cumulative_buckets([3, 1, 2, 9], [1, 2, 3, 5])\nassert r == (1, 2, 3, 3, 4)"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q099",
+      "type": "code",
+      "topic": "Deploy by digest",
+      "difficulty": "applied",
+      "prompt": "Implement is_pinned_image(ref). Return True only when ref contains exactly one '@sha256:' followed by exactly 64 lowercase hexadecimal characters at the end of the string, and something non-empty before the '@'. Tags such as ':latest' alone are not pinned.",
+      "explanation": "The reference implements is_pinned_image exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: deploy by digest.",
+      "starter": "def is_pinned_image(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef is_pinned_image(ref):\n    return re.fullmatch(r'[^@\\s]+@sha256:[0-9a-f]{64}', ref) is not None\n",
+      "checks": [
+        {
+          "label": "Digest pinned",
+          "code": "assert is_pinned_image('123.dkr.ecr.eu-west-1.amazonaws.com/api@sha256:' + 'a' * 64) is True"
+        },
+        {
+          "label": "Tag only",
+          "code": "assert is_pinned_image('123.dkr.ecr.eu-west-1.amazonaws.com/api:latest') is False"
+        },
+        {
+          "label": "Short digest",
+          "code": "assert is_pinned_image('repo@sha256:' + 'a' * 63) is False"
+        },
+        {
+          "label": "Uppercase hex",
+          "code": "assert is_pinned_image('repo@sha256:' + 'A' * 64) is False"
+        },
+        {
+          "label": "Missing repository",
+          "code": "assert is_pinned_image('@sha256:' + 'b' * 64) is False"
+        }
+      ]
+    },
+    {
+      "id": "W32-Q100",
+      "type": "code",
+      "topic": "Alert evaluation",
+      "difficulty": "applied",
+      "prompt": "Implement should_fire(samples, threshold, for_count). samples is a list of numbers in time order. Return True when the LAST for_count samples are all strictly greater than threshold (like a Prometheus 'for' clause). Return False if there are fewer than for_count samples. Raise ValueError if for_count < 1.",
+      "explanation": "The reference implements should_fire exactly as specified with the standard library. It practises a small, checkable piece of the Week 32 operating loop: alert evaluation.",
+      "starter": "def should_fire(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def should_fire(samples, threshold, for_count):\n    if for_count < 1:\n        raise ValueError('for_count')\n    if len(samples) < for_count:\n        return False\n    return all(s > threshold for s in samples[-for_count:])\n",
+      "checks": [
+        {
+          "label": "Sustained breach",
+          "code": "assert should_fire([1, 5, 6, 7], 4, 3) is True"
+        },
+        {
+          "label": "Single spike",
+          "code": "assert should_fire([1, 9, 1, 1], 4, 2) is False"
+        },
+        {
+          "label": "Too few samples",
+          "code": "assert should_fire([9], 4, 2) is False"
+        },
+        {
+          "label": "Strictly greater",
+          "code": "assert should_fire([4, 4], 4, 2) is False"
+        },
+        {
+          "label": "Invalid window",
+          "code": "assert raises(ValueError, should_fire, [1], 0, 0)"
+        }
+      ]
+    }
+  ]
+}

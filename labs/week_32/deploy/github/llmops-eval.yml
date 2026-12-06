@@ -1,0 +1,55 @@
+# Template: copy to .github/workflows/ in your own project.
+# Runs unit tests, then the offline evaluation as regression and promotion
+# gates on every pull request that touches prompts, retrieval or config.
+name: llmops-eval
+
+on:
+  pull_request:
+    paths:
+      - "labs/week_32/**"
+      - "requirements*.txt"
+  workflow_dispatch:
+    inputs:
+      challenger:
+        description: Experiment name in experiments.toml to gate
+        default: challenger-greedy
+
+permissions:
+  contents: read
+
+concurrency:
+  group: llmops-eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest tests/test_week32_llmops.py -q
+      - name: Evaluation gates (fails the job if the challenger regresses)
+        env:
+          CHALLENGER: ${{ inputs.challenger || 'challenger-greedy' }}
+        run: |
+          python -m labs.week_32.demo gate --challenger "$CHALLENGER" \
+            --tracking-dir eval-runs | tee gate.json
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-runs
+          path: |
+            gate.json
+            eval-runs/
+      # With a real judge model, secrets come from the repository's encrypted
+      # secrets and are exposed only to this step, for example:
+      #   env:
+      #     ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Pull requests from forks do not receive secrets.

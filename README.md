@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 31-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 32-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -918,4 +918,21 @@ NeMo Guardrails rails and Promptfoo configs are documented in
 python -m pytest tests/test_week31_security_lab.py tests/test_week31_assessment.py -q
 python -m labs.week_31.demo smoke
 python -m labs.week_31.demo redteam
+```
+
+## Week 32 published curriculum
+
+Week 32 (Phase 8) takes a small supplier-policy RAG assistant through the
+LLMOps loop: versioned prompts with labels, a curated golden dataset,
+separate retriever and generator evaluation, experiment tracking,
+noise-aware regression and promotion gates, a FastAPI service with
+Prometheus metrics, and a Docker Compose stack with Prometheus, Node Exporter
+and Grafana. Langfuse, DeepEval, MLflow, Chroma, Streamlit and Guardrails AI
+plug in through optional adapters; AWS ECR, EC2 and CodeDeploy delivery is
+provided as templates. See [`labs/week_32/README.md`](labs/week_32/README.md).
+
+```shell
+python -m pytest tests/test_week32_llmops.py tests/test_week32_assessment.py -q
+python -m labs.week_32.demo smoke
+python -m labs.week_32.demo gate --challenger challenger-greedy
 ```
