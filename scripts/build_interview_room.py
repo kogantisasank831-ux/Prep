@@ -44,6 +44,7 @@ ROLES: tuple[tuple[str, str, Path], ...] = (
 QUESTION_HEADING = re.compile(r"^### ([A-Z]+-B\d+-\d{2}) — (.+)$")
 META_LINE = re.compile(r"^\*\*Round:\*\* (.+?) · \*\*Depth:\*\* (.+)$")
 FOLLOW_LINE = re.compile(r"^\*\*Follow-up probe:\*\* (.+)$")
+FOLLOW_ANSWER_LINE = re.compile(r"^\*\*Follow-up answer:\*\* (.+)$")
 LINKS_LINE = re.compile(r"^\*\*Revision links:\*\* (.+)$")
 LINK = re.compile(r"\[([^\]]+)\]\(\{\{ '([^']+)' \| relative_url \}\}\)")
 BATCH_PREFIX = re.compile(r"^Batch \d+ · ")
@@ -70,7 +71,9 @@ class Question:
     topic: str
     question: str
     signals: list[str]
+    answer: str
     follow: str
+    follow_answer: str
     links: list[RevisionLink]
     source: str
 
@@ -118,12 +121,21 @@ def _parse_block(
     block: list[str],
     source: str,
 ) -> Question:
-    round_name = depth = follow = ""
+    round_name = depth = follow = follow_answer = ""
     signals: list[str] = []
+    answer_lines: list[str] = []
     links: list[RevisionLink] = []
-    in_signals = False
+    in_signals = in_answer = False
     for raw in block:
         line = raw.strip()
+        if line == "**Model answer**":
+            in_answer, in_signals = True, False
+            continue
+        if in_answer:
+            if FOLLOW_LINE.match(line) is None:
+                answer_lines.append(raw.rstrip())
+                continue
+            in_answer = False
         if line == "**Strong answer signals**":
             in_signals = True
             continue
@@ -136,6 +148,8 @@ def _parse_block(
             round_name, depth = meta.group(1).strip(), meta.group(2).strip()
         elif (probe := FOLLOW_LINE.match(line)) is not None:
             follow = probe.group(1).strip()
+        elif (reply := FOLLOW_ANSWER_LINE.match(line)) is not None:
+            follow_answer = reply.group(1).strip()
         elif (revision := LINKS_LINE.match(line)) is not None:
             links = [
                 RevisionLink(label, path)
@@ -147,7 +161,9 @@ def _parse_block(
             ("round", round_name),
             ("depth", depth),
             ("signals", signals),
+            ("model answer", "\n".join(answer_lines).strip()),
             ("follow-up probe", follow),
+            ("follow-up answer", follow_answer),
             ("revision links", links),
             ("section", section),
         )
@@ -169,7 +185,9 @@ def _parse_block(
         topic=sheet.group(1),
         question=text.strip(),
         signals=signals,
+        answer="\n".join(answer_lines).strip(),
         follow=follow,
+        follow_answer=follow_answer,
         links=links,
         source=source,
     )

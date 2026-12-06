@@ -31,6 +31,19 @@ function formatInline(value) {
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 }
 
+/**
+ * Render a model answer: blank-line paragraphs plus fenced code blocks, escaped first.
+ * @param {unknown} value @returns {string}
+ */
+function formatAnswer(value) {
+  const parts = String(value ?? "").split(/^```[a-z]*\n?/m);
+  return parts.map((part, index) => {
+    if (index % 2 === 1) return `<pre><code>${escapeHtml(part.replace(/\n$/, ""))}</code></pre>`;
+    return part.split(/\n\s*\n/).map((para) => para.trim()).filter(Boolean)
+      .map((para) => `<p>${formatInline(para)}</p>`).join("");
+  }).join("");
+}
+
 /** @param {Date} date @returns {string} */
 function dayKey(date) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -125,7 +138,7 @@ function cardStatus(entry, today) {
 }
 
 /**
- * @typedef {{ id: string, role: string, topic: string, depth: string, section: string, round: string, question: string, signals: string[], follow: string, links: {label: string, path: string}[] }} InterviewQuestion
+ * @typedef {{ id: string, role: string, topic: string, depth: string, section: string, round: string, question: string, signals: string[], answer: string, follow: string, follow_answer: string, links: {label: string, path: string}[] }} InterviewQuestion
  * @typedef {{ role: string, topic: string, depth: string, query?: string, status?: string }} InterviewFilters
  */
 
@@ -147,7 +160,7 @@ function filterQuestions(questions, filters, cards = {}, today = "") {
     if (filters.depth && filters.depth !== "all" && question.depth !== filters.depth) return false;
     if (filters.status && filters.status !== "all" && cardStatus(cards[question.id], today) !== filters.status) return false;
     if (!query) return true;
-    const haystack = normaliseSearch([question.id, question.question, question.section, question.round, ...question.signals, question.follow].join(" "));
+    const haystack = normaliseSearch([question.id, question.question, question.section, question.round, ...question.signals, question.answer ?? "", question.follow].join(" "));
     return haystack.includes(query);
   });
 }
@@ -343,10 +356,21 @@ function initialiseInterviewRoom() {
       list.append(item);
     }
     block.append(list);
+    if (question.answer) {
+      block.append(createElement("p", "ir-guidance-label", "Model answer"));
+      const answer = createElement("div", "ir-answer");
+      answer.innerHTML = formatAnswer(question.answer);
+      block.append(answer);
+    }
     if (includeFollow) {
       const follow = createElement("p", "ir-follow");
       follow.innerHTML = `<strong>Follow-up probe:</strong> ${formatInline(question.follow)}`;
       block.append(follow);
+    }
+    if (question.follow_answer) {
+      const reply = createElement("p", "ir-follow");
+      reply.innerHTML = `<strong>Follow-up answer:</strong> ${formatInline(question.follow_answer)}`;
+      block.append(reply);
     }
     const links = createElement("p", "ir-links");
     links.append("Revise: ");
@@ -771,7 +795,7 @@ function initialiseInterviewRoom() {
       fillSelect(roleFilter, deck.roles.map((role) => [role.id, role.label]), "All roles");
       fillSelect(topicFilter, deck.topics.map((topic) => [topic.id, topic.label]), "All topics");
       const depths = [...new Set(questions.map((question) => question.depth))];
-      const order = ["Foundation", "Applied", "Advanced", "Lead", "Leadership"];
+      const order = ["Foundation", "Applied", "Advanced", "Leadership"];
       depths.sort((left, right) => order.indexOf(left) - order.indexOf(right));
       fillSelect(depthFilter, depths.map((depth) => [depth, depth]), "All depths");
       root.hidden = false;

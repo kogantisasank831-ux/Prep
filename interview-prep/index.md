@@ -25,7 +25,7 @@ current_label: "Interview prep hub"
 | [Data Science Technical Lead]({{ '/interview-prep/roles/data-science-technical-lead/' | relative_url }}) | Data Science Lead, Technical Lead, Applied AI Lead | Framing, ML/LLM and optimization decisions, unsupervised and rare-event products, uncertainty, fairness and governance |
 | [Senior Data Scientist]({{ '/interview-prep/roles/senior-data-scientist/' | relative_url }}) | Senior Data Scientist, Applied Scientist | Statistics, mathematical derivation, unsupervised and rare-event modeling, calibration, fairness, monitoring and impact |
 
-Each role bank now contains 180 guided questions across Batches 1–9, with strong-answer signals, a deeper follow-up probe, and direct revision links. All nine planned batches are approved. Stable IDs let you track weak areas and support later random-paper conversion.
+Each role bank now contains 200 guided questions across Batches 1–10, with strong-answer signals, a spoken model answer, a deeper follow-up probe with its answer, and direct revision links. Batch 10 adds Foundation and hands-on Python, SQL, and statistics practice. All ten batches are approved. Stable IDs let you track weak areas and support later random-paper conversion.
 
 The complete 40-topic revision collection now has its own [Cheat Sheets hub]({{ '/cheat-sheets/' | relative_url }}), grouped into 10 batches from core foundations through specialized modeling and AI platform engineering.
 

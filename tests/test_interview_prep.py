@@ -188,7 +188,7 @@ def test_public_pages_have_required_front_matter() -> None:
 def test_role_banks_have_stable_complete_batches() -> None:
     for prefix, path in ROLE_BANKS.items():
         content = read(path)
-        for batch in (1, 2, 3, 4, 5, 6, 7, 8, 9):
+        for batch in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10):
             ids = re.findall(
                 rf"^### ({prefix}-B{batch}-\d{{2}}) — ",
                 content,
@@ -197,10 +197,16 @@ def test_role_banks_have_stable_complete_batches() -> None:
             expected = [f"{prefix}-B{batch}-{index:02d}" for index in range(1, 21)]
             assert ids == expected
             assert len(ids) == len(set(ids)) == 20
-        assert content.count("**Strong answer signals**") == 180
-        assert content.count("**Follow-up probe:**") == 180
-        assert content.count("**Revision links:**") == 180
-        assert "question_count: 180" in content
+        assert content.count("**Strong answer signals**") == 200
+        assert content.count("**Model answer**") == 200
+        assert content.count("**Follow-up probe:**") == 200
+        assert content.count("**Follow-up answer:**") == 200
+        assert content.count("**Revision links:**") == 200
+        assert "question_count: 200" in content
+        depths = set(re.findall(r"\*\*Depth:\*\* (\S+)", content))
+        assert depths <= {"Foundation", "Applied", "Advanced", "Leadership"}
+        # The site has no maths renderer, so raw LaTeX must not reach the banks.
+        assert "\\(" not in content and "\\[" not in content
 
 
 def test_cheat_sheets_keep_their_rapid_revision_contract() -> None:
@@ -362,13 +368,15 @@ def test_interview_room_deck_matches_the_role_banks() -> None:
     assert result.returncode == 0, result.stderr
     deck = json.loads(read(ROOT / "interview-room/questions.json"))
     questions = deck["questions"]
-    assert len(questions) == 180 * len(ROLE_BANKS)
+    assert len(questions) == 200 * len(ROLE_BANKS)
     assert {role["id"] for role in deck["roles"]} == set(ROLE_BANKS)
     topic_ids = {topic["id"] for topic in deck["topics"]}
     for question in questions:
         assert question["topic"] in topic_ids
         assert question["signals"]
+        assert question["answer"]
         assert question["follow"]
+        assert question["follow_answer"]
         assert all(
             link["path"].startswith("/interview-prep/cheat-sheets/")
             for link in question["links"]
