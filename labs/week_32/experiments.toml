@@ -1,0 +1,29 @@
+# Week 32 experiment definitions. Every field is validated by ExperimentConfig.
+# The champion is what production runs today. Each challenger is one proposed
+# change, compared with the champion on the same golden set.
+
+[experiments.champion]
+prompt_name = "rag-answer"
+prompt_label = "production"
+top_k = 1
+chunk_sentences = 2
+temperature = 0.7
+max_answer_words = 60
+
+# More context and the citation prompt, but the same sampling temperature.
+[experiments.challenger-wide]
+prompt_name = "rag-answer"
+prompt_label = "staging"
+top_k = 3
+chunk_sentences = 2
+temperature = 0.7
+max_answer_words = 60
+
+# The citation prompt, two chunks and greedy decoding.
+[experiments.challenger-greedy]
+prompt_name = "rag-answer"
+prompt_label = "staging"
+top_k = 2
+chunk_sentences = 2
+temperature = 0.0
+max_answer_words = 60

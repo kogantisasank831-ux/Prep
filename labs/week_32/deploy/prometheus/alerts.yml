@@ -1,0 +1,35 @@
+groups:
+  - name: week32
+    rules:
+      - alert: RagApiDown
+        expr: up{job="rag-api"} == 0
+        for: 2m
+        labels: {severity: page}
+        annotations:
+          summary: The RAG API has not answered a scrape for 2 minutes.
+      - alert: RagLatencyP95High
+        expr: histogram_quantile(0.95, sum by (le) (rate(rag_request_latency_ms_bucket[5m]))) > 1000
+        for: 10m
+        labels: {severity: ticket}
+        annotations:
+          summary: p95 request latency has been above 1 second for 10 minutes.
+      - alert: GuardrailBlockRateHigh
+        expr: |
+          sum(rate(rag_requests_total{outcome!="answered"}[15m]))
+            / sum(rate(rag_requests_total[15m])) > 0.2
+        for: 15m
+        labels: {severity: ticket}
+        annotations:
+          summary: More than 20% of requests are being guarded; check for abuse or a bad release.
+      - alert: HostMemoryLow
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.1
+        for: 10m
+        labels: {severity: ticket}
+        annotations:
+          summary: Less than 10% memory available on the host.
+      - alert: HostDiskFilling
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.15
+        for: 30m
+        labels: {severity: ticket}
+        annotations:
+          summary: Root filesystem has less than 15% free space.

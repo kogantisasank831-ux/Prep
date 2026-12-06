@@ -981,6 +981,52 @@ Create an experiment report covering:
 * Comparison with RAG
 * Lessons learned
 
+# Phase 8: Production Security and Operations
+
+Take this phase after Week 22 if you skip the optional training experiment.
+
+## Week 32 — LLMOps: versioning, evaluation gates, deployment and monitoring
+
+### Learn
+
+* What LLMOps adds to MLOps: open-text outputs, run-to-run noise and changes outside the code
+* One validated configuration file for every experiment
+* Prompt versions, movable labels and fingerprints with Langfuse
+* Golden datasets: synthetic generation with DeepEval, curation and human review
+* Evaluating the retriever and the generator separately, with failure stages
+* Custom evaluation criteria for your own use case
+* Experiment tracking with MLflow, optionally hosted on DagsHub
+* Measuring metric noise and deriving thresholds from it
+* Regression and promotion gates with champion and challenger
+* Continuous integration with GitHub Actions running evaluation gates
+* Serving with FastAPI and a Streamlit front end; incremental knowledge-base updates with Chroma
+* Light guardrails at input, retrieval and output with Guardrails AI
+* Docker images, Amazon ECR, EC2 and AWS CodeDeploy with GitHub OIDC
+* Infrastructure monitoring with Node Exporter, Prometheus and Grafana
+* Tracing and online evaluation that feed production failures back into the golden set
+
+### Build
+
+Take a small RAG assistant through the full operating loop:
+
+* A prompt registry with versions, labels and a Langfuse source with fallback
+* A curated, reviewed and fingerprinted golden dataset
+* Per-case retriever and generator results with failure stages
+* Tracked runs, a noise estimate, and one blocked and one promoted challenger
+* A CI job whose exit code follows the gates
+* A FastAPI service with Prometheus metrics, a Docker Compose monitoring stack
+  and AWS delivery templates
+
+### Interview preparation
+
+Be ready to explain:
+
+* Why a fixed pass mark fails for LLM metrics, and what you use instead
+* The difference between a regression gate and a promotion gate
+* How you build and maintain a golden dataset
+* How a change goes from pull request to a health-checked deployment
+* How production failures become tomorrow's test cases
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

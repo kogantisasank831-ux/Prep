@@ -1,0 +1,24 @@
+# AWS CodeDeploy application specification for an EC2 deployment.
+# CodeDeploy copies this bundle to the instance and runs each hook in order.
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /opt/week32
+hooks:
+  ApplicationStop:
+    - location: scripts/stop.sh
+      timeout: 60
+      runas: root
+  AfterInstall:
+    - location: scripts/pull.sh
+      timeout: 300
+      runas: root
+  ApplicationStart:
+    - location: scripts/start.sh
+      timeout: 120
+      runas: root
+  ValidateService:
+    - location: scripts/validate.sh
+      timeout: 120
+      runas: root
