@@ -172,7 +172,7 @@ function renderRoadmap() {
     phaseNode.querySelector("h3").textContent = phase.title;
     const firstWeek = phase.weeks[0].number;
     const lastWeek = phase.weeks.at(-1).number;
-    phaseNode.querySelector(".phase-range").textContent = `Weeks ${firstWeek}–${lastWeek}`;
+    phaseNode.querySelector(".phase-range").textContent = firstWeek === lastWeek ? `Week ${firstWeek}` : `Weeks ${firstWeek}–${lastWeek}`;
     const weekGrid = phaseNode.querySelector(".week-grid");
 
     for (const week of matchingWeeks) {
