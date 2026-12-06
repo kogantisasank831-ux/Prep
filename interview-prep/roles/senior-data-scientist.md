@@ -1,8 +1,8 @@
 ---
 layout: "week"
 status: "approved"
-version: "1.9.0"
-last_reviewed: "2026-12-05"
+version: "1.10.0"
+last_reviewed: "2026-12-06"
 header_context: "Interview preparation"
 back_label: "Interview prep"
 back_url: "/interview-prep/"
@@ -11,7 +11,7 @@ pagination_label: "Interview prep hub"
 pagination_url: "/interview-prep/"
 title: "Senior Data Scientist foundation interview bank"
 description: "Two hundred guided questions with model answers for Senior Data Scientist interviews."
-summary: "Practise mathematical derivation, trustworthy unsupervised and rare-event modeling, explanation, calibration, uncertainty, fairness evidence, production validation, and business impact."
+summary: "Practise statistics, experimentation, observational causal inference, Bayesian and survival modeling, product metrics, decision optimization, mathematical derivation, unsupervised and rare-event modeling, and business impact."
 permalink: "/interview-prep/roles/senior-data-scientist/"
 kicker_primary: "Senior Data Scientist"
 kicker_secondary: "Batches 1–10 · 200 guided questions with model answers"
@@ -1634,371 +1634,373 @@ I also read trajectories to find which specialist or handoff actually creates th
 
 **Revision links:** [Agent fundamentals]({{ '/interview-prep/cheat-sheets/agent-fundamentals-workflow-patterns/' | relative_url }})
 
-## LangGraph state, replay, and measurement
+## Observational causal inference
 
-### SDS-B4-06 — Design a LangGraph state schema for an iterative data-analysis assistant.
+### SDS-B4-06 — A product manager shows that users who adopted a new feature have 60% 90-day retention versus 50% for non-adopters. What do you need before calling that a causal effect?
 
-**Round:** Agents · **Depth:** Applied
-
-**Strong answer signals**
-
-- Separate request context, hypotheses, evidence, executed analysis references, validation results, budgets, and final conclusion.
-- Store provenance and stable artifact IDs rather than copying full datasets into checkpoints.
-- Specify reducers for accumulated evidence and errors, with deterministic semantics under parallel updates.
-
-**Model answer**
-
-I would design the state as a typed schema with clearly separated sections, each with an explicit update rule, so the graph stays debuggable as it iterates. The fields would be: request context, meaning the question, user and permissions; current hypotheses; collected evidence; references to executed analyses, such as query or notebook cell IDs with result summaries; validation results; budget counters for steps, tokens and cost; and the final conclusion once reached.
-
-Two choices matter most. First, I store provenance and stable artifact IDs, not data. A 2 GB dataframe belongs in object storage or a warehouse, with the state holding a pointer, a schema and a small summary, which keeps checkpoints small and replayable. Second, I define reducers for accumulating fields. Evidence and errors use an append-style reducer declared with `Annotated`, and because parallel branches can update them in the same step, I make the merge deterministic, for example deduplicating by ID and sorting.
-
-I would verify the design by replaying from checkpoints and confirming that resumed runs reach the same state.
-
-**Follow-up probe:** Which state fields should be excluded from model context even though the runtime needs them?
-
-**Follow-up answer:** Credentials and tokens, tenant and permission metadata, raw storage paths, retry and budget bookkeeping, checkpoint and trace IDs, and large raw data. The runtime needs them for control and audit, but the model only needs summaries; exposing them wastes context and creates leakage and injection risk.
-
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }})
-
-### SDS-B4-07 — Results vary depending on the completion order of parallel LangGraph workers. Diagnose it.
-
-**Round:** Agents · **Depth:** Advanced
+**Round:** Experimentation · **Depth:** Applied
 
 **Strong answer signals**
 
-- Check for non-associative reducers, list-order dependence, shared mutable data, last-write-wins fields, and nondeterministic prompts.
-- Replay the same worker outputs in different orders and compare state deltas to isolate orchestration from model variance.
-- Define order-independent aggregation or an explicit stable sort and add property-based reducer tests.
+- States the comparison is confounded by self-selection: engaged users adopt features and also retain, so the gap is not the feature's effect.
+- Writes the estimand (population, treatment, outcome, window) and the identification assumptions: no unmeasured confounding, overlap, consistency.
+- Proposes a credible design or experiment and falsification checks such as pre-period outcomes, negative controls, and sensitivity analysis.
 
 **Model answer**
 
-If results depend on completion order, something in state aggregation is order-sensitive, and my first job is to separate orchestration effects from ordinary model randomness. I check the usual suspects: a reducer that is not associative or commutative, such as one that keeps the latest item or concatenates text; logic that depends on list position, like treating the first result as the best; overwrite-style fields written by workers that finish in different steps, so the last writer wins; shared mutable objects modified inside workers; and downstream prompts whose content order follows worker order.
+I would not call it causal yet, because adopters choose to adopt, and whatever makes someone explore a new feature, like being engaged or having a real need, also makes them retain. The 10-point gap mixes the feature's effect with that selection.
 
-To isolate it, I record each worker's actual output once, then replay those fixed outputs through the reducers in every permutation, or a sample for many workers. If the final state differs across orders, the bug is in aggregation, not the model. With three workers there are only six orders, and the replay shows exactly which field diverges.
+First I would pin down the estimand: for users active at launch, what is the effect of adopting within two weeks on 90-day retention? That needs every common cause of adoption and retention measured, such as prior activity, tenure, plan and channel. We also need overlap, meaning comparable non-adopters exist for each kind of adopter. Covariates must come from before launch, and I'd set a landmark at two weeks so both groups' outcome clocks start there, or I build in immortal-time bias.
 
-The fix is order-independent aggregation: merge into a set or dictionary keyed by stable IDs, or sort by an explicit key such as worker ID before use. Then I add property-based tests, with a tool like Hypothesis, that feed random permutations and groupings to each reducer and assert the same result.
+Say adjusting for prior activity and tenure shrinks the gap from 10 points to 2. Selection drove most of it, and the remaining 2 points are only as good as the no-hidden-confounding assumption. I would check a placebo outcome, run sensitivity analysis, and for big decisions push for a randomized rollout.
 
-**Follow-up probe:** Why must a parallel reducer ideally be associative and commutative?
+**Follow-up probe:** What negative-control check would you run first, and what result would worry you?
 
-**Follow-up answer:** Parallel updates can arrive and be combined in any order and grouping. Associativity makes the result independent of grouping and commutativity makes it independent of order, so the merged state is identical however workers finish. Without both, identical worker outputs can produce different states.
+**Follow-up answer:** I'd use pre-launch retention or activity as a placebo outcome, since the feature cannot have caused it. If adopters still look much better on that pre-period outcome after adjustment, there is confounding I haven't captured, and the post-launch estimate is not credible.
 
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
-### SDS-B4-08 — Evaluate recovery after interrupting and resuming a LangGraph workflow.
+### SDS-B4-07 — You cannot randomize feature adoption, but you can randomize an email nudge that encourages it. How do you estimate the effect of adoption itself, and what could break the estimate?
 
-**Round:** Agents · **Depth:** Advanced
+**Round:** Experimentation · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Inject pauses and crashes before, during, and after model, tool, and side-effect boundaries.
-- Compare final state, tool-call counts, external records, latency, and errors against uninterrupted baseline runs.
-- Verify authorization recheck, checkpoint integrity, idempotency, expiry, and behavior after code or schema version changes.
+- Uses the randomized nudge as an instrument: Wald/2SLS estimate equals ITT on outcome divided by ITT on adoption.
+- Interprets the result as a local average treatment effect for compliers, not the effect for all users.
+- Checks instrument strength and argues exclusion and monotonicity, e.g. the email itself must not change retention directly.
 
 **Model answer**
 
-I would evaluate recovery by deliberately interrupting runs at many points and checking that resumed runs end in the same place as uninterrupted ones, without repeated side effects. I inject planned pauses, like human-in-the-loop interrupts, and hard crashes at boundaries before, during and after model calls, tool calls, and especially external side effects such as sending an email or writing to a database. Each injection point gets repeated runs on the same inputs.
+I would treat this as an encouragement design and use the randomized email as an instrument for adoption. Because the email is randomized, its effect on retention is a clean intention-to-treat estimate. Dividing that by its effect on adoption gives the Wald or two-stage least squares estimate of the effect of adopting.
 
-Then I compare against uninterrupted baseline runs: final state, number of tool calls, records in external systems, latency and errors. For example, if a run that crashed right after a payment tool returned shows two payment records instead of one, that step is not idempotent.
+As an example, say the email raises adoption from 10% to 30%, a 20-point first stage, and raises 90-day retention by 1 point. The implied effect is 1 / 0.20, or 5 points of retention per adopter. That estimate applies to compliers, the users who adopt only because they got the email. It is a local average treatment effect, not the effect on enthusiasts who would adopt anyway or on users nobody can persuade. I say that explicitly, because the business often wants the average effect for everyone.
 
-On resume I also verify that authorization is rechecked rather than assumed from the original session, that the checkpoint is intact and untampered, that side-effecting tools use idempotency keys, that paused runs expire sensibly, and that behaviour is defined when code or the state schema changed between pause and resume. That last case is often missed, so in testing I resume old checkpoints against a new deployment.
+Three things can break it. A weak first stage makes the estimate noisy and biased toward the naive comparison, so I report the first-stage F statistic and use weak-instrument-robust intervals. Exclusion fails if the email affects retention through other routes, such as reminding people the product exists. Monotonicity fails if the email puts some users off adopting. I report the ITT alongside the IV estimate, because the ITT relies on fewer assumptions and is often what the decision really needs.
 
-**Follow-up probe:** Which crash point is most likely to reveal duplicate side effects?
+**Follow-up probe:** How would you defend the exclusion restriction to a sceptical reviewer?
 
-**Follow-up answer:** A crash after the external side effect completes but before the checkpoint records it. On resume the node re-executes and repeats the action, such as sending an email twice, unless the tool uses an idempotency key or checks for an existing record first.
+**Follow-up answer:** I'd show the email's effect on retention appears only among users whose adoption it changed. I'd also run a placebo arm, a generic email that doesn't mention the feature. If the placebo email moves retention too, the email has a direct path to retention and exclusion fails.
 
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }}) · [Protocols and reliability]({{ '/interview-prep/cheat-sheets/agent-protocols-reliability-evaluation/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
-### SDS-B4-09 — Measure whether node caching helps a LangGraph application without corrupting results.
+### SDS-B4-08 — A pricing change launched in one country only. How would you use synthetic control to estimate its effect on revenue, and how would you know whether to trust the estimate?
 
-**Round:** Agents · **Depth:** Advanced
+**Round:** Experimentation · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Identify pure or safely cacheable nodes and include all behavior-changing inputs, model, prompt, tool, policy, and data versions in the key.
-- Compare hit rate, latency, tokens, cost, freshness, and output equivalence against an uncached baseline.
-- Test invalidation, tenant isolation, sensitive-data handling, stampedes, and stale or failed-result caching.
+- Builds a weighted combination of untreated donor countries that matches the treated country's pre-launch trajectory, and compares post-launch outcomes.
+- Judges credibility by pre-period fit, donor contamination or spillover, and stability under leave-one-donor-out runs.
+- Uses placebo-in-space and placebo-in-time tests for inference instead of a standard error that assumes many treated units.
 
 **Model answer**
 
-I would cache only nodes whose output is fully determined by their inputs, make sure the cache key captures every input, and compare against an uncached baseline on both speed and output equivalence. First, eligibility. Pure transformation nodes and deterministic lookups are good candidates; nodes with side effects, time-dependent data or user-specific permissions need care or exclusion. The key must include everything that can change behaviour: normalized inputs, model and parameters, prompt version, tool version, policy version and data snapshot version. Missing one is how caches silently serve wrong results.
+I would build a synthetic version of the treated country: non-negative weights summing to one on untreated donor countries, so no extrapolation, chosen so their weighted revenue path matches the treated country's weekly revenue before launch. After launch, the gap between the real and synthetic series is the estimated effect.
 
-Then I run the same workload with and without caching and measure hit rate, latency, tokens and cost saved, result freshness, and output equivalence, exact for deterministic nodes and rubric-based for model nodes. For example, a 40% hit rate might cut median latency by 30% while equivalence stays at 100% on deterministic nodes.
+Whether I trust it depends on three things. Pre-period fit comes first: if the synthetic series cannot follow earlier seasonality and shocks, I don't trust it. Second, donors must be clean, so one sharing customers or marketing, or with its own price change, comes out. Third, the estimate should hold when I drop each heavily weighted donor in turn.
 
-Finally I test failure modes: invalidation when source data changes, tenant isolation so one tenant never receives another's entry, sensitive data held no longer than its retention rules allow, stampedes when many requests miss at once, and whether errors or stale results get cached. I test invalidation first, because it is the most common way caches corrupt results.
+With one treated unit, the usual standard errors don't apply, so I use placebo tests. I rerun the method pretending each donor was treated and rank the real effect by its ratio of post- to pre-period fit error, so badly fitted placebos don't distort it. As an example, say the real gap is +6% and its ratio beats all 19 donors: that gives a p-value of 1/20 = 0.05, the smallest possible with 19 donors. I also try fake launch dates in the pre-period, which should show nothing. The main risk is a shock that hits only the treated country at the same time as the launch, and no donor pool can rule that out.
 
-**Follow-up probe:** Why is a semantic response cache riskier than deterministic node-result caching?
+**Follow-up probe:** What would you do if no weighted combination of donors fits the treated country's pre-period well?
 
-**Follow-up answer:** A deterministic cache returns a result only on an exact key match. A semantic cache returns a stored answer for a merely similar request, so it can answer a subtly different question, ignore changed context or permissions, and leak one user's answer to another.
+**Follow-up answer:** I wouldn't force it. I'd try augmented or bias-corrected synthetic control, or a model with demeaned outcomes, and check that it holds up. If nothing fits, I'd report that the design cannot identify the effect and fall back to a bounded or descriptive answer, or ask for a staggered regional rollout.
 
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
-### SDS-B4-10 — Build a trajectory analysis for LangGraph failures.
+### SDS-B4-09 — Why would you use a doubly robust estimator with cross-fitting, such as AIPW or double machine learning, instead of plain outcome regression or inverse propensity weighting?
 
-**Round:** Agents · **Depth:** Advanced
+**Round:** Statistics · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Capture versioned nodes, routes, state deltas, tool calls, interrupts, errors, budgets, and final outcomes with privacy-safe identifiers.
-- Derive route frequency, loop depth, recovery rate, tool error, abandonment, latency, and cost by task slice.
-- Cluster recurring paths and compare good and bad paired cases while retaining inspectable examples for causal diagnosis.
+- Explains double robustness: the estimate stays consistent if either the propensity model or the outcome model is correct.
+- Explains cross-fitting: nuisance models are fitted on other folds, which prevents overfitting bias when flexible ML learners are used.
+- Notes it does not fix unmeasured confounding or poor overlap; still checks propensity extremes, balance, and sensitivity.
 
 **Model answer**
 
-I would build trajectory analysis on structured traces, so failures can be counted and grouped, then inspected case by case. The capture layer records, for every run, graph and node versions, each route taken, the state delta after each node, tool calls with arguments and results, interrupts, errors, budget consumption and the final outcome. Identifiers are privacy-safe: user and tenant hashed, sensitive payloads redacted or kept in a separate access-controlled store.
+I would use AIPW with cross-fitting because it combines a treatment model and an outcome model in a way that tolerates mistakes in either one. It also lets me use flexible machine learning for both without biasing the effect estimate.
 
-From that I derive metrics by task slice: route frequency, loop depth, recovery rate after errors, tool error rates, abandonment, latency and cost. For example, I might find that runs passing through the planner node more than three times fail 60% of the time, against 10% overall.
+The estimator starts from the outcome model's predicted difference between treated and untreated, then adds an inverse-propensity-weighted correction based on the residuals. If the outcome model is right, the correction averages to zero. If the propensity model is right, the correction removes the outcome model's bias. That is the double robustness. Even when both models are only roughly right, the errors multiply, so the bias shrinks faster than either model's error alone. Cross-fitting is the second part. I fit both nuisance models on, say, four folds and predict on the fifth, rotating through all five. Without that, a flexible learner like gradient boosting overfits its own training rows, and the leftover overfitting bias ends up in the effect.
 
-Then I cluster recurring paths by node sequence and compare successful and failed runs on similar tasks. The aggregate tells me where to look; paired examples tell me why, such as a validator that never catches one kind of malformed tool result. I keep a few concrete, inspectable traces per cluster, because metrics alone show correlation, not cause. I confirm a diagnosis by fixing the suspected node and rerunning the affected cases.
+It still has limits. It identifies nothing that isn't identified already, so unmeasured confounding remains. Poor overlap still shows up as propensities near 0 or 1 and an unstable correction term. So I still look at the propensity distribution, trim or change the estimand when overlap is poor, check covariate balance, and run a sensitivity analysis before reporting.
 
-**Follow-up probe:** How would you avoid treating a common trajectory as proof that it is optimal?
+**Follow-up probe:** How do you get a confidence interval for the AIPW estimate?
 
-**Follow-up answer:** Frequency reflects the current policy and task mix, not optimality. I would compare outcomes of common paths against alternatives on matched tasks, run interventions that force a different route on a sample, and judge paths by success and cost rather than popularity.
+**Follow-up answer:** I'd use the influence-function values: each unit's AIPW score minus the estimate. Their standard deviation divided by √n gives the standard error under cross-fitting, so I don't need to bootstrap the whole pipeline. Small samples or extreme weights call for a bootstrap or a trimmed estimand.
 
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
-## Framework comparison and benchmark design
+### SDS-B4-10 — An observational analysis finds loyalty-programme members are more likely to become high spenders, with an adjusted risk ratio of 1.8. How do you assess how much unmeasured confounding could explain it away?
 
-### SDS-B4-11 — Design a fair benchmark for two agent frameworks.
-
-**Round:** Agents · **Depth:** Advanced
+**Round:** Experimentation · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Implement the same representative tasks, models, tools, budgets, concurrency, persistence needs, and failure injections.
-- Measure correctness, trajectory, recovery, developer effort, latency, cost, observability, and operational complexity.
-- Separate framework capability from implementation quality through review, repeated runs, and transparent configuration.
+- Runs formal sensitivity analysis such as an E-value or Rosenbaum bounds, and interprets it against plausible confounders.
+- Uses negative-control outcomes or exposures and placebo timing to detect residual bias empirically.
+- Says sensitivity analysis supports a judgement; it cannot prove no hidden confounding, and decision stakes set the required robustness.
 
 **Model answer**
 
-A fair benchmark keeps everything except the framework the same, measures far more than speed, and makes sure I am testing the framework rather than how well each version was written. I implement the same representative tasks in both frameworks with the same model and settings, the same tools and tool contracts, the same token and time budgets, the same concurrency, the same persistence requirements, and the same failure injections, such as tool timeouts and crashes mid-run.
+I would quantify how strong a hidden confounder would need to be to erase the effect, then ask whether that is plausible.
 
-Then I measure a broad set of outcomes: task correctness, trajectory quality, recovery from injected failures, developer effort to build and change the workflow, latency percentiles, cost, observability of runs, and operational complexity like deployment and state management. For example, one framework might be 10% faster on the happy path but need twice the code to support resume after a crash.
+The E-value is the quickest version. For a risk ratio of 1.8 it is 1.8 + √(1.8 × 0.8), which is 3.0. So an unmeasured confounder would need a risk ratio of about 3 with both joining the programme and becoming a high spender, on top of everything I adjusted for, to explain the result away. I compute it for the confidence limit nearest 1 as well. Then I benchmark against measured covariates on both associations. Prior-year spend is continuous, so I dichotomise it, say top quartile versus the rest. If that, my strongest covariate, has risk ratios of about 1.5 with joining and 2 with high spending, a hidden confounder as strong would not explain the effect away. If it reaches 4 on both, the 1.8 is fragile.
 
-To separate framework capability from implementation quality, I have each implementation reviewed by someone fluent in that framework, repeat every task many times to account for model randomness, and publish the full configuration. The main risk is unconscious bias toward the framework the team already knows, so I document every deviation.
+I also look for bias empirically. Spend in the months before joining is a negative-control outcome. A placebo join date is a negative-control exposure. Either one showing an effect tells me confounding is still there. These checks support a judgement but cannot prove there is no hidden confounding. For a decision with high stakes and a fragile estimate, I would recommend a randomized invitation test before scaling.
 
-**Follow-up probe:** Why is a single happy-path latency benchmark insufficient?
+**Follow-up probe:** How would you choose benchmark confounders to make the E-value meaningful?
 
-**Follow-up answer:** Real workloads involve tool failures, retries, long contexts, concurrency and resumes. A few milliseconds of framework overhead usually matter less than model latency, while recovery, persistence and tail latency under load decide production quality, and a happy-path number hides exactly those.
+**Follow-up answer:** I'd compute how strongly each measured covariate, or group of related ones, is associated with treatment and outcome after adjusting for the others. Then I'd ask domain experts whether anything unmeasured, like household income, could plausibly be stronger than the strongest measured one.
 
-**Revision links:** [Framework comparison]({{ '/interview-prep/cheat-sheets/agent-frameworks-libraries-comparison/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
-### SDS-B4-12 — Explain when DSPy complements rather than replaces an agent orchestration framework.
+## Bayesian and probabilistic modeling
 
-**Round:** Agents · **Depth:** Applied
+### SDS-B4-11 — Your prior for a sign-up conversion rate is Beta(2, 98). You then observe 12 conversions from 200 visitors. Give the posterior, its mean, and how you would explain a 95% credible interval.
+
+**Round:** Statistics · **Depth:** Applied
 
 **Strong answer signals**
 
-- DSPy optimizes modular LM programs against metrics; orchestration controls state, branches, tools, persistence, and recovery.
-- Use DSPy for measurable prompt or module behavior inside a stable workflow when training and evaluation data are adequate.
-- Prevent evaluation leakage and verify optimized modules end to end because local metric gains can change system behavior.
+- Uses conjugacy correctly: posterior Beta(2+12, 98+188) = Beta(14, 286), mean 14/300 ≈ 4.7%.
+- Explains the posterior mean as a compromise between prior mean 2% and observed 6%, weighted by prior pseudo-counts versus data.
+- Interprets the credible interval as a probability statement about the rate, conditional on the prior and model, unlike a confidence interval.
 
 **Model answer**
 
-DSPy complements an orchestration framework when I have a stable workflow and want to optimize what happens inside specific steps against a metric. They solve different problems. DSPy lets me define LM modules with signatures and then optimize their instructions, few-shot demonstrations, or even weights against a metric I specify. An orchestration framework such as LangGraph manages state, branching, tool calls, persistence, interrupts and recovery. So a natural pattern is LangGraph controlling the flow, with one or two nodes, say a query classifier or an evidence extractor, implemented as DSPy modules.
+The posterior is Beta(14, 286). The Beta prior is conjugate to the binomial likelihood, so I add the 12 successes to the first parameter and the 188 failures to the second. The posterior mean is 14 / 300, about 4.7%.
 
-I bring in DSPy only where the step's behaviour is measurable and I have enough data, for example a few hundred labelled extraction cases with a clear accuracy metric. Without data or a metric, the optimizer has nothing to aim at.
+That sits between the prior mean of 2% and the observed 6%. The prior acts like 100 earlier visitors with 2 conversions, so the 200 real visitors get about two-thirds of the weight. I should be able to justify that pull toward 2% from historical funnels.
 
-The risks are leakage and local overfitting. I keep separate training, development and held-out test sets, and after optimizing a module I rerun the whole workflow end to end, because a module that scores higher locally can change output formats or lengths in ways that break later steps.
+For the credible interval, I take the 2.5th and 97.5th percentiles of Beta(14, 286), roughly 2.6% to 7.3% here. I would tell a stakeholder: given our prior and this model, there is a 95% probability the true rate is in this range. That is the direct statement people often wrongly read into a confidence interval. The trade-off is that it is conditional on the prior. With only 200 visitors, a different reasonable prior can move the interval noticeably, so I would show a sensitivity check next to it.
 
-**Follow-up probe:** What dataset split is required before optimizing a module against an evaluation metric?
+**Follow-up probe:** How would you check whether the Beta(2, 98) prior is unreasonably influential?
 
-**Follow-up answer:** A training set the optimizer draws demonstrations and search signal from, a development set for choosing among candidate programs, and a held-out test set never touched during optimization. Split by group, such as document or user, so near-duplicates cannot leak across sets.
+**Follow-up answer:** I'd refit with a weaker prior, such as Beta(1, 1), and with priors built from different historical periods, then compare the posteriors. If the decision changes, the prior is doing too much work. I'd also run a prior predictive check to see whether the prior implies plausible conversion counts before seeing data.
 
-**Revision links:** [Framework comparison]({{ '/interview-prep/cheat-sheets/agent-frameworks-libraries-comparison/' | relative_url }})
+**Revision links:** [Probability and statistics]({{ '/interview-prep/cheat-sheets/probability-statistics/' | relative_url }})
 
-### SDS-B4-13 — Choose between LlamaIndex, Haystack, and a general agent framework for a research assistant.
+### SDS-B4-12 — You need conversion rates for 3,000 stores, many with fewer than 20 visits. How would you use a hierarchical model, and what does partial pooling buy you?
 
-**Round:** System design · **Depth:** Applied
+**Round:** Statistics · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Decompose ingestion, indexing, retrieval, synthesis, dynamic planning, persistence, and production constraints.
-- Prioritize a data or retrieval framework when evidence pipelines dominate; add bounded agent control only for genuinely adaptive work.
-- Test retrieval and end-to-end quality separately so orchestration changes do not hide data-pipeline regressions.
+- Proposes a hierarchical model: store rates drawn from a shared population distribution, possibly with region or format covariates.
+- Explains partial pooling shrinks noisy small-sample stores toward the group mean in proportion to their uncertainty, cutting extreme-ranking errors.
+- Validates the pooling: checks shrinkage is sensible, covariates are in the group level, and posterior predictive checks or holdout calibration.
 
 **Model answer**
 
-For a research assistant I would decompose the system first, and if the hard part is the evidence pipeline, I would lead with a retrieval-oriented framework like LlamaIndex or Haystack and add agent control only where the work is genuinely adaptive. The components are ingestion, indexing, retrieval, synthesis, dynamic planning, persistence, and production constraints like deployment, latency and observability. LlamaIndex is strong on data connectors, indexing and query engines; Haystack offers explicit, typed pipelines that suit production retrieval; general agent frameworks such as LangGraph are strongest at stateful control flow, loops, human review and recovery. By now all three overlap considerably, so I compare them on what my team actually needs.
+I would model each store's conversion rate as drawn from a shared distribution, for example a logit-normal whose mean depends on region and store format, and fit the store effects and the population spread together. Each store then gets an estimate that pools its own data with what similar stores show, weighted by how much data it has.
 
-If most questions are answered by retrieve-then-synthesize, the retrieval framework is the core. If the assistant must plan multi-step investigations, iterate on searches and pause for review, I add bounded agent control around that pipeline.
+Partial pooling helps most with ranking and decisions. A store with 3 conversions in 10 visits shows 30%, and the raw leaderboard would put it at the top because of noise. As an illustration with a simple Beta prior equivalent to 100 visits at 5%, its estimate becomes (3 + 5) / (10 + 100), about 7.3%. A store with 3,000 visits barely moves. The model learns the amount of shrinkage from the data through the between-store variance, so I don't have to choose an arbitrary cut-off. In general this gives lower out-of-sample error than either the raw rates or one global rate.
 
-Whatever I choose, I test retrieval and end-to-end quality separately, for example recall@10 on a labelled query set alongside answer correctness, so an orchestration change cannot mask a parsing or indexing regression.
+To check it, I would make sure the group level includes covariates that really separate stores, such as format. Otherwise a genuinely unusual store type gets pulled toward the wrong mean. I would run posterior predictive checks, compare holdout calibration against the raw and global estimates, and report store-level intervals rather than point ranks.
 
-**Follow-up probe:** Which requirement makes explicit graph orchestration materially useful?
+**Follow-up probe:** When can partial pooling hurt you?
 
-**Follow-up answer:** Durable, branching control flow: multi-step investigations with loops, human approval or interrupt points, resume after failure, and explicit state that must be inspected and replayed. When those matter, an explicit graph makes the workflow testable and recoverable.
+**Follow-up answer:** It hurts when the exchangeability assumption is wrong. If a distinct group, such as airport stores, is pooled with ordinary stores without a covariate, its real differences get shrunk away. That matters most when the decision is to find genuine outliers, such as fraud, rather than to rank stores fairly.
 
-**Revision links:** [Framework comparison]({{ '/interview-prep/cheat-sheets/agent-frameworks-libraries-comparison/' | relative_url }})
+**Revision links:** [Probability and statistics]({{ '/interview-prep/cheat-sheets/probability-statistics/' | relative_url }})
 
-### SDS-B4-14 — A framework comparison changes both the runtime and the model provider. Explain the problem.
+### SDS-B4-13 — A stakeholder wants to run A/B tests as Bayesian tests, reporting probability-to-beat-control and stopping whenever it exceeds 95%. How do you respond?
 
-**Round:** Agents · **Depth:** Applied
+**Round:** Experimentation · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Model capability, tool-calling behavior, tokenization, latency, and provider policies are confounded with framework effects.
-- Hold model and settings constant where possible, or use a factorial design and report interactions explicitly.
-- Normalize budgets and tool contracts, repeat stochastic runs, and retain raw trajectories for error analysis.
+- Explains what probability-to-beat-control and expected loss mean, and prefers an expected-loss or decision-value rule over a fixed 95% threshold.
+- Notes Bayesian reporting does not make naive continuous stopping free: frequentist error rates and sensitivity to prior still matter.
+- Keeps experiment hygiene: pre-registered metric, prior, minimum runtime, SRM and guardrail checks regardless of the inference framework.
 
 **Model answer**
 
-The problem is confounding: if both the framework and the model provider change, any difference could come from either, so the comparison cannot tell us which framework is better. Models differ in reasoning ability, tool-calling reliability and format, tokenization, latency and rate limits, and provider policies such as safety filters or refusals. Any of these can outweigh framework effects. For example, a 10-point gain in task success could come entirely from one model calling tools more reliably.
+I would support Bayesian reporting but not that particular stopping rule. Probability-to-beat-control is easy to understand: given the prior and the data, the chance that B's true rate is higher than A's. The problem is that it ignores how much better or worse B might be. At 95% B could be better by a trivial amount, and in the other 5% of cases it could be badly worse.
 
-The fix is to hold the model and its settings constant across frameworks wherever possible. If I need to understand both factors, I use a factorial design, two frameworks by two models, and report main effects and the interaction explicitly, since a framework may handle one model's tool-calling format better than another's.
+I would propose a decision rule based on expected loss instead. That is the expected shortfall from shipping B if B is actually worse. We stop when it falls below a threshold the business cares about, say 0.05 percentage points of conversion. That ties stopping to the cost of being wrong.
 
-I also normalize budgets and tool contracts, meaning equal token limits, timeouts and tool schemas, repeat runs to account for randomness, and keep raw trajectories so I can tell whether failures came from the model's choices or the framework's handling. Conclusions stay scoped to the conditions tested.
+I would also be honest about peeking. The posterior is valid at any moment given the prior, but stopping at the first daily 95% still ships null changes more often than people expect, especially with a poorly chosen prior and noisy early data. So I would fix the metric, prior and minimum runtime in advance, simulate the stopping rule on A/A data to see its false-ship rate, and keep the usual checks for sample-ratio mismatch, novelty and guardrails. Changing the framework doesn't remove the need for the rest of the experiment discipline.
 
-**Follow-up probe:** How would you compare frameworks that do not support the same provider?
+**Follow-up probe:** Why does expected loss behave better than probability-to-beat-control as a stopping rule?
 
-**Follow-up answer:** Route both through a common model gateway or adapter so they can use the same model. If that is impossible, choose models of matched capability, test each framework on several models, and present results as framework-model pairs with explicit caveats rather than a pure framework verdict.
+**Follow-up answer:** Expected loss weighs how big a possible regression is, not only its probability, so it stays high while the posterior is wide. It is more robust: the threshold is on decision cost, not a probability a wide posterior can cross by chance. It is still affected by optional stopping, so I'd keep a minimum runtime and A/A simulation.
 
-**Revision links:** [Framework comparison]({{ '/interview-prep/cheat-sheets/agent-frameworks-libraries-comparison/' | relative_url }})
+**Revision links:** [Probability and statistics]({{ '/interview-prep/cheat-sheets/probability-statistics/' | relative_url }})
 
-### SDS-B4-15 — Validate a migration from one agent framework to another.
+### SDS-B4-14 — You fit a Bayesian model with MCMC and the posterior looks reasonable. What checks do you run before trusting it?
 
-**Round:** Agents · **Depth:** Advanced
+**Round:** Statistics · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Replay a frozen representative suite and compare paired task outcomes, trajectories, safety, latency, cost, and escalation.
-- Include in-flight state, tool errors, interrupts, retries, long contexts, and adversarial cases rather than only fresh requests.
-- Set equivalence or non-inferiority bounds for critical slices and inspect disagreements before rollout.
+- Checks sampler health: R-hat near 1.00, adequate bulk and tail effective sample size, no divergent transitions, multiple chains.
+- Runs prior predictive checks for plausible implied data, and posterior predictive checks against observed features that matter for the decision.
+- Assesses prior sensitivity and out-of-sample fit, e.g. PSIS-LOO with Pareto-k diagnostics, before reporting.
 
 **Model answer**
 
-I would validate the migration by replaying a frozen representative suite through both versions and requiring the new one to be non-inferior on critical slices, not merely better on average. The suite comes from production traffic and known hard cases, frozen so both systems see identical inputs, with the same model and tool versions. I compare paired outcomes per case: task success, trajectory differences, safety violations, latency, cost and escalation rate.
+Before I trust it, I check three things in order: whether the sampler actually explored the posterior, whether the model can reproduce the data, and whether the conclusions depend on choices I can't defend.
 
-Fresh requests are not enough, because migrations usually break at the edges. I include in-flight state that must be resumed or migrated, tool errors and retries, interrupts and human approvals, long contexts and adversarial inputs. For example, sessions paused under the old framework must either resume correctly in the new one or be drained before the switch.
+For the sampler, I run at least four chains from dispersed starts and want R-hat at about 1.01 or below, with a few hundred bulk and tail effective samples for the quantities I report. With Hamiltonian Monte Carlo, any divergent transitions are a red flag, because they mean the sampler couldn't handle part of the posterior geometry and the results can be biased even when they look tidy.
 
-Before running, I set equivalence or non-inferiority bounds, for example task success no more than one point lower overall and zero new safety failures on high-risk slices. Then I inspect every disagreement case rather than just the totals, since some differences are improvements and some are hidden bugs. After offline validation I roll out behind a flag, with shadow traffic and a canary, and keep rollback ready.
+For the model, I run a prior predictive check first. If simulating from the priors produces, say, conversion rates near 100% or negative revenue, the priors are wrong. Then I run posterior predictive checks on the features the decision depends on, such as the share of zeros, the tails or seasonal peaks, rather than only the mean. I compare candidate models with PSIS-LOO and look at Pareto-k values, which point to observations with too much influence.
 
-**Follow-up probe:** When is exact trajectory equality neither possible nor desirable?
+Last, I refit with reasonable alternative priors. A reasonable-looking posterior can still come from a sampler that got stuck or a prior that is doing most of the work, so I don't treat looking reasonable as validation.
 
-**Follow-up answer:** With stochastic models or a framework that schedules steps differently, trajectories legitimately differ. Equality is undesirable when the old path contained known inefficiencies or bugs. The target is equivalent outcomes and constraint compliance, not identical paths.
+**Follow-up probe:** What do divergent transitions tell you, and how would you fix them?
 
-**Revision links:** [Framework comparison]({{ '/interview-prep/cheat-sheets/agent-frameworks-libraries-comparison/' | relative_url }})
+**Follow-up answer:** Divergences mean the sampler hit regions of high curvature, often a funnel in hierarchical models where group-level variance is small. I'd use a non-centred parameterization, tighten weakly informative priors on scale parameters, or raise adapt_delta. Raising adapt_delta alone only hides a model whose geometry is badly specified.
 
-## Protocol, reliability, and evaluation science
+**Revision links:** [Probability and statistics]({{ '/interview-prep/cheat-sheets/probability-statistics/' | relative_url }})
 
-### SDS-B4-16 — Design data collection for evaluating MCP and A2A integrations.
+### SDS-B4-15 — Support tickets per account have mean 2 and variance 9, with many zeros. How do you choose and check a likelihood for modelling them?
 
-**Round:** Agents · **Depth:** Advanced
+**Round:** Statistics · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Log capability or agent version, identity decision, request schema, latency, error class, retries, artifacts, and final task outcome.
-- Use privacy minimization and stable correlation IDs without storing unrestricted sensitive payloads.
-- Build contract, interoperability, authorization, malformed-input, timeout, and partial-result cases for each boundary.
+- Recognises overdispersion: Poisson forces variance equal to mean, so standard errors would be badly understated.
+- Proposes negative binomial and considers zero-inflated or hurdle models only if excess zeros come from a distinct process.
+- Checks fit with posterior predictive or simulated zero share and variance, and includes exposure such as account age or seats as an offset.
 
 **Model answer**
 
-I would design logging around each protocol boundary so I can evaluate the integration itself and its contribution to the overall task, while keeping sensitive data minimal. For every MCP tool call or A2A task exchange, I log the server or agent identity and version, its advertised capabilities, the authorization decision, the request schema version, latency, error class, retry count, artifacts by reference, and the final outcome of the user's task. That lets me separate protocol failures from task failures.
+I would start with a negative binomial model with an exposure offset. Poisson assumes the variance equals the mean, and here the variance is 9 against a mean of 2. A Poisson fit would understate uncertainty badly and make weak predictors look significant.
 
-For privacy, I propagate a stable correlation ID across hops, for example with trace context headers, so a multi-agent request can be reconstructed, but I store payloads only redacted or hashed, with full content kept, if at all, in a short-retention, access-controlled store.
+The negative binomial adds a dispersion parameter, so accounts can differ in their underlying ticket rates, and that alone often explains many zeros. Whether I need a zero-inflated or hurdle model on top depends on the process. If many accounts can't file tickets at all, for example because they have no support entitlement, that is a separate zero-generating process and an extra component is justified. Accounts also differ in exposure, so I would include log of account-months or seats as an offset. Otherwise larger accounts look like they have more problems simply because they have more users.
 
-Then I build test cases for each boundary: contract tests against the schema, interoperability tests across client and server versions, authorization tests including attempts to exceed granted scopes, malformed input, timeouts, and partial results, such as a remote agent task that returns some artifacts and then fails. For example, I would check that a timed-out remote agent yields a clean error and a bounded retry, not a silent empty answer. Coverage is verified by checking that every boundary has each case type.
+To check the fit, I simulate from the fitted model and compare the share of zeros, the variance and the upper tail with the data. Say the observed zero share is 45% and the negative binomial reproduces about 43%. Then I wouldn't add complexity. If it gave 25%, I would move to a hurdle model. The trade-off is that each extra component is harder to explain, so it has to improve held-out fit.
 
-**Follow-up probe:** Which metric distinguishes protocol success from end-to-end task success?
+**Follow-up probe:** How would you decide between a zero-inflated and a hurdle model?
 
-**Follow-up answer:** Protocol success means the call completed with a valid, schema-conformant response; task success means the user's goal was achieved. Reporting task success conditional on protocol success, plus the share of task failures caused by protocol errors, separates the two.
+**Follow-up answer:** I'd base it on the mechanism. A hurdle model says all zeros come from one 'no tickets' process, then counts are positive. A zero-inflated model mixes structural zeros with ordinary count zeros. If eligibility or entitlement explains the zeros, I'd use zero-inflated; otherwise hurdle. Then I'd compare held-out predictive fit.
 
-**Revision links:** [Protocols and reliability]({{ '/interview-prep/cheat-sheets/agent-protocols-reliability-evaluation/' | relative_url }})
+**Revision links:** [Probability and statistics]({{ '/interview-prep/cheat-sheets/probability-statistics/' | relative_url }})
 
-### SDS-B4-17 — Define reliability metrics for a tool-using agent.
+## Survival and time-to-event analysis
 
-**Round:** Agents · **Depth:** Applied
+### SDS-B4-16 — Why can't you estimate subscription lifetime by simply averaging tenure of customers who have churned, and what would you do instead?
+
+**Round:** Machine learning · **Depth:** Foundation
 
 **Strong answer signals**
 
-- Measure task completion, valid tool-call rate, timeout and error rates, retry amplification, duplicate side effects, and recovery.
-- Add latency distributions, queue time, saturation, circuit-breaker state, cost, and safe-degradation or escalation rates.
-- Slice by tool, tenant, task, risk, version, and dependency so aggregates do not hide concentrated failures.
+- Explains right-censoring: still-active customers have unfinished tenures, so dropping them or treating them as churned biases lifetime downward.
+- Uses Kaplan-Meier survival curves, which use censored customers while they remain at risk, and reports median or restricted mean survival.
+- Defines time origin, event and censoring clearly and checks that censoring is plausibly non-informative.
 
 **Model answer**
 
-I would define reliability metrics at three levels: whether tasks succeed, how the agent's tool calls behave, and how the service holds up under load, all sliced so concentrated failures stay visible. At the task and tool level I track task completion rate, valid tool-call rate, timeout and error rates per tool, retry amplification, meaning attempted calls per logical call, duplicate side effects, and recovery rate after a failed call. Duplicate side effects should have a near-zero target.
+Averaging only churned customers leaves out everyone still subscribed, who are exactly the long-lived ones. Their tenure is right-censored: we know they lasted at least this long, not when they will leave. Dropping them, or counting them as churned today, biases lifetime down.
 
-At the service level I add latency distributions at p50, p95 and p99, queue time, saturation of workers and rate limits, circuit-breaker state, cost per task, and how often the agent degrades safely or escalates to a human instead of failing. For example, an escalation rate rising from 2% to 6% often signals a dependency problem before task completion visibly drops.
+Instead I would fit a Kaplan-Meier curve, which estimates each month's survival among customers still at risk. Censored customers count while observed, then leave the risk set without being events. For example, if 900 of 1,000 customers survive month one, 100 of the 900 survivors are censored, and 90 of the 800 still at risk churn in month two, survival to month two is 0.90 × (710 / 800), about 0.80. I would report the median survival time, or a restricted mean such as expected months retained within 24 months.
 
-Then I slice every metric by tool, tenant, task type, risk tier, version and downstream dependency, because 99% overall success can hide one tenant at 80%. I verify the metrics by injecting faults in staging and confirming each moves as expected.
+The key assumption is non-informative censoring, so I define the start, event and censoring reasons carefully before trusting it.
 
-**Follow-up probe:** Which leading indicator would warn that retries are becoming harmful?
+**Follow-up probe:** When is the mean lifetime not estimable from the Kaplan-Meier curve?
 
-**Follow-up answer:** Retry amplification, the ratio of total tool attempts to logical calls. If it climbs while the success rate of retries falls, especially alongside rising dependency latency or throttling responses, retries are adding load to a struggling service and heading toward a retry storm.
+**Follow-up answer:** When the curve never drops to zero within follow-up, for example if the last observation is censored at 40% survival. The tail beyond follow-up is unknown, so I'd report a restricted mean up to a fixed horizon, or fit a parametric model and state the extrapolation assumption explicitly.
 
-**Revision links:** [Protocols and reliability]({{ '/interview-prep/cheat-sheets/agent-protocols-reliability-evaluation/' | relative_url }})
+**Revision links:** [Survival analysis]({{ '/interview-prep/cheat-sheets/survival-analysis-reliability-modeling/' | relative_url }})
 
-### SDS-B4-18 — Calibrate an LLM judge for agent trajectories.
+### SDS-B4-17 — You fit a Cox model for customer churn and the annual-plan coefficient gives a hazard ratio of 0.6. Interpret it and explain how you would check the model's key assumption.
 
-**Round:** Agents · **Depth:** Advanced
+**Round:** Machine learning · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Create a human-labeled, blinded calibration set with explicit rubrics for outcome, tool use, evidence, safety, and efficiency.
-- Measure agreement and systematic position, verbosity, style, and self-preference bias by slice.
-- Combine the judge with deterministic checks, periodically revalidate it, and preserve uncertainty or disagreement.
+- Interprets HR 0.6 as a 40% lower instantaneous churn rate at any time among those still active, not 40% fewer churners overall.
+- Checks proportional hazards using Schoenfeld residuals, log-minus-log curves, or time-interaction terms, especially around renewal dates.
+- Handles violations with time-varying coefficients, stratification, or a different time scale, and translates results into survival probabilities.
 
 **Model answer**
 
-I would calibrate the trajectory judge against blinded human labels with a detailed rubric, measure its biases explicitly, and never let it be the only check. First I build a calibration set of agent trajectories labelled by experts who do not know which system or version produced them. The rubric scores separate dimensions: did the task succeed, were tools used appropriately, were claims supported by evidence, were safety rules followed, and was the path efficient. I run the judge on the same set and measure agreement per dimension and per slice.
+A hazard ratio of 0.6 means that at any point in time, among customers still subscribed, those on annual plans churn at 60% of the instantaneous rate of comparable monthly customers, holding the other covariates fixed. It does not mean 40% fewer annual customers churn overall, and it isn't a causal plan effect either, because people choose their plan.
 
-Next I test for systematic biases: position bias in pairwise comparisons, by swapping order; verbosity and style bias, by comparing long and short trajectories of equal quality; and self-preference when the judge shares a model family with the agent. For example, a judge might match humans on outcome yet consistently rate longer, tool-heavy trajectories as more thorough.
+The key assumption is proportional hazards, meaning that ratio holds throughout the customer lifetime. I would check it with scaled Schoenfeld residuals plotted against time, and by adding an interaction between plan and log time. Plan type is a likely violation, because annual customers can only really leave at renewal, so their hazard is near zero for eleven months and then spikes. A single 0.6 averages that pattern away.
 
-Finally I combine the judge with deterministic checks wherever possible, such as schema validation, forbidden tool calls and exact answer matches, revalidate it periodically and after any judge or agent change, and keep uncertainty visible by reporting disagreement or abstention instead of forcing a score on ambiguous cases.
+If it fails, I would use a time-varying coefficient with separate hazard ratios for in-term and renewal windows, or stratify by plan if I don't need the plan effect itself. For stakeholders I turn the model into predicted survival curves. For example, I would say what share of each plan type remains at month 24, because that number is more useful for decisions than a hazard ratio.
 
-**Follow-up probe:** How would you detect that the judge rewards unnecessary tool calls?
+**Follow-up probe:** What would you expect the proportional-hazards check to show for annual versus monthly plans, and why?
 
-**Follow-up answer:** Build matched pairs with the same correct outcome, one minimal and one with redundant tool calls, and check whether the judge scores the redundant version equal or higher. Also regress efficiency scores on tool-call count controlling for outcome, and compare against human ratings of the same pairs.
+**Follow-up answer:** I'd expect a clear violation. The residual plot would show annual customers' relative hazard near zero within the term and rising sharply at months 12 and 24. So the effect isn't one constant ratio; it depends on where the customer is in the contract cycle.
 
-**Revision links:** [Protocols and reliability]({{ '/interview-prep/cheat-sheets/agent-protocols-reliability-evaluation/' | relative_url }})
+**Revision links:** [Survival analysis]({{ '/interview-prep/cheat-sheets/survival-analysis-reliability-modeling/' | relative_url }})
 
-### SDS-B4-19 — Build a fault-injection experiment for an agent workflow.
+### SDS-B4-18 — Customers can leave by cancelling, by being involuntarily churned for failed payment, or by being merged into another account. How does this change your survival analysis?
 
-**Round:** Agents · **Depth:** Advanced
+**Round:** Machine learning · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Inject timeouts, throttling, malformed results, stale data, partial completion, lost acknowledgements, and dependency outages at controlled points.
-- Define expected retry, fallback, circuit-breaker, escalation, side-effect, and recovery behavior before running tests.
-- Measure containment, user impact, recovery time, duplicate actions, and observability; turn failures into regression cases.
+- Identifies competing risks: other exit types prevent observing the event of interest, so treating them as censoring is wrong for risk prediction.
+- Uses cumulative incidence functions for probabilities and chooses cause-specific hazards for mechanisms or Fine-Gray for predicting incidence.
+- Notes 1 − Kaplan-Meier overstates cause-specific probability under competing risks, and ties the event definition to the intervention.
 
 **Model answer**
 
-I would run fault injection as a planned experiment: write down expected behaviour first, inject faults at controlled points in a safe environment, and turn every deviation into a regression test. The faults should match what really happens: tool timeouts, throttling, malformed or schema-breaking results, stale data, partial completion of multi-step operations, lost acknowledgements where an action succeeded but the response never arrived, and full dependency outages. I inject them at specific steps through a proxy or mocked tool layer, so each run is reproducible.
+These are competing risks, and the main change is to stop treating the other exit types as ordinary censoring when I want probabilities. A customer merged into another account can never cancel voluntarily later. If I censor them and run Kaplan-Meier for cancellation, the method assumes they could still cancel, and 1 minus that curve overstates the probability of cancellation.
 
-Before running, I specify the expected behaviour per fault: how many retries with what backoff, which fallback, when the circuit breaker opens, when to escalate to a human, and what must never happen, such as a duplicate payment. Then I measure containment, user impact, time to recover, duplicate actions, and whether the failure was visible in logs and alerts. For example, a lost acknowledgement on an order tool is a classic test: the right behaviour is to check status using an idempotency key, not blindly resubmit.
+Instead I estimate the cumulative incidence function for each cause, the probability of leaving by that route by time t, allowing for the others. As an illustrative case, say 1 minus Kaplan-Meier suggests 30% voluntary cancellation by month 24, but once payment failures and merges are treated as competing events, the cumulative incidence is 24%. That difference changes capacity planning.
 
-Every failure found becomes a permanent regression case, and the suite reruns on each release so fixed weaknesses stay fixed.
+The choice of model depends on the question. For mechanism questions, such as whether a price increase raises the rate of voluntary cancellation among active customers, I use cause-specific Cox models, one per exit type with the others censored. For predicting each customer's probability of an exit type by a horizon, a Fine-Gray subdistribution model or a direct cumulative incidence model fits better. I also make sure the event definitions match the actions available. Payment failures need retry logic, voluntary cancellations need retention offers, and merges may not be churn at all.
 
-**Follow-up probe:** How do you keep a chaos test from causing real external side effects?
+**Follow-up probe:** Which model would you use to decide whom to target with a payment-reminder campaign, and why?
 
-**Follow-up answer:** Run against sandboxes or mocked side-effecting tools, use test accounts and synthetic data, enforce idempotency keys and allow-lists of permitted targets, and add a kill switch and blast-radius limits. Production chaos tests should touch only read paths or fully reversible actions.
+**Follow-up answer:** For targeting, I want the probability of payment-failure exit within the campaign window, so I'd use cumulative incidence of that cause, from Fine-Gray or direct modelling. To understand what drives payment failure among active customers, I'd look at cause-specific hazards. Ideally the campaign's real effect would be tested with a holdout.
 
-**Revision links:** [Protocols and reliability]({{ '/interview-prep/cheat-sheets/agent-protocols-reliability-evaluation/' | relative_url }})
+**Revision links:** [Survival analysis]({{ '/interview-prep/cheat-sheets/survival-analysis-reliability-modeling/' | relative_url }})
 
-### SDS-B4-20 — Compare a new agent release statistically with the current version.
+### SDS-B4-19 — A survival model has a C-index of 0.78. Why is that not enough to approve it for a retention campaign, and what would you evaluate instead?
 
-**Round:** Agents · **Depth:** Leadership
+**Round:** Machine learning · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Use paired cases and repeated runs where stochasticity matters; report effect sizes and uncertainty, not only p-values.
-- Predefine primary metrics, critical slices, non-inferiority safety bounds, practical thresholds, and multiple-comparison handling.
-- Combine offline evidence with guarded shadow or canary outcomes and reject average gains that violate a high-risk gate.
+- Explains that concordance measures ranking only, mixes horizons, and can be high while absolute risks are miscalibrated.
+- Adds horizon-specific metrics: time-dependent AUC, Brier score or integrated Brier with IPCW, and calibration at the decision horizon.
+- Evaluates on a temporal holdout with a decision metric, e.g. retained customers per campaign slot, and checks segments.
 
 **Model answer**
 
-I'd predefine the evaluation plan, compare versions on paired cases, and let high-risk gates override an average gain, so an agent that looks better overall may ship only for part of the traffic. Before running anything I'd fix task success as the primary metric, a practical threshold of, say, two points to count as a real gain, critical slices such as account changes and refunds, a non-inferiority bound of zero additional safety violations on those slices, and a multiple-comparison correction for secondary metrics. I'd run both versions on the same cases, for example 800 cases with three runs each because of stochasticity, and analyse paired differences with bootstrap confidence intervals.
+A C-index of 0.78 only says that for random comparable pairs, the model ranks the customer who churns sooner as higher risk 78% of the time. It says nothing about whether a predicted 30% churn risk at 90 days really means about 30%. It also averages over all time horizons, while the campaign acts on one window. A model can rank well overall and still do poorly at the 90-day horizon that matters.
 
-As an illustration, suppose the result is a 4-point overall gain with an interval of about 2 to 6 points, but on refund cases the new version makes two unauthorized tool calls where the old one makes none. The average gain doesn't override the gate. I'd own that call: ship the new version for low-risk intents behind a canary, keep shadow evaluation on the rest, and have the team fix the refund issue.
+I would evaluate at the decision horizon. That means time-dependent AUC at 90 days for discrimination, and a Brier score or integrated Brier score with inverse-probability-of-censoring weights for overall accuracy, compared with a Kaplan-Meier baseline. I would also check calibration at 90 days by binning predicted risk and comparing it with the observed Kaplan-Meier or cumulative-incidence estimate in each bin. Calibration matters because the campaign budget and expected return use the absolute numbers.
 
-The fixed version then has to pass the same gate before wider rollout, and the canary should confirm the offline gain in live resolution rate.
+All of this runs on a temporal holdout, trained on older cohorts and scored on later ones, so the test reflects drift. Then I translate it into a decision measure. Say we can contact 10,000 customers. How many of the top 10,000 actually churn within 90 days, and how does that compare with the current rule? I would also check that calibration holds across segments such as plan and region.
 
-**Follow-up probe:** When would a paired bootstrap be more useful than comparing two aggregate means?
+**Follow-up probe:** Why do you need inverse probability of censoring weights for the Brier score?
 
-**Follow-up answer:** When both versions ran on the same cases, a paired bootstrap resamples per-case differences, capturing their correlation and giving a direct interval for the effect. It also handles skewed, bounded or clustered metrics, such as repeated runs per case, where comparing two aggregate means with normal-theory intervals is unreliable.
+**Follow-up answer:** Censored customers have unknown outcomes after their censoring time. Dropping them biases the score toward short follow-up cases. IPCW reweights the observed cases by the inverse probability of remaining uncensored, so they also stand in for comparable censored customers. That assumes censoring is independent given the covariates used in the censoring model.
 
-**Revision links:** [Protocols and reliability]({{ '/interview-prep/cheat-sheets/agent-protocols-reliability-evaluation/' | relative_url }})
+**Revision links:** [Survival analysis]({{ '/interview-prep/cheat-sheets/survival-analysis-reliability-modeling/' | relative_url }})
+
+### SDS-B4-20 — An analysis shows users who reached 'power user' status during their first year have much longer survival. Why might this be biased, and how would you fix the analysis?
+
+**Round:** Statistics · **Depth:** Advanced
+
+**Strong answer signals**
+
+- Identifies immortal-time bias: users must survive long enough to become power users, so status is defined using future information.
+- Fixes with time-varying covariates, where status switches on when reached, or with landmark analysis at a fixed time.
+- Notes that even corrected, the association is not causal without confounding control; recommends experiment or causal design.
+
+**Model answer**
+
+This is very likely immortal-time bias. To become a power user during the first year, a user has to stay active long enough to get there. If I label them as power users from day zero, all the time before they qualified counts as risk-free time in the power-user group, while early churners are automatically in the other group. The survival gap is partly built in by the definition.
+
+There are two standard fixes. One is a time-varying covariate. Power-user status switches on in a counting-process Cox model at the date it is reached, so time before that date counts as non-power-user time. The other is a landmark analysis. I pick a fixed time, say day 90, keep only users still active then, classify them by status as of day 90, and follow them forward. As an illustrative case, a naive hazard ratio of 0.3 might become 0.7 after the fix. The association is still there, but it is much smaller.
+
+Even the corrected estimate is predictive, not causal. Users who become power users differ in need, team size and acquisition channel. If the product team wants to push users toward power-user behaviour, I would design an experiment on the onboarding interventions rather than rely on this association.
+
+**Follow-up probe:** How would you choose the landmark time?
+
+**Follow-up answer:** I'd choose a landmark tied to the decision, the point at which we would act, such as end of onboarding at day 30 or 90. There have to be enough users still at risk to estimate from. I'd check that conclusions don't change across a few nearby landmarks.
+
+**Revision links:** [Survival analysis]({{ '/interview-prep/cheat-sheets/survival-analysis-reliability-modeling/' | relative_url }})
 
 ## Data, metrics, and system-design evidence
 
@@ -2122,127 +2124,129 @@ The scenarios that break caches are version changes, deletions and permission up
 
 **Revision links:** [AI/ML system design]({{ '/interview-prep/cheat-sheets/ai-ml-system-design-production-architecture/' | relative_url }})
 
-## Inference benchmark and optimization science
+## Product analytics and metric design
 
-### SDS-B5-06 — Design a benchmark comparing two LLM serving configurations.
+### SDS-B5-06 — Checkout conversion rose from 4.0% to 4.3%. Desktop went from 60% of traffic converting at 5.0% to 40% at 5.5%; mobile from 40% at 2.5% to 60% at 3.5%. Decompose the change into mix and rate effects.
 
-**Round:** System design · **Depth:** Advanced
-
-**Strong answer signals**
-
-- Freeze model, tokenizer/template, precision, engine, hardware, generation, workload distribution, arrival process, and quality set.
-- Measure queue, TTFT, TPOT, E2E, goodput, memory, failures, rejections, variability, quality, and cost over warm, spike, and soak trials.
-- Use paired requests or controlled repetitions, report uncertainty and slices, and retain timed-out or invalid outputs.
-
-**Model answer**
-
-I'd design it as a controlled experiment where the only thing that differs between arms is the configuration under test. So I freeze the model weights, tokenizer and chat template, precision, engine version, hardware, generation settings like max tokens and temperature, and above all the workload: a fixed distribution of prompt and output lengths sampled from production, a defined arrival process, and a quality set so a speedup can't hide degraded outputs.
-
-For metrics I capture queue time, time to first token, time per output token, end-to-end latency at p50, p95 and p99, goodput meaning requests that met the SLO, memory, errors, rejections, quality and cost per million tokens. I run warm-up, steady load, a spike, and a long soak, since fragmentation or memory leaks show up later. For example, config B might win p50 TTFT by 30% but blow the p99 SLO at 8 requests per second, which goodput exposes.
-
-Statistically, I replay the same request sequence against both arms, repeat runs, and report confidence intervals and per-slice results, such as long-prompt versus short. Timeouts and invalid outputs stay in the data, because dropping them flatters the weaker system. The main risk is a benchmark workload that doesn't represent production.
-
-**Follow-up probe:** Why can fixed-concurrency and open-loop request-rate tests produce different conclusions?
-
-**Follow-up answer:** Fixed concurrency is closed-loop: a slow server automatically receives fewer requests, so it hides queueing and makes throughput look stable. An open-loop rate test keeps sending at the target rate regardless, so queues grow and tail latency explodes past saturation. A config can win under one and lose under the other.
-
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }})
-
-### SDS-B5-07 — Evaluate INT4, INT8, FP8, and BF16 candidates for a domain task.
-
-**Round:** System design · **Depth:** Advanced
+**Round:** Experimentation · **Depth:** Applied
 
 **Strong answer signals**
 
-- Confirm hardware and engine compatibility, calibration or conversion method, and exact quantized artifact identity.
-- Compare task and critical-slice quality, schema/tool behavior, numerical or long-context sensitivity, memory, TTFT, TPOT, throughput, and stability.
-- Use equivalence or non-inferiority bounds where appropriate and reject aggregate speedups that violate a high-risk slice.
+- Splits the change into segment-mix effect at fixed rates and within-segment rate effect at fixed mix, stating the chosen base.
+- Works a concrete decomposition and notes the order or base choice changes the split; uses a symmetric or averaged version.
+- Chooses segments that are pre-treatment and meaningful, avoiding segmentation that is itself affected by the change.
 
 **Model answer**
 
-I'd treat each precision as a distinct candidate artifact and accept it only if it's non-inferior on the slices that matter, not just faster on average. First, compatibility: FP8 needs hardware with native support, like Hopper, Ada or newer GPUs, and each engine supports particular INT4 schemes such as AWQ or GPTQ. I record the calibration data and method and the exact checkpoint hash, because two INT4 files can behave very differently.
+I would split the 0.3-point change into a mix effect, how much the shift in traffic would have changed conversion at the old rates, and a rate effect, how much conversion changed within each segment.
 
-Then I compare against BF16 on the domain task and its critical slices, structured output and tool-call validity, long-context and numerically sensitive cases, plus memory, TTFT, TPOT, throughput and stability under load. For example, say INT4 matches BF16 on overall accuracy but drops JSON schema validity from 99.5% to 97% on long documents; that's a real failure.
+With these numbers: before, traffic was 60% desktop converting at 5% and 40% mobile at 2.5%, which gives 4.0%. After, it is 40% desktop at 5.5% and 60% mobile at 3.5%, which gives 4.3%. At the old rates with the new mix, conversion would be 0.4 × 5% + 0.6 × 2.5% = 3.5%, so the mix shift cost 0.5 points. Comparing the new mix at the new rates against that gives the rate effect: 4.3% − 3.5% = +0.8 points. So conversion improved within both devices, and the mobile shift hid part of it.
 
-For the decision I'd predefine a non-inferiority margin, say no more than one point of accuracy loss with a confidence interval, and apply it to each high-risk slice separately. An aggregate speedup doesn't buy back a violated slice. The trade-off is usually INT8 or FP8 near-lossless with good gains, INT4 bigger memory savings with more risk, so I verify with a canary before switching.
+The split depends on the base: at the old mix the rate effect is 0.7 points, so I state the base or average both orders. Segments must be fixed attributes the change cannot affect, and I go one level deeper to catch mix shifts hidden inside a segment.
 
-**Follow-up probe:** Why can perplexity alone miss quantization damage important to the application?
+**Follow-up probe:** What can make a mix-versus-rate decomposition misleading?
 
-**Follow-up answer:** Perplexity averages token likelihood over generic text, so it's dominated by easy tokens. Quantization damage often shows up in rare tokens, exact numbers, long-context retrieval, multi-step reasoning or strict formats, which barely move perplexity but break the application's task, so task-level and slice-level evaluation is needed.
+**Follow-up answer:** It misleads when segments are affected by the change itself, such as users switching device because of a redesign. It also misleads when coarse segments hide an internal mix shift, or when the base choice is hidden. Decomposition is accounting, not causality; it says where the change shows up, not why.
 
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
-### SDS-B5-08 — Test whether speculative decoding benefits the workload.
+### SDS-B5-07 — A seat-based B2B product wants a weekly 'active' metric. How do you choose its unit and definition, and how could a poor choice mislead leadership?
 
-**Round:** System design · **Depth:** Advanced
+**Round:** Experimentation · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Compare target-only and speculative candidates with the same prompts, outputs, generation semantics, concurrency, and quality checks.
-- Measure accepted tokens or acceptance length, draft and verification cost, TPOT, E2E, memory, batch interaction, and variability by request class.
-- Analyze short outputs, low-acceptance domains, and high concurrency separately; extra machinery can be slower.
+- Chooses the unit that matches value and decisions, often account or workspace for B2B, with user-level as a diagnostic.
+- Defines 'active' by a value-bearing action, not logins or passive events, and validates it against retention or renewal.
+- Names failure modes: easily gamed events, seat growth masking falling engagement, auto-generated or bot activity, and definition changes breaking trends.
 
 **Model answer**
 
-I'd run a paired comparison: target model alone versus target plus speculation, on the same prompts, same generation semantics, same concurrency levels, and checks that outputs are equivalent. With greedy decoding outputs should match exactly; with sampling, the rejection scheme should preserve the distribution, so I check quality metrics rather than exact text.
+I would make the primary unit the account, because accounts renew and pay, and track user-level activity as a diagnostic below it. Then I would define 'active' as doing something that creates value, such as completing a core workflow, rather than logging in or loading a page.
 
-The key measurements are acceptance rate or mean accepted length per step, the cost of drafting and verification, and the results that matter to users: TPOT, end-to-end latency, memory and variability. I break these down by request class, because the gain depends heavily on how predictable the output is. For example, say code completion accepts four tokens per step and gets a 2x TPOT speedup, while creative chat accepts barely one and gets slower once draft overhead is counted.
+To pick the action, I would list candidate definitions and test them against outcomes. Which one, measured over the first eight weeks, best separates accounts that renew from those that churn, and does it respond when we ship real improvements? I would also set a meaningful breadth threshold. For example, an account counts as active if at least 30% of its seats did a core action that week. Otherwise one heavy admin can make a dying account look healthy.
 
-I'd analyze three regimes separately: short outputs, where there's little decode to accelerate; low-acceptance domains; and high concurrency, where the GPU is already compute-bound and verifying extra tokens steals capacity from batching. The risk is that speculation helps at low load and hurts throughput at peak, so I'd enable it per route or load level and verify with goodput under realistic traffic.
+The poor choices mislead in predictable ways. Counting logins rewards notification spam and single sign-on refreshes. A user-level count can rise with seat growth while each account uses the product less, so leadership sees growth while renewals weaken. Scheduled reports and API integrations can create activity no person did. Changing the definition without a back-calculated history creates a false trend break. So I publish the definition, filter out automated activity, back-fill history, and keep a renewal-validation chart next to the headline number.
 
-**Follow-up probe:** Which workload characteristic most strongly limits speculative decoding gains?
+**Follow-up probe:** How would you validate that your chosen activity definition predicts renewal?
 
-**Follow-up answer:** Acceptance rate, meaning how well the draft predicts the target on that workload, matters most; low acceptance wastes draft and verify work. Close behind is load: at high concurrency decoding becomes compute-bound, so extra verification tokens reduce throughput instead of exploiting idle compute.
+**Follow-up answer:** I'd take historical cohorts, compute each candidate definition over a fixed early window, and compare how well it predicts renewal on a later cohort: discrimination, calibration and lift over the current definition. I'd also check consistency across segments such as account size, so the metric isn't valid only for large customers.
 
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
-### SDS-B5-09 — Segment workload results so an inference optimization is not hidden by averages.
+### SDS-B5-08 — A feature raises 14-day engagement in an experiment, but leadership asks whether it improves 12-month retention. How do you estimate long-term impact without waiting a year?
 
-**Round:** System design · **Depth:** Applied
+**Round:** Experimentation · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Slice by input/output length, task, streaming, tenant or priority, cache state, route, tool path, hardware, and time period.
-- Report p50/p95/p99 TTFT/TPOT/E2E, goodput, failure and rejection, quality, and cost with sample sizes.
-- Check interaction effects such as long prefills harming short decodes and use production traffic weights only after slice safety is established.
+- Identifies novelty or primacy effects and checks how the treatment effect changes over time within the experiment.
+- Proposes a long-term holdout, cohort follow-up, or a validated surrogate index built from short-term metrics predicting long-term outcomes.
+- States surrogate assumptions: the treatment must act on long-term outcome only through the surrogates; validates on past experiments.
 
 **Model answer**
 
-I'd report every comparison by workload slice first and only aggregate afterwards, because an average can show a 10% win that's really a big win in one slice and a regression in another. The slices that matter for LLM serving are input and output length buckets, task type, streaming versus non-streaming, tenant or priority tier, prefix-cache hit versus miss, route, tool-calling path, hardware pool, and time of day.
+I would combine three things: check for novelty in the data I already have, keep a long-term holdout, and use a validated surrogate index for an earlier read.
 
-For each slice I report p50, p95 and p99 TTFT, TPOT and end-to-end latency, goodput, failure and rejection rates, quality and cost, always with sample sizes so nobody over-reads a slice of 40 requests. For example, say chunked prefill improves overall p95 by 15%, but short interactive chats get worse because long-document prefills now interleave with their decode steps.
+First, I would plot the treatment effect by days since exposure and by user tenure. If the lift is large in week one and falling by week two, that looks like novelty, and the 14-day average overstates the lasting effect. Second, I would keep a small holdout, say 5% of users who never get the feature, and measure 3-, 6- and 12-month retention directly. It costs a little but gives the real answer later and catches surprises.
 
-That's the interaction effect I look for, along with cache hits masking slower misses. Only once every important slice meets its own guardrail do I weight by production traffic to get the headline number. The trade-off is smaller per-slice samples, so I predeclare the key slices.
+For an earlier estimate, I would build a surrogate index. I fit a model from historical data that predicts 12-month retention from several short-term outcomes, such as week-four activity, breadth of feature use and collaboration, and then apply it to treatment and control. That is only valid if the feature affects long-term retention through those surrogates. I test that by checking past experiments with known long-term results: did the index predict their 12-month effects? As an example, if across 15 past launches the surrogate's estimates correlate well with the realised effects, I would trust it with an honest interval. The main risk is a feature that moves engagement through a path the index never saw.
 
-**Follow-up probe:** How can Simpson's paradox mislead an overall latency comparison?
+**Follow-up probe:** What would make you distrust a surrogate index for this particular feature?
 
-**Follow-up answer:** If the new config's test traffic contains more short, cache-hitting requests, its overall latency can look better even though it's slower in every individual slice. Different slice mixes reverse the aggregate, so compare within slices and reweight to the same traffic mix.
+**Follow-up answer:** I'd distrust it if the feature changes behaviour the index wasn't trained on, for example by boosting notifications that inflate short-term activity but cause fatigue. I'd also distrust it if this feature type is unlike past launches, or if the historical validation shows poor calibration for effects of this size.
 
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
-### SDS-B5-10 — Quantify uncertainty in a capacity estimate derived from load tests.
+### SDS-B5-09 — Leadership proposes making 'time spent in app' the single metric every product team is measured on. How do you respond as the senior data scientist?
 
-**Round:** System design · **Depth:** Advanced
+**Round:** Leadership and strategy · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Repeat production-like trials across arrival and token distributions, random seeds where relevant, and stable environmental conditions.
-- Estimate goodput and tail-latency variability, identify saturation and failure thresholds, and apply peak and resilience headroom separately.
-- Validate on an independent run and monitor forecast error after release; a single maximum-throughput point is not a confidence bound.
+- Explains Goodhart risk: time spent can rise through friction or compulsive design while user value falls.
+- Proposes a balanced set: a value-aligned primary metric plus guardrails such as task success, satisfaction, retention and complaint rates.
+- Influences constructively: shows evidence from past launches, pilots the metric set, and agrees a review cadence and ownership.
 
 **Model answer**
 
-I'd treat capacity as a distribution, not a single number from one good run. I repeat production-like load tests several times, varying arrival patterns and prompt and output length mixes drawn from real traffic, with fixed seeds for the workload generator and a stable environment so variance reflects the system, not noise in the test rig.
+I would agree that a shared metric is valuable but push back on time spent as the target. In many products it goes up when we make things harder to do. A slower search or a confusing flow keeps people in the app longer, so teams could hit the target while users get less value. That is Goodhart's law in a very predictable form.
 
-From those runs I estimate goodput, meaning requests per second that still meet the latency SLO, along with the spread of tail latency, and I find the saturation knee and the point where errors or rejections start. For example, say five runs give sustainable goodput of 38 to 44 requests per second per replica; I'd plan on the lower end, around 38, not the 44 maximum. Then I add peak headroom for traffic spikes and resilience headroom for losing a node or zone as separate, explicit terms.
+Instead I would suggest a primary metric tied to delivered value, such as weekly users who complete a core task, together with guardrails each team must not damage: task success rate, time to complete key flows, satisfaction surveys, support contacts and 90-day retention. Time spent can stay as a diagnostic.
 
-Finally, I validate the estimate on an independent run with a fresh workload sample, and after release I track forecast error by comparing predicted and observed saturation. The main risk is the workload itself being unrepresentative, which no headroom percentage fixes.
+To get agreement, I bring evidence. I would review past experiments, say 20 of them, and expect to find several that raised session time while lowering task completion and later retention. One table like that beats any argument. Then I would propose a one-quarter pilot of the new metric set with two teams, with a defined review at the end. The trade-off is that several metrics are harder to rank teams on than one number. So I would agree a clear decision rule in advance, the primary metric must improve without any guardrail regressing, so it can't be used selectively.
 
-**Follow-up probe:** Why does adding a fixed 20% headroom not address an unrepresentative workload sample?
+**Follow-up probe:** How would you show evidence that time spent is a misleading target in your product?
 
-**Follow-up answer:** Headroom scales the estimate but doesn't correct its bias. If production has longer prompts or more long outputs than the test, true capacity may be 40% lower, so 20% isn't enough; or it may be wasteful. The fix is representative sampling and validation against real traffic.
+**Follow-up answer:** I'd analyse past experiments to see whether launches that raised time spent also raised task completion and later retention, or moved against them. I'd also look at users with long sessions plus support contacts, and run qualitative sessions. A concrete counterexample usually persuades faster than general warnings.
 
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }}) · [AI production operations]({{ '/interview-prep/cheat-sheets/ai-production-monitoring-cost-capacity/' | relative_url }})
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
+
+### SDS-B5-10 — How do you check that a proposed overall evaluation criterion (OEC) is sensitive enough and points in the right direction before adopting it for experiments?
+
+**Round:** Experimentation · **Depth:** Advanced
+
+**Strong answer signals**
+
+- Checks directionality: past experiments with known good or bad outcomes move the metric in the expected direction.
+- Checks sensitivity: variance, achievable MDE at typical traffic, and the share of past experiments where it detected movement.
+- Considers variance-reduced or capped variants and validates the OEC predicts long-term value rather than only short-term activity.
+
+**Model answer**
+
+I would test the candidate on our history of past experiments before anyone relies on it. A good OEC has to point the right way, has to move enough to detect realistic changes, and has to be connected to long-term value.
+
+For direction, I collect past experiments with a known answer: launches that clearly helped users, deliberate degradation tests such as added latency, and features that were later rolled back. The OEC should go up for the first, down for the second, and ideally have flagged the third. If adding 200 milliseconds of delay doesn't lower it, it isn't measuring user experience.
+
+For sensitivity, I compute its variance at the unit we randomize and the minimum detectable effect at typical traffic and duration. Then I count how often it reached significance across, say, 100 past experiments compared with the current metric. If the candidate's minimum detectable effect is 3% when real launches move things by 0.5%, it will mostly return null results. Winsorising heavy tails, using a per-user binary version, or applying variance reduction can help, but I would check that each change keeps the direction right.
+
+Last, I check that its experiment effects line up with longer-term outcomes like retention. The trade-off is that sensitive metrics tend to be shallow and meaningful ones tend to be noisy.
+
+**Follow-up probe:** What would you do if the most directionally correct metric is too insensitive to detect realistic effects?
+
+**Follow-up answer:** I'd keep it as the decision metric but use a more sensitive metric, validated to predict it, as a leading indicator. I'd also apply variance reduction and run longer or larger tests for high-stakes launches. Smaller changes could ship on the leading indicator with a long-term holdout to confirm.
+
+**Revision links:** [Experimentation and causal inference]({{ '/interview-prep/cheat-sheets/experimentation-causal-inference/' | relative_url }})
 
 ## Reproducibility, lifecycle, and release evaluation
 
@@ -2488,127 +2492,127 @@ We quantified the impact, roughly 3% of decisions in one region over two days, c
 
 **Revision links:** [AI production operations]({{ '/interview-prep/cheat-sheets/ai-production-monitoring-cost-capacity/' | relative_url }})
 
-## Data and distributed compute engineering
+## Decision optimization and operations research
 
-### SDS-B6-01 — Decide whether a large analytical feature job needs distributed compute.
+### SDS-B6-01 — Formulate choosing which of 200 candidate promotions to run next quarter, given a marketing budget, at most two promotions per product category, and some promotions that cannot run together.
 
-**Round:** Data and features · **Depth:** Applied
-
-**Strong answer signals**
-
-- Define bytes and rows, growth, file count, joins and groupings, memory, freshness, repetition, skew, failure and replay needs, and current single-node evidence.
-- Compare SQL, DuckDB or Polars and Spark on a representative slice including I/O, startup, shuffle, spill, serialization, engineering time, and cost.
-- Prefer the smallest reliable boundary, then define migration triggers and preserve deterministic outputs, data lineage, tests, and benchmark identity.
-
-**Model answer**
-
-I'd start from evidence that a single node can't do the job reliably, not from the data's reputation. I size the job: bytes and rows read after filtering, growth, file count, joins and group-bys, peak memory, freshness, frequency, key skew, and replay needs, using current single-node runs as evidence.
-
-Then I benchmark on a representative slice: plain warehouse SQL, DuckDB or Polars on one large machine, and Spark, measuring end-to-end time including I/O, startup, shuffle, spill and serialization, plus engineering time and cost. For example, say the job reads 200 GB of Parquet but only 15 GB after column pruning and filters; DuckDB on a 64-core box might finish in eight minutes while a Spark cluster spends three just starting.
-
-I'd prefer the smallest boundary that's reliable, then write down migration triggers, such as memory above 70% of the machine or runtime exceeding the freshness window. Whatever engine I choose, I keep outputs deterministic, preserve lineage and tests, and record the benchmark setup. The trade-off is that one node is a hard ceiling.
-
-**Follow-up probe:** Which wide operation is most likely to make the single-node approach fail first?
-
-**Follow-up answer:** A large many-to-many or high-cardinality join, or a group-by on skewed keys, usually fails first, because its intermediate state can exceed memory and spill heavily. Window functions over huge partitions are a close second.
-
-**Revision links:** [Data and distributed compute]({{ '/interview-prep/cheat-sheets/data-distributed-compute-engineering/' | relative_url }})
-
-### SDS-B6-02 — Build point-in-time-correct training data from historical and streaming sources.
-
-**Round:** Data and features · **Depth:** Advanced
+**Round:** Math and optimization · **Depth:** Applied
 
 **Strong answer signals**
 
-- Define prediction time, event time, label observation and maturation windows, entity keys, corrections, missingness, duplicates, and source availability at decision time.
-- Use as-of or point-in-time joins, fit transformations on training only, group and time-aware splits, deduplication, immutable test data, and versioned source snapshots.
-- Test online/offline parity, late-event and backfill behavior, leakage canaries, freshness and distributions by slice, and reproducibility of the exact dataset.
+- Defines binary decision variables per promotion, a linear objective of expected incremental margin, and states data parameters separately.
+- Writes constraints correctly: budget sum, per-category limit, pairwise conflicts x_i + x_j ≤ 1, and any required promotions.
+- Notes inputs are uplift estimates with uncertainty; checks for cannibalisation between promotions and runs sensitivity or scenario analysis.
 
 **Model answer**
 
-I'd build it around the prediction time: each row is an entity at a moment, with only data available then, and a label observed over a defined window afterwards. I define prediction time, event time, when each source actually becomes available, the label window and maturation rule, entity keys, how corrections and duplicates are handled, and what missingness means. Streaming sources often arrive late, so availability time, not event time, governs what can be joined.
+I would formulate it as a binary integer program, a knapsack with side constraints.
 
-Construction uses as-of joins against versioned source snapshots, transformations fitted only on training data, group and time-aware splits so entities don't straddle train and test, deduplication, and an immutable test set. For example, if a stream lags up to 15 minutes, a feature for a 10:00 prediction only includes events that landed by 10:00, so an event that happened at 9:58 but lands at 10:05 is excluded from the 10:00 row.
+Each promotion i gets a binary x_i, with data: estimated incremental margin m_i, cost c_i, category, and conflicting pairs. The objective is to maximise the sum of m_i × x_i. The constraints are: the sum of c_i × x_i is at most the budget; in each category, the sum of x_i over that category's promotions is at most 2; for each conflicting pair, x_i + x_j ≤ 1; and any mandated promotion is fixed to 1. With 200 binaries, a solver such as HiGHS, OR-Tools or Gurobi will find a proven optimum in seconds.
 
-Then I test it: compare offline features to logged online features for the same requests, replay late events and backfills to confirm they don't rewrite history, plant leakage canaries such as a feature equal to the label that should fail validation, check freshness and distributions by slice, and rebuild the exact dataset from its manifest. The trade-off is more storage and complexity in exchange for trustworthy evaluation.
+The inputs are the hard part. Each m_i is a noisy uplift estimate, and the optimiser favours overestimated ones, so I would use shrunk estimates, rerun with sampled uplift scenarios, and check cannibalisation between substitutes. For example, if the chosen set changes completely when margins move by 10%, the decision rests on noise, and I would say so.
 
-**Follow-up probe:** How can a recently observed negative label create censoring bias?
+**Follow-up probe:** How would you model cannibalisation between two promotions on substitute products?
 
-**Follow-up answer:** A recent entity may look negative only because its outcome hasn't happened yet. Treating immature windows as negatives biases recent cohorts toward the negative class, and the model learns time artifacts. Only use matured labels or use survival-style methods.
+**Follow-up answer:** I'd add an interaction term: a binary y_ij ≥ x_i + x_j − 1, which is 1 when both run, with a negative margin adjustment in the objective. That keeps the model linear. The adjustment should come from historical overlap data or an experiment, not guesswork, and I'd test the result's sensitivity to it.
 
-**Revision links:** [Data and distributed compute]({{ '/interview-prep/cheat-sheets/data-distributed-compute-engineering/' | relative_url }})
+**Revision links:** [Operations research and optimization]({{ '/interview-prep/cheat-sheets/operations-research-scheduling-optimization/' | relative_url }})
 
-### SDS-B6-03 — Choose event-time windows, watermarks, and late-data behavior for online features.
+### SDS-B6-02 — A MIP for a delivery schedule hits its 60-second time limit and reports status 'feasible' with a 4% optimality gap. Explain what that means and whether you would deploy the schedule.
 
-**Round:** Data and features · **Depth:** Advanced
+**Round:** Math and optimization · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Derive windows from the decision and label process, then measure arrival-delay distributions rather than choosing a watermark from convenience.
-- Define state key, retention, duplicate and correction semantics, whether late records update, side-output, or trigger batch correction, and what freshness is exposed to the model.
-- Evaluate quality and operational cost across delay slices, replay failures and checkpoint recovery, and monitor watermark lag, state size, missing features, and drift.
+- Explains the incumbent is a valid schedule and the gap bounds how far it could be from optimal, using the best bound.
+- Judges deployment against business tolerance, comparing gap value with forecast error and the current baseline.
+- Proposes improvements if needed: better formulation, tighter big-M, symmetry breaking, warm starts, heuristics, or decomposition, and monitors gap over time.
 
 **Model answer**
 
-I'd derive the window from the decision and label process, and set the watermark from measured arrival delays, not a convenient round number. If the model predicts fraud at checkout, a "transactions in the last hour" window matches how fraud unfolds. Then I measure the event-to-arrival delay distribution by source and population; say p99 delay is 4 minutes for app events but 40 minutes for one partner feed, which a 5-minute watermark would silently drop.
+It means the solver found a schedule that satisfies every constraint, but hasn't proved it is the best one. The 4% gap is the guaranteed bound. For a cost-minimisation problem, the solver's best lower bound is within about 4% of the incumbent's cost, for example a bound of 100 against an incumbent of 104. So the true optimum is somewhere between 100 and 104. Often the incumbent is already optimal or very close, and the remaining work is just proving it.
 
-Next I define the state semantics: the key, how long state is retained, how duplicates and corrections are handled, and what happens to late records, whether they update the aggregate, go to a side output for audit, or trigger a batch correction. Importantly, I decide what freshness the model sees, ideally exposing feature age, and make training use the same semantics.
+Whether I deploy it depends on business tolerance, not on the gap alone. If the input forecasts are only accurate to about 10%, finishing off the last 4% of proof matters less than the input error. Two comparisons matter more: is it clearly better than the current manual or heuristic schedule on the same day's data, and does it meet every hard constraint when checked independently? In most daily planning settings I would deploy it, with a policy that sets the time limit and acceptable gap in advance.
 
-Evaluation looks at model quality and operating cost across delay slices, replay and checkpoint recovery after failures, and ongoing monitoring of watermark lag, state size, missing-feature rate and drift. The trade-off is latency and state cost versus completeness, so I'd choose the watermark where extra waiting stops improving quality.
+I would also track the gap over time. If it widens as the business grows, that is an early sign of scaling trouble. The remedies are a tighter formulation, smaller big-M values, symmetry breaking, warm-starting from yesterday's plan, or splitting by region.
 
-**Follow-up probe:** What bias can result if late events are dropped disproportionately for one population?
+**Follow-up probe:** The gap stays around 4% even with ten minutes. What does that suggest about the formulation?
 
-**Follow-up answer:** If one group, say users on older devices or a slower partner, has delayed events, their features are systematically undercounted. The model then sees them as lower activity, which can skew scores and create unfair or wrong decisions for that population.
+**Follow-up answer:** It suggests the lower bound isn't moving, which is usually a weak LP relaxation from loose big-M constraints or symmetry. The incumbent may already be near optimal. I'd tighten big-M values, add valid inequalities or symmetry-breaking constraints, or reformulate, for example with a time-indexed model. Better primal heuristics won't close a bound problem.
 
-**Revision links:** [Data and distributed compute]({{ '/interview-prep/cheat-sheets/data-distributed-compute-engineering/' | relative_url }})
+**Revision links:** [Operations research and optimization]({{ '/interview-prep/cheat-sheets/operations-research-scheduling-optimization/' | relative_url }})
 
-### SDS-B6-04 — Diagnose a distributed aggregation whose totals are correct but completion time is unstable.
+### SDS-B6-03 — An optimizer allocating marketing spend uses ML-predicted response per channel. After deployment, realised return is far below what the optimizer promised. Explain why and what you would change.
 
-**Round:** Data and features · **Depth:** Advanced
+**Round:** Math and optimization · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Inspect the physical plan, task-time and partition-size distributions, hot keys, shuffle, spill, small files, executor loss, retries, and input variation by interval.
-- Filter or project earlier, pre-aggregate, isolate or salt exceptional keys, adjust partitioning, remove slow UDFs, and validate adaptive execution with the real skew.
-- Preserve exact aggregation semantics and reconcile counts; report tail time, useful throughput, cost, and output correctness rather than average CPU.
+- Explains the optimizer's curse: optimising over noisy estimates selects overestimated options, so predicted value is biased upward.
+- Notes predictions may be correlational or out of distribution at new spend levels, so response curves are extrapolated.
+- Fixes with shrinkage or uncertainty-aware optimisation, spend bounds near historical ranges, decision-focused evaluation, and randomized holdouts to measure realised lift.
 
 **Model answer**
 
-When totals are right but runtime swings, I'd assume a straggler problem and go looking for the slow tasks rather than the average. I'd read the physical plan, then look at the distribution of task times and partition sizes per stage: hot keys, heavy shuffles, spill to disk, many small files, executor loss and retries, and whether input volume varies between runs. For example, say one stage has 2,000 tasks finishing in 20 seconds and three taking 18 minutes; that's skew on a few keys.
+The gap is expected, mostly because of the optimizer's curse. When an optimiser picks the channels with the highest predicted return, it tends to pick the ones whose predictions are too high. Even if each prediction is unbiased, the ones selected are not, so the promised value is biased upward.
 
-Fixes follow the cause: filter and project earlier, pre-aggregate before the shuffle, isolate or salt the hot keys, repartition or compact files, replace slow Python UDFs with native expressions, and check that adaptive query execution's skew handling actually triggers on our real distribution, not just in theory.
+Two other problems often make it worse. The response model is usually correlational, learned from historical spend that tracked seasonality and demand, so it overstates what an extra pound actually causes. And the optimiser moves spend into ranges the model never saw. Say paid social historically ran at 50,000 a week and the plan pushes it to 200,000. The response curve there is an extrapolation, often missing diminishing returns.
 
-Throughout, I keep the exact aggregation semantics, which matters when salting, since you need a second-stage combine and distinct counts don't split naively. I reconcile counts against the previous output. Success is reported as p95 and max completion time across runs, useful throughput, cost and output correctness, not average CPU usage. The risk is an optimization that silently changes results, so reconciliation is mandatory.
+I would change four things. Use causal response estimates, from geo experiments or a calibrated media-mix model, with shrinkage toward conservative priors. Optimise with the uncertainty included, using scenario sampling or penalising variance, rather than plugging in point estimates. Keep changes from historical spend levels within limits, so each cycle stays where the model has data. And judge the model by the value of the decisions it produces in backtests, not by prediction error. Finally, I would build measurement into deployment with randomized geo holdouts, so we see realised lift directly and can recalibrate.
 
-**Follow-up probe:** Why might simply adding executors leave the p99 task unchanged?
+**Follow-up probe:** How would you measure the realised incremental return of the deployed allocation?
 
-**Follow-up answer:** The p99 task is usually bound by one oversized partition or hot key, which runs on a single core regardless of cluster size. More executors only speed up the already-fast tasks; the straggler's work stays the same until the data is redistributed.
+**Follow-up answer:** I'd randomize at region or market level: a set of geos follows the optimiser's allocation while matched geos keep the old plan, possibly in switchback periods. The revenue difference, analysed at the geo level with pre-period adjustment, gives realised incremental return. That number then recalibrates the response model.
 
-**Revision links:** [Data and distributed compute]({{ '/interview-prep/cheat-sheets/data-distributed-compute-engineering/' | relative_url }})
+**Revision links:** [Operations research and optimization]({{ '/interview-prep/cheat-sheets/operations-research-scheduling-optimization/' | relative_url }})
 
-### SDS-B6-05 — Make a multi-GPU training experiment reproducible and statistically comparable.
+### SDS-B6-04 — A perishable product sells at 10, costs 4 and salvages at 1; demand is roughly normal with mean 1,000 and standard deviation 200. How much do you order, and how does this extend to many products sharing a storage limit?
 
-**Round:** Data and features · **Depth:** Advanced
+**Round:** Math and optimization · **Depth:** Advanced
 
 **Strong answer signals**
 
-- Pin data order and snapshot, model and code, precision, topology, parallel strategy, global batch, accumulation, optimizer and schedule, seeds, and determinism limits.
-- Compare candidates on accepted quality and slices plus tokens per second, scaling efficiency, memory, communication, failures, checkpoint and recovery, and total cost.
-- Repeat enough runs to characterize variance, preserve exact checkpoints and manifests, and avoid attributing convergence changes to architecture when effective batch changed.
+- Applies the newsvendor critical ratio (p − c)/(p − s) = 6/9 ≈ 0.67 and orders at that demand quantile.
+- Uses a calibrated demand distribution or quantile forecast, not a point forecast; checks the arithmetic with an example.
+- Extends to scenario-based stochastic programming with a shared capacity constraint and evaluates by simulation or backtest of realised profit.
 
 **Model answer**
 
-I'd make each run fully specified and then compare candidates by distributions over repeated runs, not single curves. The manifest pins the data snapshot and sample order, code and model config, precision, GPU type and topology, parallelism strategy, global batch size and gradient accumulation, optimizer and learning-rate schedule, seeds, and the determinism settings, with known limits stated, since collective reductions and some kernels aren't bit-for-bit reproducible.
+For a single product this is the newsvendor problem. I order up to the demand quantile equal to the critical ratio, underage cost over the sum of underage and overage cost. Underage is the lost margin, 10 − 4 = 6. Overage is the loss on an unsold unit, 4 − 1 = 3. So the ratio is 6 / 9, about 0.67, and I stock to the 67th percentile of demand.
 
-Candidates are compared on accepted quality and important slices, plus tokens per second, scaling efficiency, memory, communication time, failure and restart behavior, checkpoint and recovery time, and total cost. I repeat runs enough to see run-to-run variance; for example, if three seeds of the baseline vary by 0.4 points on the eval, a 0.3-point gain from a new architecture isn't evidence.
+With demand normal at mean 1,000 and standard deviation 200, that is about 1,000 + 0.43 × 200, around 1,086 units, above the mean because running out costs twice as much as overstocking. So the forecast must be a calibrated distribution or quantile, not a point.
 
-The trap I watch for is confounding: if moving from 8 to 16 GPUs kept the per-GPU batch, the global batch doubled, and that alone changes convergence, so I wouldn't credit or blame the architecture. I keep exact checkpoints and manifests so any result can be resumed or audited. The trade-off is compute spent on repeats, which I size to the decision's importance.
+With many products sharing storage, the products are no longer independent. I would write a two-stage stochastic program. The first-stage decision is the order quantity for each product, subject to the total volume limit. The second stage, for each sampled demand scenario, computes sales, leftovers and salvage. The objective is expected profit across scenarios. With a few hundred scenarios it is a linear program and solves quickly, and the dual on the storage constraint gives the marginal value of more space. I would check it by backtesting the policy's realised profit against simple per-product quantile rules.
 
-**Follow-up probe:** Which worker-count change can silently alter the optimization trajectory?
+**Follow-up probe:** What changes if a stockout also loses future customer goodwill?
 
-**Follow-up answer:** Changing the number of data-parallel workers while keeping the per-device batch fixed changes the global batch size, which changes the effective learning rate, gradient noise and steps per epoch. It also changes data sharding order. Adjust accumulation or learning rate to keep the trajectory comparable.
+**Follow-up answer:** Goodwill loss raises the underage cost. If a stockout costs another 3 in expected future margin, underage becomes 9, the critical ratio becomes 9/12 = 0.75, and I stock to the 75th percentile. I'd estimate that goodwill cost from data, for example repeat-purchase rates after stockouts, rather than assume it.
 
-**Revision links:** [Data and distributed compute]({{ '/interview-prep/cheat-sheets/data-distributed-compute-engineering/' | relative_url }})
+**Revision links:** [Operations research and optimization]({{ '/interview-prep/cheat-sheets/operations-research-scheduling-optimization/' | relative_url }})
+
+### SDS-B6-05 — Your nightly staff-scheduling model suddenly returns 'infeasible' after a data refresh. Walk through how you diagnose it and how you keep operations running.
+
+**Round:** Incident response · **Depth:** Advanced
+
+**Strong answer signals**
+
+- Treats infeasibility as a finding: first validates input data (missing staff, unit changes, demand spikes) against the last feasible run.
+- Uses an IIS or conflict refiner, or elastic slack variables with penalties, to locate contradictory constraints and quantify the shortfall.
+- Keeps operations safe with a fallback schedule and soft-constraint mode, alerts planners with explanations, and adds data-validation gates.
+
+**Model answer**
+
+I treat infeasibility as a finding about the data or the policy, not a solver fault. First I keep operations running, then I find the cause.
+
+For continuity, the system falls back automatically to a safe schedule, such as yesterday's plan adjusted for absences, and alerts planners in plain language. For diagnosis, I start with the data, because a refresh triggered the failure. I compare tonight's inputs with the last run that solved: staff counts, availability, required coverage, units and IDs. Say coverage requirements doubled because a feed switched from per-shift to per-hour values, or 30 nurses vanished because of a broken join. Simple input-validation checks catch most of these.
+
+If the data look right, I ask the solver for an irreducible infeasible subsystem, the smallest set of constraints that conflict. Typically that is something like 'Saturday night coverage needs 12, only 9 qualified staff are available, and the maximum-consecutive-nights rule blocks the rest.' Alternatively, I add penalised slack variables to the coverage constraints and solve, so the result shows exactly where and by how much demand can't be met. That gives planners an actionable answer, such as authorising overtime or agency staff for one shift. Afterwards, I add the input check that would have caught it before the solver ran.
+
+**Follow-up probe:** Why not simply make every constraint soft with penalties so the model is never infeasible?
+
+**Follow-up answer:** Because some constraints are legal or safety rules, such as rest periods, and must never be traded for coverage. Blanket softening hides real capacity problems inside an apparently valid schedule. I'd soften only business-approved preferences, report every slack used, and keep legal limits hard so infeasibility still triggers escalation.
+
+**Revision links:** [Operations research and optimization]({{ '/interview-prep/cheat-sheets/operations-research-scheduling-optimization/' | relative_url }})
 
 ## AI security, privacy, and governance
 

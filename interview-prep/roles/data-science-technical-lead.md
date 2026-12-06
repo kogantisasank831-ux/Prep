@@ -1,8 +1,8 @@
 ---
 layout: "week"
 status: "approved"
-version: "1.9.0"
-last_reviewed: "2026-12-05"
+version: "1.10.0"
+last_reviewed: "2026-12-06"
 header_context: "Interview preparation"
 back_label: "Interview prep"
 back_url: "/interview-prep/"
@@ -11,7 +11,7 @@ pagination_label: "Interview prep hub"
 pagination_url: "/interview-prep/"
 title: "Data Science Technical Lead foundation interview bank"
 description: "Two hundred guided questions with model answers for Data Science Technical Lead interviews."
-summary: "Practise AI and data leadership across mathematical and optimization standards, unsupervised and rare-event products, uncertainty, fairness, governance, delivery, and business decisions."
+summary: "Practise data science leadership: hiring and mentoring, roadmaps and stakeholders, delivery and estimation, data strategy and portfolio ROI, plus technical judgment across ML, GenAI, experimentation, governance, and production."
 permalink: "/interview-prep/roles/data-science-technical-lead/"
 kicker_primary: "Data Science Technical Lead"
 kicker_secondary: "Batches 1–10 · 200 guided questions with model answers"
@@ -1628,127 +1628,129 @@ The principle I held to is that an average score cannot offset a critical-policy
 
 **Revision links:** [Agent fundamentals]({{ '/interview-prep/cheat-sheets/agent-fundamentals-workflow-patterns/' | relative_url }}) · [Protocols and reliability]({{ '/interview-prep/cheat-sheets/agent-protocols-reliability-evaluation/' | relative_url }})
 
-## LangGraph architecture and durable execution
+## Team building, hiring, and mentoring
 
-### DSTL-B4-06 — Review a proposal to use LangGraph for a three-step acyclic summarization pipeline.
+### DSTL-B4-06 — You inherit a six-person data science team supporting three product areas. How do you assess its skill mix and decide what your first hire should be?
 
-**Round:** System design · **Depth:** Applied
-
-**Strong answer signals**
-
-- Ask whether branching, cycles, persistent state, interruption, replay, or dynamic fan-out is actually required.
-- Prefer a simple function pipeline or task queue if the flow is short and deterministic.
-- Accept LangGraph only when its explicit state and recovery model solves expected complexity at an acceptable operating cost.
-
-**Model answer**
-
-For three fixed steps with no cycles, I'd usually push back and suggest a plain function pipeline or a task queue. I'd ask whether the flow really needs branching, loops such as critique and revise, persistent state, human interruption, replay, or dynamic fan-out over a variable number of documents.
-
-If none apply, three functions with retries and logging, run as a queue job, are easier to test, debug and hand over. For example, extract, summarise and format are three model calls; adding a graph runtime, a checkpoint database and a state schema adds operating cost for no benefit.
-
-I'd accept LangGraph if the near-term roadmap includes pausing for human review, retry loops, or map-reduce over hundreds of documents where checkpointing saves real work. The trade-off is small either way if the steps are clean functions, because moving them into a graph later is cheap.
-
-**Follow-up probe:** Which future requirement would most strongly change your recommendation?
-
-**Follow-up answer:** Human review that pauses for hours and must resume exactly where it stopped, or an iterative critique-and-revise loop. Both need durable state and cycles, which LangGraph's checkpointing and interrupts provide well.
-
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }})
-
-### DSTL-B4-07 — Set standards for LangGraph state schemas and reducers across teams.
-
-**Round:** Agents · **Depth:** Advanced
+**Round:** Leadership and strategy · **Depth:** Applied
 
 **Strong answer signals**
 
-- Require typed, minimal state with documented ownership, lifecycle, sensitivity, and serialization compatibility.
-- Make concurrent fields use explicit deterministic reducers and keep bulky or regulated payloads behind references.
-- Version schemas and migrations, test replay compatibility, and prohibit hidden mutation outside declared updates.
+- Starts from the roadmap's demands, then maps current skills, seniority and single points of failure against them before naming any hire.
+- Considers alternatives to hiring, such as upskilling, borrowing engineering support or dropping scope, and weighs cost and ramp-up time.
+- Defines the hire as a capability and level with a clear first-90-day outcome, and validates the gap with the team and stakeholders.
 
 **Model answer**
 
-My standard is that state is typed, minimal and owned, and every field written concurrently has an explicit, deterministic reducer. Teams define state with TypedDict or Pydantic, and each field documents which nodes write it, its lifecycle, its data sensitivity, and serialisation compatibility, because checkpoints persist it long after the code changes.
+I'd decide the hire from the work, not from a wish list: first what the next year's roadmap needs, then what the team can already do, then the gap that hurts most.
 
-When parallel branches write the same key in one step, LangGraph needs a reducer, otherwise it raises an invalid-update error. Reducers like list append via `operator.add` are fine, but merges must be order-independent, for example keyed by ID and sorted, not dependent on which branch finished first. Bulky or regulated payloads such as full documents or personal data live in external storage, with only references in state.
+In my first weeks I'd talk to each scientist and product lead and build a simple matrix: capabilities like experimentation, production ML and forecasting against people, marking who can do each alone. Say it shows that four of the six do exploratory modeling well, but only one person can put a model into production, and they support all three areas. That's a single point of failure and a delivery bottleneck, so the gap is production ML, not another modeler.
 
-Schemas are versioned with written migrations, and CI replays stored checkpoints from the previous version to prove compatibility. Nodes must return partial updates, never mutate state in place. As an example, across five teams this caught several breaking field renames before release. The trade-off is review overhead, but replay failures in production are far more expensive.
+Before opening a role, I'd check cheaper options, like platform engineers taking deployment work or upskilling two people. If the gap is still real, I'd write the role as a capability and level, such as a senior ML engineer who owns our deployment path and makes three other people self-sufficient within six months. The trade-off is ramp-up time, so I'd confirm the matrix with the team before committing headcount.
 
-**Follow-up probe:** How would you review a reducer that appears correct only for one update order?
+**Follow-up probe:** What would make you hire a senior generalist instead of a specialist?
 
-**Follow-up answer:** Test it against permutations: apply the same set of updates in every order, or randomised orders, and assert identical results. If the result depends on order, make it commutative, for example by keying on ID and sorting, or serialise those writes.
+**Follow-up answer:** A generalist fits when the gaps are spread across several areas and the team is small, so flexibility matters more than depth. I'd hire a specialist when one capability is blocking several roadmap items or carries high risk, such as causal measurement for pricing decisions, and nobody can grow into it fast enough.
 
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B4-08 — Govern checkpointing, stores, and identity for a multi-tenant LangGraph platform.
+### DSTL-B4-07 — Your strongest data scientist wants to move into management, but the team badly needs deep technical leadership. How do you handle career paths on your team?
 
-**Round:** Agents · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Separate execution checkpoints from application long-term memory and from authoritative business records.
-- Namespace by tenant and subject, enforce authorization independently of `thread_id`, and revalidate access on every resume.
-- Define encryption, retention, deletion, legal hold, backup, residency, and restore testing with named owners.
+- Treats management and senior individual-contributor tracks as equal paths with distinct expectations, not management as the only promotion.
+- Explores the person's real motivation and offers a low-risk trial, such as leading a small project or mentoring, before a permanent move.
+- Balances the person's growth with team needs openly, without blocking the move, and plans succession for the technical gap.
 
 **Model answer**
 
-I treat three things as separate: checkpoints are execution state, the store is long-term application memory, and business records live in their systems of record. A checkpoint is never the source of truth for an order or a decision.
+I'd support the person's goal and solve the team's gap separately, because blocking someone's career to protect my roadmap usually loses them anyway.
 
-Everything is namespaced by tenant and subject, for example store namespaces built from tenant ID and user ID. A `thread_id` is an identifier, not a credential, so authorization comes from the authenticated identity and is checked again on every resume, since permissions can change while a thread is paused. In a previous role, on a platform with about twenty tenants, a review I led found a resume endpoint that trusted `thread_id` alone. We added ownership checks in the auth layer and negative tests in which one tenant tries another's thread IDs, and the issue never recurred.
+In a previous role I had exactly this. First, I asked what was drawing her to management. Some of it was wanting more influence over direction, which a staff-level technical path also offers, and some was genuinely enjoying growing people. I made sure she knew our two tracks were equal in level and pay, with different expectations: a staff scientist owns technical direction across teams, a manager owns people and delivery. Then we set up a six-month trial: she led a three-person workstream, ran their one-to-ones and planning, while I kept formal line management.
 
-For each data type we defined encryption, retention such as a 30-day checkpoint TTL, deletion, legal hold, backups, data residency, and quarterly restore tests, each with a named owner. The platform then passed its next security audit without findings on state handling. The trade-off is extra storage and review effort, which is small next to a cross-tenant leak.
+At the same time, I planned for the technical gap. I wrote down which decisions she was carrying alone, paired her with another senior scientist on architecture reviews, and opened a staff-level role in our hiring plan. After the trial she chose management, and the handover was smooth because the knowledge was already shared. The risk in this approach is the trial taking time from her technical work, so I made that trade-off explicit with stakeholders rather than pretending capacity didn't change.
 
-**Follow-up probe:** What should happen to paused threads after a user requests deletion?
+**Follow-up probe:** How would you tell whether the trial showed they would be a good manager?
 
-**Follow-up answer:** Cancel them and delete their checkpoints and related store entries within the deletion SLA, including derived data, with backups ageing out per policy. Pending side effects must be cancelled or reconciled first; under legal hold, retain them restricted and block resumption.
+**Follow-up answer:** I'd look at outcomes for her people, not her technical output: did the workstream deliver predictably, did the team say in feedback that they felt supported and clear on priorities, and did she handle at least one hard conversation well. I'd also ask whether she found the work energising, because that predicts staying power.
 
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B4-09 — A team claims checkpointing gives exactly-once business actions. Challenge the claim.
+### DSTL-B4-08 — Tell me about a time you built your team's capability in a new technical area, such as causal inference or LLM evaluation, without being able to hire for it.
 
-**Round:** Agents · **Depth:** Advanced
+**Round:** Behavioral · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Explain that durable graph state can replay nodes while a remote side effect may have succeeded before its acknowledgement was lost.
-- Require operation IDs, server-side idempotency or deduplication, status reconciliation, and compensation.
-- Test crash points around every consequential side effect and document residual ambiguity and manual recovery.
+- Explains why the capability mattered to business outcomes and how the gap was diagnosed, not just enthusiasm for a technology.
+- Describes a concrete learning plan tied to real project work, with internal champions, reviewed examples and shared standards or templates.
+- Shows measurable results, such as projects delivered independently or fewer rework cycles, and what they would do differently.
 
 **Model answer**
 
-The claim is wrong: checkpointing gives durable state and resumption, not exactly-once side effects. Imagine a node calls a payment API, the payment succeeds, and the process crashes before the result is acknowledged and checkpointed. On resume, the node runs again and the customer is charged twice. Execution is effectively at-least-once.
+In a previous role, our stakeholders kept making launch decisions from before-and-after comparisons, and twice we had credited the team with gains that turned out to be seasonality. We had no budget for a causal-inference specialist, so I set out to build that skill in the team of seven within two quarters.
 
-To make business actions safe, I require an operation ID generated and saved in state before the call, passed to the downstream service as an idempotency key so the server deduplicates. Before any retry, the workflow reconciles status by querying that ID. If a duplicate still gets through, a compensation step such as an automatic refund exists.
+I didn't start with a course. I picked two live projects where the causal question mattered, a pricing change and a new onboarding flow, and paired a stronger scientist with a less experienced one on each. Every two weeks we ran a one-hour working session on their actual analysis, covering things like difference-in-differences and checking for pre-trends, and I invited a statistician from another department to review the first two designs. Out of that, the pair wrote a short checklist and an analysis template that became our standard for any impact claim.
 
-Then we test it: inject crashes before the call, after the call but before the response, and after the response but before the checkpoint, for every consequential side effect. In one example, a thousand injected crashes produced zero duplicate charges once keys were in place. We also document residual ambiguity, such as a dependency without idempotency support, and route those cases to a manual recovery queue. The trade-off is extra engineering per integration, but it turns ambiguity into a defined process.
+By the end of the second quarter, say five of the seven had led an impact analysis that passed review without major rework, and the finance team started asking for our template. What I'd do differently is involve stakeholders earlier, because the first time we said a result was inconclusive, a product lead pushed back hard, and that took more explaining than the analysis.
 
-**Follow-up probe:** Which business actions cannot be made safely idempotent and how would you control them?
+**Follow-up probe:** How did you keep the learning going after the initial push ended?
 
-**Follow-up answer:** Actions with no idempotency key, no status lookup and no undo, such as sending messages, external wire transfers, physical shipments or regulatory filings. Control them with human approval, an outbox record marked unknown until confirmed, rate limits, and manual reconciliation before any retry.
+**Follow-up answer:** I made it part of normal work rather than a programme: every impact claim went through the checklist and one peer review, the two original champions rotated as reviewers, and new joiners got one of the template analyses as onboarding reading. A quarterly review of claims against later results kept the standard honest.
 
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }}) · [Protocols and reliability]({{ '/interview-prep/cheat-sheets/agent-protocols-reliability-evaluation/' | relative_url }})
+**Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
 
-### DSTL-B4-10 — Define observability and recovery evidence for a long-running LangGraph workflow.
+### DSTL-B4-09 — A senior data scientist joins your team next month. How do you onboard them so they deliver real value within 90 days?
 
-**Round:** Agents · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Trace graph and node versions, routes, state deltas, tool attempts, interrupts, budgets, errors, and side-effect identifiers with privacy controls.
-- Provide replay or simulation tooling, checkpoint inspection, runbooks, SLOs, alerts, and bounded diagnostic access.
-- Prove recovery through fault injection, dependency outages, schema upgrades, pause/resume, and rollback drills.
+- Prepares before day one: access, data documentation, a named buddy, and a scoped first project with a real stakeholder and outcome.
+- Sequences context, a small early win and then a larger owned problem, with explicit expectations and checkpoints at 30, 60 and 90 days.
+- Gathers feedback from the new hire to improve onboarding and checks they gained independent judgment, not only finished tasks.
 
 **Model answer**
 
-For a long-running workflow, I want to be able to explain any run and to prove recovery before production. Traces capture graph and node versions, the route taken, state deltas, every tool attempt, interrupts, budget consumption, errors and side-effect identifiers, with redaction and access controls so traces don't become a privacy leak.
+I'd treat the 90 days as a planned path from context to a real owned outcome, and most of the work happens before they arrive.
 
-In a previous role, a team I led ran a document-approval workflow where threads lived for days. A schema upgrade broke resumption for about 300 paused threads, and at first we couldn't even tell which ones. Afterwards we built a checkpoint inspection tool, replay and simulation against recorded tool responses, runbooks, SLOs such as 99% of resumes succeeding, alerts on stuck threads, and time-limited break-glass diagnostic access. We then ran recovery drills covering fault injection, dependency outages, schema upgrades with paused threads, pause and resume, and rollback. The next schema upgrade had zero failed resumes.
+Before day one, I'd make sure data access is approved, a buddy is named, and there's a short guide to our main tables, metric definitions and how we ship models, because otherwise weeks vanish waiting for access. I'd also pick a first project in advance: real, scoped and with a stakeholder who cares, for example re-checking the uplift estimate on an existing retention model.
 
-The trade-off is trace volume and privacy exposure, so we always keep metadata and versions but sample or redact payloads.
+Then I'd write expectations down. In the first 30 days: meet the key stakeholders, reproduce one existing analysis end to end, and finish the small project. By day 60: own a scoped piece of the roadmap and present a plan for it in our design review. By day 90: deliver a first result on that problem and suggest one improvement to how we work. I'd hold short check-ins at each milestone and ask what slowed them down. By day 90 I'd also check they can frame and defend a problem without me, not just that tasks closed.
 
-**Follow-up probe:** Which trace fields are essential for explaining an unexpected routing decision?
+The trade-off is that a senior hire wants to make an impact fast, so I'd balance quick wins against the risk of them making confident changes before they understand our data quirks.
 
-**Follow-up answer:** Graph and node versions, the state at the routing point, the router's output with the model's raw response or structured reason, the prompt and model version, any tool results feeding the decision, and the condition evaluated. Without versions and state, the route can't be reproduced.
+**Follow-up probe:** What would you do if at day 45 they were clearly struggling?
 
-**Revision links:** [LangGraph deep dive]({{ '/interview-prep/cheat-sheets/langgraph-deep-dive/' | relative_url }})
+**Follow-up answer:** I'd find out why before judging: missing access or context, unclear scope, a mismatch between the role and their strengths, or something personal. I'd fix the parts that are on me, narrow the next milestone and check in more often. If the gap was about skill or fit, I'd say so clearly and early, with specific examples.
+
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
+
+### DSTL-B4-10 — Tell me about a hire that did not work out. What did you learn, and what did you change in your hiring process?
+
+**Round:** Behavioral · **Depth:** Leadership
+
+**Strong answer signals**
+
+- Takes ownership of their part in the hiring decision and the support given, without blaming the hire or the recruiter.
+- Explains how they handled the situation fairly: clear feedback, support, and a timely decision to move on or change the role.
+- Names a specific process change, such as a work-sample exercise or structured scorecard, and evidence that it improved later hires.
+
+**Model answer**
+
+In a previous role I hired a data scientist who interviewed brilliantly on modeling theory but struggled with the messy, ambiguous analytical work that made up most of our job. Six months in, their projects kept stalling at the data-cleaning stage and stakeholders had stopped asking for them.
+
+I owned that our process had tested the wrong thing: three rounds of whiteboard theory, no work sample, and an informal debrief where the loudest interviewer carried the vote. For the person, I gave specific feedback with examples, paired them with a senior scientist on a scoped project, and set clear goals for eight weeks. Progress was limited, and we agreed together that they'd move to a research-focused team where their strengths fitted better, which worked out well for them.
+
+Then I changed our hiring. We replaced one theory round with a take-home-sized exercise done live, using a deliberately messy dataset and a vague business question. Every interviewer scored against a written scorecard before the debrief, so we couldn't anchor on each other. Over the next five hires, say, all passed probation and ramp-up time dropped noticeably. The trade-off was a longer process for candidates, so we capped the exercise at 90 minutes.
+
+**Follow-up probe:** How do you check that a process change like that doesn't introduce bias?
+
+**Follow-up answer:** I'd review pass rates by candidate background over time, have interviewers score independently before discussion, use the same dataset and rubric for everyone, and offer reasonable adjustments. I'd also ask a colleague outside the team to audit a sample of scorecards for vague or style-based judgments.
+
+**Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
 
 ## Framework portfolio and migration
 
@@ -2116,127 +2118,127 @@ The key point is that isolation has to be enforced by infrastructure and access 
 
 **Revision links:** [AI/ML system design]({{ '/interview-prep/cheat-sheets/ai-ml-system-design-production-architecture/' | relative_url }})
 
-## Inference platform and performance governance
+## Roadmaps, prioritisation, and stakeholder management
 
-### DSTL-B5-06 — Review a capacity proposal based only on theoretical GPU FLOPS and average requests.
+### DSTL-B5-06 — How do you split your data science team's capacity between roadmap projects, ad-hoc analysis requests and maintaining models already in production?
 
-**Round:** System design · **Depth:** Advanced
-
-**Strong answer signals**
-
-- Reject theoretical compute as capacity evidence; require exact model/runtime/hardware and production-like arrival, input, output, concurrency, and quality distributions.
-- Size from safe goodput within TTFT/TPOT/E2E SLOs with peak, burst, failure, maintenance, and scale-delay headroom.
-- Include queue policy, rejection, warm capacity, downstream quotas, cost, and repeatable spike, soak, and recovery tests.
-
-**Model answer**
-
-I'd reject it as capacity evidence. Peak FLOPS and average request rate don't tell you what the system can serve within its latency targets, because LLM decode is usually memory-bandwidth bound and real traffic is bursty and skewed. I'd ask for the exact model, precision, inference engine and hardware, plus production-like distributions of arrival rate, input and output length, concurrency, and a quality check that the configuration still meets accuracy targets.
-
-Then I'd size from goodput, meaning requests per second that meet the TTFT, time-per-output-token and end-to-end SLOs, measured by sweeping load until the tail breaks. For example, if a node sustains 12 requests per second at p95 TTFT under 800 ms but collapses at 15, the safe figure is 12, not whatever FLOPS implies. On top of that I'd add headroom for peak and burst, losing a node, maintenance windows, and the minutes it takes autoscaling to bring up a new GPU.
-
-Finally I'd want the operational design: queue limits and priority, a rejection policy instead of unbounded queues, warm spare capacity, quotas on downstream dependencies, cost per successful request, and repeatable spike, soak and recovery tests. The main risk in the original proposal is a system that looks fine on average and fails every peak.
-
-**Follow-up probe:** Which percentile and request classes should determine capacity rather than the average?
-
-**Follow-up answer:** Capacity should be set by tail latency, typically p95 or p99 TTFT and TPOT at peak load, for the heaviest classes: long prompts, long outputs and premium or latency-critical traffic. Averages hide exactly the requests that break SLOs.
-
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }})
-
-### DSTL-B5-07 — Decide whether to adopt quantization, speculative decoding, or more GPUs.
-
-**Round:** System design · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Applied
 
 **Strong answer signals**
 
-- Start from the measured bottleneck—memory fit, bandwidth-bound decode, compute-heavy prefill, latency, or capacity—and define quality and SLO gates.
-- Compare memory, TTFT, TPOT, goodput, stability, scaling efficiency, cost, and task or slice quality on the exact workload.
-- Prefer the smallest reversible change with clear rollback; extra GPUs may lose efficiency through communication and speculative methods may have low acceptance.
+- Makes the split explicit with a planned share for each type, based on actual recent demand rather than optimism.
+- Uses a clear intake process for ad-hoc requests with prioritisation criteria, so urgent work doesn't quietly consume the roadmap.
+- Protects maintenance of production models as non-negotiable and reviews the split regularly with stakeholders.
 
 **Model answer**
 
-I'd let the measured bottleneck decide, not preference. So first I'd profile the workload: does the model fail to fit in memory, is decode memory-bandwidth bound, is prefill compute heavy because of long prompts, are we missing a latency target, or do we simply lack capacity at peak? And before trying anything I'd set the quality gates and SLOs that any option must pass.
+I make the split explicit, base it on real data about our work, and review it each quarter with stakeholders so nobody's surprised.
 
-Each option addresses a different problem. Quantization helps with memory fit and bandwidth-bound decode, but can cost accuracy on specific slices like maths or non-English text. Speculative decoding cuts per-token latency when the draft model's guesses are accepted often, but if acceptance is low on our traffic it just adds work. More GPUs add capacity, but tensor parallelism across them brings communication overhead, so scaling efficiency is often well below linear. I'd compare all three on the exact workload across memory, TTFT, TPOT, goodput, stability, cost and quality by slice. For example, INT8 weights might give 1.6x goodput with no measurable quality loss, which beats buying 50% more hardware.
+First I'd look at where time actually went over the last quarter, from tickets or a quick time log. Say it shows 40% roadmap, 35% ad-hoc and 25% maintenance, while everyone thinks we're doing roadmap work. I'd then agree a target, for example 60% roadmap, 25% ad-hoc and 15% maintenance, with the maintenance share protected, because a production model that silently degrades costs more than a delayed project.
 
-I'd pick the smallest reversible change that clears the gates and ship it behind a flag with a clear rollback. The risk is a hidden quality regression, so I'd keep slice-level evaluations running after rollout.
+For ad-hoc work, I'd set up one intake channel with a short form asking what decision the analysis supports and by when, and triage weekly using value and urgency. One scientist rotates as the ad-hoc owner each sprint, so others can focus. I'd report the split monthly so stakeholders see the trade-off they're making when they ask for more. The risk is rigidity, so I'd keep a small buffer and adjust the shares when the evidence changes.
 
-**Follow-up probe:** When can INT4 make a model fit but fail to improve throughput?
+**Follow-up probe:** What do you do when ad-hoc requests keep exceeding their allocation?
 
-**Follow-up answer:** When the model is compute-bound in prefill or at large batch sizes, or when the engine lacks efficient INT4 kernels, so dequantization overhead cancels the bandwidth savings. It fits in memory, but tokens per second don't improve and quality may still drop.
+**Follow-up answer:** I'd treat that as a signal, not a nuisance. I'd look at what the requests are: if many repeat, build a self-serve dashboard or data product. If they're high value, I'd show stakeholders which roadmap item would move and let them choose explicitly.
 
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B5-08 — Set an organization-wide inference benchmark standard.
+### DSTL-B5-07 — Mid-quarter, a senior VP asks your team for an urgent pricing model that would displace two committed projects. How do you respond?
 
-**Round:** System design · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Require immutable model, tokenizer/template, precision, engine, driver, hardware, generation, dataset, and client identity.
-- Reproduce traffic and token distributions, warm and cold states, concurrency and request-rate sweeps, errors, quality, tail latency, goodput, and cost.
-- Retain raw results, variability, failures, and workload classes; prohibit cross-team comparisons lacking equivalent contracts.
+- Clarifies the real decision, deadline and value behind the request before saying yes or no, and looks for a smaller version that meets the need.
+- Makes the trade-off visible to the VP and the owners of the displaced projects, so the right people decide.
+- Updates the roadmap and stakeholders transparently, and records the decision so changes don't become a pattern of silent reprioritisation.
 
 **Model answer**
 
-I'd define a standard that makes every benchmark reproducible and comparable, or explicitly marks it as not comparable. Every run would record an immutable identity: model and weights hash, tokenizer and chat template, precision, inference engine and version, driver, hardware, generation parameters, dataset version and client harness.
+I'd neither say yes on the spot nor refuse; I'd quickly understand the need, offer options with their costs, and get the decision made by the people who own the trade-off.
 
-The workload has to look like production. That means replaying realistic arrival patterns and token length distributions, testing both warm and cold starts, and sweeping concurrency and request rate rather than reporting one point. Outputs would include errors, quality on a task set, TTFT and TPOT tail latency, goodput at the SLO, and cost per successful request. For example, a team claiming 3,000 tokens per second at batch size 256 with fixed 128-token prompts tells us nothing about a chat workload with 4,000-token prompts.
+First, I'd ask the VP what decision the model supports and by when. Often the urgent part is narrower than it sounds. Say the real need is a pricing recommendation for one product line before a board meeting in four weeks. That might be a two-week analysis with simple elasticity estimates, not a production model. I'd come back within a couple of days with options: a quick analysis that delays one project by two weeks, a full model that delays both projects by a quarter, or no change.
 
-I'd require raw results to be retained along with run-to-run variability, failures, and the workload class, so others can re-analyse rather than trust a summary chart. And I'd prohibit cross-team comparisons unless the contracts match. The trade-off is overhead: a strict standard slows quick experiments, so I'd provide a shared harness that makes compliance the easy path and allow informal runs that are clearly labelled as such.
+Then I'd make the trade-off visible. I'd bring the VP and the two project sponsors together, or go through their shared leader, with the value and deadlines of all three. I wouldn't decide between senior stakeholders' priorities on my own. Once they decided, I'd update the roadmap, tell the team why, and write it in our decision log. The risk is that saying yes every time trains people to escalate, so I'd keep a record and raise the pattern in quarterly planning if it repeated.
 
-**Follow-up probe:** Why should timed-out and rejected requests remain in benchmark results?
+**Follow-up probe:** How would you handle it if the two project sponsors refused to accept the delay?
 
-**Follow-up answer:** Dropping them makes a system look faster and more capable than it is, because the hardest requests disappear from the statistics. They are real failures to users, so they must count against goodput and success rate.
+**Follow-up answer:** I'd escalate to the leader who owns all three priorities, with a neutral one-page summary of the options, value and costs, and ask for a decision by a set date. Meanwhile the team would continue the committed work. My job is to make the trade-off clear, not to win the argument.
 
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B5-09 — Select an inference engine and serving platform for a multi-model Kubernetes estate.
+### DSTL-B5-08 — Stakeholders want firm delivery dates, but you often don't know whether a model will work until the team has tried. How do you set expectations?
 
-**Round:** System design · **Depth:** Advanced
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Separate engine concerns such as batching, kernels, KV cache, and parallelism from platform concerns such as routing, rollout, autoscaling, tenancy, and lifecycle.
-- Evaluate model and hardware support, distributed topology, API contracts, observability, upgrades, security, operational skill, and support.
-- Prove the choice with representative failure, drain, scale, rollback, and compatibility tests rather than a feature matrix.
+- Commits to staged outcomes, such as a feasibility check with a fixed time box, rather than a single date for an uncertain result.
+- Defines success and stop criteria up front, plus a fallback such as a rule or simpler model if the ambitious option fails.
+- Communicates progress as evidence, risks and decisions on a regular cadence, so stakeholders are never surprised.
 
 **Model answer**
 
-I'd treat it as two separate decisions: the inference engine and the serving platform. The engine is about batching, kernels, KV-cache management, quantization and parallelism, which decide per-GPU efficiency. The platform is about routing, rollout, autoscaling, multi-tenancy, model lifecycle and governance across many models. Mixing the two leads to picking an engine for a platform feature or vice versa.
+I commit to dates for the learning steps, not for an unknown outcome, and I agree up front what happens if the answer is no.
 
-For each, I'd evaluate support for our model families and hardware, multi-node topology for large models, API compatibility (for example an OpenAI-style API), metrics and tracing, how painful upgrades are, security posture, and whether our team can actually operate it and get support. A typical outcome is a high-performance engine like vLLM or SGLang underneath a Kubernetes serving layer that handles routing, scaling and rollouts, but I'd let the tests decide.
+In practice I'd break the work into stages, each with a time box and a decision. Say the business wants a model to predict which invoices will be paid late. Stage one is two weeks: check whether the data exists and whether a simple baseline beats the current rule. Stage two, if it does, is about six weeks to build and validate a model against a pre-agreed bar, for example catching 60% of late payers at the same review workload. Stage three is a controlled rollout. Stakeholders get firm dates for each decision point, and I'm honest that the final date depends on what we learn.
 
-I wouldn't decide from a feature matrix. I'd run representative tests: kill a pod mid-stream, drain a node, scale from zero under load, roll back a bad model version, and upgrade the engine with existing clients. As an example, if scale-up takes 6 minutes because of model loading, that might matter more than a 10% throughput gap. The main risk is lock-in to one engine, so I'd keep a stable API in front of it.
+I'd also give them a fallback, such as improving the existing rule, so a 'no' still delivers something. And I'd update them every two weeks in the same format: what we learned, what it means for the plan, risks, and anything I need from them. The trade-off is that some stakeholders find staged commitments less satisfying than one date, but it's far better than a confident date we then miss.
 
-**Follow-up probe:** Why might vLLM plus Kubernetes primitives be enough for one team but not an enterprise platform?
+**Follow-up probe:** How do you keep a time-boxed feasibility check from turning into endless exploration?
 
-**Follow-up answer:** For one team, vLLM with Deployments, Services and an autoscaler is simple and effective. An enterprise needs multi-tenant quotas, model routing, canary rollouts, cache-aware load balancing, governance, cost attribution and standard lifecycle across many models, which raw primitives leave every team to rebuild.
+**Follow-up answer:** The time box and the decision are fixed in advance: at the end we go, stop or narrow, based on criteria we agreed before starting. I'd also require a short written readout, so the team can't keep exploring without presenting what they found and what the next step would cost.
 
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }}) · [MLOps and LLMOps]({{ '/interview-prep/cheat-sheets/mlops-llmops-deployment-lifecycle/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B5-10 — A new server configuration raises throughput but worsens p95 TTFT for premium users. Make the release decision.
+### DSTL-B5-09 — Tell me about a time you won support from a skeptical business stakeholder for a data science initiative.
 
-**Round:** System design · **Depth:** Leadership
+**Round:** Behavioral · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Evaluate goodput and contractual slices, not aggregate throughput; a premium SLO regression can block release.
-- Identify scheduler, batching, queue, long-prompt interference, and capacity causes through paired traffic classes and traces.
-- Consider isolated pools or priority controls, canary the exact configuration, and define abort, rollback, and re-entry evidence.
+- Understands the stakeholder's real concerns, such as past failures, risk to their team, or loss of control, rather than dismissing them.
+- Reduces their risk with a small, jointly designed pilot using their own metrics and involving their team in the evaluation.
+- Shows an outcome measured in the stakeholder's terms and how the relationship continued, not just that they agreed once.
 
 **Model answer**
 
-My default would be not to release it to premium traffic as it stands. Aggregate throughput is the wrong headline; what matters is goodput within each contractual SLO, and a p95 TTFT regression for premium users can block the release even if total throughput is better.
+In a previous role I wanted to introduce a demand-forecasting model for store replenishment, and the head of operations was openly skeptical. Two years before, a vendor forecast had caused stock-outs during a promotion, and his planners had lost trust in anything automated.
 
-Next I'd find out why. Higher throughput with worse TTFT usually means the scheduler is batching more aggressively, longer queues before prefill, long prompts interfering with short ones, or simply less spare capacity. I'd compare the old and new configs on paired traffic classes and look at traces for queue time versus prefill time. For example, if premium p95 TTFT moved from 600 to 1,100 ms against an 800 ms SLO, and the extra time is all queueing, that points to scheduling rather than the model.
+Instead of presenting accuracy charts, I spent time with his planners to understand how they actually set orders and what went wrong last time. The real concerns were that they'd lose control and be blamed for the model's mistakes. So we designed a pilot together: the model would suggest order quantities in 20 stores, planners could override any suggestion, and we'd judge success by his own metrics, stock-outs and waste, against 20 similar stores. One of his senior planners helped choose the comparison stores and reviewed results with us every week.
 
-Then I'd look at options that keep the gain: a separate pool for premium, priority scheduling, chunked prefill, or caps on batch size for latency-sensitive classes. Whatever we choose, I'd canary the exact configuration with clear abort criteria tied to premium p95 TTFT and error rate, a rehearsed rollback, and defined evidence for re-entry. The trade-off is some lost throughput or extra cost in exchange for honouring the contract.
+After eight weeks, say the pilot stores had about 15% fewer stock-outs with similar waste, and planners were overriding fewer suggestions over time. He presented the results to his own leadership, which mattered more than me doing it. We rolled out in phases and kept the override button. The lesson for me was that the objection was about trust and accountability, not the model, and the pilot design had to answer that.
 
-**Follow-up probe:** What evidence would justify releasing the configuration only for batch traffic?
+**Follow-up probe:** What would you have done if the pilot had shown no benefit?
 
-**Follow-up answer:** Batch traffic would need no tight TTFT SLO, measurable goodput or cost gains on that class, and proof from routing tests that it runs on isolated capacity, so premium and interactive latency stays unchanged under peak load.
+**Follow-up answer:** I'd have reported it straight and treated it as useful evidence: we'd learned the model didn't beat his planners for those stores, at low cost. Then I'd have checked whether the result held across slices, and either stopped or tested a narrower use, such as slow-moving items, with his agreement.
 
-**Revision links:** [LLM inference optimization]({{ '/interview-prep/cheat-sheets/llm-inference-serving-optimization/' | relative_url }})
+**Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
+
+### DSTL-B5-10 — How do you build stop-or-pivot criteria into a data science roadmap, and how would you communicate shutting down a project its sponsor cares about?
+
+**Round:** Leadership and strategy · **Depth:** Leadership
+
+**Strong answer signals**
+
+- Sets measurable stop, pivot and continue criteria before the work starts, tied to business value and evidence milestones.
+- Reviews projects at planned checkpoints and treats stopping as a sound use of evidence, not a failure, while avoiding sunk-cost reasoning.
+- Tells the sponsor early and privately with evidence, what was learned, and what the freed capacity will do next.
+
+**Model answer**
+
+I'd write stop criteria into each roadmap item before it starts, review them at planned checkpoints, and treat stopping as evidence-based success when it frees capacity for better bets.
+
+For each project I'd agree three things with the sponsor up front: the outcome that justifies continuing, a checkpoint date, and what would make us stop or change direction. For example, a model to prioritise sales leads might need to beat the current scoring rule by at least 10% in conversion in a two-month pilot. At the checkpoint we compare evidence to those criteria, not to how much we've already spent.
+
+In a previous role a project missed its bar: the pilot showed only a small, noisy improvement that wouldn't cover the cost to run it. I spoke to the sponsor privately before any wider review, walked through the evidence and what we'd learned, which in that case was a data quality problem in their CRM that was worth fixing anyway. I also showed what the freed capacity would deliver next. She still wasn't happy, but she agreed, and fixing the CRM data later helped another project. The risk is stopping too early on a noisy result, so I'd make sure the criteria include a minimum sample before we judge.
+
+**Follow-up probe:** How do you stop the team feeling demoralised when a project is killed?
+
+**Follow-up answer:** I'd separate the outcome from the quality of the work: credit the team publicly for the decision it enabled and the cost it saved, share what we learned in a short write-up, and move people onto meaningful next work quickly. I'd also make sure stopping never counts against anyone's performance review.
+
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
 ## MLOps/LLMOps operating model and delivery
 
@@ -2970,127 +2972,127 @@ For the quarter, we deliver one vertical slice end to end, and a second domain o
 
 **Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
 
-## Mathematical foundations and optimization
+## Delivery, estimation, and execution of data science work
 
-### DSTL-B7-01 — Review the mathematical correctness of a proposed attention-based architecture.
+### DSTL-B7-01 — How do you estimate a data science project when you don't yet know whether the data supports a useful model?
 
-**Round:** System design · **Depth:** Leadership
-
-**Strong answer signals**
-
-- Require named tensor axes, mask semantics, normalization, objective, parameter and activation memory, numerical precision and complexity estimates before discussing libraries.
-- Use shape checks, invariance/property tests, tiny synthetic cases and a simple baseline to expose broadcast, padding, reduction and loss-contract mistakes.
-- Separate mathematical validity, optimization evidence and business value; assign owners and acceptance gates for each rather than approving from a diagram.
-
-**Model answer**
-
-Before anyone mentions a library, I ask the author to write the architecture as maths with named axes: batch, heads, query length, key length and head dimension. For each step I want the mask semantics stated, for example whether `True` means keep or drop and whether masking happens before the softmax, plus where normalization sits, the exact loss contract, and estimates of parameter memory, activation memory, precision and the O(n²·d) attention cost at the target sequence length. As an example, at 8k tokens the score matrix alone can dominate memory unless a fused kernel is used, and that changes the design.
-
-Then I want evidence, not a diagram. Shape assertions on every op catch silent broadcasts. Property tests check invariants, such as changing the values or count of padded tokens leaving real outputs unchanged, and attention rows summing to one over valid keys. A tiny synthetic task with a known answer, plus a simple baseline like mean pooling, exposes reduction and loss mistakes quickly.
-
-Finally I separate three questions: is it mathematically valid, does it optimize stably, and does it create business value. Each gets a named owner and an acceptance gate. The risk of skipping this is approving something that trains and looks fine while quietly attending to padding or leaking future tokens.
-
-**Follow-up probe:** Which invariant would you test to catch attention paid to padded positions?
-
-**Follow-up answer:** I'd randomize the values and the amount of padding and assert that outputs at real positions don't change, and that attention weights on padded keys are exactly zero so each row sums to one over valid keys only. If outputs move when padding changes, the mask is wrong.
-
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
-
-### DSTL-B7-02 — Standardize embedding similarity across several product teams.
-
-**Round:** Math and optimization · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Applied
 
 **Strong answer signals**
 
-- Define model-specific representation, normalization, metric, index capability, filtering and labeled retrieval benchmarks; reject one universal metric without evidence.
-- Publish a versioned vector contract covering dimensions, dtype, norm expectations, distance semantics, score calibration caveats and migration/reindex behavior.
-- Gate changes on slice quality, latency, memory and cost, monitor norm/score drift, and preserve dual-read or rollback during model and index transitions.
+- Splits the work into a short time-boxed discovery phase and a later estimate, rather than giving one number for the whole project.
+- Separates predictable work, such as data pipelines and deployment, from uncertain modeling work, and gives ranges with stated assumptions.
+- Re-estimates at checkpoints and communicates confidence levels, so stakeholders understand the estimate will narrow over time.
 
 **Model answer**
 
-I wouldn't impose one universal similarity metric; I'd standardize the contract and the evidence instead. Each embedding model has its own geometry: some are trained for cosine on unit-normalized vectors, others for dot product where the norm carries signal. So the metric is model-specific and has to be proven on labeled retrieval benchmarks for each team's task, including filtered queries, because index filtering capability matters as much as the metric.
+I don't give one number up front. I estimate a short discovery phase precisely, then give a range for the rest that narrows as we learn.
 
-So I'd publish a versioned vector contract: model ID, dimensions, dtype, whether vectors are normalized, distance semantics, and an explicit caveat that raw scores aren't calibrated probabilities and aren't comparable across versions. It also covers migration: a new model version means a full reindex, never mixing vectors from two models in one index.
+First I'd time-box discovery, say two weeks, to answer the questions that drive the uncertainty: does the data exist with the history and labels we need, and does a simple baseline show any signal? That part I can estimate firmly because it's fixed time. After it, I'd split the remaining work into the predictable parts, like building the data pipeline, testing, deployment and monitoring, which we can estimate from past projects, and the uncertain part, which is getting the model good enough.
 
-Changes are gated on recall at k by slice, p95 latency, memory and cost. For example, moving from 1024-dimension float32 to 768-dimension int8 cuts raw vector memory by about 80%, but it must hold recall within an agreed margin, say one point. In production I'd monitor norm distributions and score drift, and run dual-read or shadow indexes during transitions with a rollback path. The trade-off is some local flexibility for teams in exchange for comparable, safe migrations.
+Then I'd give a range with assumptions, for example eight to fourteen weeks, assuming the labels are reliable and the platform team can support deployment in month two. I'd say what would push us to the top of that range. At each checkpoint I'd re-estimate and share whether the range is narrowing. Stakeholders prefer a single date, but an honest range is easier to plan around.
 
-**Follow-up probe:** Why is a raw similarity threshold not portable across embedding model versions?
+**Follow-up probe:** How do you account for the deployment and integration work that data scientists often underestimate?
 
-**Follow-up answer:** Each model version learns a different embedding space with different norm and score distributions, so a cosine of 0.8 under one version can mean very different precision under another. Thresholds must be re-derived from labeled data for each version, ideally by targeting a precision or recall level.
+**Follow-up answer:** I'd estimate it as its own workstream from the start, using our own history; in many teams it takes as long as the modeling. I'd involve the engineers who'll do it in the estimate, and name the dependencies, such as security review or API changes, with owners and dates.
 
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
+**Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
 
-### DSTL-B7-03 — Govern optimizer and training-scale experiments for a costly foundation-model adaptation.
+### DSTL-B7-02 — Exploratory data science work doesn't fit neatly into tickets. How do you run your team's delivery process so it stays predictable without killing exploration?
 
-**Round:** Math and optimization · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Fix model/data identity, token budget, global batch, schedule, precision, evaluation cadence and compute ceiling so SGD/AdamW or schedule comparisons are meaningful.
-- Require learning curves, throughput, stability, held-out task/safety quality and uncertainty across seeds/checkpoints rather than choosing the lowest observed training loss.
-- Use staged low-cost screens, explicit stop rules, reproducible manifests and promotion gates; retain checkpoint compatibility and rollback evidence.
+- Matches the process to the work stage: time-boxed, question-driven exploration, then more structured planning for build and deployment.
+- Defines exploration work by the question it answers and the decision it informs, with a readout at the end of each time box.
+- Uses a light, regular cadence, such as planning, demos and reviews, and measures predictability without turning it into ticket counting.
 
 **Model answer**
 
-My first move is to fix everything that isn't being compared, because otherwise an optimizer comparison is meaningless. That means pinning the base checkpoint and data snapshot, token budget, global batch size, learning-rate schedule shape, precision, evaluation cadence and a hard compute ceiling. If AdamW gets 20% more tokens than SGD, we're measuring budget, not optimizer.
+I'd run different stages differently: exploration as time-boxed questions with a decision at the end, and build and deployment work as normal planned engineering.
 
-Second, I don't pick the run with the lowest training loss. I want full learning curves, throughput, loss spikes or divergences, and held-out task and safety evaluations at matching checkpoints, with variance across several seeds. Each optimizer gets its own learning-rate sweep within an equal tuning budget, otherwise the comparison favours whichever one suits the defaults.
+For exploration, each piece of work is framed as a question and a decision, not a task. For example, 'Can we predict late deliveries two days ahead well enough to re-route, and is it worth building?' gets a two-week box and ends with a short readout: what we found, how confident we are, and a recommendation. That keeps exploration honest without asking people to estimate how long a discovery will take. Once a project moves to build, we use two-week sprints with normal tickets, estimates and a definition of done, because pipelines and deployments are predictable enough for that.
 
-Third, it's staged. For example, on an adaptation costing roughly 2,000 GPU-hours, I'd screen candidates on short runs or a smaller model at maybe 5% of that cost, kill anything that hits a stop rule, then promote only two or three to full scale. Every run has a reproducible manifest, and promotion requires that checkpoints load into the serving stack and that we can roll back to the previous version. The trade-off is slower iteration, but it stops us spending the budget on a noisy winner.
+Around both I'd keep a light rhythm: fortnightly planning with stakeholders, a demo or readout every sprint, and a monthly review of the whole portfolio. In a previous role, moving to this setup meant stakeholders stopped asking 'is it done yet?', because every two weeks they saw evidence and a decision. The risk is the process becoming bureaucracy, so I'd check with the team each quarter what to drop.
 
-**Follow-up probe:** What must remain constant when comparing two optimizers under a fixed compute budget?
+**Follow-up probe:** How do you measure whether your process is actually working?
 
-**Follow-up answer:** The model and data snapshot, total tokens or FLOPs, global batch, schedule shape, precision and evaluation protocol must be identical, and each optimizer needs an equal tuning budget, especially its own learning-rate sweep. Then compare held-out quality at equal compute, with seed variance.
+**Follow-up answer:** I'd track a few things: how often we hit the dates we committed for decisions and releases, how often exploration ends with a clear decision rather than an extension, and stakeholder feedback on whether they know what's coming. I'd also ask the team whether the process helps them, because a process they work around isn't working.
 
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
+**Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
 
-### DSTL-B7-04 — Decide whether PCA belongs in a regulated tabular-model pipeline.
+### DSTL-B7-03 — Tell me about a time a project you led was slipping. How did you detect it, and what did you change?
 
-**Round:** Math and optimization · **Depth:** Advanced
+**Round:** Behavioral · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Frame the need—conditioning, compression, latency or multicollinearity (PCA is not a privacy control)—and compare with regularization, feature removal and simpler models.
-- Evaluate downstream quality, stability, slice effects, reproducibility and explanation obligations; explained variance alone does not establish predictive or regulatory value.
-- Fit within folds, version the transform, preserve lineage back to source features, validate serving parity and document the loss of direct feature interpretability.
+- Describes concrete early signals, such as repeated re-estimates or blocked dependencies, and admits if they noticed later than ideal.
+- Explains specific actions: re-scoping, removing blockers, changing sequencing, and telling stakeholders early with options.
+- Gives the outcome and a lasting change to how they plan or track work, not just a heroic recovery.
 
 **Model answer**
 
-I'd only include PCA if it solves a named problem better than simpler options, and in a regulated setting the bar is high because it costs direct interpretability. Legitimate reasons are numerical conditioning, compression or latency, or severe multicollinearity, and I'd compare it against ridge or elastic-net regularization, dropping redundant features, or a simpler model. Privacy isn't a good reason on its own: components are linear mixes of raw features and give no formal protection.
+In a previous role I led a project to build a customer lifetime value model for marketing budget decisions, planned for twelve weeks. Around week six I noticed the same signal three stand-ups running: the feature pipeline was 'nearly done'. When I dug in, the problem was that the transaction data had two incompatible definitions of a customer across regions, and the team had been quietly patching it rather than raising it.
 
-Explained variance doesn't justify it either, because components keeping 95% of variance can discard a low-variance direction that actually predicts default. So I'd evaluate downstream discrimination and calibration, stability across time periods, slice performance, reproducibility, and whether we can still meet explanation and adverse-action obligations.
+I did three things. First, I told the marketing director that week, with options rather than an apology: deliver one region on time, or all regions four weeks late. She chose one region first. Second, I took the data definition issue to the data engineering lead and the regional data owners, because it needed a decision, not more patching, and we agreed a single definition within a week. Third, I changed our stand-ups to ask 'what's blocking you and who needs to decide it', not just progress.
 
-If it goes in, PCA is fitted inside each cross-validation fold, versioned as a model artifact with its loadings and scaling, and serving must reproduce training outputs to a tight tolerance, say 1e-6. I'd keep lineage so every component maps back to source-feature contributions, and document the interpretability loss in the model risk file. The trade-off is that a small stability gain may not be worth a harder explanation story, and regularization often wins.
+We shipped the first region roughly on time and the rest five weeks later. The lasting change was adding a data-definition check to our discovery phase, and I now treat 'nearly done' repeated twice as a trigger to look closer. I'd noticed it later than I should have.
 
-**Follow-up probe:** How would you explain a principal-component model decision to a reviewer who needs source-feature evidence?
+**Follow-up probe:** What would you do differently at the start of that project now?
 
-**Follow-up answer:** For a linear model on components, I multiply each component's coefficient by its loadings to get an equivalent weight on each standardized source feature. That gives per-feature contributions and reason codes for the specific decision, which I'd show alongside evidence that those contributions are stable.
+**Follow-up answer:** I'd run a short data audit in the first two weeks, checking key definitions across every source with the data owners, and agree a plan for the riskiest assumption before committing the full timeline. I'd also give the business a staged plan from the start, so a regional rollout was the default.
 
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
+**Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
 
-### DSTL-B7-05 — Lead a constrained optimization design for production scheduling.
+### DSTL-B7-04 — What does done mean for a model your team hands over to production, and how do you enforce that standard without becoming a bottleneck?
 
-**Round:** Math and optimization · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Define objective units, hard/soft constraints, uncertainty, time horizon, decision cadence, feasibility, data latency and accountable business owner.
-- Separate predictive inputs from the solver, compare baseline heuristics, test sensitivity and shadow prices, and avoid claiming a local or relaxed result is globally optimal.
-- Require solver status/tolerance, infeasibility diagnosis, safe fallback, human override, replayable inputs, realized-outcome attribution and rollback.
+- Defines done beyond accuracy: reproducible training, tests, documentation, monitoring, an owner and agreed rollback.
+- Enforces through checklists, templates, automation and peer review, scaled by risk, rather than personal sign-off on everything.
+- Gets agreement from engineering and operations on the handover, and checks the standard by tracking post-release issues.
 
 **Model answer**
 
-I'd start by getting the problem definition signed by an accountable operations owner before choosing a solver. That means the objective in real units, like cost or late orders, which constraints are hard, such as machine capacity and labour rules, versus soft and penalised, like preferred shift patterns, plus the horizon, how often we re-plan, uncertainty in inputs and how stale data can be.
+For me, a model is done when someone other than its author can retrain it, run it, notice when it breaks and roll it back, not when the validation score looks good.
 
-Second, I keep prediction and optimization separate. Demand or processing-time forecasts feed the solver as versioned inputs with uncertainty, so we can test sensitivity rather than treat point forecasts as truth. I'd benchmark against the current heuristic or planners' schedule, and use shadow prices from the LP relaxation to see which constraints bind. For example, if an extra machine-hour is worth, say, 400 in reduced lateness, that's a capacity conversation. And I'd be honest that a MIP stopped at a 2% optimality gap, or a relaxed solution, isn't proven globally optimal.
+Concretely, that means the training code and data versions are reproducible from the repository, there are tests for the feature pipeline and for the prediction contract, the model card notes the intended use, limits and evaluation slices, and monitoring for input drift and outcome metrics is set up with alerts. It also means a named owner, a runbook, and an agreed rollback, such as reverting to the previous version or a rule.
 
-Operationally, every run logs solver status, gap and tolerance with replayable inputs. Infeasibility triggers diagnosis, for example an irreducible infeasible subset, plus a safe fallback schedule and human override. I'd verify value by attributing realized outcomes against the baseline, with rollback if it underperforms.
+I wouldn't enforce this by signing off every release myself. I'd turn the standard into a short checklist and templates, automate what can be automated in the pipeline, like tests and registry checks, and use peer review, with stricter review for high-impact models. I'd agree the checklist with the platform and ops owners who receive the model, and review post-release incidents each quarter, for example checking whether first-month incidents fall from say one in three releases toward one in ten. The trade-off is extra effort per release, so I'd keep the checklist short and tiered by risk.
 
-**Follow-up probe:** What should the system do when the mathematical model is infeasible but operations must continue?
+**Follow-up probe:** How do you get an overloaded team to adopt this without seeing it as bureaucracy?
 
-**Follow-up answer:** It should never block operations: fall back to the last feasible plan or a heuristic, or re-solve with hard constraints relaxed into penalised soft ones, report which constraints conflict, for example via an IIS, and escalate to a human who approves the override, with everything logged for replay.
+**Follow-up answer:** I'd build it with them: ask the team which recent incidents or handover pains the checklist would have prevented, keep only items that pass that test, and automate as much as possible. Starting with templates that save time, such as a ready-made monitoring setup, makes the standard feel like help rather than overhead.
 
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
+**Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
+
+### DSTL-B7-05 — Your team works mostly in notebooks, and analyses are hard to reproduce or review. What code and analysis review standards would you set?
+
+**Round:** Leadership and strategy · **Depth:** Leadership
+
+**Strong answer signals**
+
+- Sets proportionate standards: version control, pinned environments, parameterised data pulls and reusable code moved out of notebooks.
+- Introduces peer review focused on correctness, such as joins, grain, leakage and assumptions, not just style.
+- Rolls standards out gradually with templates and examples, applies stricter rules to high-impact work and tracks rework or errors.
+
+**Model answer**
+
+I'd set a light baseline for everything and a stricter bar for work that drives important decisions, because the goal is trustworthy results, not tidier notebooks.
+
+The baseline would be: everything in version control, a pinned environment file, data pulled by parameterised queries rather than copied files, and a short header in each notebook saying the question, data sources and date. Anything reused, such as feature logic or metric definitions, moves into a shared package with tests. Notebooks stay for exploration and storytelling.
+
+Then peer review. Every analysis that goes to a decision-maker gets reviewed by a second scientist, and the review focuses on what causes real errors: table grain and joins, leakage, filters, how the denominators are defined, and whether the conclusion follows from the evidence. I'd give reviewers a one-page checklist and show good examples. I'd roll it out gradually: the baseline applies to new work, with one template notebook, not a big-bang migration of old notebooks. Then I'd track rework, such as analyses corrected after delivery, each quarter. The risk is slowing down quick work, so I'd keep exploratory analyses out of the formal review.
+
+**Follow-up probe:** How would you decide which analyses need full review and which don't?
+
+**Follow-up answer:** I'd tier by impact: anything informing a launch, pricing, budget or external claim gets full review; internal exploration and quick sizing get a self-check against the checklist. If an analysis is reused or quoted later, it moves up a tier. I'd revisit the line if errors slip through.
+
+**Revision links:** [Project deep dive and mock interviews]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }})
 
 ## Experimentation and causal inference
 
@@ -3946,127 +3948,127 @@ Recovery includes reconciling harm: identifying sellers who lost exposure and de
 
 **Revision links:** [Recommendation, search, and ranking]({{ '/interview-prep/cheat-sheets/recommendation-search-ranking/' | relative_url }})
 
-## Linear algebra, calculus, and optimization
+## Data strategy, value measurement, and portfolio ROI
 
-### DSTL-B9-01 — Establish mathematical and numerical review standards for production ML teams.
+### DSTL-B9-01 — How would you estimate the annual value of a churn model before building it, and what would make the estimate credible to finance?
 
-**Round:** Math and optimization · **Depth:** Leadership
-
-**Strong answer signals**
-
-- Require explicit tensor shapes, units, objective/loss, constraints, dtypes and tolerances plus stable implementations for exponentials, logarithms, norms and linear solves.
-- Gate releases with invariant, gradient, conditioning, perturbation and non-finite tests on representative extremes, and assign owners for model and runtime assumptions.
-- Scale review depth by impact and novelty, keep reusable reference implementations, and track incidents caused by shape, precision, optimization or solver failures.
-
-**Model answer**
-
-I'd set a written standard that every production model change makes its maths explicit and testable, with review depth scaled by risk. In a previous role, a team I led adopted this after a silent overflow cost us a week of bad scores.
-
-The floor every change must state: tensor shapes, units, the objective and constraints, dtypes and tolerances. Implementations have to use stable forms: log-sum-exp instead of raw `exp`, `log1p`, scaled norms, and factorizations like Cholesky or QR rather than explicit inverses. Releases are gated on automated tests: invariants such as probabilities summing to one, finite-difference gradient checks, condition-number warnings, small perturbation tests, and non-finite checks on representative extremes like empty segments or very large inputs. Every model-side and runtime-side assumption has a named owner.
-
-Above that floor, depth scales with impact and novelty: a new custom loss or solver gets a second numerical reviewer and a comparison against a shared reference implementation, while a routine retrain gets only the automated gates. We also tagged incidents by cause, and as an example, shape, precision and solver incidents fell from about one a month to one a quarter. The trade-off is review latency, so I kept the mandatory set small and automated.
-
-**Follow-up probe:** Which numerical checks belong in every pipeline, and which should be risk-based?
-
-**Follow-up answer:** Every pipeline: shape and dtype assertions, non-finite checks on inputs, losses and outputs, invariant tests, and gradient checks for custom ops. Risk-based: conditioning and perturbation studies, mixed-precision sweeps, independent reference reimplementations and solver tolerance analysis, reserved for novel maths, high-impact decisions or changed runtimes.
-
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
-
-### DSTL-B9-02 — Review a constrained scheduling proposal before it becomes an operational decision service.
-
-**Round:** System design · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Applied
 
 **Strong answer signals**
 
-- Validate decision variables, units, objective hierarchy, hard versus soft constraints, planning horizon and data availability with operators; establish a feasible baseline.
-- Choose LP/MILP/constraint or heuristic methods from structure and latency, and require status, incumbent, gap, violations, sensitivity/scenario and deterministic fallback evidence.
-- Define ownership for business-rule changes, solver/runtime versions, acceptance tests, overrides, audit, rollback and post-decision outcome monitoring.
+- Builds the estimate from eligible volume, realistic incremental effect from an action, unit value, and costs, not from model accuracy alone.
+- States assumptions, ranges and sensitivity, especially the uplift from the retention action, and checks them with finance and the business.
+- Plans how to measure the real value later, ideally with a holdout group, so the estimate can be confirmed or corrected.
 
 **Model answer**
 
-Before this becomes a decision service, I'd want proof that the model describes the real operation, that the solver fits the structure and latency, and that someone owns every rule and failure path. In a previous role, a team I led reviewed a shift-scheduling optimizer this way.
+I'd estimate the value of the retention action the model enables, not its accuracy, with assumptions finance can challenge.
 
-First I sat with operators to validate decision variables, units, the objective hierarchy, which constraints are truly hard versus soft penalties, the planning horizon, and whether the data actually exists at decision time. We built a feasible baseline, the current manual roster, to beat. Then the method: the problem was integer with a modest size and minutes of allowed latency, so a MILP with a time limit fit; a heuristic or constraint solver would have made sense for sub-second needs. Every run had to log solver status, incumbent objective, optimality gap, constraint violations and scenario sensitivity, with a deterministic fallback for timeouts or infeasibility.
+The structure is: customers likely to churn, times the share we can actually save with an intervention, times the value of a saved customer, minus the costs. As an example, say we have 200,000 subscribers with 20% annual churn, so 40,000 churners. If we target the top 20,000 risk scores with an offer and that saves an extra 5% of all churners, that's 2,000 customers. At about $300 annual margin each, that's $600,000, and an offer costing $10 per targeted customer is $200,000, so roughly $400,000 net before team and running costs.
 
-Finally, ownership: who changes business rules, pinned solver and runtime versions, acceptance tests, logged overrides, audit and rollback. As an example outcome, overtime fell around 8% in the pilot with zero hard-rule violations. The main risk is optimizing a proxy, so we monitored post-decision outcomes, not just objective value.
+To make it credible, I'd agree margin and offer cost with finance and show a range: below roughly a 1.7% save rate the offer costs more than it saves, which tells us what to test first. I'd also commit to measuring real value with a randomised holdout after launch. The main risk is assuming the model's targeting adds value beyond what a simple rule would do.
 
-**Follow-up probe:** How would you detect that the optimization objective is improving while the real operational outcome worsens?
+**Follow-up probe:** Which assumption is usually the weakest, and how would you test it cheaply?
 
-**Follow-up answer:** I'd track the operational KPIs the objective is meant to proxy, such as missed SLAs, overtime and override rates, next to objective value. If the objective improves while overrides, complaints or real outcomes worsen, the model is missing a constraint or mis-weighting a goal; comparing against a shadow or manually planned holdout confirms it.
+**Follow-up answer:** The incremental save rate is usually the weakest, because past campaigns rarely had a proper control group. I'd test it with a small randomised trial on a simple rule-based target list before building the model: if the offer doesn't change behaviour, a better model won't help.
 
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B9-03 — Lead an incident after distributed training starts diverging only at the larger rollout scale.
+### DSTL-B9-02 — Leadership asks what return your data science team generated last year. How do you build an honest portfolio-level answer?
 
-**Round:** Incident response · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Contain spend and preserve checkpoints/configuration; compare effective batch, learning-rate schedule, optimizer/scaler state, reduction semantics, data order and hardware/runtime changes with the last good run.
-- Use loss, gradient/update norms, overflow/non-finite counters and small deterministic reproductions to separate optimization, data, communication and precision causes.
-- Roll back or repair one factor at a time, define resume equivalence, and add scale-specific warmup, precision, checkpoint and divergence gates before re-expansion.
+- Lists every project with its value evidence graded by strength, from randomised tests down to projections, rather than one inflated total.
+- Avoids double counting and reports net value after costs, including projects that delivered nothing or were stopped.
+- Agrees definitions with finance and includes non-financial value, such as decisions improved or risks avoided, labelled separately.
 
 **Model answer**
 
-My first move is containment: stop the scaled run to cap spend, preserve checkpoints, configs and logs, and diff everything against the last good run. In a previous role, a team I led hit this when going from 64 to 512 accelerators.
+I'd give leadership a portfolio view where each project's value is shown with the strength of its evidence, rather than one big number that falls apart under questions.
 
-The diff covers effective global batch, learning-rate schedule and warmup, optimizer and loss-scaler state, gradient reduction semantics such as sum versus mean across workers, data order and sharding, and hardware, library or precision changes. Then I separate causes with evidence: loss curves, per-layer gradient and update norms, overflow and non-finite counters, and a small deterministic reproduction that simulates the larger batch with gradient accumulation. That splits optimization, data, communication and precision problems. In our case, as an example, the learning rate had been scaled linearly with batch but warmup stayed short, and update norms spiked in the first few hundred steps.
+First I'd list every project from the year, including the ones we stopped. For each I'd record the business metric it changed, the comparison used and the evidence level: randomised test, phased rollout, before-and-after, or projection only. Say we had twelve projects. Four might have experiment-backed value adding up to around $3 million a year, five have weaker evidence that I'd show as a range of $1 to $2 million, and three delivered nothing measurable. I'd report these as separate tiers, not one sum.
 
-We repaired one factor at a time, warmup first, and defined resume equivalence so a restored checkpoint reproduced the loss within tolerance. Before re-expanding we added scale-specific gates: warmup length, precision settings, checkpoint frequency and automatic halt on divergence. The trade-off is a slower ramp-up, which is cheap compared with burned compute.
+Then I'd make it honest. I'd check that two projects don't claim the same revenue, for example a pricing model and a promotion model both taking credit for one margin gain. I'd show net value after our team's and the infrastructure's costs, and I'd agree definitions with finance before presenting. Value like faster decisions or risk avoided goes in a separate, clearly labelled section. The trade-off is that the honest number is smaller than a generous one, but it builds the credibility we need for next year's budget.
 
-**Follow-up probe:** Why can keeping the same nominal learning rate still change optimization when global batch and update frequency change?
+**Follow-up probe:** How would you report value from work that prevents losses, such as fraud or compliance models?
 
-**Follow-up answer:** A larger global batch lowers gradient noise and gives fewer updates per epoch, so the same nominal rate means a different effective step size and noise scale. Warmup counted in steps, adaptive optimizer moment estimates and mean-versus-sum gradient reduction also shift, so the trajectory changes even though the configured number did not.
+**Follow-up answer:** I'd estimate avoided losses against a credible baseline, such as the loss rate before launch adjusted for volume, or a small holdout where it's ethical and allowed. I'd agree the method with finance and risk owners, show it as a range, and report it separately from revenue gains, since prevented losses are harder to observe.
 
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B9-04 — Decide whether a team should adopt a second-order optimizer for an expensive model.
+### DSTL-B9-03 — How do you decide which data investments, such as new sources, labelling or data quality work, your team should fund when their value is indirect?
 
-**Round:** Math and optimization · **Depth:** Advanced
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Start from the actual bottleneck and baseline: iterations, wall time, memory, conditioning, stochastic noise, quality and reproducibility—not theoretical convergence alone.
-- Compare first-order tuning, preconditioning or approximate curvature with second-order cost, Hessian/vector-product support, damping, distributed communication and failure behavior.
-- Approve a bounded benchmark with equal data/compute and quality gates, instrument curvature/step acceptance, and retain a simpler fallback if operational complexity lacks measured value.
+- Links each data investment to the decisions or models it unlocks or improves, and estimates value through those use cases.
+- Uses cheap tests first, such as a sample of the new source or a small labelled set, to check value before full investment.
+- Considers shared and long-term benefits, ownership and running costs, and reviews investments against what they actually enabled.
 
 **Model answer**
 
-I'd only adopt it if a fair benchmark shows it beats a well-tuned first-order baseline on wall time or quality at acceptable operational cost; theoretical convergence rates aren't the decision.
+I'd value data investments through the decisions and models they unlock, and test that value cheaply before committing.
 
-I'd start from the actual bottleneck. Are we iteration-bound, wall-clock-bound or memory-bound? Is the problem badly conditioned, or is stochastic gradient noise dominating? What are the quality and reproducibility requirements? Often a better learning-rate schedule, normalization, or cheap diagonal preconditioning like Adam fixes most of it. Then I'd compare that with approximate curvature methods such as K-FAC, Shampoo or L-BFGS, counting the extra memory, Hessian-vector-product support in our framework, damping tuning, distributed communication of curvature statistics, and how it fails when curvature estimates go bad.
+For each proposal I'd ask which use cases it helps and by how much. For example, buying a third-party firmographic dataset might improve a lead-scoring model and two sales analyses. Rather than buying the full licence, I'd get a sample or trial, add it to the existing model, and measure the lift. If lead-scoring precision improves by, say, three points, I can translate that into extra sales capacity used well, and compare it with the licence cost. The same goes for labelling: label a few hundred examples first and plot how model quality changes as labels grow, to see if more labels are worth paying for.
 
-I'd approve a bounded benchmark with equal data and compute, say two weeks of GPU time, and quality gates fixed up front, instrumenting curvature statistics, damping and step acceptance. If, for example, it reaches target loss 30% faster in wall time at matched quality, it's worth it. The main risk is operational complexity, so we keep the simpler optimizer as a fallback and drop the new one if the gain isn't measured.
+I'd also count benefits beyond one project, since data quality fixes often help several teams, and include running costs and an owner, because data without an owner decays. I'd review each investment a few months later against what it actually enabled. The trade-off is that some foundational work will never have a clean number, so I'd keep a modest, explicit budget for it rather than forcing fake precision.
 
-**Follow-up probe:** Why may Newton-style curvature information be less useful with noisy mini-batch objectives?
+**Follow-up probe:** How would you make the case for data quality work that no single project owns?
 
-**Follow-up answer:** Mini-batch curvature estimates are noisy and can be badly wrong, especially in low-curvature directions, so inverting them amplifies noise into huge or misdirected steps. When gradient noise rather than conditioning limits progress, curvature helps little, and you need heavy damping or large batches to keep it stable.
+**Follow-up answer:** I'd gather evidence of the cost of the problem across teams: hours spent on manual fixes, analyses corrected, incidents and delayed launches. Then I'd propose it as a shared investment with a named owner, show the combined cost of doing nothing, and agree a simple measure, such as fewer data incidents, to check it worked.
 
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
-### DSTL-B9-05 — Govern a shared feature transform built from a changing low-rank basis.
+### DSTL-B9-04 — You are asked to write a data and AI strategy for a business unit. What goes in it, and how do you keep it from becoming shelfware?
 
-**Round:** Math and optimization · **Depth:** Leadership
+**Round:** Leadership and strategy · **Depth:** Leadership
 
 **Strong answer signals**
 
-- Define the fitted population, scaling, rank-selection objective, sign/order conventions and downstream contracts; version the mean, basis, singular values and transform code together.
-- Require reconstruction, retained-variance, perturbation and downstream-utility evidence across important slices plus compatibility analysis for consumers of old coordinates.
-- Publish atomically with lineage and rollback, treat basis refresh as a model change, and monitor drift, conditioning and consumer impact rather than only matrix dimensions.
+- Starts from the unit's business goals and key decisions, then identifies where data and models can improve them, with priorities.
+- Covers the enablers: data foundations, people and skills, platform, governance and how value will be measured.
+- Makes it actionable with owners, a sequenced roadmap, funding and a regular review, and revisits it when evidence changes.
 
 **Model answer**
 
-I'd treat the low-rank basis as a versioned model with a contract, not a utility function. In a previous role, a team I led owned a PCA embedding of product features used by about a dozen downstream models.
+A useful data and AI strategy is short, starts from the business's goals, and turns into a funded roadmap with owners. Otherwise it's a slide deck nobody opens again.
 
-First, define it: which population it's fitted on, centering and scaling, how rank is chosen, for example 95% retained variance or downstream utility, and conventions for sign and component order. The mean vector, basis, singular values and transform code are versioned together as one artifact, so nobody pairs a new basis with an old mean.
+I'd start by interviewing the unit's leaders about their goals for the next two years and the decisions that most affect them, such as pricing, inventory or customer retention. Then I'd map where better data or models could improve those decisions, and what's missing to get there. The document itself would cover five things in a few pages: priority use cases with estimated value and confidence; the data foundations they need, such as sources, quality and ownership; skills and team shape; platform and governance choices; and how we'll measure value.
 
-Before any refresh we required evidence: reconstruction error and retained variance, perturbation stability via bootstrap subspace angles, and downstream utility across important slices, plus a compatibility analysis for consumers of old coordinates, because coordinates from a new basis aren't comparable even at the same rank. Refreshes were published atomically with lineage and rollback, and treated as a model change needing consumer sign-off or a mapped migration. As an example outcome, unplanned downstream breakages dropped to zero over a year. We monitored input drift, conditioning and consumer metrics, not just matrix dimensions. The cost was slower refreshes, which I accepted.
+To keep it alive, I'd turn the first year into a sequenced roadmap with owners and funding, starting with one or two use cases that prove value early. For example, say a quick win in demand forecasting funds the data platform work that later use cases depend on. I'd review it quarterly with the leadership team against measured results, and update it when evidence changes. The risk is trying to do everything at once, so I'd also write down what we're choosing not to do.
 
-**Follow-up probe:** Why can two valid PCA fits expose different coordinate signs without representing different subspaces?
+**Follow-up probe:** How do you get the business unit's leadership to actually own the strategy?
 
-**Follow-up answer:** Singular vectors are only defined up to sign: if v is a valid component, so is −v, spanning the same subspace. Different solvers, initialisation or tiny data changes can flip signs, and near-equal singular values can even rotate components within a subspace. Compare fits with principal angles, and fix signs by a convention such as largest loading positive.
+**Follow-up answer:** I'd build it with them, not for them: their goals and their priorities, decided in a workshop with their leadership. Each use case gets a business owner from their team, and progress goes into their regular business reviews. If it lives only in my team's meetings, it isn't their strategy.
 
-**Revision links:** [Linear algebra, calculus, and optimization]({{ '/interview-prep/cheat-sheets/linear-algebra-calculus-optimization/' | relative_url }})
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
+
+### DSTL-B9-05 — Your team has dozens of models in production, and nobody knows whether some still add value. How do you decide which to keep, retrain or retire?
+
+**Round:** Leadership and strategy · **Depth:** Leadership
+
+**Strong answer signals**
+
+- Builds an inventory with owners, usage, business purpose, running cost and current performance for each production model.
+- Assesses value against a simple alternative, such as a rule or the previous version, and considers risk and maintenance burden.
+- Sets a regular portfolio review with clear retire criteria and a safe retirement process, coordinated with users and downstream systems.
+
+**Model answer**
+
+I'd treat the models as a portfolio: build an inventory, compare each model's value with its cost and risk, and set up a regular review where retiring a model is a normal outcome.
+
+First, the inventory: for each model, the owner, business purpose, who uses its outputs, how often it's called, running and maintenance cost, and current performance against the metric it was built for. In a previous role, say this showed that of 40 models, eight had no active users and several hadn't been checked in over a year. That alone justified the exercise.
+
+Then, for models that are used, I'd compare them with a simple alternative, such as a rule or the previous version, using recent data, and where it matters, a short holdout. If a model barely beats a rule but needs constant maintenance or carries compliance risk, it's a candidate for retirement. Ones with drifting performance but clear value get retrained. I'd then set a quarterly review with clear criteria. Retiring takes care: confirm with users, switch off in stages and keep the artifacts. The trade-off is time spent on old models instead of new work, but cleaning up usually frees real capacity.
+
+**Follow-up probe:** How would you safely retire a model that some downstream system still depends on?
+
+**Follow-up answer:** I'd find every consumer through logs and lineage, agree a timeline with their owners, and offer a replacement such as a rule or a newer model. Then I'd run both in parallel briefly, switch traffic in stages, keep the old model ready for quick rollback, and only delete it after a set period without issues.
+
+**Revision links:** [AI technical leadership and product thinking]({{ '/interview-prep/cheat-sheets/ai-technical-leadership-product-thinking/' | relative_url }})
 
 ## Unsupervised learning and dimensionality reduction
 
