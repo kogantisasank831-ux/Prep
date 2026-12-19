@@ -1069,6 +1069,45 @@ Be ready to explain:
 * How a change goes from pull request to a health-checked deployment
 * How production failures become tomorrow's test cases
 
+## Week 34 — Agent reliability: consistency, durable runs and human approval
+
+### Learn
+
+* Why per-step errors compound into task failures, and the five failure classes
+* Repeated trials, pass@k and pass^k
+* Tool contracts: strict schemas, units and enums, validation and bounded repair
+* Single-decision tool-call evaluations and a model qualification gate
+* Retries inside an agent: retry ownership, deadlines, full jitter and ambiguous writes
+* Idempotency keys derived from durable step identity
+* Durable execution with an event log: replaying decisions and resuming unfinished steps
+* LangGraph checkpointers and interrupts; Temporal activities
+* Human approval as a durable pause with expiry, edits and state re-checks
+* Budgets and named stop reasons
+* Qualified model fallbacks and degrading to a person
+* Tracing agent runs with the OpenTelemetry GenAI conventions
+* Fault-injection testing, reliability SLOs, error budgets and burn rates
+
+### Build
+
+Make a small delivery-support agent reliable:
+
+* Strict tool schemas with repairable validation errors
+* Thirteen tool-call cases and a qualification report per model
+* Eight trials per task with pass@k and pass^k, under three fault profiles
+* A crash after a committed refund that resumes without a second refund
+* Approve, edit, reject, expired and stale approval cases
+* A qualified fallback chain, budgets with named stop reasons, and GenAI spans
+
+### Interview preparation
+
+Be ready to explain:
+
+* Why pass^k matters more than pass@k for an agent that acts for users
+* How you stop a retried or resumed write from happening twice
+* What an event log must record for a run to resume correctly
+* How you keep a human approval valid when it arrives hours later
+* How you decide which models may serve as fallbacks
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.
