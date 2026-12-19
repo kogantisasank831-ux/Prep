@@ -1,0 +1,60 @@
+# Every serving configuration the Week 33 lab benchmarks.
+# Unknown keys fail validation, so a typo cannot silently fall back to a default.
+
+[configs.direct]
+description = "Before: every request goes straight to the strong model; variable header first, so no prefix-cache hits"
+stable_prefix_first = false
+
+[configs.prefix-first]
+description = "Only reorder the prompt: shared system prompt first so the serving engine can reuse it"
+stable_prefix_first = true
+
+[configs.gateway]
+description = "After: prefix-first prompt, scoped exact and semantic caches, cheap-first router with cascade, output cap"
+stable_prefix_first = true
+gateway_overhead_ms = 1.0
+[configs.gateway.cache]
+exact = true
+semantic = true
+semantic_max_distance = 0.12
+entity_guard = true
+[configs.gateway.router]
+enabled = true
+strong_above = 0.5
+cascade = true
+escalate_below = 0.55
+[configs.gateway.budget]
+max_output_tokens = 900
+
+[configs.gateway-loose-cache]
+description = "Regression: semantic threshold loosened and entity guard removed to raise the hit rate"
+stable_prefix_first = true
+gateway_overhead_ms = 1.0
+[configs.gateway-loose-cache.cache]
+exact = true
+semantic = true
+semantic_max_distance = 0.45
+entity_guard = false
+[configs.gateway-loose-cache.router]
+enabled = true
+strong_above = 0.5
+cascade = true
+escalate_below = 0.55
+[configs.gateway-loose-cache.budget]
+max_output_tokens = 900
+
+[configs.gateway-no-cascade]
+description = "Regression: cascade removed to save the second call on unsure answers"
+stable_prefix_first = true
+gateway_overhead_ms = 1.0
+[configs.gateway-no-cascade.cache]
+exact = true
+semantic = true
+semantic_max_distance = 0.12
+entity_guard = true
+[configs.gateway-no-cascade.router]
+enabled = true
+strong_above = 0.5
+cascade = false
+[configs.gateway-no-cascade.budget]
+max_output_tokens = 900
