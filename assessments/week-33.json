@@ -1,0 +1,3133 @@
+{
+  "schema_version": 1,
+  "week": 33,
+  "version": "1.0.0",
+  "title": "Serving LLMs at scale: cost and latency",
+  "source_lesson": "/weeks/week-33/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W33-Q001",
+      "type": "single",
+      "topic": "Latency metrics",
+      "difficulty": "foundation",
+      "prompt": "In a streaming chat endpoint, what does TTFT measure?",
+      "explanation": "Time to first token covers queue wait and prefill of uncached input. It sets perceived responsiveness; end-to-end latency adds every output token.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The time between two consecutive streamed tokens"
+        },
+        {
+          "id": "o2",
+          "text": "The time from sending the request until the first content token arrives"
+        },
+        {
+          "id": "o3",
+          "text": "The time until the last token arrives"
+        },
+        {
+          "id": "o4",
+          "text": "The number of tokens generated per second across all users"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q002",
+      "type": "single",
+      "topic": "Percentiles",
+      "difficulty": "foundation",
+      "prompt": "Why do serving teams report p95 latency rather than only the mean?",
+      "explanation": "Ten requests at 1 s and one at 30 s average 3.6 s, which describes nobody. Percentiles show the tail directly.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The mean hides slow tail requests that many users still experience"
+        },
+        {
+          "id": "o2",
+          "text": "p95 is always lower than the mean, so it looks better"
+        },
+        {
+          "id": "o3",
+          "text": "The mean cannot be computed for streaming responses"
+        },
+        {
+          "id": "o4",
+          "text": "p95 removes cache hits from the sample"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W33-Q003",
+      "type": "single",
+      "topic": "Percentiles",
+      "difficulty": "foundation",
+      "prompt": "Using the nearest-rank method, which sorted position is p95 of 600 latency samples?",
+      "explanation": "Nearest rank takes position ceil(p/100 × n) = ceil(0.95 × 600) = 570; thirty samples are slower.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The 595th value"
+        },
+        {
+          "id": "o2",
+          "text": "The 30th value"
+        },
+        {
+          "id": "o3",
+          "text": "The average of the 569th and 571st values"
+        },
+        {
+          "id": "o4",
+          "text": "The 570th value"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q004",
+      "type": "single",
+      "topic": "Queueing",
+      "difficulty": "foundation",
+      "prompt": "What does Little's law state for a stable serving system?",
+      "explanation": "L = λ × W. At 6 requests per second and 8 seconds each, about 48 requests are in flight.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Latency doubles every time the arrival rate doubles"
+        },
+        {
+          "id": "o2",
+          "text": "Throughput equals the number of GPUs times their clock speed"
+        },
+        {
+          "id": "o3",
+          "text": "Average requests in flight equal arrival rate times average time in the system"
+        },
+        {
+          "id": "o4",
+          "text": "Queue time is always half of end-to-end latency"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q005",
+      "type": "single",
+      "topic": "Batching",
+      "difficulty": "foundation",
+      "prompt": "What is continuous batching in a serving engine?",
+      "explanation": "Continuous (iteration-level) batching stops short answers waiting for the longest one in a batch.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Waiting until a batch is full, then running it to completion"
+        },
+        {
+          "id": "o2",
+          "text": "Admitting and retiring sequences at every decode step so a finished slot is reused immediately"
+        },
+        {
+          "id": "o3",
+          "text": "Sending every request to the GPU one at a time"
+        },
+        {
+          "id": "o4",
+          "text": "Batching requests from one tenant only"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q006",
+      "type": "single",
+      "topic": "Prefill and decode",
+      "difficulty": "foundation",
+      "prompt": "Which generation phase is usually limited by memory bandwidth rather than arithmetic?",
+      "explanation": "Decode does little arithmetic per byte read, so batching many sequences into each step raises throughput.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Decode, because each step reads all weights and the KV cache to produce one token per sequence"
+        },
+        {
+          "id": "o2",
+          "text": "Prefill, because it reads the whole prompt at once"
+        },
+        {
+          "id": "o3",
+          "text": "Tokenisation, because it runs on the CPU"
+        },
+        {
+          "id": "o4",
+          "text": "Neither; both phases are always compute-bound"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W33-Q007",
+      "type": "single",
+      "topic": "Prompt layout",
+      "difficulty": "foundation",
+      "prompt": "Which prompt layout lets provider or engine prefix caching hit most often?",
+      "explanation": "Prefix caching needs an identical beginning. Anything variable at the top defeats it for every request.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The user's question first so the model reads it early"
+        },
+        {
+          "id": "o2",
+          "text": "A request ID at the top so every request is traceable"
+        },
+        {
+          "id": "o3",
+          "text": "Retrieved passages first, then instructions"
+        },
+        {
+          "id": "o4",
+          "text": "Stable system prompt and tool definitions first, the question and retrieved passages last"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q008",
+      "type": "single",
+      "topic": "Quantisation formats",
+      "difficulty": "foundation",
+      "prompt": "Which runtime is GGUF with k-quants such as Q4_K_M mainly designed for?",
+      "explanation": "GGUF is llama.cpp's file format; it is popular on CPUs, Apple silicon and small GPUs.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Only TensorRT-LLM on data-centre GPUs"
+        },
+        {
+          "id": "o2",
+          "text": "Prometheus exporters"
+        },
+        {
+          "id": "o3",
+          "text": "llama.cpp and tools built on it, such as Ollama"
+        },
+        {
+          "id": "o4",
+          "text": "Training with full fine-tuning"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q009",
+      "type": "single",
+      "topic": "Semantic caching",
+      "difficulty": "foundation",
+      "prompt": "What is a semantic-cache false hit?",
+      "explanation": "False hits are fast, cheap and wrong, so they must be measured and capped like any quality failure.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A cache lookup that finds nothing"
+        },
+        {
+          "id": "o2",
+          "text": "Serving a cached answer that belongs to a different question"
+        },
+        {
+          "id": "o3",
+          "text": "An exact-cache hit after normalisation"
+        },
+        {
+          "id": "o4",
+          "text": "A cache entry that expired before use"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q010",
+      "type": "single",
+      "topic": "Admission control",
+      "difficulty": "foundation",
+      "prompt": "A gateway returns HTTP 429 with a Retry-After header. What happened?",
+      "explanation": "429 Too Many Requests is the fast, clear refusal that admission control should give instead of an overload crash.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The tenant exceeded a rate or token budget and should retry after the stated delay"
+        },
+        {
+          "id": "o2",
+          "text": "The model produced an unsafe answer"
+        },
+        {
+          "id": "o3",
+          "text": "The request was served from the cache"
+        },
+        {
+          "id": "o4",
+          "text": "The server crashed and lost the request"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W33-Q011",
+      "type": "single",
+      "topic": "Percentiles",
+      "difficulty": "applied",
+      "prompt": "After adding a cache that answers 40% of traffic in a few milliseconds, the overall p50 drops from 4 s to 9 ms. What should you report next to it?",
+      "explanation": "A mixed population lets p50 collapse to cache-lookup time. Misses-only percentiles show whether the model path improved.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Nothing; the p50 already proves the model got faster"
+        },
+        {
+          "id": "o2",
+          "text": "Only the mean, since percentiles are distorted"
+        },
+        {
+          "id": "o3",
+          "text": "Only p100, the slowest request"
+        },
+        {
+          "id": "o4",
+          "text": "Latency percentiles for cache misses only, so the model path stays visible"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q012",
+      "type": "single",
+      "topic": "Capacity",
+      "difficulty": "applied",
+      "prompt": "Traffic is 6 requests per second, each takes 8 seconds, a replica runs 32 concurrent sequences and you plan for 70% utilisation. How many replicas?",
+      "explanation": "ceil(6 × 8 / (32 × 0.7)) = ceil(48 / 22.4) = ceil(2.14) = 3.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "2"
+        },
+        {
+          "id": "o2",
+          "text": "1"
+        },
+        {
+          "id": "o3",
+          "text": "3"
+        },
+        {
+          "id": "o4",
+          "text": "5"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q013",
+      "type": "single",
+      "topic": "Queueing",
+      "difficulty": "applied",
+      "prompt": "Why do capacity plans target roughly 60–75% average slot use rather than 100%?",
+      "explanation": "In simple queueing models time in system scales like 1/(1 − utilisation); bursty arrivals make it worse.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "GPUs overheat above 75%"
+        },
+        {
+          "id": "o2",
+          "text": "Time in the system grows sharply as utilisation approaches 100%, and bursts need headroom"
+        },
+        {
+          "id": "o3",
+          "text": "Providers bill extra above 75% use"
+        },
+        {
+          "id": "o4",
+          "text": "Little's law only holds below 75%"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q014",
+      "type": "single",
+      "topic": "PagedAttention",
+      "difficulty": "applied",
+      "prompt": "What does PagedAttention change about KV-cache memory?",
+      "explanation": "Paged allocation wastes far less memory, so more sequences fit; when memory still runs out the engine preempts.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It allocates fixed-size blocks as tokens arrive instead of reserving the maximum length up front"
+        },
+        {
+          "id": "o2",
+          "text": "It stores the KV cache on disk"
+        },
+        {
+          "id": "o3",
+          "text": "It removes the KV cache entirely"
+        },
+        {
+          "id": "o4",
+          "text": "It compresses model weights to 4 bits"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W33-Q015",
+      "type": "single",
+      "topic": "Chunked prefill",
+      "difficulty": "applied",
+      "prompt": "Users complain that streams freeze for a second whenever someone pastes a very long document. Which engine feature targets this?",
+      "explanation": "Chunked prefill bounds per-step work so one long prompt cannot monopolise steps.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Speculative decoding"
+        },
+        {
+          "id": "o2",
+          "text": "A larger --max-model-len"
+        },
+        {
+          "id": "o3",
+          "text": "Disabling continuous batching"
+        },
+        {
+          "id": "o4",
+          "text": "Chunked prefill, which splits long prefills so they share steps with ongoing decodes"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q016",
+      "type": "single",
+      "topic": "Prefix caching",
+      "difficulty": "applied",
+      "prompt": "A prompt spans ten KV blocks. One token changes inside block 3. Which blocks can automatic prefix caching still reuse?",
+      "explanation": "Each block's hash covers everything before it, so a change invalidates that block and all later blocks.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Every block except block 3"
+        },
+        {
+          "id": "o2",
+          "text": "Blocks 4 to 10"
+        },
+        {
+          "id": "o3",
+          "text": "Blocks 1 and 2 only"
+        },
+        {
+          "id": "o4",
+          "text": "None, because any change disables caching for the request"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q017",
+      "type": "single",
+      "topic": "Speculative decoding",
+      "difficulty": "applied",
+      "prompt": "When does speculative decoding usually help most?",
+      "explanation": "The speed-up depends on how many drafted tokens are accepted; at saturation the extra work can hurt.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Any workload once the GPU is fully saturated"
+        },
+        {
+          "id": "o2",
+          "text": "Predictable output with a high acceptance rate, at low to moderate load"
+        },
+        {
+          "id": "o3",
+          "text": "Only when the draft model is larger than the target"
+        },
+        {
+          "id": "o4",
+          "text": "When outputs are random creative text at high temperature"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q018",
+      "type": "single",
+      "topic": "SLOs",
+      "difficulty": "applied",
+      "prompt": "Raising --max-num-seqs increases throughput by 40% while p95 inter-token latency doubles. How do you decide?",
+      "explanation": "The serving envelope is the highest load at which every SLO holds, not peak throughput.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Keep the change only if every SLO, including inter-token latency, still holds"
+        },
+        {
+          "id": "o2",
+          "text": "Always keep it, because throughput is the goal"
+        },
+        {
+          "id": "o3",
+          "text": "Always revert it, because latency rose"
+        },
+        {
+          "id": "o4",
+          "text": "Decide from the mean latency instead"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W33-Q019",
+      "type": "single",
+      "topic": "Quantisation choice",
+      "difficulty": "applied",
+      "prompt": "Your GPU fleet runs vLLM and needs a 4-bit build of an 8B model with strong quality. Which is the usual first candidate?",
+      "explanation": "AWQ is a 4-bit weight-only method with fast vLLM kernels; GGUF targets llama.cpp and Q2_K loses noticeable quality.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A GGUF Q2_K file"
+        },
+        {
+          "id": "o2",
+          "text": "The bf16 checkpoint"
+        },
+        {
+          "id": "o3",
+          "text": "A bitsandbytes build loaded for training"
+        },
+        {
+          "id": "o4",
+          "text": "An AWQ build"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q020",
+      "type": "single",
+      "topic": "Self-hosting",
+      "difficulty": "applied",
+      "prompt": "An always-on GPU costs $2 per hour and the API you compare against costs $4 per million tokens. Ignoring ops time, roughly where is monthly break-even (730 hours)?",
+      "explanation": "$2 × 730 = $1,460 per month; $1,460 / $4 per million = 365 million tokens.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "About 3.65 million tokens per month"
+        },
+        {
+          "id": "o2",
+          "text": "About 730 million tokens per month"
+        },
+        {
+          "id": "o3",
+          "text": "About 365 million tokens per month"
+        },
+        {
+          "id": "o4",
+          "text": "About 36,500 million tokens per month"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q021",
+      "type": "single",
+      "topic": "Self-hosting",
+      "difficulty": "applied",
+      "prompt": "A team compares a self-hosted 8B model with the price of a frontier API model and declares a big saving. What is the main flaw?",
+      "explanation": "The lab's one-GPU deployment breaks even against the strong tier but never against the cheap tier at 40% utilisation.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Self-hosting is always more expensive"
+        },
+        {
+          "id": "o2",
+          "text": "The comparison should be at equal quality, usually against a cheaper API tier"
+        },
+        {
+          "id": "o3",
+          "text": "API prices never change"
+        },
+        {
+          "id": "o4",
+          "text": "Quantised models cannot be self-hosted"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q022",
+      "type": "single",
+      "topic": "Self-hosting",
+      "difficulty": "applied",
+      "prompt": "Average utilisation of a rented GPU rises from 40% to 80% with the same throughput at SLO. What happens to its cost per million tokens?",
+      "explanation": "Cost per token divides a fixed hourly price by tokens actually served, so doubling utilisation halves it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It roughly halves"
+        },
+        {
+          "id": "o2",
+          "text": "It doubles"
+        },
+        {
+          "id": "o3",
+          "text": "It stays the same"
+        },
+        {
+          "id": "o4",
+          "text": "It falls to zero"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W33-Q023",
+      "type": "single",
+      "topic": "Exact caching",
+      "difficulty": "applied",
+      "prompt": "An exact-cache key contains tenant and normalised text but not the prompt version. What goes wrong after a prompt change?",
+      "explanation": "Versions in the key give invalidation for free: a new prompt version simply stops matching old entries.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Every request misses forever"
+        },
+        {
+          "id": "o2",
+          "text": "Tenants start seeing each other's answers"
+        },
+        {
+          "id": "o3",
+          "text": "The cache stops normalising text"
+        },
+        {
+          "id": "o4",
+          "text": "Answers generated by the old prompt keep being served until they expire"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q024",
+      "type": "single",
+      "topic": "Exact caching",
+      "difficulty": "applied",
+      "prompt": "Why does the lab make a cache entry visible only once the answer that filled it has finished?",
+      "explanation": "A complete answer is the only thing worth reusing; request coalescing is the production way to share an in-flight call.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "To save memory"
+        },
+        {
+          "id": "o2",
+          "text": "Because hashing is slow"
+        },
+        {
+          "id": "o3",
+          "text": "So a request arriving during generation cannot get a hit from an answer that does not exist yet"
+        },
+        {
+          "id": "o4",
+          "text": "So that cached answers can be streamed faster"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q025",
+      "type": "single",
+      "topic": "Semantic caching",
+      "difficulty": "applied",
+      "prompt": "How should you choose a semantic-cache distance threshold?",
+      "explanation": "Near-misses can sit closer than true paraphrases, so the threshold must be judged by false hits, not hits.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "As loose as possible to maximise hit rate"
+        },
+        {
+          "id": "o2",
+          "text": "From labelled question pairs, for a false-hit rate you can accept"
+        },
+        {
+          "id": "o3",
+          "text": "Copy a library's default and never revisit it"
+        },
+        {
+          "id": "o4",
+          "text": "Pick the value that minimises cost on a dashboard"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q026",
+      "type": "single",
+      "topic": "Router calibration",
+      "difficulty": "applied",
+      "prompt": "Each request has a complexity score; requests at or above threshold t go to the strong model. Which t should calibration pick?",
+      "explanation": "Higher thresholds send less traffic to the strong model, so the highest passing one is the cheapest that keeps quality.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The highest threshold whose expected quality on labelled data still meets the floor"
+        },
+        {
+          "id": "o2",
+          "text": "The lowest threshold, so everything goes to the strong model"
+        },
+        {
+          "id": "o3",
+          "text": "The median score"
+        },
+        {
+          "id": "o4",
+          "text": "Whichever threshold gives the lowest cost, ignoring quality"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W33-Q027",
+      "type": "single",
+      "topic": "Cascades",
+      "difficulty": "applied",
+      "prompt": "What does a cascade cost on the requests it escalates?",
+      "explanation": "Escalations land in the latency tail and the bill; removing the cascade in the lab saved cost but broke the quality floor.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Nothing, because the cheap call is free"
+        },
+        {
+          "id": "o2",
+          "text": "Only the strong call is billed"
+        },
+        {
+          "id": "o3",
+          "text": "Only latency rises; cost is unchanged"
+        },
+        {
+          "id": "o4",
+          "text": "Both model calls are billed and the user waits for both"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q028",
+      "type": "single",
+      "topic": "Streaming",
+      "difficulty": "applied",
+      "prompt": "A streamed answer ends with finish_reason set to length. What should the gateway do?",
+      "explanation": "length means the output cap cut the answer short; parsing it as complete is a silent quality bug.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Cache it, because it is shorter"
+        },
+        {
+          "id": "o2",
+          "text": "Report it as a successful complete answer"
+        },
+        {
+          "id": "o3",
+          "text": "Treat it as a failure or truncated answer and never cache it"
+        },
+        {
+          "id": "o4",
+          "text": "Retry with temperature zero automatically and cache the first one"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q029",
+      "type": "single",
+      "topic": "Load testing",
+      "difficulty": "applied",
+      "prompt": "Why should a load generator be open-loop?",
+      "explanation": "Open-loop schedules request i at a fixed time and measures latency from that time, whatever earlier requests did.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Open-loop testers need fewer requests"
+        },
+        {
+          "id": "o2",
+          "text": "A closed-loop tester sends less traffic when the server slows, hiding queueing (coordinated omission)"
+        },
+        {
+          "id": "o3",
+          "text": "Closed-loop testers cannot measure TTFT"
+        },
+        {
+          "id": "o4",
+          "text": "Open-loop means the tester ignores errors"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q030",
+      "type": "single",
+      "topic": "CI gates",
+      "difficulty": "applied",
+      "prompt": "Why does the lab's gate compare candidate and baseline seed by seed on identical traces?",
+      "explanation": "Shared traffic cancels most run-to-run variation, so smaller real regressions become detectable.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The standard error of the mean paired difference is much smaller than comparing two unrelated averages"
+        },
+        {
+          "id": "o2",
+          "text": "Paired comparisons never fail"
+        },
+        {
+          "id": "o3",
+          "text": "It lets the gate skip the quality metric"
+        },
+        {
+          "id": "o4",
+          "text": "Identical traces make every metric exactly equal"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W33-Q031",
+      "type": "multiple",
+      "topic": "Cache scope",
+      "difficulty": "foundation",
+      "prompt": "Which items belong in the scope of an exact-cache key for the supplier assistant?",
+      "explanation": "Anything that can change the correct answer belongs in the key; a timestamp would make every key unique.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The tenant"
+        },
+        {
+          "id": "o2",
+          "text": "The knowledge-base version"
+        },
+        {
+          "id": "o3",
+          "text": "The prompt version"
+        },
+        {
+          "id": "o4",
+          "text": "The request's arrival timestamp"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q032",
+      "type": "multiple",
+      "topic": "Capacity levers",
+      "difficulty": "foundation",
+      "prompt": "Which changes reduce the replicas Little's law says you need?",
+      "explanation": "Replicas scale with λ × W: cut the arrivals reaching the model or the time each takes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Caching answers so fewer requests reach the model"
+        },
+        {
+          "id": "o2",
+          "text": "Shorter answers that cut time per request"
+        },
+        {
+          "id": "o3",
+          "text": "Routing easy work to a faster cheap model"
+        },
+        {
+          "id": "o4",
+          "text": "Adding a variable header to the top of the prompt"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q033",
+      "type": "multiple",
+      "topic": "SLO reporting",
+      "difficulty": "foundation",
+      "prompt": "Which numbers should be reported next to latency percentiles when judging a serving change?",
+      "explanation": "A system that sheds traffic or gives wrong answers can look fast; the companions keep the trade-off visible.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Rejection rate"
+        },
+        {
+          "id": "o2",
+          "text": "Cost per request"
+        },
+        {
+          "id": "o3",
+          "text": "Quality"
+        },
+        {
+          "id": "o4",
+          "text": "Number of lines in the gateway code"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q034",
+      "type": "multiple",
+      "topic": "Streaming",
+      "difficulty": "foundation",
+      "prompt": "Which statements about streaming responses are true?",
+      "explanation": "Streaming changes when words appear, not how many are generated or what they cost.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It reduces perceived latency to roughly TTFT"
+        },
+        {
+          "id": "o2",
+          "text": "The final chunk carries a finish_reason"
+        },
+        {
+          "id": "o3",
+          "text": "It makes generation cheaper per token"
+        },
+        {
+          "id": "o4",
+          "text": "It can end with data: [DONE] in server-sent events"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q035",
+      "type": "multiple",
+      "topic": "Quantisation formats",
+      "difficulty": "foundation",
+      "prompt": "Which are 4-bit weight-only quantisation methods?",
+      "explanation": "AWQ and GPTQ quantise weights to 4 bits using calibration data; FP8 is 8-bit and bf16 is unquantised.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "AWQ"
+        },
+        {
+          "id": "o2",
+          "text": "GPTQ"
+        },
+        {
+          "id": "o3",
+          "text": "FP8 W8A8"
+        },
+        {
+          "id": "o4",
+          "text": "bf16"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W33-Q036",
+      "type": "multiple",
+      "topic": "Gateway",
+      "difficulty": "foundation",
+      "prompt": "Which jobs belong to a serving gateway in front of the models?",
+      "explanation": "The gateway decides whether, where and how much to call; training is not its job.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Enforcing token budgets"
+        },
+        {
+          "id": "o2",
+          "text": "Response caching"
+        },
+        {
+          "id": "o3",
+          "text": "Routing between cheap and strong models"
+        },
+        {
+          "id": "o4",
+          "text": "Training the strong model"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q037",
+      "type": "multiple",
+      "topic": "Routing signals",
+      "difficulty": "foundation",
+      "prompt": "Which are reasonable inputs for deciding which model serves a request?",
+      "explanation": "Routing and budget policy belong to trusted code; models must not grant themselves more.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Rules on task type, length and keywords"
+        },
+        {
+          "id": "o2",
+          "text": "A small classifier trained on labelled requests"
+        },
+        {
+          "id": "o3",
+          "text": "Similarity to labelled examples"
+        },
+        {
+          "id": "o4",
+          "text": "The model asking for a bigger budget in its own output"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q038",
+      "type": "multiple",
+      "topic": "Semantic caching",
+      "difficulty": "applied",
+      "prompt": "Which defences reduce semantic-cache false hits?",
+      "explanation": "Layered defences matter because near-misses can be closer in embedding space than true paraphrases.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Filtering by tenant and versions before the vector search"
+        },
+        {
+          "id": "o2",
+          "text": "A strict threshold chosen from labelled pairs"
+        },
+        {
+          "id": "o3",
+          "text": "An entity guard on numbers and qualifier words"
+        },
+        {
+          "id": "o4",
+          "text": "Raising the distance threshold to increase hits"
+        },
+        {
+          "id": "o5",
+          "text": "Allow-listing stable FAQ intents"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W33-Q039",
+      "type": "multiple",
+      "topic": "Prefix caching",
+      "difficulty": "applied",
+      "prompt": "Which changes would defeat prefix caching for every request?",
+      "explanation": "Only an identical prefix can be reused; variable content belongs at the end.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Putting the current timestamp at the top of the system prompt"
+        },
+        {
+          "id": "o2",
+          "text": "Inserting the user's name in the first line"
+        },
+        {
+          "id": "o3",
+          "text": "Shuffling tool definitions per request"
+        },
+        {
+          "id": "o4",
+          "text": "Appending the question at the end"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q040",
+      "type": "multiple",
+      "topic": "Batching",
+      "difficulty": "applied",
+      "prompt": "Which statements about batched decoding are true?",
+      "explanation": "That trade is why continuous batching raises throughput while per-sequence speed falls a little.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A decode step reads the weights once however many sequences it serves"
+        },
+        {
+          "id": "o2",
+          "text": "Each extra sequence makes a step somewhat slower"
+        },
+        {
+          "id": "o3",
+          "text": "Total throughput rises with batch size until limits are reached"
+        },
+        {
+          "id": "o4",
+          "text": "Static batching admits new requests in the middle of a batch"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q041",
+      "type": "multiple",
+      "topic": "CI gates",
+      "difficulty": "applied",
+      "prompt": "Which metrics does the lab's serving gate check?",
+      "explanation": "The gateway's overall p50 sits at the hit/miss boundary and swings between seeds, so the gate uses tail and miss-only metrics.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "p95 latency"
+        },
+        {
+          "id": "o2",
+          "text": "Cost per request"
+        },
+        {
+          "id": "o3",
+          "text": "Quality"
+        },
+        {
+          "id": "o4",
+          "text": "Semantic false-hit rate"
+        },
+        {
+          "id": "o5",
+          "text": "Overall p50, because it is the most stable metric"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q042",
+      "type": "multiple",
+      "topic": "Self-hosting",
+      "difficulty": "applied",
+      "prompt": "Which mistakes make self-hosting look cheaper than it is?",
+      "explanation": "Utilisation, equal-quality comparison and ops time are the usual hidden costs.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Ignoring idle hours and burst headroom"
+        },
+        {
+          "id": "o2",
+          "text": "Comparing against a stronger API model than the one you would self-host"
+        },
+        {
+          "id": "o3",
+          "text": "Leaving out engineering and on-call time"
+        },
+        {
+          "id": "o4",
+          "text": "Using measured throughput at your SLO"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q043",
+      "type": "multiple",
+      "topic": "Admission control",
+      "difficulty": "applied",
+      "prompt": "Which are sound admission-control practices?",
+      "explanation": "Fast, clear refusals beat an overloaded system that times out for everyone.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Rejecting inputs above a maximum size before any work"
+        },
+        {
+          "id": "o2",
+          "text": "Per-tenant token buckets that return 429 with Retry-After"
+        },
+        {
+          "id": "o3",
+          "text": "Rejecting calls whose queue wait would exceed a limit"
+        },
+        {
+          "id": "o4",
+          "text": "Queueing indefinitely so nobody is ever refused"
+        },
+        {
+          "id": "o5",
+          "text": "Priority classes so batch work is shed first"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W33-Q044",
+      "type": "multiple",
+      "topic": "Cascades",
+      "difficulty": "applied",
+      "prompt": "Which statements about cascades are true?",
+      "explanation": "A cascade trades extra cost and latency on escalations for quality on misrouted requests.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They catch some hard requests a router sends to the cheap model"
+        },
+        {
+          "id": "o2",
+          "text": "Escalated requests land in the latency tail"
+        },
+        {
+          "id": "o3",
+          "text": "They need a confidence signal such as a verifier or log-probabilities"
+        },
+        {
+          "id": "o4",
+          "text": "They are free because the cheap call costs nothing"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q045",
+      "type": "multiple",
+      "topic": "Cache policy",
+      "difficulty": "applied",
+      "prompt": "Which answers should a response cache refuse to store?",
+      "explanation": "Only complete, correctly scoped answers are safe to reuse.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An answer cut short by the output cap"
+        },
+        {
+          "id": "o2",
+          "text": "A personal invoice-status answer keyed without the person"
+        },
+        {
+          "id": "o3",
+          "text": "An answer still being generated"
+        },
+        {
+          "id": "o4",
+          "text": "A complete answer to a stable FAQ within its scope"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q046",
+      "type": "multiple",
+      "topic": "Load testing",
+      "difficulty": "applied",
+      "prompt": "Which practices make a serving benchmark trustworthy?",
+      "explanation": "The workload must look like real traffic and the result must be reproducible.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An open-loop arrival schedule"
+        },
+        {
+          "id": "o2",
+          "text": "Warming the system up before measuring"
+        },
+        {
+          "id": "o3",
+          "text": "Recording versions, hardware and launch flags"
+        },
+        {
+          "id": "o4",
+          "text": "Repeating one prompt thousands of times"
+        },
+        {
+          "id": "o5",
+          "text": "Enough requests beyond the gated percentile"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W33-Q047",
+      "type": "multiple",
+      "topic": "Speculative decoding",
+      "difficulty": "applied",
+      "prompt": "Which statements about speculative decoding are true?",
+      "explanation": "Verification is parallel, so accepted tokens save sequential steps; at saturation the extra work can hurt.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A drafter proposes tokens that the target model verifies in one step"
+        },
+        {
+          "id": "o2",
+          "text": "With the standard rejection sampler the output distribution is preserved up to numerics"
+        },
+        {
+          "id": "o3",
+          "text": "The speed-up depends on the acceptance rate"
+        },
+        {
+          "id": "o4",
+          "text": "It is always faster when the GPU is saturated"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q048",
+      "type": "multiple",
+      "topic": "Quantisation evaluation",
+      "difficulty": "applied",
+      "prompt": "Which steps belong in evaluating a quantised build before serving it?",
+      "explanation": "The gate applies to what you serve, measured on your tasks.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Re-running your own evaluation on the quantised artefact"
+        },
+        {
+          "id": "o2",
+          "text": "Testing long inputs and structured output"
+        },
+        {
+          "id": "o3",
+          "text": "Using calibration data that resembles your traffic"
+        },
+        {
+          "id": "o4",
+          "text": "Trusting a vendor perplexity chart instead"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q049",
+      "type": "multiple",
+      "topic": "Lab results",
+      "difficulty": "applied",
+      "prompt": "In the lab, what happens when the semantic threshold is loosened to 0.45 and the entity guard is removed?",
+      "explanation": "Cost and latency improve while quality and false hits fail, which is why the gate checks all of them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The semantic hit rate rises sharply"
+        },
+        {
+          "id": "o2",
+          "text": "Cost per request falls"
+        },
+        {
+          "id": "o3",
+          "text": "Quality falls below the floor"
+        },
+        {
+          "id": "o4",
+          "text": "The false-hit rate rises"
+        },
+        {
+          "id": "o5",
+          "text": "The gate passes because cost improved"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W33-Q050",
+      "type": "multiple",
+      "topic": "TTFT",
+      "difficulty": "applied",
+      "prompt": "Which factors increase time to first token?",
+      "explanation": "TTFT covers queueing and prefill; output length affects end-to-end latency, not the first token.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A long uncached prompt"
+        },
+        {
+          "id": "o2",
+          "text": "Waiting for a free slot"
+        },
+        {
+          "id": "o3",
+          "text": "A prefix-cache miss"
+        },
+        {
+          "id": "o4",
+          "text": "A longer final answer"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W33-Q051",
+      "type": "match",
+      "topic": "Latency metrics",
+      "difficulty": "foundation",
+      "prompt": "Match each latency metric to what it measures.",
+      "explanation": "TTFT and queue time are about starting; inter-token and end-to-end latency are about finishing.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "TTFT"
+        },
+        {
+          "id": "l2",
+          "text": "Inter-token latency"
+        },
+        {
+          "id": "l3",
+          "text": "End-to-end latency"
+        },
+        {
+          "id": "l4",
+          "text": "Queue time"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Request sent to last token"
+        },
+        {
+          "id": "r2",
+          "text": "Request sent to first content token"
+        },
+        {
+          "id": "r3",
+          "text": "Waiting before any work starts"
+        },
+        {
+          "id": "r4",
+          "text": "Gap between streamed tokens"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W33-Q052",
+      "type": "match",
+      "topic": "Gateway",
+      "difficulty": "foundation",
+      "prompt": "Match each gateway step to its purpose.",
+      "explanation": "Each step either avoids a model call, picks the model or limits spend.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Exact cache"
+        },
+        {
+          "id": "l2",
+          "text": "Semantic cache"
+        },
+        {
+          "id": "l3",
+          "text": "Router"
+        },
+        {
+          "id": "l4",
+          "text": "Token bucket"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Limit each tenant's tokens per minute"
+        },
+        {
+          "id": "r2",
+          "text": "Reuse an answer for a close paraphrase in the same scope"
+        },
+        {
+          "id": "r3",
+          "text": "Reuse an answer for the same normalised text in the same scope"
+        },
+        {
+          "id": "r4",
+          "text": "Pick the cheap or strong model"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r2",
+        "l3": "r4",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W33-Q053",
+      "type": "match",
+      "topic": "Quantisation formats",
+      "difficulty": "foundation",
+      "prompt": "Match each format to its description.",
+      "explanation": "Formats are tied to runtimes and hardware, so choose the runtime first.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "GGUF"
+        },
+        {
+          "id": "l2",
+          "text": "AWQ"
+        },
+        {
+          "id": "l3",
+          "text": "FP8 W8A8"
+        },
+        {
+          "id": "l4",
+          "text": "bitsandbytes"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "llama.cpp file format with k-quant types"
+        },
+        {
+          "id": "r2",
+          "text": "8-bit floating-point weights and activations"
+        },
+        {
+          "id": "r3",
+          "text": "4-bit weights protected by activation statistics"
+        },
+        {
+          "id": "r4",
+          "text": "Quantises at load time; used by QLoRA"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W33-Q054",
+      "type": "match",
+      "topic": "HTTP and finish reasons",
+      "difficulty": "foundation",
+      "prompt": "Match each response detail to its meaning.",
+      "explanation": "Clients and gateways should act on each: back off, retry later, accept, or treat as failure.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "429"
+        },
+        {
+          "id": "l2",
+          "text": "Retry-After"
+        },
+        {
+          "id": "l3",
+          "text": "finish_reason stop"
+        },
+        {
+          "id": "l4",
+          "text": "finish_reason length"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "When the client may try again"
+        },
+        {
+          "id": "r2",
+          "text": "The output cap cut the answer"
+        },
+        {
+          "id": "r3",
+          "text": "The answer completed normally"
+        },
+        {
+          "id": "r4",
+          "text": "Budget or rate limit exceeded"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W33-Q055",
+      "type": "match",
+      "topic": "Percentiles",
+      "difficulty": "foundation",
+      "prompt": "For 1,000 sorted latency samples, match each nearest-rank percentile to its position.",
+      "explanation": "Nearest rank takes position ceil(p/100 × n).",
+      "left": [
+        {
+          "id": "l1",
+          "text": "p50"
+        },
+        {
+          "id": "l2",
+          "text": "p95"
+        },
+        {
+          "id": "l3",
+          "text": "p99"
+        },
+        {
+          "id": "l4",
+          "text": "p100"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "990th value"
+        },
+        {
+          "id": "r2",
+          "text": "500th value"
+        },
+        {
+          "id": "r3",
+          "text": "1,000th value"
+        },
+        {
+          "id": "r4",
+          "text": "950th value"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W33-Q056",
+      "type": "match",
+      "topic": "vLLM flags",
+      "difficulty": "applied",
+      "prompt": "Match each vLLM flag to what it bounds.",
+      "explanation": "Each flag encodes a capacity decision; read `vllm serve --help` for your pinned version.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "--max-model-len"
+        },
+        {
+          "id": "l2",
+          "text": "--max-num-seqs"
+        },
+        {
+          "id": "l3",
+          "text": "--gpu-memory-utilization"
+        },
+        {
+          "id": "l4",
+          "text": "--max-num-batched-tokens"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Tokens processed per scheduler step"
+        },
+        {
+          "id": "r2",
+          "text": "Concurrent sequences in the batch"
+        },
+        {
+          "id": "r3",
+          "text": "Context length and worst-case KV per sequence"
+        },
+        {
+          "id": "r4",
+          "text": "Share of GPU memory for weights and KV cache"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r2",
+        "l3": "r4",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W33-Q057",
+      "type": "match",
+      "topic": "Engine features",
+      "difficulty": "applied",
+      "prompt": "Match each engine feature to the problem it solves.",
+      "explanation": "Each feature attacks a different bottleneck, so measure which one you have.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "PagedAttention"
+        },
+        {
+          "id": "l2",
+          "text": "Continuous batching"
+        },
+        {
+          "id": "l3",
+          "text": "Chunked prefill"
+        },
+        {
+          "id": "l4",
+          "text": "Speculative decoding"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "KV memory wasted by reserving maximum lengths"
+        },
+        {
+          "id": "r2",
+          "text": "One long prompt freezing other streams"
+        },
+        {
+          "id": "r3",
+          "text": "Short answers waiting for the longest in a batch"
+        },
+        {
+          "id": "r4",
+          "text": "Sequential decoding being slow"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W33-Q058",
+      "type": "match",
+      "topic": "Lab gate results",
+      "difficulty": "applied",
+      "prompt": "Match each lab configuration to the gate's verdict.",
+      "explanation": "Two failures improve cost; only a multi-metric gate catches them.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "gateway"
+        },
+        {
+          "id": "l2",
+          "text": "gateway-loose-cache"
+        },
+        {
+          "id": "l3",
+          "text": "gateway-no-cascade"
+        },
+        {
+          "id": "l4",
+          "text": "prefix-first"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Fails quality floor and false-hit limit"
+        },
+        {
+          "id": "r2",
+          "text": "Fails cost and latency against the gateway baseline"
+        },
+        {
+          "id": "r3",
+          "text": "Fails quality although cheaper"
+        },
+        {
+          "id": "r4",
+          "text": "Passes every rule"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W33-Q059",
+      "type": "match",
+      "topic": "Diagnosis",
+      "difficulty": "applied",
+      "prompt": "Match each symptom to its most likely cause.",
+      "explanation": "Each symptom points at a different layer: prompt layout, engine memory, routing or caching.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Cached input tokens drop to zero after a deploy"
+        },
+        {
+          "id": "l2",
+          "text": "TTFT p95 spikes alongside preemption messages"
+        },
+        {
+          "id": "l3",
+          "text": "Strong-model share doubles overnight"
+        },
+        {
+          "id": "l4",
+          "text": "Hit rate jumps while quality falls"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "The traffic mix changed and the router shifted"
+        },
+        {
+          "id": "r2",
+          "text": "A variable line was added to the top of the prompt"
+        },
+        {
+          "id": "r3",
+          "text": "The semantic threshold was loosened"
+        },
+        {
+          "id": "r4",
+          "text": "The engine ran out of KV-cache memory"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W33-Q060",
+      "type": "match",
+      "topic": "Cache rules",
+      "difficulty": "applied",
+      "prompt": "Match each cache rule to the failure it prevents.",
+      "explanation": "Every rule closes a specific way that caching can serve a wrong answer.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Versions in the key"
+        },
+        {
+          "id": "l2",
+          "text": "Tenant in the scope"
+        },
+        {
+          "id": "l3",
+          "text": "Visible only after completion"
+        },
+        {
+          "id": "l4",
+          "text": "Never cache truncated answers"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Reusing partial answers"
+        },
+        {
+          "id": "r2",
+          "text": "One customer seeing another's answer"
+        },
+        {
+          "id": "r3",
+          "text": "Stale answers after a policy or prompt change"
+        },
+        {
+          "id": "r4",
+          "text": "Hits from answers that do not exist yet"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r2",
+        "l3": "r4",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W33-Q061",
+      "type": "match",
+      "topic": "Routing",
+      "difficulty": "applied",
+      "prompt": "Match each routing approach to its description.",
+      "explanation": "Scorers differ, but every one needs a cut-off justified by labelled data.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Rule-based router"
+        },
+        {
+          "id": "l2",
+          "text": "Learned router"
+        },
+        {
+          "id": "l3",
+          "text": "Cascade"
+        },
+        {
+          "id": "l4",
+          "text": "Calibration"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Length and keyword score with a cut-off"
+        },
+        {
+          "id": "r2",
+          "text": "Cheap first, escalate on low confidence"
+        },
+        {
+          "id": "r3",
+          "text": "Classifier trained on preference or correctness labels"
+        },
+        {
+          "id": "r4",
+          "text": "Choosing the cut-off from labelled data"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W33-Q062",
+      "type": "match",
+      "topic": "Gate terms",
+      "difficulty": "applied",
+      "prompt": "Match each gate term to its meaning.",
+      "explanation": "The allowed worsening is the largest of the noise term and the slacks, then capped by hard limits.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Paired difference"
+        },
+        {
+          "id": "l2",
+          "text": "Standard error"
+        },
+        {
+          "id": "l3",
+          "text": "Hard limit"
+        },
+        {
+          "id": "l4",
+          "text": "Relative slack"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Spread of the mean difference across seeds"
+        },
+        {
+          "id": "r2",
+          "text": "Allowed change as a share of the baseline"
+        },
+        {
+          "id": "r3",
+          "text": "A bound no noise allowance can relax"
+        },
+        {
+          "id": "r4",
+          "text": "Candidate minus baseline on the same seed"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W33-Q063",
+      "type": "match",
+      "topic": "Budgets",
+      "difficulty": "applied",
+      "prompt": "Match each budget mechanism to its effect.",
+      "explanation": "Limits turn overload into clear, early refusals instead of slow failures.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "max_input_tokens"
+        },
+        {
+          "id": "l2",
+          "text": "max_output_tokens"
+        },
+        {
+          "id": "l3",
+          "text": "Per-tenant token bucket"
+        },
+        {
+          "id": "l4",
+          "text": "Queue wait limit"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Keeps one tenant from using everyone's capacity"
+        },
+        {
+          "id": "r2",
+          "text": "Rejects oversized requests before any work"
+        },
+        {
+          "id": "r3",
+          "text": "Sheds load with a fast refusal"
+        },
+        {
+          "id": "r4",
+          "text": "Caps worst-case output and may truncate"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W33-Q064",
+      "type": "match",
+      "topic": "Cost formulas",
+      "difficulty": "applied",
+      "prompt": "Match each quantity to how it is computed.",
+      "explanation": "These four numbers answer most capacity and self-hosting questions.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Blended API price"
+        },
+        {
+          "id": "l2",
+          "text": "Self-host price per million"
+        },
+        {
+          "id": "l3",
+          "text": "Break-even volume"
+        },
+        {
+          "id": "l4",
+          "text": "Requests in flight"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Arrival rate times time in system"
+        },
+        {
+          "id": "r2",
+          "text": "GPU cost per hour over tokens served per hour"
+        },
+        {
+          "id": "r3",
+          "text": "Input and output prices weighted by your token mix"
+        },
+        {
+          "id": "r4",
+          "text": "Monthly fixed cost divided by API price per million"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r2",
+        "l3": "r4",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W33-Q065",
+      "type": "match",
+      "topic": "Load testing",
+      "difficulty": "applied",
+      "prompt": "Match each load-testing term to its meaning.",
+      "explanation": "Measure from scheduled send times and count only requests that met the SLOs.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Open loop"
+        },
+        {
+          "id": "l2",
+          "text": "Closed loop"
+        },
+        {
+          "id": "l3",
+          "text": "Coordinated omission"
+        },
+        {
+          "id": "l4",
+          "text": "Goodput"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Requests sent on a fixed schedule regardless of responses"
+        },
+        {
+          "id": "r2",
+          "text": "Hiding queueing by sending less when the server slows"
+        },
+        {
+          "id": "r3",
+          "text": "Each client waits for a response before sending again"
+        },
+        {
+          "id": "r4",
+          "text": "Requests per second that met every SLO"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W33-Q066",
+      "type": "short",
+      "topic": "Semantic caching",
+      "difficulty": "foundation",
+      "prompt": "Name the failure where a semantic cache serves an answer that belongs to a different question. Two words.",
+      "explanation": "A false hit is fast, cheap and wrong; the lab caps it at 0.5% of requests.",
+      "accepted": [
+        "false hit",
+        "false-hit",
+        "false hits"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q067",
+      "type": "short",
+      "topic": "Admission control",
+      "difficulty": "foundation",
+      "prompt": "Which HTTP status code should a gateway return when a tenant's token budget is exhausted?",
+      "explanation": "429 Too Many Requests tells the client to back off instead of waiting on an overloaded system.",
+      "accepted": [
+        "429"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q068",
+      "type": "short",
+      "topic": "Admission control",
+      "difficulty": "foundation",
+      "prompt": "Name the HTTP response header that tells a client how long to wait before retrying.",
+      "explanation": "Retry-After lets well-behaved clients back off for the right time.",
+      "accepted": [
+        "retry-after",
+        "retry after"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q069",
+      "type": "short",
+      "topic": "Serving engines",
+      "difficulty": "foundation",
+      "prompt": "Name the open-source serving engine that introduced PagedAttention. One word.",
+      "explanation": "vLLM's PagedAttention allocates KV cache in blocks as tokens arrive.",
+      "accepted": [
+        "vllm"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q070",
+      "type": "short",
+      "topic": "Streaming",
+      "difficulty": "foundation",
+      "prompt": "Which finish_reason value means the output cap cut the answer short? One word.",
+      "explanation": "length signals truncation; treat it as a failure and never cache the answer.",
+      "accepted": [
+        "length"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q071",
+      "type": "short",
+      "topic": "Capacity",
+      "difficulty": "applied",
+      "prompt": "Traffic is 10 requests per second at 6 seconds each. A replica runs 20 sequences and you plan for 75% utilisation. How many replicas? Number only.",
+      "explanation": "ceil(10 × 6 / (20 × 0.75)) = ceil(60 / 15) = 4.",
+      "accepted": [
+        "4"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q072",
+      "type": "short",
+      "topic": "Queueing",
+      "difficulty": "applied",
+      "prompt": "By Little's law, how many requests are in flight on average at 12 requests per second and 2.5 seconds each? Number only.",
+      "explanation": "Little's law: L = λ × W = 12 × 2.5 = 30 requests in flight on average.",
+      "accepted": [
+        "30"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q073",
+      "type": "short",
+      "topic": "Percentiles",
+      "difficulty": "applied",
+      "prompt": "Using nearest rank, which sorted position is p95 of 200 samples? Number only.",
+      "explanation": "Nearest rank takes position ceil(0.95 × 200) = 190, so ten samples are slower.",
+      "accepted": [
+        "190",
+        "190th"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q074",
+      "type": "short",
+      "topic": "Self-hosting",
+      "difficulty": "applied",
+      "prompt": "Two GPUs cost $3 per hour each and run 730 hours a month. The API costs $5 per million tokens. What is break-even in millions of tokens per month? Number only.",
+      "explanation": "3 × 2 × 730 = $4,380 per month; 4,380 / 5 = 876 million tokens.",
+      "accepted": [
+        "876"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q075",
+      "type": "short",
+      "topic": "Self-hosting",
+      "difficulty": "applied",
+      "prompt": "A request mix is 3,000 input tokens at $1 per million and 1,000 output tokens at $5 per million. What is the blended price in dollars per million tokens? Number only.",
+      "explanation": "(3,000 × 1 + 1,000 × 5) / 4,000 = 2.",
+      "accepted": [
+        "2",
+        "2.0",
+        "$2",
+        "2.00"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q076",
+      "type": "short",
+      "topic": "Prefix caching",
+      "difficulty": "applied",
+      "prompt": "A request has 2,500 input tokens; the first 2,000 hit the prefix cache and cached reads cost 0.1× the base price. What percentage of input cost is saved? Whole number only.",
+      "explanation": "Cost falls from 2,500 to 200 + 500 = 700 token-equivalents, a 72% saving.",
+      "accepted": [
+        "72",
+        "72%"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q077",
+      "type": "short",
+      "topic": "vLLM flags",
+      "difficulty": "applied",
+      "prompt": "Give the vllm serve flag that turns on automatic prefix caching.",
+      "explanation": "--enable-prefix-caching reuses KV blocks for identical prompt prefixes.",
+      "accepted": [
+        "--enable-prefix-caching",
+        "enable-prefix-caching",
+        "enable_prefix_caching"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q078",
+      "type": "short",
+      "topic": "Self-hosting",
+      "difficulty": "applied",
+      "prompt": "A GPU costs $2 per hour, serves 1,000 tokens per second at SLO and is used 50% of the time on average. What is its cost per million tokens in dollars, to two decimals?",
+      "explanation": "Tokens per hour = 1,000 × 3,600 × 0.5 = 1.8 million; $2 / 1.8 = $1.11.",
+      "accepted": [
+        "1.11",
+        "$1.11"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q079",
+      "type": "short",
+      "topic": "CI gates",
+      "difficulty": "applied",
+      "prompt": "Baseline p95 over three seeds is 10, 12 and 14 seconds; the candidate on the same seeds is 11, 13 and 15. What is the mean paired difference in seconds? Number only.",
+      "explanation": "Each seed differs by exactly 1, so the paired mean difference is 1 with zero spread.",
+      "accepted": [
+        "1",
+        "1.0"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q080",
+      "type": "short",
+      "topic": "CI gates",
+      "difficulty": "applied",
+      "prompt": "Baseline mean cost is 30 units, k is 2, the paired standard error is 0.5 and relative slack is 5%. What is the highest candidate mean that passes? Number only.",
+      "explanation": "Allowed change = max(2 × 0.5, 0.05 × 30) = max(1, 1.5) = 1.5, so the limit is 31.5.",
+      "accepted": [
+        "31.5"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W33-Q081",
+      "type": "code",
+      "topic": "Percentiles",
+      "difficulty": "foundation",
+      "prompt": "Implement nearest_rank(values, percentile). Sort the values and return the value at position ceil(percentile / 100 × n), counting from 1. Raise ValueError for an empty list or a percentile outside (0, 100].",
+      "explanation": "The reference implements nearest_rank exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: percentiles.",
+      "starter": "def nearest_rank(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef nearest_rank(values, percentile):\n    if not values or not 0 < percentile <= 100:\n        raise ValueError('bad input')\n    ordered = sorted(values)\n    return ordered[math.ceil(percentile / 100 * len(ordered)) - 1]\n",
+      "checks": [
+        {
+          "label": "Median of 1..100",
+          "code": "assert nearest_rank(list(range(1, 101)), 50) == 50"
+        },
+        {
+          "label": "p95 of 1..100",
+          "code": "assert nearest_rank(list(range(100, 0, -1)), 95) == 95"
+        },
+        {
+          "label": "p100 is the maximum",
+          "code": "assert nearest_rank([3, 9, 1], 100) == 9"
+        },
+        {
+          "label": "Rounds the rank up",
+          "code": "assert nearest_rank([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 91) == 10"
+        },
+        {
+          "label": "Rejects bad input",
+          "code": "assert raises(ValueError, nearest_rank, [], 50) and raises(ValueError, nearest_rank, [1], 0)"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q082",
+      "type": "code",
+      "topic": "Request cost",
+      "difficulty": "foundation",
+      "prompt": "Implement request_cost(input_tokens, cached_tokens, output_tokens, input_price, output_price, cached_multiplier). Prices are dollars per million tokens. cached_tokens are part of input_tokens and cost input_price × cached_multiplier; the rest of the input costs input_price. Return the cost in dollars.",
+      "explanation": "The reference implements request_cost exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: request cost.",
+      "starter": "def request_cost(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def request_cost(input_tokens, cached_tokens, output_tokens, input_price, output_price, cached_multiplier):\n    uncached = input_tokens - cached_tokens\n    return (uncached * input_price + cached_tokens * input_price * cached_multiplier + output_tokens * output_price) / 1_000_000\n",
+      "checks": [
+        {
+          "label": "No caching",
+          "code": "assert abs(request_cost(1_000_000, 0, 0, 3, 15, 0.1) - 3) < 1e-9"
+        },
+        {
+          "label": "Output priced separately",
+          "code": "assert abs(request_cost(0, 0, 1_000_000, 3, 15, 0.1) - 15) < 1e-9"
+        },
+        {
+          "label": "Cached share discounted",
+          "code": "assert abs(request_cost(1_000_000, 500_000, 0, 2, 10, 0.1) - 1.1) < 1e-9"
+        },
+        {
+          "label": "Mixed request",
+          "code": "assert abs(request_cost(2600, 2000, 300, 3, 15, 0.1) - 0.0069) < 1e-9"
+        },
+        {
+          "label": "All cached",
+          "code": "assert abs(request_cost(1_000_000, 1_000_000, 0, 4, 20, 0.25) - 1.0) < 1e-9"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q083",
+      "type": "code",
+      "topic": "Normalisation",
+      "difficulty": "foundation",
+      "prompt": "Implement normalise(text) for exact-cache keys: lower-case, collapse every run of whitespace to one space, trim, then remove any trailing spaces, question marks, exclamation marks and full stops.",
+      "explanation": "The reference implements normalise exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: normalisation.",
+      "starter": "def normalise(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def normalise(text):\n    return ' '.join(text.lower().split()).rstrip(' ?!.')\n",
+      "checks": [
+        {
+          "label": "Lower-cases",
+          "code": "assert normalise('Which Currencies') == 'which currencies'"
+        },
+        {
+          "label": "Collapses whitespace",
+          "code": "assert normalise('a   b\\t\\nc') == 'a b c'"
+        },
+        {
+          "label": "Strips trailing punctuation",
+          "code": "assert normalise('Paid when?!.') == 'paid when'"
+        },
+        {
+          "label": "Keeps inner punctuation",
+          "code": "assert normalise('small-business, paid?') == 'small-business, paid'"
+        },
+        {
+          "label": "Trims leading space",
+          "code": "assert normalise('   hi ?') == 'hi'"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q084",
+      "type": "code",
+      "topic": "Capacity",
+      "difficulty": "foundation",
+      "prompt": "Implement replicas_needed(rps, latency_s, slots, utilisation). Return the smallest whole number of replicas so that rps × latency_s is at most slots × utilisation × replicas, and never fewer than 1.",
+      "explanation": "The reference implements replicas_needed exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: capacity.",
+      "starter": "def replicas_needed(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef replicas_needed(rps, latency_s, slots, utilisation):\n    return max(1, math.ceil(rps * latency_s / (slots * utilisation)))\n",
+      "checks": [
+        {
+          "label": "Lesson example",
+          "code": "assert replicas_needed(6, 8, 32, 0.7) == 3"
+        },
+        {
+          "label": "Exact fit",
+          "code": "assert replicas_needed(10, 6, 20, 0.75) == 4"
+        },
+        {
+          "label": "At least one",
+          "code": "assert replicas_needed(0.1, 1, 32, 0.7) == 1"
+        },
+        {
+          "label": "Large traffic",
+          "code": "assert replicas_needed(40, 8, 32, 0.7) == 15"
+        },
+        {
+          "label": "Full utilisation",
+          "code": "assert replicas_needed(64, 1, 32, 1.0) == 2"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q085",
+      "type": "code",
+      "topic": "Output caps",
+      "difficulty": "foundation",
+      "prompt": "Implement apply_cap(needed_tokens, max_tokens). Return a tuple (tokens_generated, finish_reason): the answer needs needed_tokens; if that exceeds max_tokens, generate max_tokens and finish with 'length', otherwise generate needed_tokens and finish with 'stop'.",
+      "explanation": "The reference implements apply_cap exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: output caps.",
+      "starter": "def apply_cap(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def apply_cap(needed_tokens, max_tokens):\n    if needed_tokens > max_tokens:\n        return max_tokens, 'length'\n    return needed_tokens, 'stop'\n",
+      "checks": [
+        {
+          "label": "Under the cap",
+          "code": "assert apply_cap(100, 900) == (100, 'stop')"
+        },
+        {
+          "label": "Over the cap",
+          "code": "assert apply_cap(1200, 900) == (900, 'length')"
+        },
+        {
+          "label": "Exactly at the cap",
+          "code": "assert apply_cap(900, 900) == (900, 'stop')"
+        },
+        {
+          "label": "Tiny cap",
+          "code": "assert apply_cap(5, 1) == (1, 'length')"
+        },
+        {
+          "label": "Returns a tuple",
+          "code": "assert isinstance(apply_cap(1, 2), tuple)"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q086",
+      "type": "code",
+      "topic": "Blended price",
+      "difficulty": "foundation",
+      "prompt": "Implement blended_price(input_tokens, output_tokens, input_price, output_price): the average price per million tokens for that input/output mix. Raise ValueError when there are no tokens.",
+      "explanation": "The reference implements blended_price exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: blended price.",
+      "starter": "def blended_price(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def blended_price(input_tokens, output_tokens, input_price, output_price):\n    total = input_tokens + output_tokens\n    if total <= 0:\n        raise ValueError('no tokens')\n    return (input_tokens * input_price + output_tokens * output_price) / total\n",
+      "checks": [
+        {
+          "label": "Lesson example",
+          "code": "assert abs(blended_price(3000, 1000, 1, 5) - 2) < 1e-9"
+        },
+        {
+          "label": "Input only",
+          "code": "assert blended_price(10, 0, 3, 15) == 3"
+        },
+        {
+          "label": "Output only",
+          "code": "assert blended_price(0, 10, 3, 15) == 15"
+        },
+        {
+          "label": "Lab traffic shape",
+          "code": "assert abs(blended_price(2600, 300, 3, 15) - 4.2414) < 1e-4"
+        },
+        {
+          "label": "No tokens",
+          "code": "assert raises(ValueError, blended_price, 0, 0, 1, 1)"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q087",
+      "type": "code",
+      "topic": "TTFT",
+      "difficulty": "foundation",
+      "prompt": "Implement ttft_ms(queue_ms, base_ms, input_tokens, cached_tokens, prefill_tokens_per_ms). Only uncached input tokens need prefill. Return queue_ms + base_ms + uncached tokens / prefill speed.",
+      "explanation": "The reference implements ttft_ms exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: ttft.",
+      "starter": "def ttft_ms(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def ttft_ms(queue_ms, base_ms, input_tokens, cached_tokens, prefill_tokens_per_ms):\n    return queue_ms + base_ms + (input_tokens - cached_tokens) / prefill_tokens_per_ms\n",
+      "checks": [
+        {
+          "label": "No cache, no queue",
+          "code": "assert ttft_ms(0, 300, 2600, 0, 8) == 625"
+        },
+        {
+          "label": "Cached prefix skips prefill",
+          "code": "assert ttft_ms(0, 300, 2600, 2000, 8) == 375"
+        },
+        {
+          "label": "Queue adds directly",
+          "code": "assert ttft_ms(1000, 300, 2600, 2000, 8) == 1375"
+        },
+        {
+          "label": "Fully cached",
+          "code": "assert ttft_ms(0, 150, 500, 500, 20) == 150"
+        },
+        {
+          "label": "Faster prefill",
+          "code": "assert ttft_ms(0, 0, 1000, 0, 20) == 50"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q088",
+      "type": "code",
+      "topic": "Exact cache keys",
+      "difficulty": "applied",
+      "prompt": "Implement exact_key(tenant, kb_version, prompt_version, text). Normalise text (lower-case, collapse whitespace, strip trailing ' ?!.'), join the four parts with the unit separator '\\x1f', and return the SHA-256 hex digest of the UTF-8 bytes.",
+      "explanation": "The reference implements exact_key exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: exact cache keys.",
+      "starter": "def exact_key(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import hashlib\ndef exact_key(tenant, kb_version, prompt_version, text):\n    norm = ' '.join(text.lower().split()).rstrip(' ?!.')\n    raw = '\\x1f'.join((tenant, kb_version, prompt_version, norm))\n    return hashlib.sha256(raw.encode()).hexdigest()\n",
+      "checks": [
+        {
+          "label": "Hex digest",
+          "code": "assert len(exact_key('a', 'k1', 'p1', 'Hi?')) == 64"
+        },
+        {
+          "label": "Normalisation matches",
+          "code": "assert exact_key('a', 'k1', 'p1', 'Which  Currencies?') == exact_key('a', 'k1', 'p1', 'which currencies')"
+        },
+        {
+          "label": "Tenant isolates",
+          "code": "assert exact_key('a', 'k1', 'p1', 'q') != exact_key('b', 'k1', 'p1', 'q')"
+        },
+        {
+          "label": "Versions isolate",
+          "code": "assert len({exact_key('a', 'k1', 'p1', 'q'), exact_key('a', 'k2', 'p1', 'q'), exact_key('a', 'k1', 'p2', 'q')}) == 3"
+        },
+        {
+          "label": "Separator prevents collisions",
+          "code": "assert exact_key('ab', 'c', 'p', 'q') != exact_key('a', 'bc', 'p', 'q')"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q089",
+      "type": "code",
+      "topic": "Cosine distance",
+      "difficulty": "applied",
+      "prompt": "Implement cosine_distance(a, b) for two equal-length lists of numbers that need not be unit length: return 1 − dot(a, b) / (|a| × |b|). If either vector is all zeros, return 1.0.",
+      "explanation": "The reference implements cosine_distance exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: cosine distance.",
+      "starter": "def cosine_distance(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef cosine_distance(a, b):\n    na = math.sqrt(sum(x * x for x in a))\n    nb = math.sqrt(sum(x * x for x in b))\n    if na == 0 or nb == 0:\n        return 1.0\n    return 1 - sum(x * y for x, y in zip(a, b)) / (na * nb)\n",
+      "checks": [
+        {
+          "label": "Identical direction",
+          "code": "assert abs(cosine_distance([1, 2], [2, 4])) < 1e-9"
+        },
+        {
+          "label": "Orthogonal",
+          "code": "assert abs(cosine_distance([1, 0], [0, 3]) - 1) < 1e-9"
+        },
+        {
+          "label": "Opposite",
+          "code": "assert abs(cosine_distance([1, 1], [-1, -1]) - 2) < 1e-9"
+        },
+        {
+          "label": "Not unit length",
+          "code": "assert abs(cosine_distance([3, 4], [4, 3]) - 0.04) < 1e-9"
+        },
+        {
+          "label": "Zero vector",
+          "code": "assert cosine_distance([0, 0], [1, 2]) == 1.0"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q090",
+      "type": "code",
+      "topic": "Entity guard",
+      "difficulty": "applied",
+      "prompt": "Implement critical_terms(text, qualifiers). Lower-case the text, split it into tokens with the regular expression [a-z0-9]+, and return the set of tokens that are all digits or appear in qualifiers.",
+      "explanation": "The reference implements critical_terms exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: entity guard.",
+      "starter": "def critical_terms(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef critical_terms(text, qualifiers):\n    return {t for t in re.findall(r'[a-z0-9]+', text.lower()) if t.isdigit() or t in qualifiers}\n",
+      "checks": [
+        {
+          "label": "Numbers and qualifiers",
+          "code": "assert critical_terms('Receipts under 25 euros?', {'under', 'over'}) == {'under', '25'}"
+        },
+        {
+          "label": "Case-insensitive",
+          "code": "assert critical_terms('OVER 40', {'over'}) == {'over', '40'}"
+        },
+        {
+          "label": "Ignores other words",
+          "code": "assert critical_terms('When are suppliers paid', {'small'}) == set()"
+        },
+        {
+          "label": "Splits on punctuation",
+          "code": "assert critical_terms('small-business', {'small'}) == {'small'}"
+        },
+        {
+          "label": "Returns a set",
+          "code": "assert critical_terms('1 1 1', set()) == {'1'}"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q091",
+      "type": "code",
+      "topic": "Semantic hits",
+      "difficulty": "applied",
+      "prompt": "Implement semantic_hit(distance, max_distance, query_terms, cached_terms, guard). Return True only if distance is at most max_distance and, when guard is True, query_terms equals cached_terms.",
+      "explanation": "The reference implements semantic_hit exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: semantic hits.",
+      "starter": "def semantic_hit(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def semantic_hit(distance, max_distance, query_terms, cached_terms, guard):\n    if distance > max_distance:\n        return False\n    return not guard or query_terms == cached_terms\n",
+      "checks": [
+        {
+          "label": "Close and same terms",
+          "code": "assert semantic_hit(0.05, 0.12, {'25'}, {'25'}, True)"
+        },
+        {
+          "label": "Too far",
+          "code": "assert not semantic_hit(0.2, 0.12, set(), set(), True)"
+        },
+        {
+          "label": "Guard blocks different terms",
+          "code": "assert not semantic_hit(0.05, 0.12, {'under'}, {'over'}, True)"
+        },
+        {
+          "label": "No guard allows different terms",
+          "code": "assert semantic_hit(0.05, 0.12, {'under'}, {'over'}, False)"
+        },
+        {
+          "label": "Boundary is inclusive",
+          "code": "assert semantic_hit(0.12, 0.12, set(), set(), True)"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q092",
+      "type": "code",
+      "topic": "Token bucket",
+      "difficulty": "applied",
+      "prompt": "Implement bucket_take(tokens, capacity, refill_per_ms, last_ms, now_ms, amount). First refill: tokens = min(capacity, tokens + (now_ms − last_ms) × refill_per_ms). If amount exceeds the refilled tokens return (False, refilled); otherwise return (True, refilled − amount).",
+      "explanation": "The reference implements bucket_take exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: token bucket.",
+      "starter": "def bucket_take(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def bucket_take(tokens, capacity, refill_per_ms, last_ms, now_ms, amount):\n    tokens = min(capacity, tokens + (now_ms - last_ms) * refill_per_ms)\n    if amount > tokens:\n        return False, tokens\n    return True, tokens - amount\n",
+      "checks": [
+        {
+          "label": "Takes from a full bucket",
+          "code": "assert bucket_take(100, 100, 1, 0, 0, 30) == (True, 70)"
+        },
+        {
+          "label": "Refuses when empty",
+          "code": "assert bucket_take(10, 100, 0, 0, 0, 30) == (False, 10)"
+        },
+        {
+          "label": "Refills over time",
+          "code": "assert bucket_take(10, 100, 1, 0, 20, 30) == (True, 0)"
+        },
+        {
+          "label": "Never exceeds capacity",
+          "code": "assert bucket_take(90, 100, 1, 0, 1000, 0) == (True, 100)"
+        },
+        {
+          "label": "Refused result keeps the refill",
+          "code": "assert bucket_take(0, 100, 0.5, 0, 10, 50) == (False, 5)"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q093",
+      "type": "code",
+      "topic": "Router calibration",
+      "difficulty": "applied",
+      "prompt": "Implement calibrate(scores, cheap_ok, strong_ok, floor). Candidate thresholds are 0.0, every score, and 1.01. For each threshold from highest to lowest, requests with score >= threshold use strong_ok, others cheap_ok; quality is the share correct. Return the first (highest) threshold whose quality is at least floor, or raise ValueError if none is.",
+      "explanation": "The reference implements calibrate exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: router calibration.",
+      "starter": "def calibrate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def calibrate(scores, cheap_ok, strong_ok, floor):\n    for t in sorted({0.0, 1.01, *scores}, reverse=True):\n        ok = sum(s_ok if s >= t else c_ok for s, c_ok, s_ok in zip(scores, cheap_ok, strong_ok))\n        if ok / len(scores) >= floor:\n            return t\n    raise ValueError('unreachable')\n",
+      "checks": [
+        {
+          "label": "Needs strong on hard items",
+          "code": "assert calibrate([0.1, 0.2, 0.6, 0.9], [1, 1, 0, 0], [1, 1, 1, 1], 1.0) == 0.6"
+        },
+        {
+          "label": "Floor met with cheap only",
+          "code": "assert calibrate([0.1, 0.9], [1, 1], [1, 1], 1.0) == 1.01"
+        },
+        {
+          "label": "Partial floor",
+          "code": "assert calibrate([0.1, 0.2, 0.6, 0.9], [1, 1, 0, 0], [1, 1, 1, 1], 0.75) == 0.9"
+        },
+        {
+          "label": "Everything strong",
+          "code": "assert calibrate([0.3, 0.5], [0, 0], [1, 1], 1.0) == 0.3"
+        },
+        {
+          "label": "Unreachable",
+          "code": "assert raises(ValueError, calibrate, [0.5], [0], [0], 0.5)"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q094",
+      "type": "code",
+      "topic": "Cascade cost",
+      "difficulty": "applied",
+      "prompt": "Implement cascade_cost(cheap_cost, strong_cost, confidences, escalate_below). Every request pays cheap_cost; a request whose confidence is below escalate_below also pays strong_cost. Return the total cost for all requests.",
+      "explanation": "The reference implements cascade_cost exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: cascade cost.",
+      "starter": "def cascade_cost(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def cascade_cost(cheap_cost, strong_cost, confidences, escalate_below):\n    return sum(cheap_cost + (strong_cost if c < escalate_below else 0) for c in confidences)\n",
+      "checks": [
+        {
+          "label": "No escalations",
+          "code": "assert cascade_cost(1, 10, [0.9, 0.8], 0.5) == 2"
+        },
+        {
+          "label": "One escalation",
+          "code": "assert cascade_cost(1, 10, [0.9, 0.3], 0.5) == 12"
+        },
+        {
+          "label": "Boundary does not escalate",
+          "code": "assert cascade_cost(1, 10, [0.5], 0.5) == 1"
+        },
+        {
+          "label": "All escalate",
+          "code": "assert cascade_cost(2, 5, [0.1, 0.2, 0.3], 0.5) == 21"
+        },
+        {
+          "label": "Empty list",
+          "code": "assert cascade_cost(1, 10, [], 0.5) == 0"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q095",
+      "type": "code",
+      "topic": "Prefix caching",
+      "difficulty": "applied",
+      "prompt": "Implement reusable_blocks(previous, current, block_size). previous and current are token lists. Return how many full leading blocks of current are identical to previous: count the common leading tokens, then integer-divide by block_size.",
+      "explanation": "The reference implements reusable_blocks exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: prefix caching.",
+      "starter": "def reusable_blocks(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def reusable_blocks(previous, current, block_size):\n    common = 0\n    for a, b in zip(previous, current):\n        if a != b:\n            break\n        common += 1\n    return common // block_size\n",
+      "checks": [
+        {
+          "label": "Identical prompts",
+          "code": "assert reusable_blocks([1, 2, 3, 4], [1, 2, 3, 4], 2) == 2"
+        },
+        {
+          "label": "Change in second block",
+          "code": "assert reusable_blocks([1, 2, 3, 4, 5, 6], [1, 2, 9, 4, 5, 6], 2) == 1"
+        },
+        {
+          "label": "Partial block not reused",
+          "code": "assert reusable_blocks([1, 2, 3], [1, 2, 3, 7], 2) == 1"
+        },
+        {
+          "label": "Change at start",
+          "code": "assert reusable_blocks([0, 2, 3, 4], [1, 2, 3, 4], 2) == 0"
+        },
+        {
+          "label": "Later tokens do not help",
+          "code": "assert reusable_blocks([1, 9, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], 1) == 1"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q096",
+      "type": "code",
+      "topic": "Prefix caching",
+      "difficulty": "applied",
+      "prompt": "Implement prefix_saving(prefix_tokens, input_tokens, read_multiplier): the percentage of input cost saved when prefix_tokens of input_tokens are read from cache at read_multiplier times the base price. Return a float percentage, for example 72.0.",
+      "explanation": "The reference implements prefix_saving exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: prefix caching.",
+      "starter": "def prefix_saving(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def prefix_saving(prefix_tokens, input_tokens, read_multiplier):\n    cost = prefix_tokens * read_multiplier + (input_tokens - prefix_tokens)\n    return (1 - cost / input_tokens) * 100\n",
+      "checks": [
+        {
+          "label": "Lesson example",
+          "code": "assert abs(prefix_saving(2000, 2500, 0.1) - 72) < 1e-9"
+        },
+        {
+          "label": "Nothing cached",
+          "code": "assert abs(prefix_saving(0, 1000, 0.1)) < 1e-9"
+        },
+        {
+          "label": "Free reads",
+          "code": "assert abs(prefix_saving(500, 1000, 0) - 50) < 1e-9"
+        },
+        {
+          "label": "Week 21 example",
+          "code": "assert abs(prefix_saving(3000, 3400, 0.1) - 79.41176470588235) < 1e-6"
+        },
+        {
+          "label": "Expensive reads",
+          "code": "assert abs(prefix_saving(1000, 1000, 0.5) - 50) < 1e-9"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q097",
+      "type": "code",
+      "topic": "CI gates",
+      "difficulty": "applied",
+      "prompt": "Implement paired_se(baseline, candidate): two equal-length lists of per-seed metric values. Return the sample standard deviation of candidate − baseline divided by the square root of the number of seeds.",
+      "explanation": "The reference implements paired_se exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: ci gates.",
+      "starter": "def paired_se(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math, statistics\ndef paired_se(baseline, candidate):\n    diffs = [c - b for b, c in zip(baseline, candidate)]\n    return statistics.stdev(diffs) / math.sqrt(len(diffs))\n",
+      "checks": [
+        {
+          "label": "Constant shift has no spread",
+          "code": "assert paired_se([10, 12, 14], [11, 13, 15]) == 0"
+        },
+        {
+          "label": "Simple spread",
+          "code": "assert abs(paired_se([0, 0], [1, 3]) - 1.0) < 1e-9"
+        },
+        {
+          "label": "Ignores shared variation",
+          "code": "assert paired_se([100, 200, 300], [101, 201, 301]) == 0"
+        },
+        {
+          "label": "Three seeds",
+          "code": "assert abs(paired_se([1, 1, 1], [2, 4, 6]) - 1.1547005383792515) < 1e-9"
+        },
+        {
+          "label": "Order of seeds matters",
+          "code": "assert paired_se([1, 2], [2, 3]) != paired_se([1, 2], [3, 2])"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q098",
+      "type": "code",
+      "topic": "CI gates",
+      "difficulty": "applied",
+      "prompt": "Implement allowed_change(baseline_mean, se, k, relative_slack, absolute_slack): the largest worsening a gate tolerates, max(k × se, relative_slack × |baseline_mean|, absolute_slack).",
+      "explanation": "The reference implements allowed_change exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: ci gates.",
+      "starter": "def allowed_change(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def allowed_change(baseline_mean, se, k, relative_slack, absolute_slack):\n    return max(k * se, relative_slack * abs(baseline_mean), absolute_slack)\n",
+      "checks": [
+        {
+          "label": "Relative slack wins",
+          "code": "assert allowed_change(30, 0.5, 2, 0.05, 0) == 1.5"
+        },
+        {
+          "label": "Noise wins",
+          "code": "assert allowed_change(30, 2, 2, 0.05, 0) == 4"
+        },
+        {
+          "label": "Absolute slack wins",
+          "code": "assert allowed_change(0.0, 0.0, 2, 0.1, 0.002) == 0.002"
+        },
+        {
+          "label": "Uses absolute baseline",
+          "code": "assert allowed_change(-10, 0, 2, 0.1, 0) == 1.0"
+        },
+        {
+          "label": "Zero everything",
+          "code": "assert allowed_change(5, 0, 0, 0, 0) == 0"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q099",
+      "type": "code",
+      "topic": "CI gates",
+      "difficulty": "applied",
+      "prompt": "Implement gate_passes(direction, baseline_mean, candidate_mean, allowed, hard_limit). direction is 'lower' or 'higher' (which is better). For 'lower' the limit is baseline_mean + allowed, then min(limit, hard_limit) if hard_limit is not None; pass if candidate_mean <= limit. For 'higher' the limit is baseline_mean − allowed, then max(limit, hard_limit); pass if candidate_mean >= limit.",
+      "explanation": "The reference implements gate_passes exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: ci gates.",
+      "starter": "def gate_passes(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def gate_passes(direction, baseline_mean, candidate_mean, allowed, hard_limit):\n    if direction == 'lower':\n        limit = baseline_mean + allowed\n        if hard_limit is not None:\n            limit = min(limit, hard_limit)\n        return candidate_mean <= limit\n    limit = baseline_mean - allowed\n    if hard_limit is not None:\n        limit = max(limit, hard_limit)\n    return candidate_mean >= limit\n",
+      "checks": [
+        {
+          "label": "Within noise",
+          "code": "assert gate_passes('lower', 100, 104, 5, None)"
+        },
+        {
+          "label": "Regression",
+          "code": "assert not gate_passes('lower', 100, 106, 5, None)"
+        },
+        {
+          "label": "Improvement passes",
+          "code": "assert gate_passes('higher', 0.97, 0.99, 0.01, 0.95)"
+        },
+        {
+          "label": "Hard floor beats noise",
+          "code": "assert not gate_passes('higher', 0.97, 0.94, 0.1, 0.95)"
+        },
+        {
+          "label": "Hard ceiling beats noise",
+          "code": "assert not gate_passes('lower', 0.0, 0.01, 0.5, 0.005)"
+        }
+      ]
+    },
+    {
+      "id": "W33-Q100",
+      "type": "code",
+      "topic": "Streaming",
+      "difficulty": "applied",
+      "prompt": "Implement parse_sse(lines). Each item is one line of a server-sent event stream. Ignore lines that do not start with 'data:'. Stop at 'data: [DONE]'. Every other data line is JSON; append each choice's delta content (if any) and remember the last non-null finish_reason. Return (text, finish_reason), with finish_reason None if never set.",
+      "explanation": "The reference implements parse_sse exactly as specified with the standard library. It practises one checkable piece of the Week 33 serving work: streaming.",
+      "starter": "def parse_sse(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import json\ndef parse_sse(lines):\n    text, finish = '', None\n    for line in lines:\n        if not line.startswith('data:'):\n            continue\n        data = line[5:].strip()\n        if data == '[DONE]':\n            break\n        for choice in json.loads(data).get('choices', []):\n            text += choice.get('delta', {}).get('content') or ''\n            if choice.get('finish_reason'):\n                finish = choice['finish_reason']\n    return text, finish\n",
+      "checks": [
+        {
+          "label": "Joins content",
+          "code": "assert parse_sse(['data: {\"choices\": [{\"delta\": {\"content\": \"Hi \"}}]}', 'data: {\"choices\": [{\"delta\": {\"content\": \"there\"}, \"finish_reason\": \"stop\"}]}', 'data: [DONE]']) == ('Hi there', 'stop')"
+        },
+        {
+          "label": "Ignores comments and blanks",
+          "code": "assert parse_sse([': ping', '', 'data: {\"choices\": [{\"delta\": {\"content\": \"x\"}}]}']) == ('x', None)"
+        },
+        {
+          "label": "Stops at DONE",
+          "code": "assert parse_sse(['data: [DONE]', 'data: {\"choices\": [{\"delta\": {\"content\": \"late\"}}]}']) == ('', None)"
+        },
+        {
+          "label": "Reports length",
+          "code": "assert parse_sse(['data: {\"choices\": [{\"delta\": {}, \"finish_reason\": \"length\"}]}'])[1] == 'length'"
+        },
+        {
+          "label": "Usage chunk without choices",
+          "code": "assert parse_sse(['data: {\"usage\": {\"completion_tokens\": 3}, \"choices\": []}', 'data: {\"choices\": [{\"delta\": {\"content\": \"a\"}}]}']) == ('a', None)"
+        }
+      ]
+    }
+  ]
+}

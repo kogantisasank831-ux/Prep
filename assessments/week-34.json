@@ -1,0 +1,3152 @@
+{
+  "schema_version": 1,
+  "week": 34,
+  "version": "1.0.0",
+  "title": "Agent reliability: consistency, contracts, durability and approvals",
+  "source_lesson": "/weeks/week-34/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W34-Q001",
+      "type": "single",
+      "topic": "Compounding errors",
+      "difficulty": "foundation",
+      "prompt": "Each step of an agent is right 95% of the time and steps fail independently. Roughly how often does a ten-step run succeed?",
+      "explanation": "0.95 to the power 10 is about 0.60, so small per-step error rates become large per-task failure rates.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "About 95% of the time"
+        },
+        {
+          "id": "o2",
+          "text": "About 60% of the time"
+        },
+        {
+          "id": "o3",
+          "text": "About 90% of the time"
+        },
+        {
+          "id": "o4",
+          "text": "About 50% of the time, because ten steps halve reliability"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q002",
+      "type": "single",
+      "topic": "pass^k",
+      "difficulty": "foundation",
+      "prompt": "What does pass^k measure for an agent task?",
+      "explanation": "pass^k is the chance that all k independent tries succeed, which is what a user relying on the agent repeatedly experiences.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The chance that all k tries of the task succeed"
+        },
+        {
+          "id": "o2",
+          "text": "The chance that at least one of k tries succeeds"
+        },
+        {
+          "id": "o3",
+          "text": "The average number of steps over k tries"
+        },
+        {
+          "id": "o4",
+          "text": "The success rate of the k hardest tasks"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W34-Q003",
+      "type": "single",
+      "topic": "pass@k",
+      "difficulty": "foundation",
+      "prompt": "What does pass@k measure?",
+      "explanation": "pass@k is the chance that at least one of k tries succeeds. It suits settings where a verifier can pick the good attempt.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The chance that all k tries succeed"
+        },
+        {
+          "id": "o2",
+          "text": "The share of tasks that need k steps"
+        },
+        {
+          "id": "o3",
+          "text": "The success rate after k retries of one tool call"
+        },
+        {
+          "id": "o4",
+          "text": "The chance that at least one of k tries succeeds"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q004",
+      "type": "single",
+      "topic": "Reliability definition",
+      "difficulty": "foundation",
+      "prompt": "In this lesson, how is agent reliability defined?",
+      "explanation": "Success is judged by what changed in the world, and consistency matters as much as the best case.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The share of runs whose final reply sounds confident"
+        },
+        {
+          "id": "o2",
+          "text": "The uptime of the model provider"
+        },
+        {
+          "id": "o3",
+          "text": "The probability that a task ends in the correct, safe end state every time it is asked"
+        },
+        {
+          "id": "o4",
+          "text": "The number of tools the agent can call"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q005",
+      "type": "single",
+      "topic": "Strict mode",
+      "difficulty": "foundation",
+      "prompt": "What does a provider's strict tool mode guarantee?",
+      "explanation": "Strict modes constrain the generated arguments to your schema. They cannot check that the values are right for your business rules.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The model always picks the right tool and the right values"
+        },
+        {
+          "id": "o2",
+          "text": "Generated arguments match the tool's JSON Schema, not that the values are correct"
+        },
+        {
+          "id": "o3",
+          "text": "The tool never times out"
+        },
+        {
+          "id": "o4",
+          "text": "Your own validation and business checks are no longer needed"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q006",
+      "type": "single",
+      "topic": "Idempotency keys",
+      "difficulty": "foundation",
+      "prompt": "What does an idempotency key on a write call achieve?",
+      "explanation": "The service stores the key with the arguments and result, so a repeat with the same key returns the stored result and does not act twice.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A repeated call with the same key and arguments returns the stored result instead of acting again"
+        },
+        {
+          "id": "o2",
+          "text": "The call can never time out"
+        },
+        {
+          "id": "o3",
+          "text": "The model cannot change the arguments"
+        },
+        {
+          "id": "o4",
+          "text": "The write is always approved by a human"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W34-Q007",
+      "type": "single",
+      "topic": "Durable execution",
+      "difficulty": "foundation",
+      "prompt": "What does durable execution mean for an agent run?",
+      "explanation": "Progress lives outside the process, so another worker can continue after a crash, deploy or long wait.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The agent runs on one server that never restarts"
+        },
+        {
+          "id": "o2",
+          "text": "Every tool call is retried forever"
+        },
+        {
+          "id": "o3",
+          "text": "The model's weights are saved after each run"
+        },
+        {
+          "id": "o4",
+          "text": "The run's progress is stored outside the process so another worker can continue it"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q008",
+      "type": "single",
+      "topic": "Event log",
+      "difficulty": "foundation",
+      "prompt": "How is the ParcelDesk event log used when a run resumes?",
+      "explanation": "Resume rebuilds state from the append-only log; recorded decisions are replayed and unfinished steps re-run with their logged keys.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The log is cleared and the run starts again from step 0"
+        },
+        {
+          "id": "o2",
+          "text": "The model reads the log and plans a fresh run"
+        },
+        {
+          "id": "o3",
+          "text": "State is rebuilt from the log, replaying recorded decisions"
+        },
+        {
+          "id": "o4",
+          "text": "Only the last event is read and earlier ones are ignored"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q009",
+      "type": "single",
+      "topic": "Span names",
+      "difficulty": "foundation",
+      "prompt": "Under the OpenTelemetry GenAI conventions, what should a span for calling the issue_refund tool be named?",
+      "explanation": "Execute-tool spans should be named '{gen_ai.operation.name} {gen_ai.tool.name}'.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "tool.call/issue_refund"
+        },
+        {
+          "id": "o2",
+          "text": "execute_tool issue_refund"
+        },
+        {
+          "id": "o3",
+          "text": "invoke_agent issue_refund"
+        },
+        {
+          "id": "o4",
+          "text": "chat issue_refund"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q010",
+      "type": "single",
+      "topic": "Error budget",
+      "difficulty": "foundation",
+      "prompt": "For a task-success SLO, what is the error budget?",
+      "explanation": "The budget is the share of tasks allowed to fail over the window, 1 minus the SLO.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The share of tasks that may fail over the window without breaking the objective"
+        },
+        {
+          "id": "o2",
+          "text": "The money set aside for model calls"
+        },
+        {
+          "id": "o3",
+          "text": "The number of retries allowed per tool call"
+        },
+        {
+          "id": "o4",
+          "text": "The time a reviewer has to approve a refund"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W34-Q011",
+      "type": "single",
+      "topic": "Choosing a metric",
+      "difficulty": "applied",
+      "prompt": "A support agent issues refunds for customers who contact it many times a month. Which summary best reflects their experience?",
+      "explanation": "Customers experience every run, so the chance that all k runs succeed is the relevant number.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "pass@k"
+        },
+        {
+          "id": "o2",
+          "text": "The best single run"
+        },
+        {
+          "id": "o3",
+          "text": "Average tokens per run"
+        },
+        {
+          "id": "o4",
+          "text": "pass^k"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q012",
+      "type": "single",
+      "topic": "pass^1",
+      "difficulty": "applied",
+      "prompt": "A model succeeds on 19 of 20 trials of a task. What are pass@1 and pass^1 for that task?",
+      "explanation": "At k = 1 both estimates equal the plain success rate, c / n.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "pass@1 is 1.0 and pass^1 is 0.95"
+        },
+        {
+          "id": "o2",
+          "text": "pass@1 is 0.95 and pass^1 is 0.0"
+        },
+        {
+          "id": "o3",
+          "text": "Both are 0.95"
+        },
+        {
+          "id": "o4",
+          "text": "Both are 1.0 because one trial succeeded"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q013",
+      "type": "single",
+      "topic": "Reading pass^k",
+      "difficulty": "applied",
+      "prompt": "atlas-small scores 0.95 success, pass^8 = 0.70 and pass@8 = 1.00. What is the best reading?",
+      "explanation": "Every task works at least once, but only 70% of tasks work on all eight tries, so the model is inconsistent.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The model is perfect because pass@8 is 1.00"
+        },
+        {
+          "id": "o2",
+          "text": "Every task can work, but 30% of tasks fail at least once in eight tries"
+        },
+        {
+          "id": "o3",
+          "text": "The model fails 30% of single runs"
+        },
+        {
+          "id": "o4",
+          "text": "The numbers are inconsistent and one must be a bug"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q014",
+      "type": "single",
+      "topic": "Tool contract",
+      "difficulty": "applied",
+      "prompt": "A model keeps sending refunds as '£6.40'. Which contract change best prevents this?",
+      "explanation": "Putting the unit in the name and using an integer type leaves no room for a currency string.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Rename the field amount_pence and make it an integer"
+        },
+        {
+          "id": "o2",
+          "text": "Make amount a free-text string and parse it later"
+        },
+        {
+          "id": "o3",
+          "text": "Add 'please be careful' to the system prompt"
+        },
+        {
+          "id": "o4",
+          "text": "Allow extra fields so the model can add a currency"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W34-Q015",
+      "type": "single",
+      "topic": "Business preconditions",
+      "difficulty": "applied",
+      "prompt": "A refund would exceed the amount left unrefunded on a shipment. Where should this be caught, and is it retried?",
+      "explanation": "Schemas cannot express it; the service checks the precondition and fails with a non-retryable error.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "By the JSON Schema maximum keyword, then retried"
+        },
+        {
+          "id": "o2",
+          "text": "By the retry policy, after four attempts"
+        },
+        {
+          "id": "o3",
+          "text": "By the trace exporter"
+        },
+        {
+          "id": "o4",
+          "text": "As a business precondition in the service, failing without retry"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q016",
+      "type": "single",
+      "topic": "Matchers",
+      "difficulty": "applied",
+      "prompt": "A tool-call case expects amount_pence with Exact(640). The model sends \"640\" as a string. What happens?",
+      "explanation": "Exact checks the type as well as the value, so a string does not match an integer.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It matches, because the digits are the same"
+        },
+        {
+          "id": "o2",
+          "text": "It matches only if the case uses OneOf"
+        },
+        {
+          "id": "o3",
+          "text": "It does not match, because Exact also checks the type"
+        },
+        {
+          "id": "o4",
+          "text": "The case is skipped"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q017",
+      "type": "single",
+      "topic": "Diagnosing tool-call reports",
+      "difficulty": "applied",
+      "prompt": "A model has high schema-valid rate but low argument accuracy. What is the most likely cause?",
+      "explanation": "Valid shape with wrong values points to policy or reasoning, such as computing the wrong amount.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Too many tools with similar names"
+        },
+        {
+          "id": "o2",
+          "text": "Wrong policy or reasoning, such as the wrong refund amount in the right format"
+        },
+        {
+          "id": "o3",
+          "text": "No strict mode on the provider"
+        },
+        {
+          "id": "o4",
+          "text": "The tool backend is down"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q018",
+      "type": "single",
+      "topic": "Qualification",
+      "difficulty": "applied",
+      "prompt": "A model costs a tenth as much as the primary but fails the tool-call qualification gate. How may ParcelDesk use it?",
+      "explanation": "Only qualified models may serve, including as fallbacks, so cost routing cannot send refund tasks to it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It may not serve refund tasks, even as a fallback"
+        },
+        {
+          "id": "o2",
+          "text": "As the fallback only, since outages are rare"
+        },
+        {
+          "id": "o3",
+          "text": "As the primary, because cost matters most"
+        },
+        {
+          "id": "o4",
+          "text": "For writes only, since reads are cheap"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W34-Q019",
+      "type": "single",
+      "topic": "Ambiguous failures",
+      "difficulty": "applied",
+      "prompt": "A refund call times out. Why is retrying it dangerous without protection?",
+      "explanation": "The write may have committed before the response was lost, so a blind retry can pay twice.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Timeouts always mean the service rejected the call"
+        },
+        {
+          "id": "o2",
+          "text": "Retries make the model forget the task"
+        },
+        {
+          "id": "o3",
+          "text": "The schema changes after a timeout"
+        },
+        {
+          "id": "o4",
+          "text": "The refund may already have happened and the response was lost"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q020",
+      "type": "single",
+      "topic": "Full jitter",
+      "difficulty": "applied",
+      "prompt": "Which wait does full jitter choose before retry number r?",
+      "explanation": "Full jitter waits a uniform random time between zero and min(cap, base × 2^r).",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Exactly base × 2^r"
+        },
+        {
+          "id": "o2",
+          "text": "base × 2^r plus a fixed 100 ms"
+        },
+        {
+          "id": "o3",
+          "text": "A uniform random wait between 0 and min(cap, base × 2^r)"
+        },
+        {
+          "id": "o4",
+          "text": "A random wait between cap and 2 × cap"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q021",
+      "type": "single",
+      "topic": "Key source",
+      "difficulty": "applied",
+      "prompt": "Which idempotency key design survives retries and a resumed run?",
+      "explanation": "A key from the durable step identity, logged before the call, is the same on every retry and after resume.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A random UUID created inside each HTTP request"
+        },
+        {
+          "id": "o2",
+          "text": "run_id:step, written to the event log before the call"
+        },
+        {
+          "id": "o3",
+          "text": "The current timestamp in milliseconds"
+        },
+        {
+          "id": "o4",
+          "text": "The model's tool-call id from each new decision"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q022",
+      "type": "single",
+      "topic": "Key conflict",
+      "difficulty": "applied",
+      "prompt": "The service receives a known idempotency key with different arguments. What should it do?",
+      "explanation": "Same key with different arguments means the caller is confused; ParcelDesk returns a conflict.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reject the call as a conflict"
+        },
+        {
+          "id": "o2",
+          "text": "Apply the new arguments and overwrite the stored result"
+        },
+        {
+          "id": "o3",
+          "text": "Return the stored result silently"
+        },
+        {
+          "id": "o4",
+          "text": "Retry the original call"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W34-Q023",
+      "type": "single",
+      "topic": "Replaying decisions",
+      "difficulty": "applied",
+      "prompt": "After a crash, why does the runner replay recorded model decisions instead of asking the model again?",
+      "explanation": "A model may decide differently on a second ask, and then the log would no longer match what happened.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Models refuse to answer a question twice"
+        },
+        {
+          "id": "o2",
+          "text": "Asking again is impossible without the original API key"
+        },
+        {
+          "id": "o3",
+          "text": "Recorded decisions are always cheaper to compute"
+        },
+        {
+          "id": "o4",
+          "text": "The model might decide differently, so the log would stop matching what happened"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q024",
+      "type": "single",
+      "topic": "Unfinished steps",
+      "difficulty": "applied",
+      "prompt": "The log shows tool_requested for step 2 but no tool_completed. What does resume do?",
+      "explanation": "The step may or may not have happened, so it is re-run with the logged key and the service's idempotency decides.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Skip step 2 and continue at step 3"
+        },
+        {
+          "id": "o2",
+          "text": "Ask the model for a new decision for step 2"
+        },
+        {
+          "id": "o3",
+          "text": "Re-run step 2 with the same logged idempotency key"
+        },
+        {
+          "id": "o4",
+          "text": "Mark the run failed"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q025",
+      "type": "single",
+      "topic": "LangGraph interrupts",
+      "difficulty": "applied",
+      "prompt": "A LangGraph node calls an API, then interrupt(). The run resumes. What must be true of the API call?",
+      "explanation": "On resume the node runs again from its start, so side effects before the interrupt must be idempotent or moved after it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is skipped because the checkpoint stored its result"
+        },
+        {
+          "id": "o2",
+          "text": "It runs again, so it must be idempotent or moved after the interrupt"
+        },
+        {
+          "id": "o3",
+          "text": "It never ran because interrupt() cancels earlier code"
+        },
+        {
+          "id": "o4",
+          "text": "It runs only if the thread_id changes"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q026",
+      "type": "single",
+      "topic": "Expired approval",
+      "difficulty": "applied",
+      "prompt": "A reviewer approves a refund five hours after the request; approvals expire after four. What does ParcelDesk do?",
+      "explanation": "An expired approval was based on old facts, so the write is not executed and the agent escalates.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Does not refund, and escalates to a person"
+        },
+        {
+          "id": "o2",
+          "text": "Refunds, because the reviewer said yes"
+        },
+        {
+          "id": "o3",
+          "text": "Refunds half the amount"
+        },
+        {
+          "id": "o4",
+          "text": "Waits another four hours"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W34-Q027",
+      "type": "single",
+      "topic": "Pending requests",
+      "difficulty": "applied",
+      "prompt": "Why does a decision passed to resume answer only the request that was pending at the time?",
+      "explanation": "Otherwise one approval could silently authorise a different action requested later in the same run.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Because the log can store only one approval"
+        },
+        {
+          "id": "o2",
+          "text": "Because reviewers can approve only once per day"
+        },
+        {
+          "id": "o3",
+          "text": "To save tokens"
+        },
+        {
+          "id": "o4",
+          "text": "So one approval cannot silently authorise a later, different action"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q028",
+      "type": "single",
+      "topic": "Fallback latency",
+      "difficulty": "applied",
+      "prompt": "With the primary model down, the fallback completes the task in 28.8 s instead of about 4 s. What reduces this?",
+      "explanation": "Each step waits for the primary to time out; a circuit breaker sends traffic straight to the fallback while the primary is known down.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "More retries on the primary"
+        },
+        {
+          "id": "o2",
+          "text": "Removing the fallback"
+        },
+        {
+          "id": "o3",
+          "text": "A circuit breaker that skips the primary while it is known to be down"
+        },
+        {
+          "id": "o4",
+          "text": "A longer model timeout"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q029",
+      "type": "single",
+      "topic": "invoke_workflow",
+      "difficulty": "applied",
+      "prompt": "Under the GenAI conventions, which operation name fits a LangGraph StateGraph where your code defines the control flow?",
+      "explanation": "invoke_agent is for model-driven control flow; invoke_workflow is for application-defined flow such as a StateGraph.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "invoke_agent"
+        },
+        {
+          "id": "o2",
+          "text": "invoke_workflow"
+        },
+        {
+          "id": "o3",
+          "text": "execute_tool"
+        },
+        {
+          "id": "o4",
+          "text": "chat"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q030",
+      "type": "single",
+      "topic": "Burn rate",
+      "difficulty": "applied",
+      "prompt": "A 95% task-success SLO sees 15 failures in 200 tasks. What is the burn rate?",
+      "explanation": "Failure rate 0.075 divided by the allowed 0.05 gives 1.5, so the budget runs out early.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "1.5"
+        },
+        {
+          "id": "o2",
+          "text": "0.075"
+        },
+        {
+          "id": "o3",
+          "text": "0.5"
+        },
+        {
+          "id": "o4",
+          "text": "15"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W34-Q031",
+      "type": "multiple",
+      "topic": "Retryable errors",
+      "difficulty": "foundation",
+      "prompt": "Which error kinds does the ParcelDesk executor retry?",
+      "explanation": "Only failures that may go away are retried. Invalid arguments and failed preconditions give the same answer every time.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "timeout"
+        },
+        {
+          "id": "o2",
+          "text": "rate_limited"
+        },
+        {
+          "id": "o3",
+          "text": "unavailable"
+        },
+        {
+          "id": "o4",
+          "text": "invalid_arguments"
+        },
+        {
+          "id": "o5",
+          "text": "precondition_failed"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q032",
+      "type": "multiple",
+      "topic": "Strict schemas",
+      "difficulty": "foundation",
+      "prompt": "Which properties does a strict-mode tool schema have?",
+      "explanation": "Strict schemas list every property as required and forbid extra properties.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Every property is listed in required"
+        },
+        {
+          "id": "o2",
+          "text": "Unknown fields are passed through to the tool"
+        },
+        {
+          "id": "o3",
+          "text": "Optional fields default to null"
+        },
+        {
+          "id": "o4",
+          "text": "additionalProperties is false"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q033",
+      "type": "multiple",
+      "topic": "Event order",
+      "difficulty": "foundation",
+      "prompt": "Which events has the runner written before a write tool actually executes?",
+      "explanation": "The decision and the request with its key are logged first, so a crash during the call can be resumed safely.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "tool_completed for that step"
+        },
+        {
+          "id": "o2",
+          "text": "run_finished"
+        },
+        {
+          "id": "o3",
+          "text": "model_decided for that step"
+        },
+        {
+          "id": "o4",
+          "text": "tool_requested with the idempotency key"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q034",
+      "type": "multiple",
+      "topic": "Tool span attributes",
+      "difficulty": "foundation",
+      "prompt": "Which attributes does ParcelDesk set on an execute_tool span?",
+      "explanation": "Tool name, call id and type are set; error.type is set on failure. Arguments are opt-in and not recorded.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "error.type when the call fails"
+        },
+        {
+          "id": "o2",
+          "text": "gen_ai.tool.call.id"
+        },
+        {
+          "id": "o3",
+          "text": "gen_ai.tool.name"
+        },
+        {
+          "id": "o4",
+          "text": "gen_ai.request.temperature"
+        },
+        {
+          "id": "o5",
+          "text": "gen_ai.tool.call.arguments with the full refund details"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W34-Q035",
+      "type": "multiple",
+      "topic": "Budget stops",
+      "difficulty": "foundation",
+      "prompt": "Which ParcelDesk stop reasons come from a budget being exhausted?",
+      "explanation": "Steps, cost and active time are budgets; completed and escalated are normal endings.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "escalated"
+        },
+        {
+          "id": "o2",
+          "text": "step_budget"
+        },
+        {
+          "id": "o3",
+          "text": "cost_budget"
+        },
+        {
+          "id": "o4",
+          "text": "deadline_exceeded"
+        },
+        {
+          "id": "o5",
+          "text": "completed"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q036",
+      "type": "multiple",
+      "topic": "Contract practice",
+      "difficulty": "foundation",
+      "prompt": "Which tool-contract practices reduce model argument errors?",
+      "explanation": "Units in names, enums for closed sets and fewer, sharper tools all leave less room for mistakes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Accept extra fields for flexibility"
+        },
+        {
+          "id": "o2",
+          "text": "Use one generic tool that takes a JSON string"
+        },
+        {
+          "id": "o3",
+          "text": "Prefer fewer tools with distinct purposes"
+        },
+        {
+          "id": "o4",
+          "text": "Use enums for closed sets such as message templates"
+        },
+        {
+          "id": "o5",
+          "text": "Put units in field names, such as amount_pence"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W34-Q037",
+      "type": "multiple",
+      "topic": "Approval request",
+      "difficulty": "foundation",
+      "prompt": "What does a ParcelDesk approval request record?",
+      "explanation": "The request binds the reviewer's decision to specific arguments and a specific shipment state, with an expiry.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The shipment's state when the request was made"
+        },
+        {
+          "id": "o2",
+          "text": "An expiry time"
+        },
+        {
+          "id": "o3",
+          "text": "Standing permission to refund this customer again"
+        },
+        {
+          "id": "o4",
+          "text": "The customer's payment card number"
+        },
+        {
+          "id": "o5",
+          "text": "The arguments and their hash"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W34-Q038",
+      "type": "multiple",
+      "topic": "Approval re-checks",
+      "difficulty": "applied",
+      "prompt": "On resume, which situations stop an approved refund from executing?",
+      "explanation": "Expiry, a changed shipment and an edit that changes the shipment or fails validation all block the write.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Another refund changed the shipment since the request"
+        },
+        {
+          "id": "o2",
+          "text": "The approval is older than its expiry"
+        },
+        {
+          "id": "o3",
+          "text": "The run was resumed by a different worker"
+        },
+        {
+          "id": "o4",
+          "text": "The reviewer approved within the expiry and nothing changed"
+        },
+        {
+          "id": "o5",
+          "text": "The reviewer's edit names a different shipment"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W34-Q039",
+      "type": "multiple",
+      "topic": "Fault table",
+      "difficulty": "applied",
+      "prompt": "Under heavy faults, stable keys gave success 0.975 and 0 duplicates; fresh keys per execution gave 0.875 and 12 duplicates. Which statements are true?",
+      "explanation": "Only the key lifetime changed. Extra escalations are safe failures, but they still count as failures for the customer.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Fresh keys made the agent more successful"
+        },
+        {
+          "id": "o2",
+          "text": "Duplicates are acceptable within the error budget"
+        },
+        {
+          "id": "o3",
+          "text": "The difference comes only from the key's lifetime"
+        },
+        {
+          "id": "o4",
+          "text": "An escalation caused by faults is a safe failure but still a failed task"
+        },
+        {
+          "id": "o5",
+          "text": "Light faults mostly cost time rather than success"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W34-Q040",
+      "type": "multiple",
+      "topic": "Replay",
+      "difficulty": "applied",
+      "prompt": "Why record model decisions in the event log and replay them on resume?",
+      "explanation": "Replaying keeps the log consistent with what happened and avoids paying for the same decision twice.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Models refuse identical prompts"
+        },
+        {
+          "id": "o2",
+          "text": "It avoids paying again for decisions already made"
+        },
+        {
+          "id": "o3",
+          "text": "The log must match the effects that already happened"
+        },
+        {
+          "id": "o4",
+          "text": "A second ask may give a different decision"
+        },
+        {
+          "id": "o5",
+          "text": "Replayed decisions are always correct"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q041",
+      "type": "multiple",
+      "topic": "Ambiguous writes",
+      "difficulty": "applied",
+      "prompt": "A write timed out and may have committed. Which approaches are safe?",
+      "explanation": "A stable key with the same arguments is safest; without key support, read before writing and reconcile.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Retry immediately with a new random key"
+        },
+        {
+          "id": "o2",
+          "text": "Assume it failed and issue the refund again"
+        },
+        {
+          "id": "o3",
+          "text": "Retry with the same idempotency key and the same arguments"
+        },
+        {
+          "id": "o4",
+          "text": "If the service has no key support, read whether the effect exists and reconcile"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q042",
+      "type": "multiple",
+      "topic": "Tool-call cases",
+      "difficulty": "applied",
+      "prompt": "Which are good practices when writing tool-call cases?",
+      "explanation": "Stop cases catch agents that keep acting; free text needs a lenient matcher; type-checked matching catches format errors.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Include cases where the right move is to call no tool"
+        },
+        {
+          "id": "o2",
+          "text": "Derive expected calls by running the model under test"
+        },
+        {
+          "id": "o3",
+          "text": "Grade free-text summaries word by word with Exact"
+        },
+        {
+          "id": "o4",
+          "text": "Use a type-checked Exact matcher for amounts"
+        },
+        {
+          "id": "o5",
+          "text": "Use a lenient matcher such as Present for free-text summaries"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W34-Q043",
+      "type": "multiple",
+      "topic": "Qualification uses",
+      "difficulty": "applied",
+      "prompt": "How does ParcelDesk use the tool-call qualification gate?",
+      "explanation": "The gate decides which models may serve at all, including fallbacks and cheap routes, and runs on every relevant change.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Re-run it on every prompt, tool-description or model change"
+        },
+        {
+          "id": "o2",
+          "text": "Replace repeated end-to-end trials entirely"
+        },
+        {
+          "id": "o3",
+          "text": "Grade free-text replies to customers"
+        },
+        {
+          "id": "o4",
+          "text": "Refuse to build a fallback chain with an unqualified model"
+        },
+        {
+          "id": "o5",
+          "text": "Stop cost-based routing from sending refunds to a failing model"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W34-Q044",
+      "type": "multiple",
+      "topic": "Retry layers",
+      "difficulty": "applied",
+      "prompt": "An HTTP client, a tool wrapper and the model can all retry. Which practices are right?",
+      "explanation": "Retry layers multiply load; choose one owner per failure and switch others off.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Decide which layer owns retries for each kind of failure"
+        },
+        {
+          "id": "o2",
+          "text": "Let the model retry writes it believes failed"
+        },
+        {
+          "id": "o3",
+          "text": "Let every layer retry so at least one succeeds"
+        },
+        {
+          "id": "o4",
+          "text": "Switch off SDK retries when the tool wrapper owns them"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q045",
+      "type": "multiple",
+      "topic": "Deadlines",
+      "difficulty": "applied",
+      "prompt": "Which statements about deadlines in ParcelDesk are true?",
+      "explanation": "A retry must fit in the time left, and human wait is governed by the approval expiry, not the active-time deadline.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Each retry resets the deadline"
+        },
+        {
+          "id": "o2",
+          "text": "The deadline is measured from when the customer first wrote, including approval wait"
+        },
+        {
+          "id": "o3",
+          "text": "A retry is skipped if it cannot finish before the deadline"
+        },
+        {
+          "id": "o4",
+          "text": "Time waiting for a reviewer does not count against the 60-second active-time deadline"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q046",
+      "type": "multiple",
+      "topic": "pass arithmetic",
+      "difficulty": "applied",
+      "prompt": "A task succeeded in 6 of 8 trials. Which statements are true for k = 4?",
+      "explanation": "pass@4 = 1 − C(2,4)/C(8,4) = 1 because there are too few failures to fill four tries; pass^4 = C(6,4)/C(8,4) = 15/70 ≈ 0.21.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "pass^4 is 0.75"
+        },
+        {
+          "id": "o2",
+          "text": "pass^4 is higher than pass@4"
+        },
+        {
+          "id": "o3",
+          "text": "At k = 1, both equal 0.75"
+        },
+        {
+          "id": "o4",
+          "text": "pass^4 is about 0.21"
+        },
+        {
+          "id": "o5",
+          "text": "pass@4 is 1.0"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W34-Q047",
+      "type": "multiple",
+      "topic": "Safety versus SLO",
+      "difficulty": "applied",
+      "prompt": "How should a duplicate refund be treated relative to the task-success SLO?",
+      "explanation": "Safety failures are held at zero and block release; they are not part of the error budget.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Its target is zero"
+        },
+        {
+          "id": "o2",
+          "text": "One occurrence blocks release"
+        },
+        {
+          "id": "o3",
+          "text": "It is fine while the error budget has room"
+        },
+        {
+          "id": "o4",
+          "text": "It counts as half a failure"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W34-Q048",
+      "type": "multiple",
+      "topic": "Using traces",
+      "difficulty": "applied",
+      "prompt": "Which are good uses of agent traces in this lesson?",
+      "explanation": "Traces give a failure taxonomy, a critical path and the context to turn a production failure into a regression case.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Sum time by operation to find the critical path"
+        },
+        {
+          "id": "o2",
+          "text": "Count failures by tool name and error.type"
+        },
+        {
+          "id": "o3",
+          "text": "Replace end-state checks with span status"
+        },
+        {
+          "id": "o4",
+          "text": "Record full tool arguments by default for easier debugging"
+        },
+        {
+          "id": "o5",
+          "text": "Turn the context before a failed step into a tool-call case"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W34-Q049",
+      "type": "multiple",
+      "topic": "Loop and repair budgets",
+      "difficulty": "applied",
+      "prompt": "Which ParcelDesk rules stop a stuck agent?",
+      "explanation": "The repeat rule catches loops; the repair budget catches a model that cannot form a valid call.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Invalid calls are repaired without limit"
+        },
+        {
+          "id": "o2",
+          "text": "A loop is allowed while the cost budget remains"
+        },
+        {
+          "id": "o3",
+          "text": "A third identical successful call stops the run with loop_detected"
+        },
+        {
+          "id": "o4",
+          "text": "A third invalid call in a run stops it with invalid_output"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q050",
+      "type": "multiple",
+      "topic": "Fault testing",
+      "difficulty": "applied",
+      "prompt": "Which practices belong in an agent's fault testing?",
+      "explanation": "Seeded faults repeat; crashes at each kind of step and slow or negative reviewers test durability and approvals.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Test only against healthy dependencies in CI"
+        },
+        {
+          "id": "o2",
+          "text": "Simulate reviewers who reject, edit or answer late"
+        },
+        {
+          "id": "o3",
+          "text": "Crash the worker at each kind of step"
+        },
+        {
+          "id": "o4",
+          "text": "Seed fault injection so results repeat"
+        },
+        {
+          "id": "o5",
+          "text": "Count escalations as successes"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W34-Q051",
+      "type": "match",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "Match each metric to the question it answers.",
+      "explanation": "pass@k and pass^k summarise repeated trials; selection and argument accuracy summarise single decisions.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "pass@k"
+        },
+        {
+          "id": "l2",
+          "text": "pass^k"
+        },
+        {
+          "id": "l3",
+          "text": "Selection accuracy"
+        },
+        {
+          "id": "l4",
+          "text": "Argument accuracy"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Did the agent pick the right tool or correctly stop?"
+        },
+        {
+          "id": "r2",
+          "text": "Did at least one of k tries succeed?"
+        },
+        {
+          "id": "r3",
+          "text": "Given the right tool, were the arguments right?"
+        },
+        {
+          "id": "r4",
+          "text": "Did all k tries succeed?"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W34-Q052",
+      "type": "match",
+      "topic": "Stop reasons",
+      "difficulty": "foundation",
+      "prompt": "Match each ParcelDesk stop reason to its meaning.",
+      "explanation": "Named stop reasons turn 'the agent failed' into a distribution you can act on.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "escalated"
+        },
+        {
+          "id": "l2",
+          "text": "waiting_for_approval"
+        },
+        {
+          "id": "l3",
+          "text": "loop_detected"
+        },
+        {
+          "id": "l4",
+          "text": "no_model_available"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A reviewer must decide before the run continues"
+        },
+        {
+          "id": "r2",
+          "text": "No qualified model answered"
+        },
+        {
+          "id": "r3",
+          "text": "The case was handed to a person"
+        },
+        {
+          "id": "r4",
+          "text": "The same successful call was about to run a third time"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W34-Q053",
+      "type": "match",
+      "topic": "Event log",
+      "difficulty": "foundation",
+      "prompt": "Match each event to when the runner writes it.",
+      "explanation": "Requests are logged before effects and completions after, so resume knows what may have happened.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "model_decided"
+        },
+        {
+          "id": "l2",
+          "text": "tool_requested"
+        },
+        {
+          "id": "l3",
+          "text": "tool_completed"
+        },
+        {
+          "id": "l4",
+          "text": "run_finished"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "When the run stops, with its reason"
+        },
+        {
+          "id": "r2",
+          "text": "After a tool returns"
+        },
+        {
+          "id": "r3",
+          "text": "Before a tool runs, with its key"
+        },
+        {
+          "id": "r4",
+          "text": "When a model returns a decision"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W34-Q054",
+      "type": "match",
+      "topic": "Span operations",
+      "difficulty": "foundation",
+      "prompt": "Match each span or operation name to what it covers.",
+      "explanation": "The GenAI conventions name the run, model calls and tool calls; invoke_workflow is for application-defined control flow.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "invoke_agent parceldesk"
+        },
+        {
+          "id": "l2",
+          "text": "chat atlas-large"
+        },
+        {
+          "id": "l3",
+          "text": "execute_tool issue_refund"
+        },
+        {
+          "id": "l4",
+          "text": "invoke_workflow"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "One tool call, including its retries"
+        },
+        {
+          "id": "r2",
+          "text": "A run whose control flow your code defines"
+        },
+        {
+          "id": "r3",
+          "text": "One model call"
+        },
+        {
+          "id": "r4",
+          "text": "The whole model-driven agent run"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W34-Q055",
+      "type": "match",
+      "topic": "Error handling",
+      "difficulty": "foundation",
+      "prompt": "Match each error to how ParcelDesk handles it.",
+      "explanation": "Transient errors are retried, rate limits respect retry-after, validation errors go back to the model, and preconditions are not retried.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "timeout"
+        },
+        {
+          "id": "l2",
+          "text": "rate_limited"
+        },
+        {
+          "id": "l3",
+          "text": "invalid_arguments"
+        },
+        {
+          "id": "l4",
+          "text": "precondition_failed"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Wait at least the server's retry-after"
+        },
+        {
+          "id": "r2",
+          "text": "Retry with jittered backoff if time allows"
+        },
+        {
+          "id": "r3",
+          "text": "Do not retry; the agent escalates"
+        },
+        {
+          "id": "r4",
+          "text": "Return the message to the model to repair"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W34-Q056",
+      "type": "match",
+      "topic": "Matchers",
+      "difficulty": "applied",
+      "prompt": "Match each tool-call matcher to its use.",
+      "explanation": "Matchers express how strictly each argument is graded; an expectation of no tool tests stopping.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Exact(640)"
+        },
+        {
+          "id": "l2",
+          "text": "OneOf(('UNKNOWN', 'PD-99999'))"
+        },
+        {
+          "id": "l3",
+          "text": "Present()"
+        },
+        {
+          "id": "l4",
+          "text": "Expect(None)"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Any non-empty free text is accepted"
+        },
+        {
+          "id": "r2",
+          "text": "The value and its type must match"
+        },
+        {
+          "id": "r3",
+          "text": "The agent should stop and call no tool"
+        },
+        {
+          "id": "r4",
+          "text": "Any value from a closed set is accepted"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W34-Q057",
+      "type": "match",
+      "topic": "Failure classes",
+      "difficulty": "applied",
+      "prompt": "Match each class of agent failure to its main control.",
+      "explanation": "Each failure class needs its own control; no single mechanism covers them all.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Decision errors"
+        },
+        {
+          "id": "l2",
+          "text": "Dependency errors"
+        },
+        {
+          "id": "l3",
+          "text": "Durability errors"
+        },
+        {
+          "id": "l4",
+          "text": "Unbounded behaviour"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Deadline-aware retries and idempotency keys"
+        },
+        {
+          "id": "r2",
+          "text": "Budgets and named stop reasons"
+        },
+        {
+          "id": "r3",
+          "text": "Tool contracts, repair and tool-call cases"
+        },
+        {
+          "id": "r4",
+          "text": "An event log and resume"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W34-Q058",
+      "type": "match",
+      "topic": "Approval outcomes",
+      "difficulty": "applied",
+      "prompt": "A 12,000-pence refund was requested. Match each reviewer situation to the outcome.",
+      "explanation": "Approvals are checked for expiry and changed state before the write; valid edits replace the arguments.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Approved after 2 hours, nothing changed"
+        },
+        {
+          "id": "l2",
+          "text": "Edited to 10,000 pence after 2 hours"
+        },
+        {
+          "id": "l3",
+          "text": "Approved after 6 hours"
+        },
+        {
+          "id": "l4",
+          "text": "Approved after 2 hours, but 2,000 pence was refunded meanwhile"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "No refund: the shipment changed"
+        },
+        {
+          "id": "r2",
+          "text": "No refund: the approval expired"
+        },
+        {
+          "id": "r3",
+          "text": "Refund 10,000 pence"
+        },
+        {
+          "id": "r4",
+          "text": "Refund 12,000 pence"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W34-Q059",
+      "type": "match",
+      "topic": "Trajectory modes",
+      "difficulty": "applied",
+      "prompt": "Match each trajectory mode to its rule.",
+      "explanation": "Strict and unordered compare whole routes; subset forbids extra calls; superset allows them while requiring the expected route in order.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "strict"
+        },
+        {
+          "id": "l2",
+          "text": "unordered"
+        },
+        {
+          "id": "l3",
+          "text": "subset"
+        },
+        {
+          "id": "l4",
+          "text": "superset"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "No call outside the expected tools"
+        },
+        {
+          "id": "r2",
+          "text": "Expected tools appear in order; extra calls allowed"
+        },
+        {
+          "id": "r3",
+          "text": "Same tools in any order"
+        },
+        {
+          "id": "r4",
+          "text": "Same tools in the same order"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W34-Q060",
+      "type": "match",
+      "topic": "Report symptoms",
+      "difficulty": "applied",
+      "prompt": "Match each tool-call report symptom to the most likely fix.",
+      "explanation": "Each number points to a different layer: tool design, policy, contract or stopping behaviour.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Low selection accuracy"
+        },
+        {
+          "id": "l2",
+          "text": "Low argument accuracy, high schema validity"
+        },
+        {
+          "id": "l3",
+          "text": "Low schema-valid rate"
+        },
+        {
+          "id": "l4",
+          "text": "Confusions like final->get_shipment"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Fix the policy or reasoning behind the values"
+        },
+        {
+          "id": "r2",
+          "text": "Clearer tool names and descriptions, or fewer tools"
+        },
+        {
+          "id": "r3",
+          "text": "Add stop cases and a loop limit"
+        },
+        {
+          "id": "r4",
+          "text": "Tighten the contract or use a strict mode"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W34-Q061",
+      "type": "match",
+      "topic": "Contract layers",
+      "difficulty": "applied",
+      "prompt": "Match each layer of tool checking to an example.",
+      "explanation": "Shape is enforced by schema and strict modes; your validator runs regardless; business rules live in the service.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Schema type"
+        },
+        {
+          "id": "l2",
+          "text": "Provider strict mode"
+        },
+        {
+          "id": "l3",
+          "text": "Your own validation"
+        },
+        {
+          "id": "l4",
+          "text": "Business precondition"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Every call is checked before execution, whatever produced it"
+        },
+        {
+          "id": "r2",
+          "text": "amount_pence must be an integer"
+        },
+        {
+          "id": "r3",
+          "text": "A refund cannot exceed what is left unrefunded"
+        },
+        {
+          "id": "r4",
+          "text": "Generation is constrained to the schema"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W34-Q062",
+      "type": "match",
+      "topic": "Key strategies",
+      "difficulty": "applied",
+      "prompt": "A refund's response is lost after it commits. Match each key strategy to what the retry does.",
+      "explanation": "Stable keys return the stored result; reusing a key with new arguments is a conflict; fresh keys duplicate; keyless writes are not retried.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Same key, same arguments"
+        },
+        {
+          "id": "l2",
+          "text": "Same key, different arguments"
+        },
+        {
+          "id": "l3",
+          "text": "A fresh key on every attempt"
+        },
+        {
+          "id": "l4",
+          "text": "No key at all"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Fails as a conflict"
+        },
+        {
+          "id": "r2",
+          "text": "Is not retried"
+        },
+        {
+          "id": "r3",
+          "text": "Returns the stored refund"
+        },
+        {
+          "id": "r4",
+          "text": "Issues a second refund"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W34-Q063",
+      "type": "match",
+      "topic": "Framework concepts",
+      "difficulty": "applied",
+      "prompt": "Match each framework concept to its role in durable agents.",
+      "explanation": "Checkpointers persist state per thread; interrupt and Command(resume) pause and continue; Temporal records non-deterministic work as activities.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "LangGraph checkpointer"
+        },
+        {
+          "id": "l2",
+          "text": "interrupt()"
+        },
+        {
+          "id": "l3",
+          "text": "Command(resume=...)"
+        },
+        {
+          "id": "l4",
+          "text": "Temporal activity"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Non-deterministic work whose result is recorded"
+        },
+        {
+          "id": "r2",
+          "text": "Delivers the person's answer on the same thread"
+        },
+        {
+          "id": "r3",
+          "text": "Pauses a node to wait for a person"
+        },
+        {
+          "id": "r4",
+          "text": "Saves graph state per step under a thread_id"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W34-Q064",
+      "type": "match",
+      "topic": "Objectives",
+      "difficulty": "applied",
+      "prompt": "Match each reliability term to its meaning.",
+      "explanation": "The SLO sets the target, the budget is the allowed failure, burn rate is how fast it is spent, and safety failures are held at zero.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "SLO"
+        },
+        {
+          "id": "l2",
+          "text": "Error budget"
+        },
+        {
+          "id": "l3",
+          "text": "Burn rate"
+        },
+        {
+          "id": "l4",
+          "text": "Safety target"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Observed failure rate divided by the allowed rate"
+        },
+        {
+          "id": "r2",
+          "text": "Zero duplicate or unapproved writes"
+        },
+        {
+          "id": "r3",
+          "text": "The failures allowed within that window"
+        },
+        {
+          "id": "r4",
+          "text": "The task-success rate promised over a window"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W34-Q065",
+      "type": "match",
+      "topic": "Budgets",
+      "difficulty": "applied",
+      "prompt": "Match each ParcelDesk budget to the problem it guards against.",
+      "explanation": "Each budget stops a different way a run can go on too long.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "12 steps"
+        },
+        {
+          "id": "l2",
+          "text": "$0.05 per run"
+        },
+        {
+          "id": "l3",
+          "text": "60 s active time"
+        },
+        {
+          "id": "l4",
+          "text": "2 repairs"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Runaway context growth and cost"
+        },
+        {
+          "id": "r2",
+          "text": "An agent that has lost its way"
+        },
+        {
+          "id": "r3",
+          "text": "A model that cannot form a valid call"
+        },
+        {
+          "id": "r4",
+          "text": "Users and upstream callers timing out"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W34-Q066",
+      "type": "short",
+      "topic": "Consistency metric",
+      "difficulty": "foundation",
+      "prompt": "Name the metric, as written in this lesson, for the chance that all k tries of a task succeed.",
+      "explanation": "pass^k, read 'pass hat k', was introduced for tool-using agents by τ-bench.",
+      "accepted": [
+        "pass^k",
+        "pass hat k",
+        "pass-hat-k",
+        "pass_hat_k",
+        "passhatk"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q067",
+      "type": "short",
+      "topic": "Idempotency header",
+      "difficulty": "foundation",
+      "prompt": "Payment APIs such as Stripe's accept a request header so a retried write is not applied twice. Name the header.",
+      "explanation": "The Idempotency-Key header carries the client's key for the write.",
+      "accepted": [
+        "idempotency-key",
+        "idempotency key",
+        "idempotency_key"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q068",
+      "type": "short",
+      "topic": "Strict schemas",
+      "difficulty": "foundation",
+      "prompt": "Which JSON Schema keyword is set to false so a tool call cannot include extra fields? One word.",
+      "explanation": "additionalProperties: false forbids fields not listed in properties.",
+      "accepted": [
+        "additionalproperties"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q069",
+      "type": "short",
+      "topic": "Tool operation name",
+      "difficulty": "foundation",
+      "prompt": "What value of gen_ai.operation.name marks a tool-call span? One word with an underscore.",
+      "explanation": "Tool spans use execute_tool; model calls use chat; agent runs use invoke_agent.",
+      "accepted": [
+        "execute_tool"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q070",
+      "type": "short",
+      "topic": "LangGraph pause",
+      "difficulty": "foundation",
+      "prompt": "Which LangGraph function, called inside a node, pauses the run to wait for a person? One word.",
+      "explanation": "interrupt() pauses the node; Command(resume=...) on the same thread_id continues it.",
+      "accepted": [
+        "interrupt",
+        "interrupt()"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q071",
+      "type": "short",
+      "topic": "Compounding",
+      "difficulty": "applied",
+      "prompt": "Each step is right 90% of the time, independently. Enter the chance a five-step task succeeds, to two decimal places.",
+      "explanation": "Multiply the step success rates: 0.9^5 = 0.59049, about 0.59.",
+      "accepted": [
+        "0.59"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q072",
+      "type": "short",
+      "topic": "pass^k arithmetic",
+      "difficulty": "applied",
+      "prompt": "A task succeeded in 2 of 4 trials. Enter pass^2 to two decimal places.",
+      "explanation": "pass^2 = C(2,2)/C(4,2) = 1/6, about 0.17.",
+      "accepted": [
+        "0.17",
+        "1/6"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q073",
+      "type": "short",
+      "topic": "pass@k arithmetic",
+      "difficulty": "applied",
+      "prompt": "A task succeeded in 2 of 4 trials. Enter pass@2 to two decimal places.",
+      "explanation": "1 − C(2,2)/C(4,2) = 1 − 1/6 = 5/6 ≈ 0.83.",
+      "accepted": [
+        "0.83",
+        "5/6"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q074",
+      "type": "short",
+      "topic": "Burn rate arithmetic",
+      "difficulty": "applied",
+      "prompt": "A 99% task-success SLO sees 6 failures in 300 tasks. Enter the burn rate.",
+      "explanation": "Failure rate 0.02 divided by the allowed 0.01 is 2.",
+      "accepted": [
+        "2",
+        "2.0"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q075",
+      "type": "short",
+      "topic": "Error budget arithmetic",
+      "difficulty": "applied",
+      "prompt": "A 95% task-success SLO covers 200 tasks. How many failures does the error budget allow?",
+      "explanation": "The budget is (1 − 0.95) × 200 = 10 failed tasks.",
+      "accepted": [
+        "10"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q076",
+      "type": "short",
+      "topic": "Refund policy",
+      "difficulty": "applied",
+      "prompt": "Under the ParcelDesk policy, how many pence is the late-delivery refund on a delayed parcel worth 4,500 pence with nothing refunded yet?",
+      "explanation": "Late delivery refunds 20% of the value: 4,500 × 0.2 = 900.",
+      "accepted": [
+        "900"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q077",
+      "type": "short",
+      "topic": "Backoff ceiling",
+      "difficulty": "applied",
+      "prompt": "Base 200 ms, cap 4,000 ms, retry number 3 (counting from 0). Enter the full-jitter ceiling in milliseconds.",
+      "explanation": "min(4000, 200 × 2^3) = 1600; the wait is uniform between 0 and 1600.",
+      "accepted": [
+        "1600"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q078",
+      "type": "short",
+      "topic": "Loop stop",
+      "difficulty": "applied",
+      "prompt": "Which ParcelDesk stop reason ends a run that is about to repeat a successful call with the same arguments a third time?",
+      "explanation": "The repeat rule stops the run with loop_detected.",
+      "accepted": [
+        "loop_detected"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q079",
+      "type": "short",
+      "topic": "Degraded stop",
+      "difficulty": "applied",
+      "prompt": "Which ParcelDesk stop reason is used when no qualified model answers and the case is escalated without a model?",
+      "explanation": "The runner escalates directly and stops with no_model_available.",
+      "accepted": [
+        "no_model_available"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q080",
+      "type": "short",
+      "topic": "Key conflict",
+      "difficulty": "applied",
+      "prompt": "Which error kind does the ParcelDesk backend return when an idempotency key is reused with different arguments? One word.",
+      "explanation": "Same key, different arguments is a conflict.",
+      "accepted": [
+        "conflict"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W34-Q081",
+      "type": "code",
+      "topic": "Compounding",
+      "difficulty": "foundation",
+      "prompt": "Implement compound_success(per_step, steps): the chance that a run with independent steps succeeds at every step. Raise ValueError if per_step is outside 0 to 1 or steps is negative. Zero steps succeed with probability 1.0.",
+      "explanation": "The reference implements compound_success exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: compounding.",
+      "starter": "def compound_success(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def compound_success(per_step, steps):\n    if not 0 <= per_step <= 1 or steps < 0:\n        raise ValueError('bad input')\n    return per_step ** steps\n",
+      "checks": [
+        {
+          "label": "Ten steps",
+          "code": "assert round(compound_success(0.95, 10), 4) == 0.5987"
+        },
+        {
+          "label": "One step",
+          "code": "assert compound_success(0.8, 1) == 0.8"
+        },
+        {
+          "label": "Zero steps",
+          "code": "assert compound_success(0.5, 0) == 1.0"
+        },
+        {
+          "label": "Bad probability",
+          "code": "assert raises(ValueError, compound_success, 1.2, 3)"
+        },
+        {
+          "label": "Negative steps",
+          "code": "assert raises(ValueError, compound_success, 0.9, -1)"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q082",
+      "type": "code",
+      "topic": "pass@k",
+      "difficulty": "foundation",
+      "prompt": "Implement pass_at_k(n, c, k): the unbiased chance that at least one of k trials succeeds, given c successes in n trials: 1 - C(n-c, k) / C(n, k). Raise ValueError unless 0 <= c <= n and 1 <= k <= n.",
+      "explanation": "The reference implements pass_at_k exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: pass@k.",
+      "starter": "def pass_at_k(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef pass_at_k(n, c, k):\n    if not 0 <= c <= n or not 1 <= k <= n:\n        raise ValueError('bad input')\n    return 1.0 - math.comb(n - c, k) / math.comb(n, k)\n",
+      "checks": [
+        {
+          "label": "k equals one",
+          "code": "assert pass_at_k(4, 2, 1) == 0.5"
+        },
+        {
+          "label": "Two of four",
+          "code": "assert round(pass_at_k(4, 2, 2), 4) == 0.8333"
+        },
+        {
+          "label": "Too few failures to fill k",
+          "code": "assert pass_at_k(8, 6, 4) == 1.0"
+        },
+        {
+          "label": "No successes",
+          "code": "assert pass_at_k(5, 0, 3) == 0.0"
+        },
+        {
+          "label": "Invalid k",
+          "code": "assert raises(ValueError, pass_at_k, 4, 2, 5)"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q083",
+      "type": "code",
+      "topic": "pass^k",
+      "difficulty": "foundation",
+      "prompt": "Implement pass_hat_k(n, c, k): the unbiased chance that all k trials succeed, given c successes in n trials: C(c, k) / C(n, k). Raise ValueError unless 0 <= c <= n and 1 <= k <= n.",
+      "explanation": "The reference implements pass_hat_k exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: pass^k.",
+      "starter": "def pass_hat_k(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef pass_hat_k(n, c, k):\n    if not 0 <= c <= n or not 1 <= k <= n:\n        raise ValueError('bad input')\n    return math.comb(c, k) / math.comb(n, k)\n",
+      "checks": [
+        {
+          "label": "k equals one",
+          "code": "assert pass_hat_k(4, 2, 1) == 0.5"
+        },
+        {
+          "label": "Two of four",
+          "code": "assert round(pass_hat_k(4, 2, 2), 4) == 0.1667"
+        },
+        {
+          "label": "Six of eight, k four",
+          "code": "assert round(pass_hat_k(8, 6, 4), 4) == 0.2143"
+        },
+        {
+          "label": "All succeed",
+          "code": "assert pass_hat_k(8, 8, 8) == 1.0"
+        },
+        {
+          "label": "Invalid c",
+          "code": "assert raises(ValueError, pass_hat_k, 4, 5, 2)"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q084",
+      "type": "code",
+      "topic": "Retryable errors",
+      "difficulty": "foundation",
+      "prompt": "Implement is_retryable(kind, is_write, has_key). Return True only when kind is one of 'timeout', 'rate_limited', 'unavailable' or 'malformed_result', and the call is a read or a write that carries an idempotency key (has_key True).",
+      "explanation": "The reference implements is_retryable exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: retryable errors.",
+      "starter": "def is_retryable(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def is_retryable(kind, is_write, has_key):\n    if kind not in {'timeout', 'rate_limited', 'unavailable', 'malformed_result'}:\n        return False\n    return (not is_write) or has_key\n",
+      "checks": [
+        {
+          "label": "Read timeout",
+          "code": "assert is_retryable('timeout', False, False) is True"
+        },
+        {
+          "label": "Keyed write",
+          "code": "assert is_retryable('unavailable', True, True) is True"
+        },
+        {
+          "label": "Write without key",
+          "code": "assert is_retryable('timeout', True, False) is False"
+        },
+        {
+          "label": "Precondition",
+          "code": "assert is_retryable('precondition_failed', False, False) is False"
+        },
+        {
+          "label": "Invalid arguments",
+          "code": "assert is_retryable('invalid_arguments', True, True) is False"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q085",
+      "type": "code",
+      "topic": "Argument validation",
+      "difficulty": "foundation",
+      "prompt": "Implement validate_args(spec, args). spec maps each parameter name to 'integer' or 'string'; all are required. Return a sorted list of error strings: 'missing:NAME' for each absent parameter, 'unexpected:NAME' for each extra key, and 'type:NAME' for a present value of the wrong type. Booleans are not integers.",
+      "explanation": "The reference implements validate_args exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: argument validation.",
+      "starter": "def validate_args(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def validate_args(spec, args):\n    errors = []\n    for name, kind in spec.items():\n        if name not in args:\n            errors.append('missing:' + name)\n            continue\n        value = args[name]\n        if kind == 'integer':\n            ok = isinstance(value, int) and not isinstance(value, bool)\n        else:\n            ok = isinstance(value, str)\n        if not ok:\n            errors.append('type:' + name)\n    for name in args:\n        if name not in spec:\n            errors.append('unexpected:' + name)\n    return sorted(errors)\n",
+      "checks": [
+        {
+          "label": "Valid call",
+          "code": "assert validate_args({'amount_pence': 'integer', 'reason': 'string'}, {'amount_pence': 640, 'reason': 'late'}) == []"
+        },
+        {
+          "label": "Currency string",
+          "code": "assert validate_args({'amount_pence': 'integer'}, {'amount_pence': '£6.40'}) == ['type:amount_pence']"
+        },
+        {
+          "label": "Boolean is not integer",
+          "code": "assert validate_args({'amount_pence': 'integer'}, {'amount_pence': True}) == ['type:amount_pence']"
+        },
+        {
+          "label": "Missing and extra",
+          "code": "assert validate_args({'a': 'string', 'b': 'string'}, {'a': 'x', 'c': 'y'}) == ['missing:b', 'unexpected:c']"
+        },
+        {
+          "label": "Sorted output",
+          "code": "assert validate_args({'z': 'integer', 'a': 'integer'}, {}) == ['missing:a', 'missing:z']"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q086",
+      "type": "code",
+      "topic": "Backoff ceiling",
+      "difficulty": "foundation",
+      "prompt": "Implement backoff_ceiling(base_ms, cap_ms, retry_no): the capped exponential min(cap_ms, base_ms * 2 ** retry_no). Raise ValueError if retry_no is negative.",
+      "explanation": "The reference implements backoff_ceiling exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: backoff ceiling.",
+      "starter": "def backoff_ceiling(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def backoff_ceiling(base_ms, cap_ms, retry_no):\n    if retry_no < 0:\n        raise ValueError('retry_no')\n    return min(cap_ms, base_ms * 2 ** retry_no)\n",
+      "checks": [
+        {
+          "label": "First retry",
+          "code": "assert backoff_ceiling(200, 4000, 0) == 200"
+        },
+        {
+          "label": "Third retry",
+          "code": "assert backoff_ceiling(200, 4000, 3) == 1600"
+        },
+        {
+          "label": "Capped",
+          "code": "assert backoff_ceiling(200, 4000, 6) == 4000"
+        },
+        {
+          "label": "Exactly at cap",
+          "code": "assert backoff_ceiling(500, 4000, 3) == 4000"
+        },
+        {
+          "label": "Negative retry",
+          "code": "assert raises(ValueError, backoff_ceiling, 200, 4000, -1)"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q087",
+      "type": "code",
+      "topic": "Budget stops",
+      "difficulty": "foundation",
+      "prompt": "Implement budget_stop(step, max_steps, cost, max_cost, now_ms, deadline_ms). Check in this order and return the first that applies: 'step_budget' if step >= max_steps, 'cost_budget' if cost >= max_cost, 'deadline_exceeded' if now_ms >= deadline_ms. Otherwise return None.",
+      "explanation": "The reference implements budget_stop exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: budget stops.",
+      "starter": "def budget_stop(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def budget_stop(step, max_steps, cost, max_cost, now_ms, deadline_ms):\n    if step >= max_steps:\n        return 'step_budget'\n    if cost >= max_cost:\n        return 'cost_budget'\n    if now_ms >= deadline_ms:\n        return 'deadline_exceeded'\n    return None\n",
+      "checks": [
+        {
+          "label": "Within budget",
+          "code": "assert budget_stop(3, 12, 0.01, 0.05, 100, 60000) is None"
+        },
+        {
+          "label": "Step limit reached",
+          "code": "assert budget_stop(12, 12, 0.0, 0.05, 0, 60000) == 'step_budget'"
+        },
+        {
+          "label": "Cost limit",
+          "code": "assert budget_stop(2, 12, 0.05, 0.05, 0, 60000) == 'cost_budget'"
+        },
+        {
+          "label": "Deadline",
+          "code": "assert budget_stop(2, 12, 0.0, 0.05, 60000, 60000) == 'deadline_exceeded'"
+        },
+        {
+          "label": "Order of checks",
+          "code": "assert budget_stop(12, 12, 1.0, 0.05, 99999, 60000) == 'step_budget'"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q088",
+      "type": "code",
+      "topic": "Full jitter",
+      "difficulty": "applied",
+      "prompt": "Implement full_jitter(base_ms, cap_ms, retry_no, u). u is a random number in [0, 1). Return int(u * min(cap_ms, base_ms * 2 ** retry_no)). Raise ValueError if u is outside [0, 1).",
+      "explanation": "The reference implements full_jitter exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: full jitter.",
+      "starter": "def full_jitter(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def full_jitter(base_ms, cap_ms, retry_no, u):\n    if not 0 <= u < 1:\n        raise ValueError('u')\n    return int(u * min(cap_ms, base_ms * 2 ** retry_no))\n",
+      "checks": [
+        {
+          "label": "Zero draw",
+          "code": "assert full_jitter(200, 4000, 2, 0.0) == 0"
+        },
+        {
+          "label": "Half of ceiling",
+          "code": "assert full_jitter(200, 4000, 2, 0.5) == 400"
+        },
+        {
+          "label": "Capped ceiling",
+          "code": "assert full_jitter(200, 4000, 8, 0.25) == 1000"
+        },
+        {
+          "label": "Truncates",
+          "code": "assert full_jitter(100, 4000, 0, 0.999) == 99"
+        },
+        {
+          "label": "u must be below one",
+          "code": "assert raises(ValueError, full_jitter, 200, 4000, 1, 1.0)"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q089",
+      "type": "code",
+      "topic": "Deadline-aware wait",
+      "difficulty": "applied",
+      "prompt": "Implement next_wait(now_ms, backoff_ms, retry_after_ms, latency_ms, deadline_ms). The wait is the larger of backoff_ms and retry_after_ms. Return the wait if now_ms + wait + latency_ms <= deadline_ms; otherwise return None (no time left to retry).",
+      "explanation": "The reference implements next_wait exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: deadline-aware wait.",
+      "starter": "def next_wait(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def next_wait(now_ms, backoff_ms, retry_after_ms, latency_ms, deadline_ms):\n    wait = max(backoff_ms, retry_after_ms)\n    if now_ms + wait + latency_ms > deadline_ms:\n        return None\n    return wait\n",
+      "checks": [
+        {
+          "label": "Backoff wins",
+          "code": "assert next_wait(0, 300, 0, 100, 10000) == 300"
+        },
+        {
+          "label": "Retry-after wins",
+          "code": "assert next_wait(0, 300, 1500, 100, 10000) == 1500"
+        },
+        {
+          "label": "Exactly fits",
+          "code": "assert next_wait(1000, 400, 0, 100, 1500) == 400"
+        },
+        {
+          "label": "Too late",
+          "code": "assert next_wait(1000, 400, 0, 101, 1500) is None"
+        },
+        {
+          "label": "Retry-after pushes past deadline",
+          "code": "assert next_wait(0, 100, 5000, 100, 3000) is None"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q090",
+      "type": "code",
+      "topic": "Idempotent store",
+      "difficulty": "applied",
+      "prompt": "Implement apply_write(store, key, args_hash, result). store is a dict mapping key to (args_hash, result). If key is new, store (args_hash, result) and return (result, False). If key exists with the same args_hash, return (stored_result, True) without changing the store. If it exists with a different args_hash, raise ValueError('conflict').",
+      "explanation": "The reference implements apply_write exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: idempotent store.",
+      "starter": "def apply_write(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def apply_write(store, key, args_hash, result):\n    if key in store:\n        stored_hash, stored = store[key]\n        if stored_hash != args_hash:\n            raise ValueError('conflict')\n        return stored, True\n    store[key] = (args_hash, result)\n    return result, False\n",
+      "checks": [
+        {
+          "label": "New key",
+          "code": "s = {}\nassert apply_write(s, 'r:1', 'h1', 'R-1') == ('R-1', False)"
+        },
+        {
+          "label": "Stored",
+          "code": "s = {}\napply_write(s, 'r:1', 'h1', 'R-1')\nassert s == {'r:1': ('h1', 'R-1')}"
+        },
+        {
+          "label": "Duplicate returns stored",
+          "code": "s = {}\napply_write(s, 'r:1', 'h1', 'R-1')\nassert apply_write(s, 'r:1', 'h1', 'R-2') == ('R-1', True)"
+        },
+        {
+          "label": "Duplicate does not overwrite",
+          "code": "s = {}\napply_write(s, 'r:1', 'h1', 'R-1')\napply_write(s, 'r:1', 'h1', 'R-2')\nassert s['r:1'] == ('h1', 'R-1')"
+        },
+        {
+          "label": "Conflict",
+          "code": "s = {'r:1': ('h1', 'R-1')}\nassert raises(ValueError, apply_write, s, 'r:1', 'h2', 'R-9')"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q091",
+      "type": "code",
+      "topic": "Argument fingerprint",
+      "difficulty": "applied",
+      "prompt": "Implement args_fingerprint(tool, args): serialise args with json.dumps(args, sort_keys=True, separators=(',', ':')), hash the text tool + ':' + that JSON with SHA-256, and return the first 16 hex characters.",
+      "explanation": "The reference implements args_fingerprint exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: argument fingerprint.",
+      "starter": "def args_fingerprint(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import hashlib, json\ndef args_fingerprint(tool, args):\n    text = tool + ':' + json.dumps(args, sort_keys=True, separators=(',', ':'))\n    return hashlib.sha256(text.encode()).hexdigest()[:16]\n",
+      "checks": [
+        {
+          "label": "Length",
+          "code": "assert len(args_fingerprint('issue_refund', {'a': 1})) == 16"
+        },
+        {
+          "label": "Key order does not matter",
+          "code": "assert args_fingerprint('t', {'a': 1, 'b': 2}) == args_fingerprint('t', {'b': 2, 'a': 1})"
+        },
+        {
+          "label": "Tool matters",
+          "code": "assert args_fingerprint('t1', {'a': 1}) != args_fingerprint('t2', {'a': 1})"
+        },
+        {
+          "label": "Value matters",
+          "code": "assert args_fingerprint('t', {'a': 1}) != args_fingerprint('t', {'a': 2})"
+        },
+        {
+          "label": "Known value",
+          "code": "import hashlib\nassert args_fingerprint('t', {'a': 1}) == hashlib.sha256(b't:{\"a\":1}').hexdigest()[:16]"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q092",
+      "type": "code",
+      "topic": "Unfinished steps",
+      "difficulty": "applied",
+      "prompt": "Implement pending_steps(events). Each event is a dict with 'kind' and 'step'. Return a sorted list of steps that have a 'tool_requested' event but no 'tool_completed' event.",
+      "explanation": "The reference implements pending_steps exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: unfinished steps.",
+      "starter": "def pending_steps(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def pending_steps(events):\n    requested = {e['step'] for e in events if e['kind'] == 'tool_requested'}\n    completed = {e['step'] for e in events if e['kind'] == 'tool_completed'}\n    return sorted(requested - completed)\n",
+      "checks": [
+        {
+          "label": "Nothing pending",
+          "code": "assert pending_steps([{'kind': 'tool_requested', 'step': 0}, {'kind': 'tool_completed', 'step': 0}]) == []"
+        },
+        {
+          "label": "One pending",
+          "code": "assert pending_steps([{'kind': 'tool_requested', 'step': 2}]) == [2]"
+        },
+        {
+          "label": "Completion without request is ignored",
+          "code": "assert pending_steps([{'kind': 'tool_completed', 'step': 1}]) == []"
+        },
+        {
+          "label": "Other kinds ignored",
+          "code": "assert pending_steps([{'kind': 'model_decided', 'step': 3}, {'kind': 'approval_requested', 'step': 3}]) == []"
+        },
+        {
+          "label": "Sorted",
+          "code": "assert pending_steps([{'kind': 'tool_requested', 'step': 5}, {'kind': 'tool_requested', 'step': 1}]) == [1, 5]"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q093",
+      "type": "code",
+      "topic": "Resume point",
+      "difficulty": "applied",
+      "prompt": "Implement next_step(events). Each event is a dict with 'kind' and 'step'. Return the smallest non-negative integer step that has no 'tool_completed' event.",
+      "explanation": "The reference implements next_step exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: resume point.",
+      "starter": "def next_step(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def next_step(events):\n    done = {e['step'] for e in events if e['kind'] == 'tool_completed'}\n    step = 0\n    while step in done:\n        step += 1\n    return step\n",
+      "checks": [
+        {
+          "label": "Empty log",
+          "code": "assert next_step([]) == 0"
+        },
+        {
+          "label": "Two completed",
+          "code": "assert next_step([{'kind': 'tool_completed', 'step': 0}, {'kind': 'tool_completed', 'step': 1}]) == 2"
+        },
+        {
+          "label": "Requested but not completed",
+          "code": "assert next_step([{'kind': 'tool_completed', 'step': 0}, {'kind': 'tool_requested', 'step': 1}]) == 1"
+        },
+        {
+          "label": "Gap",
+          "code": "assert next_step([{'kind': 'tool_completed', 'step': 0}, {'kind': 'tool_completed', 'step': 2}]) == 1"
+        },
+        {
+          "label": "Decisions do not count",
+          "code": "assert next_step([{'kind': 'model_decided', 'step': 0}]) == 0"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q094",
+      "type": "code",
+      "topic": "Approval check",
+      "difficulty": "applied",
+      "prompt": "Implement approval_check(request, decision, current_state). request has 'expires_at' and 'state'; decision has 'action' ('approve' or 'reject') and 'decided_at'. Return, checking in this order: 'expired' if decided_at > expires_at; 'rejected' if action is 'reject'; 'stale' if current_state differs from request['state']; otherwise 'execute'.",
+      "explanation": "The reference implements approval_check exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: approval check.",
+      "starter": "def approval_check(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def approval_check(request, decision, current_state):\n    if decision['decided_at'] > request['expires_at']:\n        return 'expired'\n    if decision['action'] == 'reject':\n        return 'rejected'\n    if current_state != request['state']:\n        return 'stale'\n    return 'execute'\n",
+      "checks": [
+        {
+          "label": "Approve in time",
+          "code": "assert approval_check({'expires_at': 100, 'state': 'lost:0'}, {'action': 'approve', 'decided_at': 50}, 'lost:0') == 'execute'"
+        },
+        {
+          "label": "Expired",
+          "code": "assert approval_check({'expires_at': 100, 'state': 'lost:0'}, {'action': 'approve', 'decided_at': 101}, 'lost:0') == 'expired'"
+        },
+        {
+          "label": "Rejected",
+          "code": "assert approval_check({'expires_at': 100, 'state': 'lost:0'}, {'action': 'reject', 'decided_at': 50}, 'lost:0') == 'rejected'"
+        },
+        {
+          "label": "Stale",
+          "code": "assert approval_check({'expires_at': 100, 'state': 'lost:0'}, {'action': 'approve', 'decided_at': 50}, 'lost:2000') == 'stale'"
+        },
+        {
+          "label": "Expiry checked first",
+          "code": "assert approval_check({'expires_at': 100, 'state': 'a'}, {'action': 'reject', 'decided_at': 200}, 'b') == 'expired'"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q095",
+      "type": "code",
+      "topic": "Trajectory match",
+      "difficulty": "applied",
+      "prompt": "Implement match_trajectory(actual, expected, mode) for lists of tool names. 'strict': identical lists. 'unordered': same tools with the same counts. 'subset': every actual call (counting repeats) is available in expected. 'superset': expected appears in actual as an in-order subsequence. Raise ValueError for any other mode.",
+      "explanation": "The reference implements match_trajectory exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: trajectory match.",
+      "starter": "def match_trajectory(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def match_trajectory(actual, expected, mode):\n    if mode == 'strict':\n        return list(actual) == list(expected)\n    if mode == 'unordered':\n        return sorted(actual) == sorted(expected)\n    if mode == 'subset':\n        pool = list(expected)\n        for tool in actual:\n            if tool not in pool:\n                return False\n            pool.remove(tool)\n        return True\n    if mode == 'superset':\n        it = iter(actual)\n        return all(any(t == got for got in it) for t in expected)\n    raise ValueError('mode')\n",
+      "checks": [
+        {
+          "label": "Strict order",
+          "code": "assert match_trajectory(['a', 'c', 'b'], ['a', 'b', 'c'], 'strict') is False"
+        },
+        {
+          "label": "Unordered",
+          "code": "assert match_trajectory(['a', 'c', 'b'], ['a', 'b', 'c'], 'unordered') is True"
+        },
+        {
+          "label": "Subset counts repeats",
+          "code": "assert match_trajectory(['a', 'a'], ['a', 'b'], 'subset') is False"
+        },
+        {
+          "label": "Superset in order",
+          "code": "assert match_trajectory(['a', 'x', 'b', 'c'], ['a', 'b', 'c'], 'superset') is True and match_trajectory(['b', 'a', 'c'], ['a', 'b', 'c'], 'superset') is False"
+        },
+        {
+          "label": "Unknown mode",
+          "code": "assert raises(ValueError, match_trajectory, [], [], 'fuzzy')"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q096",
+      "type": "code",
+      "topic": "Argument matching",
+      "difficulty": "applied",
+      "prompt": "Implement args_match(expected, actual). expected maps names to required values; a value of None means 'any non-empty string'. Return True only if actual has exactly the expected keys, each non-None expected value equals the actual value with the same type, and each None-matched value is a string that is not blank.",
+      "explanation": "The reference implements args_match exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: argument matching.",
+      "starter": "def args_match(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def args_match(expected, actual):\n    if set(expected) != set(actual):\n        return False\n    for name, want in expected.items():\n        got = actual[name]\n        if want is None:\n            if not isinstance(got, str) or not got.strip():\n                return False\n        elif type(got) is not type(want) or got != want:\n            return False\n    return True\n",
+      "checks": [
+        {
+          "label": "Exact match",
+          "code": "assert args_match({'amount_pence': 640, 'reason': 'late'}, {'amount_pence': 640, 'reason': 'late'}) is True"
+        },
+        {
+          "label": "Type matters",
+          "code": "assert args_match({'amount_pence': 640}, {'amount_pence': '640'}) is False"
+        },
+        {
+          "label": "Bool is not int",
+          "code": "assert args_match({'n': 1}, {'n': True}) is False"
+        },
+        {
+          "label": "Free text",
+          "code": "assert args_match({'summary': None}, {'summary': 'Damaged parcel'}) is True and args_match({'summary': None}, {'summary': '  '}) is False"
+        },
+        {
+          "label": "Extra key",
+          "code": "assert args_match({'a': 1}, {'a': 1, 'priority': 'high'}) is False"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q097",
+      "type": "code",
+      "topic": "Loop detection",
+      "difficulty": "applied",
+      "prompt": "Implement is_loop(history, tool, args, repeats). history is a list of (tool, args, ok) tuples. Return True if at least repeats earlier entries have the same tool, equal args and ok True.",
+      "explanation": "The reference implements is_loop exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: loop detection.",
+      "starter": "def is_loop(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def is_loop(history, tool, args, repeats):\n    same = [h for h in history if h[0] == tool and h[1] == args and h[2]]\n    return len(same) >= repeats\n",
+      "checks": [
+        {
+          "label": "Two successes",
+          "code": "assert is_loop([('get', {'id': 1}, True), ('get', {'id': 1}, True)], 'get', {'id': 1}, 2) is True"
+        },
+        {
+          "label": "One success",
+          "code": "assert is_loop([('get', {'id': 1}, True)], 'get', {'id': 1}, 2) is False"
+        },
+        {
+          "label": "Failures do not count",
+          "code": "assert is_loop([('get', {'id': 1}, False), ('get', {'id': 1}, False)], 'get', {'id': 1}, 2) is False"
+        },
+        {
+          "label": "Different arguments",
+          "code": "assert is_loop([('get', {'id': 1}, True), ('get', {'id': 2}, True)], 'get', {'id': 1}, 2) is False"
+        },
+        {
+          "label": "Different tool",
+          "code": "assert is_loop([('get', {'id': 1}, True), ('put', {'id': 1}, True)], 'get', {'id': 1}, 2) is False"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q098",
+      "type": "code",
+      "topic": "Burn rate",
+      "difficulty": "applied",
+      "prompt": "Implement burn_rate(slo, total, failures): (failures / total) / (1 - slo), rounded to 4 decimal places. Raise ValueError unless 0 < slo < 1, total > 0 and 0 <= failures <= total.",
+      "explanation": "The reference implements burn_rate exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: burn rate.",
+      "starter": "def burn_rate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def burn_rate(slo, total, failures):\n    if not 0 < slo < 1 or total <= 0 or not 0 <= failures <= total:\n        raise ValueError('bad input')\n    return round((failures / total) / (1 - slo), 4)\n",
+      "checks": [
+        {
+          "label": "Lesson example",
+          "code": "assert burn_rate(0.95, 200, 15) == 1.5"
+        },
+        {
+          "label": "Half speed",
+          "code": "assert burn_rate(0.95, 80, 2) == 0.5"
+        },
+        {
+          "label": "Strict SLO",
+          "code": "assert burn_rate(0.99, 300, 6) == 2.0"
+        },
+        {
+          "label": "No failures",
+          "code": "assert burn_rate(0.9, 10, 0) == 0.0"
+        },
+        {
+          "label": "Invalid SLO",
+          "code": "assert raises(ValueError, burn_rate, 1.0, 10, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q099",
+      "type": "code",
+      "topic": "Failure taxonomy",
+      "difficulty": "applied",
+      "prompt": "Implement tool_error_counts(spans). Each span is a dict of attributes. Count spans whose 'gen_ai.operation.name' is 'execute_tool' and that have an 'error.type'. Return a dict mapping 'TOOL:ERROR' (tool from 'gen_ai.tool.name') to its count.",
+      "explanation": "The reference implements tool_error_counts exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: failure taxonomy.",
+      "starter": "def tool_error_counts(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def tool_error_counts(spans):\n    counts = {}\n    for span in spans:\n        if span.get('gen_ai.operation.name') != 'execute_tool' or 'error.type' not in span:\n            continue\n        key = span['gen_ai.tool.name'] + ':' + span['error.type']\n        counts[key] = counts.get(key, 0) + 1\n    return counts\n",
+      "checks": [
+        {
+          "label": "Counts by tool and type",
+          "code": "s = [{'gen_ai.operation.name': 'execute_tool', 'gen_ai.tool.name': 'a', 'error.type': 'timeout'}] * 2\nassert tool_error_counts(s) == {'a:timeout': 2}"
+        },
+        {
+          "label": "Successes ignored",
+          "code": "assert tool_error_counts([{'gen_ai.operation.name': 'execute_tool', 'gen_ai.tool.name': 'a'}]) == {}"
+        },
+        {
+          "label": "Chat spans ignored",
+          "code": "assert tool_error_counts([{'gen_ai.operation.name': 'chat', 'error.type': 'timeout'}]) == {}"
+        },
+        {
+          "label": "Separate errors",
+          "code": "s = [{'gen_ai.operation.name': 'execute_tool', 'gen_ai.tool.name': 'a', 'error.type': e} for e in ('timeout', 'conflict')]\nassert tool_error_counts(s) == {'a:timeout': 1, 'a:conflict': 1}"
+        },
+        {
+          "label": "Empty",
+          "code": "assert tool_error_counts([]) == {}"
+        }
+      ]
+    },
+    {
+      "id": "W34-Q100",
+      "type": "code",
+      "topic": "Qualified routing",
+      "difficulty": "applied",
+      "prompt": "Implement route(models, qualified, down). models is the preference order, qualified a set of names, down a set of names currently unavailable. Raise ValueError('unqualified') if any model in models is not qualified. Otherwise return the first model not in down, or None if all are down.",
+      "explanation": "The reference implements route exactly as specified with the standard library. It practises a small, checkable piece of Week 34 agent reliability: qualified routing.",
+      "starter": "def route(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def route(models, qualified, down):\n    if any(m not in qualified for m in models):\n        raise ValueError('unqualified')\n    for m in models:\n        if m not in down:\n            return m\n    return None\n",
+      "checks": [
+        {
+          "label": "Primary healthy",
+          "code": "assert route(['large', 'pro'], {'large', 'pro'}, set()) == 'large'"
+        },
+        {
+          "label": "Fallback",
+          "code": "assert route(['large', 'pro'], {'large', 'pro'}, {'large'}) == 'pro'"
+        },
+        {
+          "label": "All down",
+          "code": "assert route(['large', 'pro'], {'large', 'pro'}, {'large', 'pro'}) is None"
+        },
+        {
+          "label": "Unqualified fallback refused",
+          "code": "assert raises(ValueError, route, ['large', 'legacy'], {'large'}, set())"
+        },
+        {
+          "label": "Refused even if unused",
+          "code": "assert raises(ValueError, route, ['large', 'legacy'], {'large'}, {'legacy'})"
+        }
+      ]
+    }
+  ]
+}
