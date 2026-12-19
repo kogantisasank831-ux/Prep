@@ -36,7 +36,7 @@ from labs.week_33.capacity import (
 )
 from labs.week_33.config import load_configs
 from labs.week_33.gate import load_report, run_gate, standard_error
-from labs.week_33.loadtest import run_load, summarise_samples
+from labs.week_33.loadtest import run_load, stream_once, summarise_samples
 from labs.week_33.models import (
     BenchmarkReport,
     BudgetConfig,
@@ -522,16 +522,28 @@ def test_open_loop_load_test_against_the_live_service() -> None:
     while not server.started and time.monotonic() < deadline:
         time.sleep(0.05)
     try:
+        base_url = f"http://127.0.0.1:{port}/v1"
+        # Warm the cache with one completed answer first. Entries become visible
+        # only after an answer finishes, so concurrent first requests would all miss.
+        warm = stream_once(
+            base_url,
+            "auto",
+            "Which currencies can suppliers invoice in?",
+            "acme",
+            256,
+            time.monotonic(),
+        )
+        assert warm.status == 200 and warm.cache == "miss"
         prompts = [("acme", "Which currencies can suppliers invoice in?")] * 6 + [
             ("acme", "Compare early payment with standard terms and explain why")
         ] * 2
-        samples = run_load(f"http://127.0.0.1:{port}/v1", "auto", prompts, rate_rps=20)
+        samples = run_load(base_url, "auto", prompts, rate_rps=20)
     finally:
         server.should_exit = True
         thread.join(timeout=10)
     summary = summarise_samples(samples)
     assert summary["ok"] == 8
-    assert isinstance(summary["cache"], dict) and summary["cache"].get("exact", 0) >= 1
+    assert isinstance(summary["cache"], dict) and summary["cache"].get("exact", 0) == 6
     assert (
         0 < float(str(summary["ttft_p50_ms"])) <= float(str(summary["latency_p50_ms"]))
     )
