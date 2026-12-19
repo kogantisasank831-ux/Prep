@@ -1,0 +1,3098 @@
+{
+  "schema_version": 1,
+  "week": 35,
+  "version": "1.0.0",
+  "title": "Fine-tuning methods and QLoRA",
+  "source_lesson": "/weeks/week-35/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W35-Q001",
+      "type": "single",
+      "topic": "Fine-tuning purpose",
+      "difficulty": "foundation",
+      "prompt": "Which problem is fine-tuning best suited to fix?",
+      "explanation": "Fine-tuning changes behaviour: format, policy, style or a narrow task. Facts that change belong in retrieval, where they can be updated and cited.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A model that keeps breaking a long house output format and policy despite a good prompt"
+        },
+        {
+          "id": "o2",
+          "text": "A model that does not know this week's updated price list"
+        },
+        {
+          "id": "o3",
+          "text": "A model that cannot cite which policy document an answer came from"
+        },
+        {
+          "id": "o4",
+          "text": "A model that is slow because the prompt includes unused context"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W35-Q002",
+      "type": "single",
+      "topic": "Baselines",
+      "difficulty": "foundation",
+      "prompt": "Before fine-tuning, which baseline must the fine-tune beat to justify itself?",
+      "explanation": "The strongest cheap alternative is the bar. If a prompt with the written policy and examples already meets the target, fine-tuning adds cost without benefit.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The base model with no system prompt at all"
+        },
+        {
+          "id": "o2",
+          "text": "The base model with the policy written out and a few worked examples"
+        },
+        {
+          "id": "o3",
+          "text": "A randomly initialised model of the same size"
+        },
+        {
+          "id": "o4",
+          "text": "The fine-tuned model's own training loss"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W35-Q003",
+      "type": "single",
+      "topic": "Full fine-tuning memory",
+      "difficulty": "foundation",
+      "prompt": "Roughly how many bytes per parameter does mixed-precision AdamW full fine-tuning need before activations?",
+      "explanation": "2 (16-bit weights) + 2 (gradients) + 4 (fp32 master copy) + 8 (two fp32 Adam moments) = 16 bytes per parameter.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "2"
+        },
+        {
+          "id": "o2",
+          "text": "4"
+        },
+        {
+          "id": "o3",
+          "text": "16"
+        },
+        {
+          "id": "o4",
+          "text": "64"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q004",
+      "type": "single",
+      "topic": "LoRA initialisation",
+      "difficulty": "foundation",
+      "prompt": "Why does LoRA initialise B to zero?",
+      "explanation": "With B = 0 the product BA is zero, so the adapted model starts exactly equal to the base model and training begins from known behaviour.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "So the adapter has no parameters until training ends"
+        },
+        {
+          "id": "o2",
+          "text": "So the learning rate can be ignored"
+        },
+        {
+          "id": "o3",
+          "text": "So the adapter can never be merged"
+        },
+        {
+          "id": "o4",
+          "text": "So the adapted model starts out identical to the base model"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q005",
+      "type": "single",
+      "topic": "QLoRA storage",
+      "difficulty": "foundation",
+      "prompt": "In QLoRA, what is stored in 4 bits?",
+      "explanation": "The frozen base model's linear-layer weights are stored in NF4. The LoRA adapters train in 16 or 32 bits, and embeddings and norms stay in 16 bits.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The frozen base model's linear-layer weights"
+        },
+        {
+          "id": "o2",
+          "text": "The LoRA adapters' A and B matrices"
+        },
+        {
+          "id": "o3",
+          "text": "The optimiser's moment estimates only"
+        },
+        {
+          "id": "o4",
+          "text": "The training data tokens"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W35-Q006",
+      "type": "single",
+      "topic": "NF4 design",
+      "difficulty": "foundation",
+      "prompt": "Why does NF4 place its 16 levels at quantiles of a normal distribution?",
+      "explanation": "Pretrained weights are roughly normally distributed around zero, so normal quantiles put more levels where most weights are and lower the error for the same number of bits.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It makes dequantisation unnecessary during training"
+        },
+        {
+          "id": "o2",
+          "text": "Pretrained weights are roughly normal, so more levels land where most weights are"
+        },
+        {
+          "id": "o3",
+          "text": "It guarantees zero quantisation error"
+        },
+        {
+          "id": "o4",
+          "text": "It lets the model use floating-point exponents"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W35-Q007",
+      "type": "single",
+      "topic": "Mergeability",
+      "difficulty": "foundation",
+      "prompt": "Which method adds inference latency because it cannot be merged into the base weights?",
+      "explanation": "Bottleneck adapters sit in series on every forward pass, so they always add computation. LoRA, IA3 and BitFit changes can be folded into the weights.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "LoRA on all linear layers"
+        },
+        {
+          "id": "o2",
+          "text": "IA3 scaling vectors"
+        },
+        {
+          "id": "o3",
+          "text": "Bottleneck adapters inserted after sublayers"
+        },
+        {
+          "id": "o4",
+          "text": "BitFit bias updates"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q008",
+      "type": "single",
+      "topic": "DPO",
+      "difficulty": "foundation",
+      "prompt": "What does DPO need that ORPO does not?",
+      "explanation": "DPO compares the policy's log-probabilities with a frozen reference model's. ORPO adds an odds-ratio term to the SFT loss and needs no reference model.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Preference pairs"
+        },
+        {
+          "id": "o2",
+          "text": "A tokenizer with a chat template"
+        },
+        {
+          "id": "o3",
+          "text": "A loss function"
+        },
+        {
+          "id": "o4",
+          "text": "A frozen reference model"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q009",
+      "type": "single",
+      "topic": "KTO data",
+      "difficulty": "foundation",
+      "prompt": "Which data format suits KTO better than DPO?",
+      "explanation": "KTO learns from single answers marked desirable or undesirable, so thumbs-up and thumbs-down feedback works without building pairs.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Single answers labelled thumbs-up or thumbs-down"
+        },
+        {
+          "id": "o2",
+          "text": "Pairs of chosen and rejected answers for the same prompt"
+        },
+        {
+          "id": "o3",
+          "text": "Unlabelled documents for continued pretraining"
+        },
+        {
+          "id": "o4",
+          "text": "Numeric rewards from a unit test"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W35-Q010",
+      "type": "single",
+      "topic": "Completion-only loss",
+      "difficulty": "foundation",
+      "prompt": "With completion-only loss, which tokens carry loss in a chat example?",
+      "explanation": "The system and user turns are masked. The assistant answer and its end-of-turn token are trained, so the model learns to answer and to stop.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Every token in the conversation"
+        },
+        {
+          "id": "o2",
+          "text": "The assistant's answer and its end-of-turn token"
+        },
+        {
+          "id": "o3",
+          "text": "Only the system prompt"
+        },
+        {
+          "id": "o4",
+          "text": "Only the user's message"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W35-Q011",
+      "type": "single",
+      "topic": "When QLoRA pays off",
+      "difficulty": "applied",
+      "prompt": "A team wants to adapt an 8 B model on one 16 GB GPU. Using the lesson's estimates, which plan fits?",
+      "explanation": "The lesson estimates about 121 GiB for full fine-tuning, 17 GiB for LoRA on a 16-bit base and under 8 GiB for QLoRA, so only QLoRA fits 16 GB.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "QLoRA with rank 16 adapters"
+        },
+        {
+          "id": "o2",
+          "text": "Full fine-tuning with gradient checkpointing"
+        },
+        {
+          "id": "o3",
+          "text": "LoRA on a 16-bit base with rank 16"
+        },
+        {
+          "id": "o4",
+          "text": "Full fine-tuning with a smaller learning rate"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W35-Q012",
+      "type": "single",
+      "topic": "QLoRA speed",
+      "difficulty": "applied",
+      "prompt": "Why is a QLoRA training step usually slower than a LoRA step on a 16-bit base?",
+      "explanation": "Weights are stored in NF4 and dequantised block by block to the compute dtype on every forward and backward pass.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The adapters have four times more parameters"
+        },
+        {
+          "id": "o2",
+          "text": "Each block of weights is dequantised to the compute dtype on every pass"
+        },
+        {
+          "id": "o3",
+          "text": "QLoRA disables gradient checkpointing"
+        },
+        {
+          "id": "o4",
+          "text": "The optimiser updates the frozen base too"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W35-Q013",
+      "type": "single",
+      "topic": "Compute dtype",
+      "difficulty": "applied",
+      "prompt": "Training QLoRA on a T4 GPU fails or misbehaves with bnb_4bit_compute_dtype=torch.bfloat16. What is the fix?",
+      "explanation": "T4 and V100 GPUs have no bfloat16 support, so the compute dtype should be float16 there.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Switch quant_type from nf4 to int8"
+        },
+        {
+          "id": "o2",
+          "text": "Disable double quantisation"
+        },
+        {
+          "id": "o3",
+          "text": "Use torch.float16 as the compute dtype"
+        },
+        {
+          "id": "o4",
+          "text": "Raise the LoRA rank"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q014",
+      "type": "single",
+      "topic": "Merging QLoRA",
+      "difficulty": "applied",
+      "prompt": "You trained a QLoRA adapter. What is the recommended way to produce a serving artefact?",
+      "explanation": "Merge into a 16-bit copy of the base and evaluate it, because the merged weights differ slightly from the 4-bit base plus adapter you trained against.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Merge into the 4-bit weights so the file stays small and skip evaluation"
+        },
+        {
+          "id": "o2",
+          "text": "Serve the 4-bit base without the adapter"
+        },
+        {
+          "id": "o3",
+          "text": "Retrain from scratch in 16 bits before merging"
+        },
+        {
+          "id": "o4",
+          "text": "Merge into a 16-bit copy of the base and evaluate the merged model"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q015",
+      "type": "single",
+      "topic": "Double quantisation",
+      "difficulty": "applied",
+      "prompt": "What does double quantisation compress?",
+      "explanation": "It quantises the per-block absmax scales to 8 bits in groups, cutting their overhead from 0.5 to about 0.127 bits per weight.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The per-block quantisation scales"
+        },
+        {
+          "id": "o2",
+          "text": "The LoRA adapters"
+        },
+        {
+          "id": "o3",
+          "text": "The activations saved for the backward pass"
+        },
+        {
+          "id": "o4",
+          "text": "The tokenizer vocabulary"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W35-Q016",
+      "type": "single",
+      "topic": "rsLoRA",
+      "difficulty": "applied",
+      "prompt": "A team raises LoRA rank from 16 to 128 and sees almost no improvement. Which change addresses a known cause?",
+      "explanation": "With the alpha/r scale, updates shrink as rank grows, so higher ranks learn slowly. rsLoRA's alpha/sqrt(r) scale keeps them effective.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Freeze the A matrix"
+        },
+        {
+          "id": "o2",
+          "text": "Use rank-stabilised scaling, alpha divided by the square root of rank"
+        },
+        {
+          "id": "o3",
+          "text": "Switch to prompt tuning"
+        },
+        {
+          "id": "o4",
+          "text": "Remove the MLP layers from the targets"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W35-Q017",
+      "type": "single",
+      "topic": "BitFit",
+      "difficulty": "applied",
+      "prompt": "BitFit reports zero trainable parameters on a modern decoder. What is the most likely reason?",
+      "explanation": "BitFit trains only biases, and many current decoders have no bias terms, so there is nothing to train.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "BitFit only works with 4-bit models"
+        },
+        {
+          "id": "o2",
+          "text": "The learning rate is too low"
+        },
+        {
+          "id": "o3",
+          "text": "The architecture has no bias terms"
+        },
+        {
+          "id": "o4",
+          "text": "The model uses grouped-query attention"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q018",
+      "type": "single",
+      "topic": "Prefix tuning width",
+      "difficulty": "applied",
+      "prompt": "In a model with grouped-query attention, what width does each stored prefix vector have?",
+      "explanation": "Prefix tuning stores keys and values, whose width under grouped-query attention is kv_heads times head_dim, not the hidden size.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The hidden size"
+        },
+        {
+          "id": "o2",
+          "text": "The vocabulary size"
+        },
+        {
+          "id": "o3",
+          "text": "The MLP intermediate size"
+        },
+        {
+          "id": "o4",
+          "text": "The key/value width: kv_heads × head_dim"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q019",
+      "type": "single",
+      "topic": "DPO at the start",
+      "difficulty": "applied",
+      "prompt": "At the first step of DPO, when the policy equals the reference model, what is the loss?",
+      "explanation": "Both implicit rewards are zero, so the loss is -log(sigmoid(0)) = log 2, about 0.693.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "log 2, about 0.693"
+        },
+        {
+          "id": "o2",
+          "text": "0"
+        },
+        {
+          "id": "o3",
+          "text": "1"
+        },
+        {
+          "id": "o4",
+          "text": "beta"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W35-Q020",
+      "type": "single",
+      "topic": "DPO rewards",
+      "difficulty": "applied",
+      "prompt": "During DPO training both chosen and rejected rewards become negative while reward accuracy rises. What does this mean?",
+      "explanation": "The policy lowers both answers' probabilities relative to the reference, the rejected one faster. Accuracy can rise while chosen likelihood falls, which is worth watching.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The reference model is being trained"
+        },
+        {
+          "id": "o2",
+          "text": "The model is lowering both answers' likelihood, the rejected one faster"
+        },
+        {
+          "id": "o3",
+          "text": "The data labels are swapped"
+        },
+        {
+          "id": "o4",
+          "text": "Training has diverged and must be restarted"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W35-Q021",
+      "type": "single",
+      "topic": "IPO",
+      "difficulty": "applied",
+      "prompt": "Why might you choose IPO over DPO for clean, deterministic preferences?",
+      "explanation": "DPO keeps rewarding larger margins, which can over-fit deterministic preferences. IPO targets a fixed margin and penalises overshoot.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "IPO needs no preference pairs"
+        },
+        {
+          "id": "o2",
+          "text": "IPO needs no tokenizer"
+        },
+        {
+          "id": "o3",
+          "text": "IPO targets a fixed margin instead of rewarding ever larger ones"
+        },
+        {
+          "id": "o4",
+          "text": "IPO trains the reward model jointly"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q022",
+      "type": "single",
+      "topic": "SimPO",
+      "difficulty": "applied",
+      "prompt": "What problem does SimPO's length normalisation address?",
+      "explanation": "Summed log-probabilities make longer answers look different from shorter ones. SimPO uses the per-token average so length alone does not drive the preference.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Running out of GPU memory"
+        },
+        {
+          "id": "o2",
+          "text": "Missing reference models"
+        },
+        {
+          "id": "o3",
+          "text": "Tokenizer mismatches"
+        },
+        {
+          "id": "o4",
+          "text": "A bias towards answers of a particular length"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q023",
+      "type": "single",
+      "topic": "GRPO",
+      "difficulty": "applied",
+      "prompt": "Which situation is the best fit for GRPO with verifiable rewards?",
+      "explanation": "When a program can check correctness, the check is the reward; GRPO compares sampled answers within a group and needs no value model.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A program can check whether each answer is correct, such as a schema or unit test"
+        },
+        {
+          "id": "o2",
+          "text": "Only thumbs-up and thumbs-down labels exist"
+        },
+        {
+          "id": "o3",
+          "text": "No GPU is available"
+        },
+        {
+          "id": "o4",
+          "text": "The task needs new facts every day"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W35-Q024",
+      "type": "single",
+      "topic": "Held-out family",
+      "difficulty": "applied",
+      "prompt": "An adapter scores 1.00 on seen phrasing families and 0.67 on the held-out family. What is the best reading?",
+      "explanation": "A large gap between seen and unseen phrasing means the model learned surface patterns, not the policy.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is ready to ship because the average is above the baseline"
+        },
+        {
+          "id": "o2",
+          "text": "It learned surface patterns of the training phrasing, not the policy"
+        },
+        {
+          "id": "o3",
+          "text": "The held-out family has wrong labels"
+        },
+        {
+          "id": "o4",
+          "text": "The tokenizer is broken"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W35-Q025",
+      "type": "single",
+      "topic": "Refusal examples",
+      "difficulty": "applied",
+      "prompt": "Why does the lab keep notes with no turbine id in the training data?",
+      "explanation": "Without refusal cases, a tuned model learns to always produce a work order and will invent missing fields.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They make training faster"
+        },
+        {
+          "id": "o2",
+          "text": "They replace the validation set"
+        },
+        {
+          "id": "o3",
+          "text": "Otherwise the model learns to always produce an order and invents a turbine id"
+        },
+        {
+          "id": "o4",
+          "text": "They are needed for the chat template"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q026",
+      "type": "single",
+      "topic": "Template mismatch",
+      "difficulty": "applied",
+      "prompt": "A fine-tune looks good in training logs but answers poorly in your app. Which cause should you check first?",
+      "explanation": "Using a different chat template, or different template arguments such as thinking mode, at inference is a common cause of a fine-tune that seems to do nothing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The LoRA rank is a power of two"
+        },
+        {
+          "id": "o2",
+          "text": "The validation loss was logged too often"
+        },
+        {
+          "id": "o3",
+          "text": "The adapter was saved with safetensors"
+        },
+        {
+          "id": "o4",
+          "text": "The app formats prompts with a different chat template than training"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q027",
+      "type": "single",
+      "topic": "Truncation",
+      "difficulty": "applied",
+      "prompt": "Why should a training script refuse examples whose answer would be cut by max_length?",
+      "explanation": "Training on a truncated answer teaches the model to stop early or produce incomplete JSON.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Training on truncated answers teaches the model to stop early"
+        },
+        {
+          "id": "o2",
+          "text": "Truncated examples use more memory"
+        },
+        {
+          "id": "o3",
+          "text": "Truncation changes the learning rate"
+        },
+        {
+          "id": "o4",
+          "text": "Truncation breaks the optimiser state"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W35-Q028",
+      "type": "single",
+      "topic": "Overfitting signal",
+      "difficulty": "applied",
+      "prompt": "Training loss keeps falling while validation loss starts rising. What should you do?",
+      "explanation": "This is memorisation. Keep the best checkpoint by validation loss, train fewer steps or add varied data.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Raise the learning rate"
+        },
+        {
+          "id": "o2",
+          "text": "Keep the best validation checkpoint and train fewer steps or add more varied data"
+        },
+        {
+          "id": "o3",
+          "text": "Remove the validation set"
+        },
+        {
+          "id": "o4",
+          "text": "Double the number of epochs"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W35-Q029",
+      "type": "single",
+      "topic": "Gate design",
+      "difficulty": "applied",
+      "prompt": "An over-fitted adapter beats the prompted baseline on average. Which gate condition blocks it in the lab?",
+      "explanation": "The gate checks the held-out family gap and general-skill probes, not only the average, so an adapter that memorised phrasing and forgot general skills is blocked.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The paired-bootstrap interval only"
+        },
+        {
+          "id": "o2",
+          "text": "JSON validity only"
+        },
+        {
+          "id": "o3",
+          "text": "The held-out family gap and the general-probe drop"
+        },
+        {
+          "id": "o4",
+          "text": "Training loss below 0.1"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q030",
+      "type": "single",
+      "topic": "Serving many variants",
+      "difficulty": "applied",
+      "prompt": "You must serve 200 customer-specific variants of one task. Which approach is usually most efficient?",
+      "explanation": "Keep one base in memory and swap small LoRA adapters per request; servers such as vLLM support this.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "200 fully fine-tuned model copies"
+        },
+        {
+          "id": "o2",
+          "text": "200 prompts each containing the whole training set"
+        },
+        {
+          "id": "o3",
+          "text": "One merged model trained on all customers' data with no identifiers"
+        },
+        {
+          "id": "o4",
+          "text": "One base model with hot-swapped LoRA adapters"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q031",
+      "type": "multiple",
+      "topic": "Fine-tune or not",
+      "difficulty": "foundation",
+      "prompt": "Which are good reasons to fine-tune rather than only prompt?",
+      "explanation": "Fine-tuning suits fixed formats, many-case policies and small models matching big ones. Changing facts belong in retrieval.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Product prices change every week"
+        },
+        {
+          "id": "o2",
+          "text": "The policy prompt has grown too long and costly to send on every call"
+        },
+        {
+          "id": "o3",
+          "text": "A small model must match a large prompted model on one narrow task"
+        },
+        {
+          "id": "o4",
+          "text": "A long output format still breaks on unusual inputs"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q032",
+      "type": "multiple",
+      "topic": "Optimizer state",
+      "difficulty": "foundation",
+      "prompt": "Which items make up the 16 bytes per parameter of mixed-precision AdamW training?",
+      "explanation": "Working weights (2), gradients (2), fp32 master weights (4) and two fp32 moments (8). Activations are counted separately.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "16-bit gradients"
+        },
+        {
+          "id": "o2",
+          "text": "Activations for every token"
+        },
+        {
+          "id": "o3",
+          "text": "16-bit working weights"
+        },
+        {
+          "id": "o4",
+          "text": "32-bit master weights and two 32-bit moments"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q033",
+      "type": "multiple",
+      "topic": "QLoRA ideas",
+      "difficulty": "foundation",
+      "prompt": "Which three ideas did QLoRA combine?",
+      "explanation": "QLoRA introduced NF4, double quantisation and paged optimisers. Flash attention is unrelated.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Double quantisation of scales"
+        },
+        {
+          "id": "o2",
+          "text": "Flash attention kernels"
+        },
+        {
+          "id": "o3",
+          "text": "Paged optimisers"
+        },
+        {
+          "id": "o4",
+          "text": "4-bit NormalFloat storage"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q034",
+      "type": "multiple",
+      "topic": "Mergeable methods",
+      "difficulty": "foundation",
+      "prompt": "Which changes can be folded into the base weights so inference cost is unchanged?",
+      "explanation": "LoRA, DoRA and IA3 updates can be merged. Prompt tuning consumes context and cannot.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "IA3"
+        },
+        {
+          "id": "o2",
+          "text": "Prompt tuning"
+        },
+        {
+          "id": "o3",
+          "text": "LoRA"
+        },
+        {
+          "id": "o4",
+          "text": "DoRA"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q035",
+      "type": "multiple",
+      "topic": "Reference-free objectives",
+      "difficulty": "foundation",
+      "prompt": "Which preference objectives need no frozen reference model?",
+      "explanation": "ORPO and SimPO are reference-free. DPO and IPO compare with a reference model.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "DPO"
+        },
+        {
+          "id": "o2",
+          "text": "SimPO"
+        },
+        {
+          "id": "o3",
+          "text": "ORPO"
+        },
+        {
+          "id": "o4",
+          "text": "IPO"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q036",
+      "type": "multiple",
+      "topic": "Lab data splits",
+      "difficulty": "foundation",
+      "prompt": "Which protections does the lab's data split include?",
+      "explanation": "No text repeats across splits, a near-duplicate check runs, and a phrasing family is held out. Validation is not merged into training.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A word 3-gram Jaccard leakage check"
+        },
+        {
+          "id": "o2",
+          "text": "Validation notes copied into the training set"
+        },
+        {
+          "id": "o3",
+          "text": "No note text appears in two splits"
+        },
+        {
+          "id": "o4",
+          "text": "A phrasing family that never appears in training"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q037",
+      "type": "multiple",
+      "topic": "Things that stay 16-bit",
+      "difficulty": "foundation",
+      "prompt": "In a QLoRA model loaded with bitsandbytes, which parts are not stored in 4 bits?",
+      "explanation": "Only the linear layers inside transformer blocks are quantised to NF4. Embeddings and norms stay in 16 bits and the LoRA adapters train in 16 or 32 bits.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "LoRA adapters"
+        },
+        {
+          "id": "o2",
+          "text": "Normalisation weights"
+        },
+        {
+          "id": "o3",
+          "text": "Token embeddings"
+        },
+        {
+          "id": "o4",
+          "text": "Attention projection weights"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q038",
+      "type": "multiple",
+      "topic": "Rank and alpha",
+      "difficulty": "applied",
+      "prompt": "Which statements about LoRA rank and alpha are true?",
+      "explanation": "Rank sets capacity; the scale is alpha/r, so changing r changes the update size unless alpha moves with it. A higher rank does not change the base weights.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A higher rank unfreezes the base weights"
+        },
+        {
+          "id": "o2",
+          "text": "The plain scale is alpha divided by rank"
+        },
+        {
+          "id": "o3",
+          "text": "Rank sets the adapter's capacity"
+        },
+        {
+          "id": "o4",
+          "text": "Changing rank without alpha changes the effective update size"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q039",
+      "type": "multiple",
+      "topic": "Target modules",
+      "difficulty": "applied",
+      "prompt": "Which statements about target modules are supported by the lesson?",
+      "explanation": "All-linear targets usually beat attention-only for the same budget, QLoRA's experiments used all linear layers, and GQA makes k and v cheaper. Embeddings are not a default target.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Under grouped-query attention k_proj and v_proj adapters cost less than q_proj"
+        },
+        {
+          "id": "o2",
+          "text": "Adapting all linear layers usually beats attention-only at a similar budget"
+        },
+        {
+          "id": "o3",
+          "text": "The embedding table is the default LoRA target"
+        },
+        {
+          "id": "o4",
+          "text": "The MLP holds most of a block's weights"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q040",
+      "type": "multiple",
+      "topic": "DoRA",
+      "difficulty": "applied",
+      "prompt": "Which statements about DoRA are true?",
+      "explanation": "DoRA adds one magnitude per output feature to LoRA, merges like LoRA and trains more slowly per step. It does not quantise anything.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Its training steps are slower than LoRA's"
+        },
+        {
+          "id": "o2",
+          "text": "It can be merged like LoRA"
+        },
+        {
+          "id": "o3",
+          "text": "It adds a trainable magnitude per output feature"
+        },
+        {
+          "id": "o4",
+          "text": "It stores the base in 4 bits"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q041",
+      "type": "multiple",
+      "topic": "NF4 facts",
+      "difficulty": "applied",
+      "prompt": "Which statements about the lab's NF4 implementation are true?",
+      "explanation": "NF4 has 16 levels including exact zero, uses absmax per block of 64, and beat uniform int4 on normal weights in the lab.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It had lower error than uniform 4-bit levels on normal weights"
+        },
+        {
+          "id": "o2",
+          "text": "It has 16 levels including an exact zero"
+        },
+        {
+          "id": "o3",
+          "text": "Its levels are evenly spaced"
+        },
+        {
+          "id": "o4",
+          "text": "Each block of 64 weights is scaled by its absmax"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q042",
+      "type": "multiple",
+      "topic": "Memory reduction",
+      "difficulty": "applied",
+      "prompt": "Which techniques reduce GPU memory during fine-tuning?",
+      "explanation": "Checkpointing trades compute for activation memory, 4-bit storage shrinks the base, and paged optimisers absorb spikes. Raising batch size increases memory.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Paged optimisers"
+        },
+        {
+          "id": "o2",
+          "text": "Raising the per-device batch size"
+        },
+        {
+          "id": "o3",
+          "text": "Storing the frozen base in 4 bits"
+        },
+        {
+          "id": "o4",
+          "text": "Gradient checkpointing"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q043",
+      "type": "multiple",
+      "topic": "DPO monitoring",
+      "difficulty": "applied",
+      "prompt": "Which numbers should you watch during DPO training?",
+      "explanation": "TRL logs chosen and rejected rewards, their margin and reward accuracy. The base model's parameter count does not change.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Mean chosen and rejected rewards"
+        },
+        {
+          "id": "o2",
+          "text": "Reward accuracy"
+        },
+        {
+          "id": "o3",
+          "text": "The base model's parameter count"
+        },
+        {
+          "id": "o4",
+          "text": "Reward margin"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q044",
+      "type": "multiple",
+      "topic": "Preference data",
+      "difficulty": "applied",
+      "prompt": "Which properties make the lab's preference pairs useful?",
+      "explanation": "Chosen is always the gold answer and each rejected answer has one named defect, so you can measure which mistake the tuning removed. They are built from training notes only.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Rejected answers are copied from the test set"
+        },
+        {
+          "id": "o2",
+          "text": "Each rejected answer has one named defect type"
+        },
+        {
+          "id": "o3",
+          "text": "They are built only from training notes"
+        },
+        {
+          "id": "o4",
+          "text": "The chosen answer is the gold work order"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q045",
+      "type": "multiple",
+      "topic": "Forgetting",
+      "difficulty": "applied",
+      "prompt": "Which practices help detect or limit catastrophic forgetting?",
+      "explanation": "General probes or benchmarks detect it; PEFT and fewer steps limit it. Removing evaluation hides it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Score general probes before and after tuning"
+        },
+        {
+          "id": "o2",
+          "text": "Skip evaluation on general tasks to save time"
+        },
+        {
+          "id": "o3",
+          "text": "Stop at the best validation checkpoint"
+        },
+        {
+          "id": "o4",
+          "text": "Prefer adapters over full fine-tuning for narrow tasks"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q046",
+      "type": "multiple",
+      "topic": "Ship conditions",
+      "difficulty": "applied",
+      "prompt": "Which conditions must hold for the lab's gate to ship an adapter?",
+      "explanation": "Gain with a bootstrap interval above zero, JSON validity of at least 98% and merged-adapter agreement are all required. Training loss is not a gate condition.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The merged model agrees with the adapter on at least 98% of replies"
+        },
+        {
+          "id": "o2",
+          "text": "At least 98% valid JSON"
+        },
+        {
+          "id": "o3",
+          "text": "A paired-bootstrap interval for the gain entirely above zero"
+        },
+        {
+          "id": "o4",
+          "text": "Training loss below a fixed value"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W35-Q047",
+      "type": "multiple",
+      "topic": "Strict scoring",
+      "difficulty": "applied",
+      "prompt": "Which replies does the lab's strict scorer count as invalid?",
+      "explanation": "The whole reply must be a JSON object matching the schema. Code fences, prose and missing keys are invalid; a correct error object is valid.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A work order missing the crane key"
+        },
+        {
+          "id": "o2",
+          "text": "{\"error\": \"missing_turbine\"} for a note with no turbine"
+        },
+        {
+          "id": "o3",
+          "text": "JSON preceded by 'Sure! Here it is:'"
+        },
+        {
+          "id": "o4",
+          "text": "JSON wrapped in a Markdown code fence"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q048",
+      "type": "multiple",
+      "topic": "Serving options",
+      "difficulty": "applied",
+      "prompt": "Which statements about serving a fine-tune are true?",
+      "explanation": "Merging gives base latency; hot-swapping suits many tasks; re-quantising creates a new artefact that needs evaluation. An adapter is tied to its base.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Hot-swapped adapters let many tasks share one base"
+        },
+        {
+          "id": "o2",
+          "text": "Quantising a merged model for inference requires running the gate again"
+        },
+        {
+          "id": "o3",
+          "text": "An adapter works with any base model of the same size"
+        },
+        {
+          "id": "o4",
+          "text": "A merged model runs at the base model's latency"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q049",
+      "type": "multiple",
+      "topic": "Config validation",
+      "difficulty": "applied",
+      "prompt": "Which mistakes does the lab's config validator catch before training?",
+      "explanation": "Unknown targets, out-of-range learning rates, unsupported dtypes and a max_length shorter than the data are rejected. It cannot know the GPU's free memory.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A target module name that does not exist"
+        },
+        {
+          "id": "o2",
+          "text": "A learning rate of 0.02"
+        },
+        {
+          "id": "o3",
+          "text": "The exact free memory on the GPU at run time"
+        },
+        {
+          "id": "o4",
+          "text": "A max_length shorter than the longest example"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q050",
+      "type": "multiple",
+      "topic": "Full fine-tuning",
+      "difficulty": "applied",
+      "prompt": "When is full fine-tuning a reasonable choice?",
+      "explanation": "Small models, large distribution shifts with plenty of data, and budgets for a copy per task. A narrow format fix on an 8 B model with one GPU calls for PEFT.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "You can afford a full model copy per task"
+        },
+        {
+          "id": "o2",
+          "text": "You have one 16 GB GPU and an 8 B model for a narrow format fix"
+        },
+        {
+          "id": "o3",
+          "text": "The model is small enough to fit with full optimiser state"
+        },
+        {
+          "id": "o4",
+          "text": "The domain is far from pretraining and there are tens of thousands of good examples"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W35-Q051",
+      "type": "match",
+      "topic": "Method families",
+      "difficulty": "foundation",
+      "prompt": "Match each method to what it trains.",
+      "explanation": "Each method family changes a different set of numbers.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "LoRA"
+        },
+        {
+          "id": "l2",
+          "text": "Prompt tuning"
+        },
+        {
+          "id": "l3",
+          "text": "BitFit"
+        },
+        {
+          "id": "l4",
+          "text": "IA3"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Low-rank matrices beside linear layers"
+        },
+        {
+          "id": "r2",
+          "text": "Embeddings for virtual input tokens"
+        },
+        {
+          "id": "r3",
+          "text": "Vectors that rescale keys, values and MLP activations"
+        },
+        {
+          "id": "r4",
+          "text": "Bias terms only"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W35-Q052",
+      "type": "match",
+      "topic": "Preference objectives",
+      "difficulty": "foundation",
+      "prompt": "Match each objective to its distinguishing feature.",
+      "explanation": "These are the distinguishing features covered in the lesson.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "DPO"
+        },
+        {
+          "id": "l2",
+          "text": "KTO"
+        },
+        {
+          "id": "l3",
+          "text": "ORPO"
+        },
+        {
+          "id": "l4",
+          "text": "SimPO"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Single answers labelled desirable or undesirable"
+        },
+        {
+          "id": "r2",
+          "text": "Log-sigmoid of reward difference against a reference model"
+        },
+        {
+          "id": "r3",
+          "text": "SFT loss plus an odds-ratio term, no reference"
+        },
+        {
+          "id": "r4",
+          "text": "Average log-probability rewards with a target margin"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W35-Q053",
+      "type": "match",
+      "topic": "QLoRA components",
+      "difficulty": "foundation",
+      "prompt": "Match each QLoRA component to its purpose.",
+      "explanation": "Each component tackles one source of memory or error.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "NF4"
+        },
+        {
+          "id": "l2",
+          "text": "Double quantisation"
+        },
+        {
+          "id": "l3",
+          "text": "Paged optimiser"
+        },
+        {
+          "id": "l4",
+          "text": "Compute dtype"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Compress the per-block scales"
+        },
+        {
+          "id": "r2",
+          "text": "Move optimiser state to CPU memory during spikes"
+        },
+        {
+          "id": "r3",
+          "text": "Levels at normal quantiles for 4-bit weights"
+        },
+        {
+          "id": "r4",
+          "text": "Precision used for the matrix multiply after dequantising"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W35-Q054",
+      "type": "match",
+      "topic": "Training symptoms",
+      "difficulty": "foundation",
+      "prompt": "Match each symptom to its likely cause.",
+      "explanation": "Each symptom points at one part of the pipeline.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Tuned model never stops generating"
+        },
+        {
+          "id": "l2",
+          "text": "Validation loss rises while training loss falls"
+        },
+        {
+          "id": "l3",
+          "text": "Loss is NaN with float16"
+        },
+        {
+          "id": "l4",
+          "text": "Good training logs, bad app answers"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Different chat template at inference"
+        },
+        {
+          "id": "r2",
+          "text": "End-of-turn token not trained"
+        },
+        {
+          "id": "r3",
+          "text": "Numerical overflow"
+        },
+        {
+          "id": "r4",
+          "text": "Memorising the training set"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r3",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W35-Q055",
+      "type": "match",
+      "topic": "Library arguments",
+      "difficulty": "foundation",
+      "prompt": "Match each setting to the library object that receives it.",
+      "explanation": "The lab maps one TOML file to these three objects.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "bnb_4bit_quant_type"
+        },
+        {
+          "id": "l2",
+          "text": "lora_alpha"
+        },
+        {
+          "id": "l3",
+          "text": "completion_only_loss"
+        },
+        {
+          "id": "l4",
+          "text": "loss_type"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "SFTConfig"
+        },
+        {
+          "id": "r2",
+          "text": "LoraConfig"
+        },
+        {
+          "id": "r3",
+          "text": "BitsAndBytesConfig"
+        },
+        {
+          "id": "r4",
+          "text": "DPOConfig"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r2",
+        "l3": "r1",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W35-Q056",
+      "type": "match",
+      "topic": "Memory by method",
+      "difficulty": "applied",
+      "prompt": "Match each method to the lab's estimate for the 8 B model (batch 4, 512 tokens).",
+      "explanation": "From the lab's memory command: full 121.4, LoRA 17.3, QLoRA 7.7 GiB; the 0.5 B model's QLoRA estimate is 1.7 GiB.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Full fine-tuning, 8 B"
+        },
+        {
+          "id": "l2",
+          "text": "LoRA on a 16-bit base, 8 B"
+        },
+        {
+          "id": "l3",
+          "text": "QLoRA, 8 B"
+        },
+        {
+          "id": "l4",
+          "text": "QLoRA, 0.5 B"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "About 121 GiB"
+        },
+        {
+          "id": "r2",
+          "text": "About 2 GiB"
+        },
+        {
+          "id": "r3",
+          "text": "About 8 GiB"
+        },
+        {
+          "id": "r4",
+          "text": "About 17 GiB"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r4",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W35-Q057",
+      "type": "match",
+      "topic": "Trainable parameters",
+      "difficulty": "applied",
+      "prompt": "Match each method to its trainable parameters on the lab's 1.7 B shape.",
+      "explanation": "From the lab's methods command with rank 16, bottleneck 64 and 20 virtual tokens.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "LoRA r=16, all linear"
+        },
+        {
+          "id": "l2",
+          "text": "DoRA r=16, all linear"
+        },
+        {
+          "id": "l3",
+          "text": "Prefix tuning, 20 tokens"
+        },
+        {
+          "id": "l4",
+          "text": "Prompt tuning, 20 tokens"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "18,006,016"
+        },
+        {
+          "id": "r2",
+          "text": "1,146,880"
+        },
+        {
+          "id": "r3",
+          "text": "17,432,576"
+        },
+        {
+          "id": "r4",
+          "text": "40,960"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W35-Q058",
+      "type": "match",
+      "topic": "Stored bits",
+      "difficulty": "applied",
+      "prompt": "Match each storage scheme to its bits per weight.",
+      "explanation": "4 bits per weight plus the amortised scale cost; 16-bit storage is 16.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "NF4, block 64, 32-bit scales"
+        },
+        {
+          "id": "l2",
+          "text": "NF4, block 64, double quantisation"
+        },
+        {
+          "id": "l3",
+          "text": "bfloat16"
+        },
+        {
+          "id": "l4",
+          "text": "NF4, block 128, 32-bit scales"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "4.25"
+        },
+        {
+          "id": "r2",
+          "text": "16"
+        },
+        {
+          "id": "r3",
+          "text": "About 4.127"
+        },
+        {
+          "id": "r4",
+          "text": "4.5"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W35-Q059",
+      "type": "match",
+      "topic": "Gate failures",
+      "difficulty": "applied",
+      "prompt": "Match each observation to the gate reason it triggers.",
+      "explanation": "Each gate condition guards against one specific way a fine-tune can look better than it is.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Bootstrap interval for the gain includes zero"
+        },
+        {
+          "id": "l2",
+          "text": "Seen families 1.00, held-out family 0.67"
+        },
+        {
+          "id": "l3",
+          "text": "General probes fall from 0.92 to 0.58"
+        },
+        {
+          "id": "l4",
+          "text": "No predictions for the merged model"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "merged_artefact_not_evaluated"
+        },
+        {
+          "id": "r2",
+          "text": "fails_to_generalise_to_unseen_phrasing"
+        },
+        {
+          "id": "r3",
+          "text": "forgetting_on_general_probes"
+        },
+        {
+          "id": "r4",
+          "text": "no_significant_gain_over_baseline"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W35-Q060",
+      "type": "match",
+      "topic": "Choosing a method",
+      "difficulty": "applied",
+      "prompt": "Match each situation to the best first choice.",
+      "explanation": "Pick the cheapest method that fits the constraint.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "8 B model, one 16 GB GPU, format task"
+        },
+        {
+          "id": "l2",
+          "text": "0.5 B model, large domain shift, plenty of data"
+        },
+        {
+          "id": "l3",
+          "text": "LoRA at rank 8 under-fits"
+        },
+        {
+          "id": "l4",
+          "text": "Thousands of tiny per-customer variants"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "QLoRA"
+        },
+        {
+          "id": "r2",
+          "text": "Soft prompts or IA3"
+        },
+        {
+          "id": "r3",
+          "text": "Full fine-tuning"
+        },
+        {
+          "id": "r4",
+          "text": "DoRA or a higher rank with rsLoRA"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r3",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W35-Q061",
+      "type": "match",
+      "topic": "Choosing an objective",
+      "difficulty": "applied",
+      "prompt": "Match each data or constraint to a preference objective.",
+      "explanation": "Each objective fits a different data shape or constraint.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Thumbs-up and thumbs-down logs"
+        },
+        {
+          "id": "l2",
+          "text": "One stage, no reference model, pairs available"
+        },
+        {
+          "id": "l3",
+          "text": "Correctness checked by a unit test"
+        },
+        {
+          "id": "l4",
+          "text": "Clean pairs, strong simple default"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "GRPO with verifiable rewards"
+        },
+        {
+          "id": "r2",
+          "text": "ORPO"
+        },
+        {
+          "id": "r3",
+          "text": "KTO"
+        },
+        {
+          "id": "r4",
+          "text": "DPO"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r2",
+        "l3": "r1",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W35-Q062",
+      "type": "match",
+      "topic": "Lab commands",
+      "difficulty": "applied",
+      "prompt": "Match each lab command to what it shows.",
+      "explanation": "Each demo command exposes one part of the lab.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "demo nf4"
+        },
+        {
+          "id": "l2",
+          "text": "demo methods"
+        },
+        {
+          "id": "l3",
+          "text": "demo config"
+        },
+        {
+          "id": "l4",
+          "text": "demo score"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Validation of qlora.toml against the data"
+        },
+        {
+          "id": "r2",
+          "text": "Trainable parameters per PEFT method"
+        },
+        {
+          "id": "r3",
+          "text": "Quantisation levels and error against uniform 4-bit"
+        },
+        {
+          "id": "r4",
+          "text": "Ship gate on real prediction files"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r2",
+        "l3": "r1",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W35-Q063",
+      "type": "match",
+      "topic": "Training script steps",
+      "difficulty": "applied",
+      "prompt": "Match each step of the QLoRA script to its purpose.",
+      "explanation": "The script follows a fixed order so mistakes appear before GPU time is spent.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "prepare_model_for_kbit_training"
+        },
+        {
+          "id": "l2",
+          "text": "Printing the loss-bearing text"
+        },
+        {
+          "id": "l3",
+          "text": "load_best_model_at_end"
+        },
+        {
+          "id": "l4",
+          "text": "Writing run.json"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Confirm only the answer and end token are trained"
+        },
+        {
+          "id": "r2",
+          "text": "Keep the checkpoint with the lowest validation loss"
+        },
+        {
+          "id": "r3",
+          "text": "Cast norms to fp32 and enable input gradients"
+        },
+        {
+          "id": "r4",
+          "text": "Record config, losses, time and peak memory"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W35-Q064",
+      "type": "match",
+      "topic": "Predictions compared",
+      "difficulty": "applied",
+      "prompt": "Match each prediction file to what it represents.",
+      "explanation": "The gate compares four artefacts on the same test notes.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "base.jsonl"
+        },
+        {
+          "id": "l2",
+          "text": "prompted.jsonl"
+        },
+        {
+          "id": "l3",
+          "text": "qlora.jsonl"
+        },
+        {
+          "id": "l4",
+          "text": "merged.jsonl"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Base model with written policy and three examples"
+        },
+        {
+          "id": "r2",
+          "text": "The 16-bit merged model you would serve"
+        },
+        {
+          "id": "r3",
+          "text": "Base model with the minimal prompt"
+        },
+        {
+          "id": "r4",
+          "text": "Base plus adapter with the training prompt"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W35-Q065",
+      "type": "match",
+      "topic": "Preference loss values",
+      "difficulty": "applied",
+      "prompt": "Match each lab preference result to its value.",
+      "explanation": "From the lab's preference command.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "DPO at the start"
+        },
+        {
+          "id": "l2",
+          "text": "DPO after learning"
+        },
+        {
+          "id": "l3",
+          "text": "IPO with margin 12 and tau 0.1"
+        },
+        {
+          "id": "l4",
+          "text": "ORPO total with lambda 0.1"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "0.4252"
+        },
+        {
+          "id": "r2",
+          "text": "49.0"
+        },
+        {
+          "id": "r3",
+          "text": "0.2633"
+        },
+        {
+          "id": "r4",
+          "text": "0.6931"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W35-Q066",
+      "type": "short",
+      "topic": "LoRA",
+      "difficulty": "foundation",
+      "prompt": "Name the PEFT method that learns W + (alpha/r)·B·A beside frozen weights. One word.",
+      "explanation": "LoRA (low-rank adaptation) learns a low-rank update BA beside frozen weights.",
+      "accepted": [
+        "LoRA"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q067",
+      "type": "short",
+      "topic": "NF4",
+      "difficulty": "foundation",
+      "prompt": "What is the abbreviation of the 4-bit data type introduced by QLoRA?",
+      "explanation": "NF4, 4-bit NormalFloat, places levels at normal quantiles.",
+      "accepted": [
+        "NF4"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q068",
+      "type": "short",
+      "topic": "Reference model",
+      "difficulty": "foundation",
+      "prompt": "DPO compares the policy with a frozen copy of the starting model. What is that copy called? One word.",
+      "explanation": "The frozen copy is the reference model, usually the SFT model.",
+      "accepted": [
+        "reference"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q069",
+      "type": "short",
+      "topic": "Mask value",
+      "difficulty": "foundation",
+      "prompt": "Which label value makes Hugging Face losses ignore a token?",
+      "explanation": "Labels of -100 are ignored by the cross-entropy loss.",
+      "accepted": [
+        "-100"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q070",
+      "type": "short",
+      "topic": "Forgetting",
+      "difficulty": "foundation",
+      "prompt": "Name the effect where a model gets better at the tuned task and worse at others. Two words.",
+      "explanation": "Catastrophic forgetting is the loss of earlier skills after tuning.",
+      "accepted": [
+        "catastrophic forgetting"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q071",
+      "type": "short",
+      "topic": "LoRA count",
+      "difficulty": "applied",
+      "prompt": "How many parameters does a rank-8 LoRA adapter add to a layer with 1,024 inputs and 4,096 outputs? Digits only.",
+      "explanation": "Each adapted layer adds r × (in + out): 8 × (1,024 + 4,096) = 40,960.",
+      "accepted": [
+        "40960"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q072",
+      "type": "short",
+      "topic": "Bits",
+      "difficulty": "applied",
+      "prompt": "With block size 64 and 32-bit scales, how many bits per weight does NF4 storage cost? Give a decimal.",
+      "explanation": "4 + 32/64 = 4.5 bits per weight.",
+      "accepted": [
+        "4.5"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q073",
+      "type": "short",
+      "topic": "Scale",
+      "difficulty": "applied",
+      "prompt": "With rank 16 and alpha 32, what is the plain LoRA scale? Digits only.",
+      "explanation": "The plain LoRA scale is alpha / r = 32 / 16 = 2.",
+      "accepted": [
+        "2"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q074",
+      "type": "short",
+      "topic": "rsLoRA scale",
+      "difficulty": "applied",
+      "prompt": "With rank 16 and alpha 32, what is the rsLoRA scale? Digits only.",
+      "explanation": "rsLoRA uses alpha / sqrt(r) = 32 / sqrt(16) = 32 / 4 = 8.",
+      "accepted": [
+        "8"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q075",
+      "type": "short",
+      "topic": "T4 dtype",
+      "difficulty": "applied",
+      "prompt": "Which compute dtype should QLoRA use on a T4 GPU? Use the torch name without the prefix.",
+      "explanation": "T4 has no bfloat16, so use float16.",
+      "accepted": [
+        "float16"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q076",
+      "type": "short",
+      "topic": "Paged optimiser",
+      "difficulty": "applied",
+      "prompt": "Give the Transformers optim value for 8-bit paged AdamW.",
+      "explanation": "optim='paged_adamw_8bit' selects the paged 8-bit AdamW optimiser.",
+      "accepted": [
+        "paged_adamw_8bit"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q077",
+      "type": "short",
+      "topic": "PEFT merge",
+      "difficulty": "applied",
+      "prompt": "Name the PEFT model method that folds LoRA weights into the base and returns a plain model.",
+      "explanation": "merge_and_unload() merges adapters and removes the PEFT wrappers.",
+      "accepted": [
+        "merge_and_unload",
+        "merge_and_unload()"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q078",
+      "type": "short",
+      "topic": "Held-out family",
+      "difficulty": "applied",
+      "prompt": "What is the name of the phrasing family the lab keeps out of training? One word.",
+      "explanation": "The handover family appears only in the test split.",
+      "accepted": [
+        "handover"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q079",
+      "type": "short",
+      "topic": "Optimiser steps",
+      "difficulty": "applied",
+      "prompt": "600 examples, batch 8, gradient accumulation 2, 2 epochs: how many optimiser steps? Digits only.",
+      "explanation": "ceil(600/8) = 75 micro-batches, ceil(75/2) = 38 steps per epoch, times 2 = 76.",
+      "accepted": [
+        "76"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q080",
+      "type": "short",
+      "topic": "Trainable share",
+      "difficulty": "applied",
+      "prompt": "LoRA r=16 on all linear layers of the lab's 1.7 B shape trains about what percent of the parameters? Round to the nearest whole number.",
+      "explanation": "17,432,576 / 1,720,567,808 ≈ 1.01%, so about 1.",
+      "accepted": [
+        "1",
+        "1%"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W35-Q081",
+      "type": "code",
+      "topic": "LoRA parameter count",
+      "difficulty": "foundation",
+      "prompt": "Implement lora_params(rank, shapes). shapes is a list of (in_features, out_features) for every adapted linear layer. Each layer adds A (rank x in) and B (out x rank). Return the total number of added parameters. Raise ValueError if rank is less than 1.",
+      "explanation": "The reference implements lora_params exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: lora parameter count.",
+      "starter": "def lora_params(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def lora_params(rank, shapes):\n    if rank < 1:\n        raise ValueError('rank')\n    return sum(rank * (i + o) for i, o in shapes)\n",
+      "checks": [
+        {
+          "label": "One square layer",
+          "code": "assert lora_params(16, [(2048, 2048)]) == 65536"
+        },
+        {
+          "label": "GQA key projection",
+          "code": "assert lora_params(16, [(2048, 1024)]) == 49152"
+        },
+        {
+          "label": "Several layers",
+          "code": "assert lora_params(8, [(10, 20), (20, 10), (5, 5)]) == 8 * 70"
+        },
+        {
+          "label": "Empty list",
+          "code": "assert lora_params(4, []) == 0"
+        },
+        {
+          "label": "Rank must be positive",
+          "code": "assert raises(ValueError, lora_params, 0, [(4, 4)])"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q082",
+      "type": "code",
+      "topic": "LoRA scale",
+      "difficulty": "foundation",
+      "prompt": "Implement lora_scale(alpha, rank, rslora=False). Return alpha / rank, or alpha / sqrt(rank) when rslora is true. Raise ValueError if rank is less than 1.",
+      "explanation": "The reference implements lora_scale exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: lora scale.",
+      "starter": "def lora_scale(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef lora_scale(alpha, rank, rslora=False):\n    if rank < 1:\n        raise ValueError('rank')\n    return alpha / (math.sqrt(rank) if rslora else rank)\n",
+      "checks": [
+        {
+          "label": "Plain scale",
+          "code": "assert lora_scale(32, 16) == 2.0"
+        },
+        {
+          "label": "rsLoRA scale",
+          "code": "assert lora_scale(32, 16, rslora=True) == 8.0"
+        },
+        {
+          "label": "Rank one",
+          "code": "assert lora_scale(8, 1, True) == 8.0"
+        },
+        {
+          "label": "Non-integer result",
+          "code": "assert abs(lora_scale(16, 64, rslora=True) - 2.0) < 1e-12"
+        },
+        {
+          "label": "Invalid rank",
+          "code": "assert raises(ValueError, lora_scale, 16, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q083",
+      "type": "code",
+      "topic": "Adapter memory",
+      "difficulty": "foundation",
+      "prompt": "Implement adapter_memory_gib(base_params, adapter_params, base_bytes). The frozen base costs base_bytes per parameter. Each trainable adapter parameter costs 16 bytes (mixed-precision AdamW). Return the total in GiB (2**30 bytes) rounded to 2 decimals.",
+      "explanation": "The reference implements adapter_memory_gib exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: adapter memory.",
+      "starter": "def adapter_memory_gib(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def adapter_memory_gib(base_params, adapter_params, base_bytes):\n    return round((base_params * base_bytes + 16 * adapter_params) / 2**30, 2)\n",
+      "checks": [
+        {
+          "label": "16-bit base, no adapters",
+          "code": "assert adapter_memory_gib(2**30, 0, 2) == 2.0"
+        },
+        {
+          "label": "Adapters only",
+          "code": "assert adapter_memory_gib(0, 2**26, 2) == 1.0"
+        },
+        {
+          "label": "Half-byte base",
+          "code": "assert adapter_memory_gib(2**31, 0, 0.5) == 1.0"
+        },
+        {
+          "label": "Combined",
+          "code": "assert adapter_memory_gib(2**30, 2**26, 2) == 3.0"
+        },
+        {
+          "label": "Rounding",
+          "code": "assert adapter_memory_gib(10**9, 17_432_576, 2) == 2.12"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q084",
+      "type": "code",
+      "topic": "Quantisation storage",
+      "difficulty": "foundation",
+      "prompt": "Implement nf4_bits(block_size, group_size, double). Every weight costs 4 bits. Without double quantisation each block also stores one 32-bit scale. With it, each block stores an 8-bit scale and each group of group_size blocks stores one 32-bit constant. Return bits per weight.",
+      "explanation": "The reference implements nf4_bits exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: quantisation storage.",
+      "starter": "def nf4_bits(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def nf4_bits(block_size, group_size, double):\n    if not double:\n        return 4 + 32 / block_size\n    return 4 + 8 / block_size + 32 / (block_size * group_size)\n",
+      "checks": [
+        {
+          "label": "Single quantisation",
+          "code": "assert nf4_bits(64, 256, False) == 4.5"
+        },
+        {
+          "label": "Double quantisation",
+          "code": "assert abs(nf4_bits(64, 256, True) - 4.126953125) < 1e-12"
+        },
+        {
+          "label": "Larger blocks",
+          "code": "assert nf4_bits(128, 256, False) == 4.25"
+        },
+        {
+          "label": "Group size matters",
+          "code": "assert nf4_bits(64, 1, True) == 4 + 8/64 + 0.5"
+        },
+        {
+          "label": "Double is cheaper",
+          "code": "assert nf4_bits(64, 256, True) < nf4_bits(64, 256, False)"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q085",
+      "type": "code",
+      "topic": "Absmax quantisation",
+      "difficulty": "foundation",
+      "prompt": "Implement absmax_quantise(block, levels). Divide every value by the block's largest absolute value (use 1.0 if the block is all zeros), then replace it by the index of the nearest value in levels; on a tie choose the lower index. Return (scale, codes) with codes as a list.",
+      "explanation": "The reference implements absmax_quantise exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: absmax quantisation.",
+      "starter": "def absmax_quantise(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def absmax_quantise(block, levels):\n    scale = max(abs(v) for v in block) or 1.0\n    codes = [min(range(len(levels)), key=lambda i: (abs(levels[i] - v / scale), i)) for v in block]\n    return scale, codes\n",
+      "checks": [
+        {
+          "label": "Scale is absmax",
+          "code": "assert absmax_quantise([0.5, -2.0, 1.0], [-1.0, 0.0, 1.0])[0] == 2.0"
+        },
+        {
+          "label": "Nearest codes",
+          "code": "assert absmax_quantise([0.5, -2.0, 1.0], [-1.0, -0.5, 0.0, 0.5, 1.0])[1] == [2, 0, 3]"
+        },
+        {
+          "label": "All zeros",
+          "code": "assert absmax_quantise([0.0, 0.0], [-1.0, 0.0, 1.0]) == (1.0, [1, 1])"
+        },
+        {
+          "label": "Tie goes low",
+          "code": "assert absmax_quantise([1.0, 0.5], [-1.0, 0.0, 1.0])[1] == [2, 1]"
+        },
+        {
+          "label": "Extremes map to ends",
+          "code": "assert absmax_quantise([-3.0, 3.0], [-1.0, 0.0, 1.0])[1] == [0, 2]"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q086",
+      "type": "code",
+      "topic": "Completion-only labels",
+      "difficulty": "foundation",
+      "prompt": "Implement mask_labels(token_ids, prompt_len). Return a new list where the first prompt_len entries are -100 (ignored by the loss) and the rest are the original token ids. Raise ValueError if no completion token would remain or prompt_len is negative.",
+      "explanation": "The reference implements mask_labels exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: completion-only labels.",
+      "starter": "def mask_labels(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def mask_labels(token_ids, prompt_len):\n    if prompt_len < 0 or prompt_len >= len(token_ids):\n        raise ValueError('no completion')\n    return [-100] * prompt_len + list(token_ids[prompt_len:])\n",
+      "checks": [
+        {
+          "label": "Masks the prompt",
+          "code": "assert mask_labels([5, 6, 7, 8], 2) == [-100, -100, 7, 8]"
+        },
+        {
+          "label": "No prompt",
+          "code": "assert mask_labels([1, 2], 0) == [1, 2]"
+        },
+        {
+          "label": "Input unchanged",
+          "code": "ids = [1, 2, 3]\nmask_labels(ids, 1)\nassert ids == [1, 2, 3]"
+        },
+        {
+          "label": "Whole sequence is prompt",
+          "code": "assert raises(ValueError, mask_labels, [1, 2], 2)"
+        },
+        {
+          "label": "Negative length",
+          "code": "assert raises(ValueError, mask_labels, [1, 2], -1)"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q087",
+      "type": "code",
+      "topic": "Strict output parsing",
+      "difficulty": "foundation",
+      "prompt": "Implement parse_order(text). Return the parsed dict if the whole stripped text is a JSON object that is exactly {\"error\": \"missing_turbine\"} or has exactly the keys turbine, component, severity and crane with crane a boolean. Otherwise return None.",
+      "explanation": "The reference implements parse_order exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: strict output parsing.",
+      "starter": "def parse_order(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import json\ndef parse_order(text):\n    try:\n        data = json.loads(text.strip())\n    except json.JSONDecodeError:\n        return None\n    if not isinstance(data, dict):\n        return None\n    if data == {'error': 'missing_turbine'}:\n        return data\n    if set(data) == {'turbine', 'component', 'severity', 'crane'} and isinstance(data['crane'], bool):\n        return data\n    return None\n",
+      "checks": [
+        {
+          "label": "Valid order",
+          "code": "assert parse_order(' {\"turbine\": \"FM-01\", \"component\": \"blade\", \"severity\": \"stop\", \"crane\": true} ')['crane'] is True"
+        },
+        {
+          "label": "Error object",
+          "code": "assert parse_order('{\"error\": \"missing_turbine\"}') == {'error': 'missing_turbine'}"
+        },
+        {
+          "label": "Prose around JSON",
+          "code": "assert parse_order('Sure! {\"error\": \"missing_turbine\"}') is None"
+        },
+        {
+          "label": "Missing key",
+          "code": "assert parse_order('{\"turbine\": \"FM-01\", \"component\": \"blade\", \"severity\": \"stop\"}') is None"
+        },
+        {
+          "label": "Crane must be boolean",
+          "code": "assert parse_order('{\"turbine\": \"FM-01\", \"component\": \"blade\", \"severity\": \"stop\", \"crane\": \"yes\"}') is None"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q088",
+      "type": "code",
+      "topic": "Dequantisation",
+      "difficulty": "applied",
+      "prompt": "Implement dequantise(codes, scales, levels, block_size). Code i belongs to block i // block_size; its value is levels[code] * scales[block]. Return a list of floats. Raise ValueError if there are fewer scales than blocks.",
+      "explanation": "The reference implements dequantise exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: dequantisation.",
+      "starter": "def dequantise(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef dequantise(codes, scales, levels, block_size):\n    if len(scales) < math.ceil(len(codes) / block_size):\n        raise ValueError('scales')\n    return [levels[c] * scales[i // block_size] for i, c in enumerate(codes)]\n",
+      "checks": [
+        {
+          "label": "One block",
+          "code": "assert dequantise([0, 2], [2.0], [-1.0, 0.0, 1.0], 2) == [-2.0, 2.0]"
+        },
+        {
+          "label": "Two blocks",
+          "code": "assert dequantise([2, 2, 2], [1.0, 3.0], [-1.0, 0.0, 1.0], 2) == [1.0, 1.0, 3.0]"
+        },
+        {
+          "label": "Zero code",
+          "code": "assert dequantise([1], [5.0], [-1.0, 0.0, 1.0], 64) == [0.0]"
+        },
+        {
+          "label": "Partial last block",
+          "code": "assert len(dequantise([2] * 65, [1.0, 1.0], [-1.0, 0.0, 1.0], 64)) == 65"
+        },
+        {
+          "label": "Missing scale",
+          "code": "assert raises(ValueError, dequantise, [2] * 65, [1.0], [-1.0, 0.0, 1.0], 64)"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q089",
+      "type": "code",
+      "topic": "DPO loss",
+      "difficulty": "applied",
+      "prompt": "Implement dpo_loss(policy_chosen, policy_rejected, ref_chosen, ref_rejected, beta). Inputs are summed log-probabilities. reward = beta * (policy - ref) for each answer; loss = -log(sigmoid(reward_chosen - reward_rejected)). Compute it stably for large margins in either direction.",
+      "explanation": "The reference implements dpo_loss exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: dpo loss.",
+      "starter": "def dpo_loss(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef dpo_loss(policy_chosen, policy_rejected, ref_chosen, ref_rejected, beta):\n    z = beta * ((policy_chosen - ref_chosen) - (policy_rejected - ref_rejected))\n    if z >= 0:\n        return math.log1p(math.exp(-z))\n    return -z + math.log1p(math.exp(z))\n",
+      "checks": [
+        {
+          "label": "Starts at log 2",
+          "code": "assert abs(dpo_loss(-5, -5, -5, -5, 0.1) - math.log(2)) < 1e-12"
+        },
+        {
+          "label": "Falls with margin",
+          "code": "assert dpo_loss(-4, -9, -5, -5, 0.1) < math.log(2)"
+        },
+        {
+          "label": "Rises when wrong",
+          "code": "assert dpo_loss(-9, -4, -5, -5, 0.1) > math.log(2)"
+        },
+        {
+          "label": "Huge positive margin",
+          "code": "assert dpo_loss(0, -1e6, 0, 0, 1.0) < 1e-12"
+        },
+        {
+          "label": "Huge negative margin",
+          "code": "assert abs(dpo_loss(-1e6, 0, 0, 0, 1.0) - 1e6) < 1e-6"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q090",
+      "type": "code",
+      "topic": "Reward accuracy",
+      "difficulty": "applied",
+      "prompt": "Implement reward_accuracy(pairs, beta). Each pair is (policy_chosen, policy_rejected, ref_chosen, ref_rejected). Return the share of pairs whose implicit chosen reward beta * (policy_chosen - ref_chosen) is strictly greater than the rejected reward. Return 0.0 for an empty list.",
+      "explanation": "The reference implements reward_accuracy exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: reward accuracy.",
+      "starter": "def reward_accuracy(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def reward_accuracy(pairs, beta):\n    if not pairs:\n        return 0.0\n    wins = sum(1 for pc, pr, rc, rr in pairs if beta * (pc - rc) > beta * (pr - rr))\n    return wins / len(pairs)\n",
+      "checks": [
+        {
+          "label": "All correct",
+          "code": "assert reward_accuracy([(-1, -5, -2, -2)], 0.1) == 1.0"
+        },
+        {
+          "label": "Ties are not wins",
+          "code": "assert reward_accuracy([(-2, -2, -2, -2)], 0.1) == 0.0"
+        },
+        {
+          "label": "Uses the reference",
+          "code": "assert reward_accuracy([(-6, -5, -10, -2)], 0.1) == 1.0"
+        },
+        {
+          "label": "Mixed",
+          "code": "assert reward_accuracy([(-1, -5, -2, -2), (-5, -1, -2, -2)], 0.5) == 0.5"
+        },
+        {
+          "label": "Empty",
+          "code": "assert reward_accuracy([], 0.1) == 0.0"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q091",
+      "type": "code",
+      "topic": "SimPO loss",
+      "difficulty": "applied",
+      "prompt": "Implement simpo_loss(logp_chosen, len_chosen, logp_rejected, len_rejected, beta, gamma). Rewards are beta times the average log-probability per token; loss = -log(sigmoid(reward_chosen - reward_rejected - gamma)). Use math.log1p and math.exp.",
+      "explanation": "The reference implements simpo_loss exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: simpo loss.",
+      "starter": "def simpo_loss(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef simpo_loss(logp_chosen, len_chosen, logp_rejected, len_rejected, beta, gamma):\n    z = beta * logp_chosen / len_chosen - beta * logp_rejected / len_rejected - gamma\n    if z >= 0:\n        return math.log1p(math.exp(-z))\n    return -z + math.log1p(math.exp(z))\n",
+      "checks": [
+        {
+          "label": "Zero margin equals log 2 plus target",
+          "code": "assert abs(simpo_loss(-4, 4, -4, 4, 2.0, 0.0) - math.log(2)) < 1e-12"
+        },
+        {
+          "label": "Length normalised",
+          "code": "assert abs(simpo_loss(-4, 4, -8, 4, 2.0, 0.5) - simpo_loss(-40, 40, -80, 40, 2.0, 0.5)) < 1e-12"
+        },
+        {
+          "label": "Gamma raises the loss",
+          "code": "assert simpo_loss(-4, 4, -8, 4, 2.0, 1.0) > simpo_loss(-4, 4, -8, 4, 2.0, 0.0)"
+        },
+        {
+          "label": "Longer chosen answer is not favoured by length",
+          "code": "assert simpo_loss(-10, 10, -10, 5, 1.0, 0.0) < math.log(2)"
+        },
+        {
+          "label": "Stable",
+          "code": "assert simpo_loss(0, 1, -1e6, 1, 1.0, 0.0) < 1e-12"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q092",
+      "type": "code",
+      "topic": "ORPO odds ratio",
+      "difficulty": "applied",
+      "prompt": "Implement orpo_ratio(avg_chosen, avg_rejected). Inputs are average per-token log-probabilities (negative). For each, log_odds = avg - log(1 - exp(avg)). Return -log(sigmoid(log_odds_chosen - log_odds_rejected)).",
+      "explanation": "The reference implements orpo_ratio exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: orpo odds ratio.",
+      "starter": "def orpo_ratio(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef orpo_ratio(avg_chosen, avg_rejected):\n    def odds(a):\n        return a - math.log1p(-math.exp(a))\n    z = odds(avg_chosen) - odds(avg_rejected)\n    if z >= 0:\n        return math.log1p(math.exp(-z))\n    return -z + math.log1p(math.exp(z))\n",
+      "checks": [
+        {
+          "label": "Equal answers give log 2",
+          "code": "assert abs(orpo_ratio(-1.0, -1.0) - math.log(2)) < 1e-12"
+        },
+        {
+          "label": "Prefers chosen",
+          "code": "assert orpo_ratio(-0.2, -2.0) < math.log(2)"
+        },
+        {
+          "label": "Penalises rejected preference",
+          "code": "assert orpo_ratio(-2.0, -0.2) > math.log(2)"
+        },
+        {
+          "label": "Known value",
+          "code": "assert abs(orpo_ratio(-0.4, -1.0) - 0.2517) < 1e-3"
+        },
+        {
+          "label": "Uses odds, not probabilities",
+          "code": "assert abs(orpo_ratio(-0.1, -0.2) - 0.3887) < 1e-3"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q093",
+      "type": "code",
+      "topic": "IPO loss",
+      "difficulty": "applied",
+      "prompt": "Implement ipo_loss(policy_chosen, policy_rejected, ref_chosen, ref_rejected, tau). margin = (policy_chosen - ref_chosen) - (policy_rejected - ref_rejected). Return (margin - 1 / (2 * tau)) ** 2. Raise ValueError if tau is not positive.",
+      "explanation": "The reference implements ipo_loss exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: ipo loss.",
+      "starter": "def ipo_loss(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def ipo_loss(policy_chosen, policy_rejected, ref_chosen, ref_rejected, tau):\n    if tau <= 0:\n        raise ValueError('tau')\n    margin = (policy_chosen - ref_chosen) - (policy_rejected - ref_rejected)\n    return (margin - 1 / (2 * tau)) ** 2\n",
+      "checks": [
+        {
+          "label": "At target",
+          "code": "assert ipo_loss(-5, -10, -10, -10, 0.1) == 0.0"
+        },
+        {
+          "label": "Below target",
+          "code": "assert abs(ipo_loss(-10, -10, -10, -10, 0.1) - 25.0) < 1e-9"
+        },
+        {
+          "label": "Overshoot is penalised",
+          "code": "assert abs(ipo_loss(-8, -20, -12, -12, 0.1) - 49.0) < 1e-9"
+        },
+        {
+          "label": "Uses the reference",
+          "code": "assert ipo_loss(-1, -1, -6, -1, 0.1) == 0.0"
+        },
+        {
+          "label": "Invalid tau",
+          "code": "assert raises(ValueError, ipo_loss, 0, 0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q094",
+      "type": "code",
+      "topic": "Optimiser steps",
+      "difficulty": "applied",
+      "prompt": "Implement optimizer_steps(examples, batch_size, accumulation, epochs). Each epoch has ceil(examples / batch_size) micro-batches, and every accumulation micro-batches (or the last partial group) make one optimiser step. Return the total number of optimiser steps.",
+      "explanation": "The reference implements optimizer_steps exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: optimiser steps.",
+      "starter": "def optimizer_steps(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef optimizer_steps(examples, batch_size, accumulation, epochs):\n    micro = math.ceil(examples / batch_size)\n    return math.ceil(micro / accumulation) * epochs\n",
+      "checks": [
+        {
+          "label": "Even split",
+          "code": "assert optimizer_steps(640, 8, 2, 1) == 40"
+        },
+        {
+          "label": "Lab default",
+          "code": "assert optimizer_steps(600, 8, 2, 2) == 76"
+        },
+        {
+          "label": "Partial batch",
+          "code": "assert optimizer_steps(10, 4, 1, 1) == 3"
+        },
+        {
+          "label": "Partial accumulation group",
+          "code": "assert optimizer_steps(10, 2, 2, 1) == 3"
+        },
+        {
+          "label": "Epochs multiply",
+          "code": "assert optimizer_steps(16, 16, 1, 3) == 3"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q095",
+      "type": "code",
+      "topic": "Leakage check",
+      "difficulty": "applied",
+      "prompt": "Implement leaked(train_texts, test_texts, threshold). Lowercase each text, take words with re.findall(r'[a-z0-9]+', ...), and build its set of consecutive word 3-grams (a text with fewer than 3 words gives one tuple of all its words). Return the indexes of test texts whose Jaccard similarity with any training text is at least threshold, as a tuple.",
+      "explanation": "The reference implements leaked exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: leakage check.",
+      "starter": "def leaked(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef leaked(train_texts, test_texts, threshold):\n    def grams(text):\n        w = re.findall(r'[a-z0-9]+', text.lower())\n        return {tuple(w[i:i + 3]) for i in range(max(len(w) - 2, 1))}\n    train = [grams(t) for t in train_texts]\n    hits = []\n    for idx, text in enumerate(test_texts):\n        g = grams(text)\n        if any(len(g & t) / len(g | t) >= threshold for t in train if g | t):\n            hits.append(idx)\n    return tuple(hits)\n",
+      "checks": [
+        {
+          "label": "Exact copy",
+          "code": "assert leaked(['FM-01 gearbox - minor wear.'], ['fm-01 GEARBOX minor wear'], 0.9) == (0,)"
+        },
+        {
+          "label": "Different note",
+          "code": "assert leaked(['FM-01 gearbox minor wear'], ['FM-09 blade visible smoke today'], 0.5) == ()"
+        },
+        {
+          "label": "Threshold matters",
+          "code": "a = 'climbed fm 04 and found smoke on the blade'\nb = 'climbed fm 04 and found smoke on the tower'\nassert leaked([a], [b], 0.9) == () and leaked([a], [b], 0.5) == (0,)"
+        },
+        {
+          "label": "Indexes of test texts",
+          "code": "assert leaked(['a b c d'], ['x y z', 'a b c d'], 1.0) == (1,)"
+        },
+        {
+          "label": "Short texts",
+          "code": "assert leaked(['ok'], ['ok'], 1.0) == (0,)"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q096",
+      "type": "code",
+      "topic": "GQA LoRA count",
+      "difficulty": "applied",
+      "prompt": "Implement attention_lora(hidden, heads, kv_heads, layers, rank). head_dim = hidden // heads and kv_dim = kv_heads * head_dim. q_proj and o_proj are hidden x hidden; k_proj and v_proj map hidden to kv_dim. Return the LoRA parameters for q, k, v and o across all layers (rank * (in + out) per module).",
+      "explanation": "The reference implements attention_lora exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: gqa lora count.",
+      "starter": "def attention_lora(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def attention_lora(hidden, heads, kv_heads, layers, rank):\n    kv = kv_heads * (hidden // heads)\n    per_layer = rank * (2 * (hidden + hidden) + 2 * (hidden + kv))\n    return per_layer * layers\n",
+      "checks": [
+        {
+          "label": "Multi-head attention",
+          "code": "assert attention_lora(64, 4, 4, 1, 1) == 4 * 128"
+        },
+        {
+          "label": "Grouped-query",
+          "code": "assert attention_lora(2048, 16, 8, 1, 16) == 65536 * 2 + 49152 * 2"
+        },
+        {
+          "label": "Layers multiply",
+          "code": "assert attention_lora(2048, 16, 8, 28, 16) == 28 * 229376"
+        },
+        {
+          "label": "Multi-query",
+          "code": "assert attention_lora(128, 8, 1, 1, 2) == 2 * (256 + 256 + 144 + 144)"
+        },
+        {
+          "label": "Rank scales linearly",
+          "code": "assert attention_lora(512, 8, 2, 2, 8) == 2 * attention_lora(512, 8, 2, 2, 4)"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q097",
+      "type": "code",
+      "topic": "Ship gate reasons",
+      "difficulty": "applied",
+      "prompt": "Implement ship_reasons(ci_low, json_valid, seen, held_out, general_base, general_tuned, agreement). Return a tuple of reasons in this order: 'no_gain' if ci_low <= 0; 'invalid_json' if json_valid < 0.98; 'poor_generalisation' if seen - held_out > 0.10; 'forgetting' if general_base - general_tuned > 0.10; 'merge_unchecked' if agreement is None, else 'merge_disagrees' if agreement < 0.98.",
+      "explanation": "The reference implements ship_reasons exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: ship gate reasons.",
+      "starter": "def ship_reasons(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def ship_reasons(ci_low, json_valid, seen, held_out, general_base, general_tuned, agreement):\n    r = []\n    if ci_low <= 0:\n        r.append('no_gain')\n    if json_valid < 0.98:\n        r.append('invalid_json')\n    if seen - held_out > 0.10 + 1e-12:\n        r.append('poor_generalisation')\n    if general_base - general_tuned > 0.10 + 1e-12:\n        r.append('forgetting')\n    if agreement is None:\n        r.append('merge_unchecked')\n    elif agreement < 0.98:\n        r.append('merge_disagrees')\n    return tuple(r)\n",
+      "checks": [
+        {
+          "label": "Passes",
+          "code": "assert ship_reasons(0.2, 1.0, 0.97, 0.95, 0.9, 0.9, 0.995) == ()"
+        },
+        {
+          "label": "Over-fitted",
+          "code": "assert ship_reasons(0.1, 1.0, 1.0, 0.67, 0.92, 0.58, 1.0) == ('poor_generalisation', 'forgetting')"
+        },
+        {
+          "label": "Zero lower bound fails",
+          "code": "assert ship_reasons(0.0, 1.0, 0.9, 0.9, 0.9, 0.9, 1.0) == ('no_gain',)"
+        },
+        {
+          "label": "Merge not evaluated",
+          "code": "assert ship_reasons(0.2, 0.97, 0.9, 0.9, 0.9, 0.9, None) == ('invalid_json', 'merge_unchecked')"
+        },
+        {
+          "label": "Merge disagrees",
+          "code": "assert ship_reasons(0.2, 0.99, 0.9, 0.85, 0.9, 0.85, 0.9) == ('merge_disagrees',)"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q098",
+      "type": "code",
+      "topic": "Merge agreement",
+      "difficulty": "applied",
+      "prompt": "Implement merge_agreement(adapter, merged). Both are dicts from example id to reply text. Over the ids present in both, return the share whose replies are equal after stripping surrounding whitespace. Raise ValueError if no id is shared.",
+      "explanation": "The reference implements merge_agreement exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: merge agreement.",
+      "starter": "def merge_agreement(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def merge_agreement(adapter, merged):\n    keys = set(adapter) & set(merged)\n    if not keys:\n        raise ValueError('no shared ids')\n    return sum(adapter[k].strip() == merged[k].strip() for k in keys) / len(keys)\n",
+      "checks": [
+        {
+          "label": "Identical",
+          "code": "assert merge_agreement({'a': 'x'}, {'a': 'x'}) == 1.0"
+        },
+        {
+          "label": "Whitespace ignored",
+          "code": "assert merge_agreement({'a': ' x\\n'}, {'a': 'x'}) == 1.0"
+        },
+        {
+          "label": "Half agree",
+          "code": "assert merge_agreement({'a': 'x', 'b': 'y'}, {'a': 'x', 'b': 'z'}) == 0.5"
+        },
+        {
+          "label": "Only shared ids count",
+          "code": "assert merge_agreement({'a': 'x', 'b': 'y'}, {'a': 'x', 'c': 'q'}) == 1.0"
+        },
+        {
+          "label": "No overlap",
+          "code": "assert raises(ValueError, merge_agreement, {'a': 'x'}, {'b': 'x'})"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q099",
+      "type": "code",
+      "topic": "Warm-up and cosine schedule",
+      "difficulty": "applied",
+      "prompt": "Implement lr_at(step, total_steps, warmup_steps, peak). For step < warmup_steps rise linearly: peak * (step + 1) / warmup_steps. Afterwards decay with a cosine from peak to 0: progress = (step - warmup_steps) / max(1, total_steps - warmup_steps); lr = peak * 0.5 * (1 + cos(pi * progress)).",
+      "explanation": "The reference implements lr_at exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: warm-up and cosine schedule.",
+      "starter": "def lr_at(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef lr_at(step, total_steps, warmup_steps, peak):\n    if step < warmup_steps:\n        return peak * (step + 1) / warmup_steps\n    progress = (step - warmup_steps) / max(1, total_steps - warmup_steps)\n    return peak * 0.5 * (1 + math.cos(math.pi * progress))\n",
+      "checks": [
+        {
+          "label": "First warm-up step",
+          "code": "assert abs(lr_at(0, 100, 10, 2e-4) - 2e-5) < 1e-15"
+        },
+        {
+          "label": "Peak after warm-up",
+          "code": "assert abs(lr_at(10, 100, 10, 2e-4) - 2e-4) < 1e-15"
+        },
+        {
+          "label": "Half way through decay",
+          "code": "assert abs(lr_at(55, 100, 10, 2e-4) - 1e-4) < 1e-12"
+        },
+        {
+          "label": "Cosine, not linear",
+          "code": "assert abs(lr_at(35, 110, 10, 1.0) - 0.5 * (1 + math.cos(math.pi / 4))) < 1e-12"
+        },
+        {
+          "label": "No warm-up",
+          "code": "assert abs(lr_at(0, 10, 0, 1.0) - 1.0) < 1e-12"
+        }
+      ]
+    },
+    {
+      "id": "W35-Q100",
+      "type": "code",
+      "topic": "KTO loss",
+      "difficulty": "applied",
+      "prompt": "Implement kto_loss(policy, ref, desirable, reference_point, beta). reward = beta * (policy - ref). For a desirable answer return 1 - sigmoid(reward - reference_point); for an undesirable one return 1 - sigmoid(reference_point - reward).",
+      "explanation": "The reference implements kto_loss exactly as specified with the standard library. It practises one checkable piece of the Week 35 material: kto loss.",
+      "starter": "def kto_loss(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef kto_loss(policy, ref, desirable, reference_point, beta):\n    reward = beta * (policy - ref)\n    z = reward - reference_point if desirable else reference_point - reward\n    return 1 - 1 / (1 + math.exp(-z))\n",
+      "checks": [
+        {
+          "label": "Neutral is one half",
+          "code": "assert abs(kto_loss(-3, -3, True, 0.0, 0.1) - 0.5) < 1e-12"
+        },
+        {
+          "label": "Desirable improves",
+          "code": "assert kto_loss(-1, -3, True, 0.0, 0.5) < 0.5"
+        },
+        {
+          "label": "Undesirable pushed down",
+          "code": "assert kto_loss(-5, -3, False, 0.0, 0.5) < 0.5"
+        },
+        {
+          "label": "Reference point shifts",
+          "code": "assert kto_loss(-1, -3, True, 1.0, 0.5) == 0.5"
+        },
+        {
+          "label": "Wrong direction costs more",
+          "code": "assert kto_loss(-1, -3, False, 0.0, 0.5) > 0.5"
+        }
+      ]
+    }
+  ]
+}

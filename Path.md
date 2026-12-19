@@ -1069,6 +1069,44 @@ Be ready to explain:
 * How a change goes from pull request to a health-checked deployment
 * How production failures become tomorrow's test cases
 
+## Week 35 — Fine-tuning methods: full, LoRA, QLoRA, PEFT and preference tuning
+
+Week 35 assumes the training-loop basics from Week 25. Weeks 27 and 28 are
+useful context but not required.
+
+### Learn
+
+* When to fine-tune versus prompting or RAG: behaviour, not knowledge
+* Full fine-tuning: optimiser memory, sharding and catastrophic forgetting
+* LoRA: low-rank updates, rank, alpha, target modules, rsLoRA and LoRA+
+* DoRA and other LoRA variants
+* QLoRA: NF4, blockwise and double quantisation, paged optimisers and compute dtype
+* Other PEFT methods: bottleneck adapters, prefix tuning, prompt tuning, IA3 and BitFit
+* Mergeable versus non-mergeable methods and multi-adapter serving
+* Preference tuning: RLHF with PPO, DPO, IPO, KTO, ORPO, SimPO and GRPO with verifiable rewards
+* Data for fine-tuning: chat templates, completion-only loss, refusal cases and leakage-proof splits
+* Evaluating a fine-tune against base and prompted baselines, including forgetting and the merged artefact
+
+### Build
+
+Fine-tune a small open model with QLoRA to turn technician notes into JSON work orders:
+
+* A synthetic dataset split by example and by phrasing family, with a leakage check
+* A validated QLoRA configuration and memory estimates for three model sizes
+* NF4 quantisation, PEFT parameter counts and five preference losses in plain Python
+* A QLoRA training, prediction and merge script for a real model
+* A ship gate comparing base, prompted, adapter and merged predictions
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you decide between prompting, RAG and fine-tuning
+* LoRA versus QLoRA versus full fine-tuning, with memory numbers
+* How NF4 and double quantisation work
+* When you would choose DPO, KTO, ORPO or GRPO
+* How you prove a fine-tune is better and has not forgotten general skills
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.
