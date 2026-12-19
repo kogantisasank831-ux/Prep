@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 33-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 34-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -327,7 +327,7 @@ paper seed. They can be resumed by link and downloaded as JSON. This is a public
 practice bank with client-side scoring; neither answer secrecy nor authenticated
 exam results are provided. No central learner database or score upload is added.
 
-Weeks 1 through 31 use the shared engine. Any future week needs its own reviewed
+Every published week uses the shared engine. Any future week needs its own reviewed
 100-question JSON bank and assessment page before being added to
 `ASSESSMENT_WEEKS` in `shell.js`. A bank revision needs a new version; an old
 version's paper link is rejected instead of silently changing its questions.
@@ -954,4 +954,21 @@ run over real HTTP. See [`labs/week_33/README.md`](labs/week_33/README.md).
 python -m pytest tests/test_week33_serving.py tests/test_week33_assessment.py -q
 python -m labs.week_33.demo smoke
 python -m labs.week_33.demo gate --candidate gateway-loose-cache   # exits 1
+```
+
+## Week 34 published curriculum
+
+Week 34 (Phase 8) makes a small delivery-support agent reliable: strict tool
+contracts with repairable validation errors, single-decision tool-call
+evaluations that qualify models (including fallbacks), deadline-aware retries,
+idempotency keys tied to durable step identity, an event log that lets a
+crashed run resume without repeating a refund, durable human approval with
+expiry and state re-checks, budgets with named stop reasons, OpenTelemetry
+GenAI spans, and repeated trials reported as pass@k and pass^k under injected
+faults. See [`labs/week_34/README.md`](labs/week_34/README.md).
+
+```shell
+python -m pytest tests/test_week34_agent_reliability.py tests/test_week34_assessment.py -q
+python -m labs.week_34.demo smoke
+python -m labs.week_34.demo trials --faults heavy --no-idempotency
 ```
