@@ -1,0 +1,42 @@
+# Template: copy to .github/workflows/ in your own service repository.
+# Runs the cost/latency/quality benchmark on every pull request and fails the
+# check when the candidate regresses beyond measured noise.
+name: serving-perf-gate
+
+on:
+  pull_request:
+    paths:
+      - "gateway/**"
+      - "prompts/**"
+      - "gateway.toml"
+
+permissions:
+  contents: read
+
+jobs:
+  perf-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      # The simulator gate is deterministic and runs on every PR.
+      - name: Simulated cost/latency/quality gate
+        run: python -m labs.week_33.demo gate --candidate gateway
+      # A live gate against a staging endpoint is noisier: run more seeds or
+      # requests, and keep its thresholds wider. Uncomment once staging exists.
+      # - name: Live load test against staging
+      #   env:
+      #     STAGING_KEY: ${{ secrets.STAGING_KEY }}
+      #   run: |
+      #     python -m labs.week_33.loadtest --base-url "${{ vars.STAGING_URL }}" \
+      #       --api-key-env STAGING_KEY --rate 4 --requests 300 > live.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-report
+          path: "*.json"
+          if-no-files-found: ignore

@@ -1069,6 +1069,47 @@ Be ready to explain:
 * How a change goes from pull request to a health-checked deployment
 * How production failures become tomorrow's test cases
 
+## Week 33 — Serving at scale: caching, routing, cost and latency
+
+### Learn
+
+* SLOs for TTFT, inter-token and end-to-end latency; p50, p95 and p99 by nearest rank
+* Queueing, Little's law, utilisation headroom and replica sizing
+* How vLLM serves: prefill and decode, continuous batching, PagedAttention,
+  chunked prefill, automatic prefix caching and speculative decoding
+* Quantised builds for serving: FP8, AWQ, GPTQ and GGUF with llama.cpp
+* Self-hosting versus paying per token: blended prices, utilisation and break-even
+* Prompt layout for provider and engine prefix caching
+* Exact response caching scoped by tenant, knowledge base and prompt version
+* Semantic caching, near-miss false hits, entity guards and RedisVL
+* Cheap-first routing, threshold calibration and cascades
+* Streaming with server-sent events, truncation detection and cancellation
+* Token budgets, token buckets, 429 with Retry-After and load shedding
+* Open-loop load testing and coordinated omission
+* Paired, noise-aware cost and latency gates in CI
+
+### Build
+
+Put a gateway in front of the supplier-policy assistant and prove it:
+
+* Scoped exact and semantic caches, a router with a cascade and per-tenant budgets
+* A replayable trace with bursts, popular questions, paraphrases and near-misses
+* A before-and-after benchmark of p50/p95, TTFT, cost per request and quality
+* A CI gate that blocks a cheaper change that breaks quality
+* A streaming OpenAI-compatible gateway and an open-loop load test
+* vLLM and llama.cpp launch templates for quantised builds
+
+### Interview preparation
+
+Be ready to explain:
+
+* Why p95 and misses-only latency matter more than the mean
+* How you size replicas for a traffic forecast
+* What continuous batching and prefix caching change, and how to exploit them
+* When self-hosting beats an API, and how teams fool themselves
+* How a semantic cache can serve the wrong answer and how you stop it
+* How you would gate cost and latency in CI without flaky failures
+
 ## Week 34 — Agent reliability: consistency, durable runs and human approval
 
 ### Learn

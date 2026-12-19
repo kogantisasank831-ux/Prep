@@ -1,0 +1,5 @@
+# Optional integrations for Week 33. The lab, its tests and CI run without these.
+redisvl            # shared semantic cache (redis_cache.RedisSemanticCache); needs Redis 8+ or Redis Stack
+# Serving engines run in their own environment or container, not in this venv:
+#   vllm           # GPU serving with continuous batching, prefix caching, AWQ/GPTQ/FP8 (see deploy/vllm.sh)
+#   llama.cpp      # CPU/edge serving of GGUF builds (see deploy/llama-cpp.sh)

@@ -69,5 +69,4 @@ The reviewed scope is two lessons, `labs/week_34/`, two test modules, a
   isolation are not exercised.
 - No independent model review was run for this week; the owner should review
   before merge.
-- The site wording says 34 weeks on the assumption that Week 33 is published
-  alongside or before this week.
+- Merged after Week 33 (PR #31); shared files keep both weeks.
