@@ -1,0 +1,64 @@
+# Week 35 content, assessment and lab review
+
+## Scope and disposition
+
+Roadmap source: `Path.md`, Phase 8, Week 35 — Fine-tuning methods: full,
+LoRA, QLoRA, PEFT and preference tuning. On 2026-12-19 the owner approved
+Weeks 33 (serving, cost and latency), 34 (agent reliability) and 35, and asked
+that fine-tuning teach several methods (not only LoRA and QLoRA) with one lab.
+The lab uses QLoRA. Weeks 33 and 34 are built in parallel on the same shared
+files.
+
+Week 35 links to, rather than repeats, the training loop (Week 25), the
+LoRA introduction and `labs/real_training` (Week 27), SFT data and DPO
+(Week 28), serving (Week 30) and versioning discipline (Week 32). Its running
+task (fictional wind-farm work orders) and dataset are new.
+
+The reviewed scope is two lessons, `labs/week_35/` (offline core and
+`gpu/qlora.py`), two test modules, a 100-item assessment and its page. All
+pages are `status: approved`. Content is original.
+
+## Coverage of the requested methods
+
+| Topic | Treatment | Executable evidence |
+| --- | --- | --- |
+| When to fine-tune | symptom-to-lever table, written decision, prompted baseline | gate compares against the prompted baseline |
+| Full fine-tuning | 16 bytes per parameter, sharding, forgetting | memory estimates; 8 B and 0.5 B counts match published sizes |
+| LoRA, rsLoRA, LoRA+ | update, init, hand-derived count, rank/alpha, targets | counts match PEFT 0.22; merge and rsLoRA scale tests |
+| DoRA, PiSSA | magnitude/direction, cost, when to try | DoRA count matches PEFT |
+| QLoRA | NF4 construction, blockwise absmax, double quantisation, paged optimisers, compute dtype, merging | NF4 levels match bitsandbytes' table; quantise/dequantise matches bitsandbytes 0.51 to 1e-8 |
+| Adapters, prefix, prompt tuning, IA3, BitFit | what trains, mergeability, counts on one model | prefix, prompt and IA3 counts match PEFT |
+| RLHF, DPO, IPO, KTO, ORPO, SimPO, GRPO | formulas, data needs, reference models, TRL 1.20 locations | loss tests (log 2 start, IPO overshoot, length normalisation, reference-free) |
+| Data | split by family, leakage check, refusals, template, completion-only loss, truncation | data and mask tests |
+| QLoRA lab | validated TOML, train/predict/merge script, ship gate | CPU end-to-end run (below); gate tests and CLI exit code |
+
+## Verification
+
+- Ruff, formatting and strict mypy pass over the workflow's file list
+  (`labs/week_35/gpu/` is excluded from mypy like Week 31's optional folders).
+- `tests/test_week35_finetuning.py` (34) and `tests/test_week35_assessment.py`
+  (65) pass.
+- `python -m labs.week_35.demo smoke` passes.
+- `scripts/verify_assessment.mjs` passes for `assessments/week-35.json`.
+- Every code reference passes 5/5 checks; every starter scores 0; every
+  plausible wrong solution loses marks.
+- `gpu/qlora.py` ran end to end on CPU with torch 2.16, transformers 5.27.1,
+  peft 0.22, trl 1.20 and bitsandbytes 0.51 against a tiny randomly
+  initialised Qwen3-shaped model and a locally trained tokenizer: 4-bit NF4
+  training (bitsandbytes CPU kernels), 16-bit training, prediction with and
+  without an adapter, merging and `demo score`. The loss mask printout showed
+  only the JSON answer and end token.
+
+## Independent review
+
+Not yet run for this week. Earlier Phase 8 weeks had a Sonnet review of
+lessons, bank and lab outputs; one can be run on request.
+
+## Known limits
+
+- The gate's example numbers come from `simulate.py`, not from a model.
+- The default model download, GPU memory, speed and real scores were not
+  measured; the lesson says so.
+- The stand-in tokenizer in `template.py` counts tokens differently from a
+  real tokenizer; real lengths come from the GPU script's printout.
+- Memory figures are planning estimates with a fixed 1 GiB overhead.

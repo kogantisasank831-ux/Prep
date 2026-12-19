@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 34-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 35-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -971,4 +971,20 @@ faults. See [`labs/week_34/README.md`](labs/week_34/README.md).
 python -m pytest tests/test_week34_agent_reliability.py tests/test_week34_assessment.py -q
 python -m labs.week_34.demo smoke
 python -m labs.week_34.demo trials --faults heavy --no-idempotency
+```
+
+## Week 35 published curriculum
+
+Week 35 (Phase 8) is the fine-tuning reference week. It covers when to
+fine-tune instead of prompting or using RAG, full fine-tuning, LoRA and its
+variants, QLoRA internals (NF4, double quantisation, paged optimisers), other
+PEFT methods (adapters, prefix and prompt tuning, IA3, BitFit) and preference
+objectives (DPO, IPO, KTO, ORPO, SimPO, GRPO). The offline lab runs in CI;
+`labs/week_35/gpu/qlora.py` trains, predicts and merges a real QLoRA adapter
+on a GPU. See [`labs/week_35/README.md`](labs/week_35/README.md).
+
+```shell
+python -m pytest tests/test_week35_finetuning.py tests/test_week35_assessment.py -q
+python -m labs.week_35.demo smoke
+python -m labs.week_35.demo gate
 ```
