@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 32-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 33-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -935,4 +935,23 @@ provided as templates. See [`labs/week_32/README.md`](labs/week_32/README.md).
 python -m pytest tests/test_week32_llmops.py tests/test_week32_assessment.py -q
 python -m labs.week_32.demo smoke
 python -m labs.week_32.demo gate --challenger challenger-greedy
+```
+
+## Week 33 published curriculum
+
+Week 33 (Phase 8) serves the supplier-policy assistant at scale. A gateway
+adds token budgets, a scoped exact cache, a guarded semantic cache, a
+cheap-first router with a cascade and prefix-first prompt layout. A
+discrete-event simulator replays the same seeded traffic through each
+configuration and reports p50/p95/p99 latency, time to first token, cost per
+request and quality; a paired, noise-aware gate fails changes that regress
+cost, latency, quality or the semantic false-hit rate. The lesson covers vLLM
+batching and prefix caching, AWQ/GPTQ/FP8/GGUF builds and self-host
+break-even. A streaming OpenAI-compatible gateway and an open-loop load tester
+run over real HTTP. See [`labs/week_33/README.md`](labs/week_33/README.md).
+
+```shell
+python -m pytest tests/test_week33_serving.py tests/test_week33_assessment.py -q
+python -m labs.week_33.demo smoke
+python -m labs.week_33.demo gate --candidate gateway-loose-cache   # exits 1
 ```
