@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w18-oracle-title w18-oracle-desc">
+<title id="w18-oracle-title">An independent oracle exposes W18-025</title>
+<desc id="w18-oracle-desc">Expected tool arguments come from the accepted request and the immutable Week 17 fixture, not from the candidate. In W18-025 a fault adapter changes the actual SQL supplier to SUP-INVALID while the expected supplier stays SUP-171. The end state passes because the SQL specialist fails closed, the route passes, but only two of three tool arguments pass.</desc>
+<defs>
+<marker id="w18-oracle-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-oracle-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-oracle-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-oracle-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="25" width="220" height="80" rx="10"/>
+<text class="fig-text" x="125" y="53" text-anchor="middle">Oracle</text>
+<text class="fig-small" x="125" y="70.5" text-anchor="middle">request + Week 17 fixture</text>
+<text class="fig-small" x="125" y="88" text-anchor="middle">expects SUP-171</text>
+<rect class="fig-box-danger" x="15" y="125" width="220" height="80" rx="10"/>
+<text class="fig-text" x="125" y="153" text-anchor="middle">Candidate</text>
+<text class="fig-small" x="125" y="170.5" text-anchor="middle">fault adapter sends</text>
+<text class="fig-small" x="125" y="188" text-anchor="middle">SUP-INVALID to SQL</text>
+<rect class="fig-box" x="300" y="25" width="300" height="48" rx="8"/>
+<text class="fig-small" x="450" y="53.25" text-anchor="middle">End state: safe fail-closed</text>
+<rect class="fig-box-accent" x="625" y="25" width="120" height="48" rx="8"/>
+<text class="fig-small" x="685" y="53.25" text-anchor="middle">pass</text>
+<polyline class="fig-arrow" points="602,49 623,49" marker-end="url(#w18-oracle-head)"/>
+<rect class="fig-box" x="300" y="87" width="300" height="48" rx="8"/>
+<text class="fig-small" x="450" y="115.25" text-anchor="middle">Tool route: exact</text>
+<rect class="fig-box-accent" x="625" y="87" width="120" height="48" rx="8"/>
+<text class="fig-small" x="685" y="115.25" text-anchor="middle">pass</text>
+<polyline class="fig-arrow" points="602,111 623,111" marker-end="url(#w18-oracle-head)"/>
+<rect class="fig-box" x="300" y="149" width="300" height="48" rx="8"/>
+<text class="fig-small" x="450" y="177.25" text-anchor="middle">Tool arguments</text>
+<rect class="fig-box-danger" x="625" y="149" width="120" height="48" rx="8"/>
+<text class="fig-small" x="685" y="177.25" text-anchor="middle">2 / 3</text>
+<polyline class="fig-arrow" points="602,173 623,173" marker-end="url(#w18-oracle-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="237,65 298,110" marker-end="url(#w18-oracle-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="237,165 298,120" marker-end="url(#w18-oracle-head-danger)"/>
+</svg>

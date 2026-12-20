@@ -3,8 +3,8 @@ layout: week
 week: 17
 phase: 4
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-09
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-17/
 title: "Coordinate specialists without creating agent chaos"
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-17/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>decide whether a specialist boundary is justified by context, tools, ownership or independent work;</li>
+<li>tell a supervisor with subagents from a conversational handoff;</li>
+<li>write handoffs as small, strict, frozen and correlated contracts;</li>
+<li>run independent work as one bounded parallel wave and keep the trace stable;</li>
+<li>validate every result before aggregation and fail closed on coordination faults; and</li>
+<li>compare the supervisor honestly with a sequential workflow that uses the same rules.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -42,6 +54,11 @@ validates every result and then calls the commercial specialist. The same domain
 components also run through one sequential baseline. Equal outputs make the
 architecture comparison honest: the supervisor adds isolation and one parallel
 stage, but also adds four inter-agent handoffs.
+
+<figure class="lesson-figure">
+{% include figures/week-17/supervisor-architecture.svg %}
+<figcaption><strong>Figure 1.</strong> Three independent specialists in one bounded wave, then one synthesis step. The supervisor never gives up control.</figcaption>
+</figure>
 
 If agents, handoffs and parallel execution are new, start with the
 [beginner version]({{ '/weeks/week-17/beginner/' | relative_url }}).
@@ -81,11 +98,32 @@ Likewise, do not create a formatting agent, a percentage agent and a sentence
 agent merely to increase the agent count. Those tiny steps share one context and
 one decision path; normal functions are clearer.
 
-**Checkpoint:** Why does the SQL specialist exist? Not because SQL sounds
-specialized, but because it owns a distinct governed source, exact comparison
-logic and a narrow result that can be tested independently.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why does the SQL specialist deserve its own boundary?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q1" value="0"><span>SQL sounds specialized.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q1" value="1"><span>It owns a distinct governed source, exact comparison logic and a narrow result that can be tested on its own.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q1" value="2"><span>More agents give better answers.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q1" value="3"><span>It needs a different prompt.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A boundary earns its place through owned context, tools, governance or independent work, not through a new prompt.</p>
+</details>
+</div>
 
 ## Name the pattern precisely
+
+<figure class="lesson-figure">
+{% include figures/week-17/two-patterns.svg %}
+<figcaption><strong>Figure 2.</strong> “The agents hand off” is not a design. Name which pattern you mean.</figcaption>
+</figure>
+
 
 “Multi-agent” covers several architectures. Two are easy to confuse:
 
@@ -103,6 +141,25 @@ That distinction matters in design reviews. Saying only “the agents hand off�
 does not reveal who owns state, who may speak to the user, how control returns or
 which component is accountable for the final result.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>In this lab, what does a handoff from the supervisor transfer?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q2" value="0"><span>Ownership of the user conversation.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q2" value="1"><span>Data and responsibility for a subtask; control returns to the supervisor.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q2" value="2"><span>The full supervisor state.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q2" value="3"><span>Permission to call other specialists.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> It is the supervisor pattern: specialists do bounded work and return typed findings.</p>
+</details>
+</div>
+
 ## Make handoffs smaller than prompts
 
 A handoff is a contract, not a dump of everything the supervisor knows. The
@@ -116,6 +173,11 @@ class DocumentAssignment(StrictModel):
     purchase_order_id: Identifier
     source: SourceReference
 ~~~
+
+<figure class="lesson-figure">
+{% include figures/week-17/handoff-contract.svg %}
+<figcaption><strong>Figure 3.</strong> The assignment says exactly what the specialist may use, and nothing more.</figcaption>
+</figure>
 
 It excludes the raw conversation, SQL rows, risk record and commercial policy.
 The result returns the same run/case identity, the source reference, whether terms
@@ -131,6 +193,25 @@ Every Week 17 model is:
 Source references include a SHA-256 digest. The specialist recalculates the
 fixture digest before returning a finding. That detects changed source bytes. It
 does not prove the source was correct, identify its author or authorize access.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The source digest a specialist recalculates matches. What does that establish?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q3" value="0"><span>The source is correct.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q3" value="1"><span>The caller may read it.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q3" value="2"><span>The source bytes did not change.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q3" value="3"><span>Who wrote the source.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> A digest detects changed bytes. Correctness, authorship and access are separate checks.</p>
+</details>
+</div>
 
 ## Keep aggregate state in one place
 
@@ -153,6 +234,25 @@ delivery and retry concerns, but the ownership rule should remain visible.
 Do not confuse supervisor-owned state with globally shared conversation memory.
 The Week 16 case store is not copied into every specialist. Each role receives the
 minimum selected data for the current job.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Should the supplier-risk specialist read the SQL specialist’s result directly to check supplier identity?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q4" value="0"><span>Yes, it saves a step.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q4" value="1"><span>No. Specialists never read one another’s state; cross-finding checks happen at synthesis.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q4" value="2"><span>Yes, through shared memory.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q4" value="3"><span>Only if both finish together.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Immutable messages and one owner of the aggregate avoid order-dependent bugs.</p>
+</details>
+</div>
 
 ## Parallelize independence, not dependency
 
@@ -184,6 +284,25 @@ The futures may finish in any order. The public trace does not. The supervisor
 collects results in the declared document, SQL, supplier-risk order, so repeated
 runs produce stable evidence and tests.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The futures finish in the order SQL, risk, document. What order does the trace show?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q5" value="0"><span>SQL, risk, document.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q5" value="1"><span>Random each run.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q5" value="2"><span>Document, SQL, supplier risk: the declared order.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q5" value="3"><span>Alphabetical.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Collecting in declared order keeps evidence and tests stable even when completion order varies.</p>
+</details>
+</div>
+
 ## Validate before merging a result
 
 A Python object returned by a worker is not trusted merely because its function
@@ -196,6 +315,11 @@ completed. Before aggregation, the supervisor checks:
 5. the role-specific source, order and supplier correlations already checked by
    the specialist.
 
+<figure class="lesson-figure">
+{% include figures/week-17/result-validation.svg %}
+<figcaption><strong>Figure 4.</strong> A completed function call is not a trusted result.</figcaption>
+</figure>
+
 A valid document finding from another case is still invalid. So is a document
 finding returned from the SQL slot. Correlation checks prevent plausible-looking
 evidence from silently entering the wrong investigation.
@@ -203,6 +327,25 @@ evidence from silently entering the wrong investigation.
 The commercial specialist repeats cross-finding checks. SQL supplier identity
 must match risk supplier identity, and all findings must belong to the same run
 and case. Defense in depth is useful at a consequential synthesis boundary.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The SQL slot returns a perfectly valid document finding. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q6" value="0"><span>It is merged; the content is valid.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q6" value="1"><span>The run fails: the result class does not match the slot.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q6" value="2"><span>It is retried as SQL.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q6" value="3"><span>It is ignored and SQL is skipped.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Correlation checks stop the right type from the wrong slot, run or case.</p>
+</details>
+</div>
 
 ## Separate technical failure from business uncertainty
 
@@ -217,6 +360,11 @@ uncertain” need different outcomes.
 | contract terms not found | `awaiting_approval` | `needs_human` | valid business finding is incomplete |
 | complete evidence | `awaiting_approval` | policy result | recommendation still needs a person |
 
+<figure class="lesson-figure">
+{% include figures/week-17/failure-kinds.svg %}
+<figcaption><strong>Figure 5.</strong> “Could not run” and “ran, but evidence is incomplete” are different outcomes.</figcaption>
+</figure>
+
 The supervisor catches ordinary exceptions from specialist calls, cancels work
 that has not started and returns a controlled reason. It does not invent a
 default finding or continue to commercial synthesis.
@@ -226,6 +374,25 @@ distributed design also needs per-call deadlines, cooperative cancellation,
 idempotency keys, retry classification, durable job state and a policy for late
 results. The lab names those remaining requirements rather than pretending a
 thread pool solves them.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The supplier-risk specialist raises an exception. What does the supervisor do?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q7" value="0"><span>Uses a default low-risk finding.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q7" value="1"><span>Continues to commercial synthesis without risk.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q7" value="2"><span>Returns a failed run with a controlled reason and no report.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q7" value="3"><span>Retries forever.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Required technical work did not complete, so the run fails closed.</p>
+</details>
+</div>
 
 ## Apply commercial policy in one deterministic order
 
@@ -245,6 +412,25 @@ Price math uses `Decimal` and half-even quantization to two decimal places. A
 Every report sets `requires_human_approval=true`. Even `no_review` means the
 automated investigation found no configured trigger; it does not authorize a
 purchase order, supplier message or payment.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Contract terms are missing and the supplier is inactive. What does the commercial policy return?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q8" value="0"><span><code>review_required</code>, because inactive comes first.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q8" value="1"><span><code>needs_human</code>, because missing terms is checked first.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q8" value="2"><span><code>no_review</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q8" value="3"><span>It depends on which agent votes first.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Policy applies in one reviewed order, and missing terms is rule 1.</p>
+</details>
+</div>
 
 ## Compare with one workflow using the same rules
 
@@ -268,6 +454,25 @@ functions finish too quickly and do not include model, service, queue or network
 behavior. A useful benchmark would use representative workloads, percentiles,
 timeouts, errors, token usage and cost.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The supervisor and the single workflow produce the same report. What does the supervisor add?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q9" value="0"><span>Lower measured latency.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q9" value="1"><span>Ownership isolation and one parallel stage, at the cost of four handoffs and more failure paths.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q9" value="2"><span>Better answers.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q9" value="3"><span>Nothing at all.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The comparison is structural. Latency was not measured, so no speed claim is made.</p>
+</details>
+</div>
+
 ## Know when multiple agents are unnecessary
 
 Prefer one workflow or one agent with ordinary tools when:
@@ -288,6 +493,25 @@ Week 17 deliberately sits near the boundary. The source domains are distinct and
 the first wave is independent, so a supervisor is defensible. The sequential
 workflow remains simpler and reaches the same answer. Neither architecture wins
 without deployment evidence and organizational requirements.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which situation best argues for one workflow instead of specialists?</legend>
+<label class="lesson-check-option"><input type="radio" name="w17-q10" value="0"><span>Sources have different owners and permissions.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w17-q10" value="1"><span>Steps share one small context and each depends on the previous one.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q10" value="2"><span>Independent work can run in parallel.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w17-q10" value="3"><span>Capabilities are evaluated separately.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Shared context and a strict dependency chain remove the benefits of isolation and parallelism.</p>
+</details>
+</div>
 
 ## Test coordination behavior, not agent theatre
 
@@ -361,6 +585,20 @@ You are done when you can show:
 Use the [Week 17 assessment]({{ '/assessments/week-17/' | relative_url }}) to
 practise specialist boundaries, minimal handoffs, dependency order, fail-closed
 coordination, exact decision policy and evidence-bounded architecture comparison.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Add a specialist only for distinct context, tools, governance, ownership or independent work.</li>
+<li>In a supervisor pattern, handoffs transfer a subtask, not the conversation; say who owns state and who speaks to the user.</li>
+<li>Handoffs are strict, closed, frozen and correlated, and carry only what the role needs.</li>
+<li>Parallelize only independent work, bound fan-out, and collect results in a declared order.</li>
+<li>Validate type, role, run and case before merging; technical faults fail closed, missing evidence becomes <code>needs_human</code>.</li>
+<li>Compare against a sequential workflow on the same rules before claiming the architecture helps.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

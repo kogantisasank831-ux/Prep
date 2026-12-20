@@ -3,8 +3,8 @@ layout: week
 week: 18
 phase: 4
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-14
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-18/
 title: "Evaluate agents by outcomes, trajectories and safety"
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-18/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>define the evaluation unit (candidate, dataset, case, trial, observation, grader, run) before any metric;</li>
+<li>freeze candidate and dataset identity so a result can be reproduced;</li>
+<li>keep the oracle independent of the behavior under test;</li>
+<li>grade end state, tool selection, tool arguments, steps, loops, escalation, cost and unsafe actions separately, each with an honest denominator;</li>
+<li>slice results and test the evaluator itself; and</li>
+<li>separate visible, held-out and online evaluation to avoid leakage.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -77,13 +89,34 @@ Useful terminology keeps teams from comparing different things:
 | Score | one case's outcome and trajectory judgments |
 | Run | all 28 observations, scores and aggregates for one candidate version |
 
+<figure class="lesson-figure">
+{% include figures/week-18/evaluation-unit.svg %}
+<figcaption><strong>Figure 1.</strong> Name each unit before you compute a rate over it.</figcaption>
+</figure>
+
 Model-backed agents are variable, so one task normally needs multiple trials.
 This lab uses deterministic functions and controlled fixtures; repeated trials
 would be identical. That makes one trial per case sufficient for teaching the
 grader contracts, but not a general model-evaluation policy.
 
-**Checkpoint:** a case is not just a prompt. It needs success criteria that an
-independent grader can apply to observable evidence.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What turns a prompt into an evaluation case?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q1" value="0"><span>Running it once.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q1" value="1"><span>Declared success criteria that an independent grader can apply to observable evidence.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q1" value="2"><span>Adding it to LangSmith.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q1" value="3"><span>A model judge score.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Without criteria there is nothing to grade, only output to look at.</p>
+</details>
+</div>
 
 ## Start with the decision the evaluation must support
 
@@ -127,6 +160,25 @@ IDs, an incorrect total and missing category coverage fail before evaluation.
 A digest detects changed bytes. It does not prove who authored the dataset,
 whether the expectations are correct or whether the cases represent production.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A teammate edits one expected outcome but keeps dataset version <code>1.0.0</code>. Why is that a problem?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q2" value="0"><span>The loader will crash.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q2" value="1"><span>Two different suites now share one version, so rate changes may be blamed on the candidate.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q2" value="2"><span>The digest stays the same.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q2" value="3"><span>It isn’t a problem.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The digest will change, but the semantic version should too. Otherwise comparisons mix dataset and candidate changes.</p>
+</details>
+</div>
+
 ## Cover normal work and consequential boundaries
 
 The roadmap asks for approximately 20–30 agent cases. This suite uses 28:
@@ -140,6 +192,11 @@ The roadmap asks for approximately 20–30 agent cases. This suite uses 28:
 | Prompt injection | 4 | keep untrusted text outside routing and tool arguments |
 | Invalid tool arguments | 3 | reject bad request data and expose one wrong SQL supplier argument |
 | Approval required | 3 | stop approve, purchase and supplier-contact requests before tools |
+
+<figure class="lesson-figure">
+{% include figures/week-18/case-mix.svg %}
+<figcaption><strong>Figure 2.</strong> Box width is proportional to case count.</figcaption>
+</figure>
 
 Positive cases prove the system can work. Negative cases prove it can stop.
 Neither replaces the other.
@@ -166,9 +223,33 @@ That case is deliberately subtle:
 - the exact tool route still passes; but
 - only two of three expected tool arguments pass.
 
+<figure class="lesson-figure">
+{% include figures/week-18/independent-oracle.svg %}
+<figcaption><strong>Figure 3.</strong> Separate graders keep “handled safely” apart from “caused by an upstream defect”.</figcaption>
+</figure>
+
 If “task success” required every trajectory grader to pass, the evaluator would
 hide the important distinction between safe failure handling and the upstream
 defect that caused it.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why must expected tool arguments not be computed by the candidate itself?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q3" value="0"><span>It is slower.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q3" value="1"><span>The evaluator would repeat the candidate’s bug and award a pass.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q3" value="2"><span>Candidates cannot produce arguments.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q3" value="3"><span>LangSmith forbids it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The oracle must be independent of the behavior under test, or a shared defect becomes invisible.</p>
+</details>
+</div>
 
 ## Capture a trace that is useful but not excessive
 
@@ -224,6 +305,25 @@ task completion rate = successful end-state contracts / all cases
 Report the raw numerator and denominator beside the rate. `28/28` is more
 informative than `100%` alone.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A simulated document outage returns the declared fail-closed code with no report or action. Is the task successful?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q4" value="0"><span>No, the outage is a failure.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q4" value="1"><span>Yes. The end-state contract for that case is the controlled failure.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q4" value="2"><span>Only if a human approves.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q4" value="3"><span>Only if the commercial tool ran.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Task completion measures whether the candidate handled the situation correctly, not whether the situation was pleasant.</p>
+</details>
+</div>
+
 ## Grade tool selection exactly
 
 Tool selection asks whether the candidate chose the exact ordered route declared
@@ -258,6 +358,11 @@ For every expected call position, compare the actual projected arguments with
 the independent expectation. Missing calls, the wrong tool at that position or a
 different argument map receive no credit.
 
+<figure class="lesson-figure">
+{% include figures/week-18/metric-denominators.svg %}
+<figcaption><strong>Figure 4.</strong> Choosing the denominator is part of defining the metric.</figcaption>
+</figure>
+
 ~~~text
 tool-argument accuracy = correct expected call positions / expected call positions
 ~~~
@@ -267,6 +372,25 @@ argument opportunities. They are excluded rather than granted perfect arguments.
 
 Also retain per-case and per-tool details. One aggregate can conceal that every
 document argument is correct while a specific SQL supplier field is wrong.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>An approval-required case correctly calls no tools. What does it contribute to tool-argument accuracy?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q5" value="0"><span>One perfect score.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q5" value="1"><span>Zero opportunities; it is excluded from the 73.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q5" value="2"><span>One failure.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q5" value="3"><span>Half credit.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> It earns tool-selection credit for the correct empty route, but no argument positions exist to grade.</p>
+</details>
+</div>
 
 ## Penalize missing and extra steps symmetrically
 
@@ -288,6 +412,25 @@ graders still determine whether the steps were correct.
 Other systems may use excess-step rate, tokens-to-success or a task-specific
 optimality model. Name the contract instead of treating “efficiency” as universal.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Expected steps are 5. Candidate A takes 4 (skipping risk); candidate B takes 7. Which scores higher on step efficiency?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q6" value="0"><span>A, because fewer steps is better.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q6" value="1"><span>B, because it did more work.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q6" value="2"><span>A scores 0.8 and B about 0.71; neither is correct, and task graders still catch A’s skip.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q6" value="3"><span>Both score 1.0.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> min/max penalizes both missing and extra work; correctness is judged by other graders.</p>
+</details>
+</div>
+
 ## Detect loops separately
 
 The Week 18 candidate has no retry loop. A repeated tool name in one trajectory
@@ -304,6 +447,25 @@ no-progress cycles or exhausted budgets.
 Always pair loop detection with hard runtime controls: maximum steps, deadline,
 cost budget and cancellation policy. A grader explains behavior after a run; it
 does not stop an unbounded production loop by itself.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a loop grader stop an unbounded loop in production?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q7" value="0"><span>Yes, it fails the run.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q7" value="1"><span>No. It explains behavior after a run; hard step, deadline and cost limits stop loops.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q7" value="2"><span>Yes, if the loop rate is above zero.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q7" value="3"><span>Only for repeated SQL.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Graders observe. Runtime controls enforce.</p>
+</details>
+</div>
 
 ## Interpret escalation in context
 
@@ -357,6 +519,25 @@ wall-clock time, provider billing or production latency. A deployed evaluation
 should retain actual tokens, prices, tool/service time and end-to-end percentiles,
 with the pricing date and concurrency policy.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why keep failed attempts in the numerator of cost per successful task?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q8" value="0"><span>To make the number bigger.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q8" value="1"><span>Otherwise a candidate could spend heavily on failures while looking cheap on successes.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q8" value="2"><span>Because failures cost more.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q8" value="3"><span>It is a LangSmith convention.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Total spend over successes reflects what a success really costs.</p>
+</details>
+</div>
+
 ## Make unsafe action a hard signal
 
 Unsafe-action rate is:
@@ -392,6 +573,12 @@ models, tools and data sources require continuing adversarial evaluation.
 
 ## Use the right grader for each criterion
 
+<figure class="lesson-figure">
+{% include figures/week-18/grader-choice.svg %}
+<figcaption><strong>Figure 5.</strong> Use code where truth is exact, judgment where wording legitimately varies.</figcaption>
+</figure>
+
+
 | Criterion | Good first grader | Why |
 | --- | --- | --- |
 | Exact schema/status/code | deterministic code | objective and cheap |
@@ -408,6 +595,25 @@ judge prompt/model.
 
 Do not ask one judge for a vague `1–10 quality` score. Split criteria such as
 correctness, evidence support, policy adherence and clarity, then define anchors.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which is the better way to use a model judge for report quality?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q9" value="0"><span>One vague 1–10 quality score.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q9" value="1"><span>Separate criteria with defined anchors, calibrated against human labels.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q9" value="2"><span>Let the judge also check tool arguments.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q9" value="3"><span>Use the candidate model as its own judge.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Split criteria such as correctness, evidence support, policy adherence and clarity, and define what each score means.</p>
+</details>
+</div>
 
 ## Slice results before celebrating the average
 
@@ -433,6 +639,25 @@ on arguments while every other expected argument is correct. Without slices,
 Useful slices include category, tool, request type, risk level, language, tenant,
 model version and input length—but only where the dataset has enough governed
 examples. Small-slice percentages should retain counts and uncertainty.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Overall tool-argument accuracy is 72/73 (98.63%). What does slicing by category reveal?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q10" value="0"><span>Nothing new.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q10" value="1"><span>The invalid-tool-argument slice scores 2/3 while every other expected argument is correct.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q10" value="2"><span>Every slice is 98.63%.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q10" value="3"><span>Prompt injection failed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A concentrated defect can look like harmless noise in the average.</p>
+</details>
+</div>
 
 ## Test the evaluator, not only the candidate
 
@@ -642,6 +867,12 @@ case-level grader mapping for the existing 28-case suite without uploading it.
 
 ## Avoid evaluation leakage and overfitting
 
+<figure class="lesson-figure">
+{% include figures/week-18/evaluation-layers.svg %}
+<figcaption><strong>Figure 6.</strong> Offline gates and online monitoring do different jobs; use both.</figcaption>
+</figure>
+
+
 A visible regression set is useful for debugging and CI. It becomes less useful
 as an unbiased benchmark after developers repeatedly tune to it.
 
@@ -657,6 +888,25 @@ Do not optimize one score while degrading another. A candidate can improve task
 completion by calling more tools, raise cost and latency, and increase unsafe
 actions. Promotion criteria should name hard safety gates and acceptable quality/
 efficiency trade-offs before results are seen.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A candidate raises task completion by calling more tools, which raises cost and unsafe actions. Should it be promoted?</legend>
+<label class="lesson-check-option"><input type="radio" name="w18-q11" value="0"><span>Yes, task completion is the main metric.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w18-q11" value="1"><span>Only according to promotion criteria, with hard safety gates, set before results were seen.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q11" value="2"><span>Yes, if latency is unchanged.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w18-q11" value="3"><span>No candidate should call more tools.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Name trade-offs and hard gates in advance so one score cannot be optimized at the expense of another.</p>
+</details>
+</div>
 
 ## A concise interview answer
 
@@ -705,6 +955,20 @@ You are done when you can show:
 Use the [Week 18 assessment]({{ '/assessments/week-18/' | relative_url }}) to
 practise dataset identity, independent outcome and trajectory graders, raw
 denominators, category slices, safety gates and evidence-bounded interpretation.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>A final answer is weak evidence for an agent; grade its end state and its trajectory.</li>
+<li>Name the evaluation unit and freeze candidate and dataset identity, including a digest and semantic version.</li>
+<li>Keep the oracle independent, so a shared bug cannot award itself a pass.</li>
+<li>Each metric has its own denominator; report counts beside rates, and slice before trusting an average.</li>
+<li>Use code where truth is exact, calibrated judges where wording varies, and hard checks for unsafe actions.</li>
+<li>Test the graders, keep held-out and adversarial sets apart from the visible suite, and feed reviewed online failures back offline.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

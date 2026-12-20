@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w17-arch-title w17-arch-desc">
+<title id="w17-arch-title">Supervisor with four specialists</title>
+<desc id="w17-arch-desc">The supervisor sends immutable assignments to the document, SQL and supplier-risk specialists as one parallel wave of three workers. It validates each finding for type, specialist name, run ID and case ID. Then it sends one aggregate assignment to the commercial specialist, whose report stops at human approval.</desc>
+<defs>
+<marker id="w17-arch-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-arch-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-arch-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-arch-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15" y="110" width="160" height="80" rx="10"/>
+<text class="fig-text" x="95" y="146.75" text-anchor="middle">Supervisor</text>
+<text class="fig-small" x="95" y="164.25" text-anchor="middle">owns aggregate state</text>
+<rect class="fig-zone" x="215" y="15" width="230" height="270" rx="14"/>
+<text class="fig-label fig-label-alt" x="229" y="35">stage 1: max_workers=3</text>
+<rect class="fig-box" x="230" y="45" width="200" height="62" rx="10"/>
+<text class="fig-text" x="330" y="72.75" text-anchor="middle">Document</text>
+<text class="fig-small" x="330" y="90.25" text-anchor="middle">threshold or absence</text>
+<polyline class="fig-arrow fig-arrow-alt" points="177,150 228,76" marker-end="url(#w17-arch-head-alt)"/>
+<rect class="fig-box" x="230" y="125" width="200" height="62" rx="10"/>
+<text class="fig-text" x="330" y="152.75" text-anchor="middle">SQL</text>
+<text class="fig-small" x="330" y="170.25" text-anchor="middle">exact dated variance</text>
+<polyline class="fig-arrow fig-arrow-alt" points="177,150 228,156" marker-end="url(#w17-arch-head-alt)"/>
+<rect class="fig-box" x="230" y="205" width="200" height="62" rx="10"/>
+<text class="fig-text" x="330" y="232.75" text-anchor="middle">Supplier risk</text>
+<text class="fig-small" x="330" y="250.25" text-anchor="middle">status, risk level</text>
+<polyline class="fig-arrow fig-arrow-alt" points="177,150 228,236" marker-end="url(#w17-arch-head-alt)"/>
+<rect class="fig-box-accent" x="480" y="110" width="120" height="80" rx="10"/>
+<text class="fig-text" x="540" y="138" text-anchor="middle">Validate</text>
+<text class="fig-small" x="540" y="155.5" text-anchor="middle">type, role,</text>
+<text class="fig-small" x="540" y="173" text-anchor="middle">run, case</text>
+<polyline class="fig-arrow" points="432,76 478,150" marker-end="url(#w17-arch-head)"/>
+<polyline class="fig-arrow" points="432,156 478,150" marker-end="url(#w17-arch-head)"/>
+<polyline class="fig-arrow" points="432,236 478,150" marker-end="url(#w17-arch-head)"/>
+<rect class="fig-box-accent" x="630" y="40" width="115" height="80" rx="10"/>
+<text class="fig-text" x="687.5" y="76.75" text-anchor="middle">Commercial</text>
+<text class="fig-small" x="687.5" y="94.25" text-anchor="middle">stage 2</text>
+<rect class="fig-box-accent" x="630" y="180" width="115" height="80" rx="10"/>
+<text class="fig-text" x="687.5" y="216.75" text-anchor="middle">Human</text>
+<text class="fig-small" x="687.5" y="234.25" text-anchor="middle">approval</text>
+<polyline class="fig-arrow fig-arrow-accent" points="602,130 628,90" marker-end="url(#w17-arch-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="687,122 687,178" marker-end="url(#w17-arch-head-accent)"/>
+</svg>

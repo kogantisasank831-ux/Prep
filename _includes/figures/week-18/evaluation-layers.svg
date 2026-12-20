@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w18-layers-title w18-layers-desc">
+<title id="w18-layers-title">Evaluation layers</title>
+<desc id="w18-layers-desc">Visible development cases support fast diagnosis and CI. Held-out cases support candidate selection. Adversarial cases are maintained by another reviewer. Governed production samples come from online monitoring. A restricted promotion set gates release. Reviewed production failures feed back into offline cases.</desc>
+<defs>
+<marker id="w18-layers-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-layers-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-layers-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-layers-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="80" y="61.75" text-anchor="middle">Visible</text>
+<text class="fig-small" x="80" y="79.25" text-anchor="middle">debug + CI</text>
+<rect class="fig-box-alt" x="165.0" y="30" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="230" y="61.75" text-anchor="middle">Held-out</text>
+<text class="fig-small" x="230" y="79.25" text-anchor="middle">selection</text>
+<polyline class="fig-arrow fig-arrow-accent" points="147,65 163,65" marker-end="url(#w18-layers-head-accent)"/>
+<rect class="fig-box-danger" x="315.0" y="30" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="380" y="61.75" text-anchor="middle">Adversarial</text>
+<text class="fig-small" x="380" y="79.25" text-anchor="middle">other reviewer</text>
+<polyline class="fig-arrow fig-arrow-accent" points="297,65 313,65" marker-end="url(#w18-layers-head-accent)"/>
+<rect class="fig-box-accent" x="465.0" y="30" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="530" y="61.75" text-anchor="middle">Promotion</text>
+<text class="fig-small" x="530" y="79.25" text-anchor="middle">restricted</text>
+<polyline class="fig-arrow fig-arrow-accent" points="447,65 463,65" marker-end="url(#w18-layers-head-accent)"/>
+<rect class="fig-box" x="615.0" y="30" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="680" y="61.75" text-anchor="middle">Online</text>
+<text class="fig-small" x="680" y="79.25" text-anchor="middle">sampled traces</text>
+<polyline class="fig-arrow fig-arrow-accent" points="597,65 613,65" marker-end="url(#w18-layers-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="670,102 670,150 90,150 90,104" marker-end="url(#w18-layers-head-alt)"/>
+<text class="fig-small" x="380" y="142" text-anchor="middle">reviewed failures become new offline cases</text>
+<text class="fig-small" x="380" y="195" text-anchor="middle">Tuning repeatedly to the visible set turns it into training data</text>
+</svg>

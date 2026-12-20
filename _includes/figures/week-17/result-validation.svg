@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w17-validate-title w17-validate-desc">
+<title id="w17-validate-title">Five checks before aggregation</title>
+<desc id="w17-validate-desc">Before a finding is merged, the supervisor checks the expected result class for the slot, the declared specialist name, the run ID, the case ID, and the role-specific correlations. A valid document finding from another case, or a document finding in the SQL slot, is rejected and the run fails with no report.</desc>
+<defs>
+<marker id="w17-validate-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-validate-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-validate-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-validate-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="130.0" height="55" rx="10"/>
+<text class="fig-text" x="80" y="63" text-anchor="middle">result class</text>
+<rect class="fig-box" x="165.0" y="30" width="130.0" height="55" rx="10"/>
+<text class="fig-text" x="230" y="63" text-anchor="middle">specialist</text>
+<polyline class="fig-arrow fig-arrow-accent" points="147,57.5 163,57.5" marker-end="url(#w17-validate-head-accent)"/>
+<rect class="fig-box" x="315.0" y="30" width="130.0" height="55" rx="10"/>
+<text class="fig-text" x="380" y="63" text-anchor="middle">run_id</text>
+<polyline class="fig-arrow fig-arrow-accent" points="297,57.5 313,57.5" marker-end="url(#w17-validate-head-accent)"/>
+<rect class="fig-box" x="465.0" y="30" width="130.0" height="55" rx="10"/>
+<text class="fig-text" x="530" y="63" text-anchor="middle">case_id</text>
+<polyline class="fig-arrow fig-arrow-accent" points="447,57.5 463,57.5" marker-end="url(#w17-validate-head-accent)"/>
+<rect class="fig-box" x="615.0" y="30" width="130.0" height="55" rx="10"/>
+<text class="fig-text" x="680" y="63" text-anchor="middle">correlations</text>
+<polyline class="fig-arrow fig-arrow-accent" points="597,57.5 613,57.5" marker-end="url(#w17-validate-head-accent)"/>
+<rect class="fig-box-accent" x="80" y="120" width="260" height="60" rx="10"/>
+<text class="fig-text" x="210" y="146.75" text-anchor="middle">all pass</text>
+<text class="fig-small" x="210" y="164.25" text-anchor="middle">add to aggregate</text>
+<rect class="fig-box-danger" x="420" y="120" width="260" height="60" rx="10"/>
+<text class="fig-text" x="550" y="146.75" text-anchor="middle">any fail</text>
+<text class="fig-small" x="550" y="164.25" text-anchor="middle">run failed, no report</text>
+<text class="fig-small" x="380" y="215" text-anchor="middle">A plausible finding from another case is still invalid</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w16-scopes-title w16-scopes-desc">
+<title id="w16-scopes-title">Three scopes with three lifecycles</title>
+<desc id="w16-scopes-desc">Runtime context lives for one invocation and holds things like the authenticated tenant, database handle and clock. Thread checkpoint state lives for one thread and holds node progress and interrupts. The long-term store crosses threads under policy and holds selected facts such as objective, supplier and approval status.</desc>
+<defs>
+<marker id="w16-scopes-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-scopes-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-scopes-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-scopes-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="25" width="230" height="150" rx="10"/>
+<text class="fig-text" x="130" y="69.25" text-anchor="middle">Runtime context</text>
+<text class="fig-label" x="130" y="89.25" text-anchor="middle">one invocation</text>
+<text class="fig-small" x="130" y="106.75" text-anchor="middle">authenticated tenant</text>
+<text class="fig-small" x="130" y="124.25" text-anchor="middle">database handle</text>
+<text class="fig-small" x="130" y="141.75" text-anchor="middle">current clock</text>
+<rect class="fig-box-alt" x="265" y="25" width="230" height="150" rx="10"/>
+<text class="fig-text" x="380" y="69.25" text-anchor="middle">Thread checkpoint</text>
+<text class="fig-label" x="380" y="89.25" text-anchor="middle">one thread</text>
+<text class="fig-small" x="380" y="106.75" text-anchor="middle">node progress</text>
+<text class="fig-small" x="380" y="124.25" text-anchor="middle">interrupt position</text>
+<text class="fig-small" x="380" y="141.75" text-anchor="middle">Week 15 InMemorySaver</text>
+<rect class="fig-box-accent" x="515" y="25" width="230" height="150" rx="10"/>
+<text class="fig-text" x="630" y="69.25" text-anchor="middle">Long-term store</text>
+<text class="fig-label" x="630" y="89.25" text-anchor="middle">cross-thread, policy-bound</text>
+<text class="fig-small" x="630" y="106.75" text-anchor="middle">objective, supplier</text>
+<text class="fig-small" x="630" y="124.25" text-anchor="middle">evidence refs, calculation</text>
+<text class="fig-small" x="630" y="141.75" text-anchor="middle">approval status</text>
+<text class="fig-small" x="380" y="210" text-anchor="middle">A checkpoint is not long-term memory, and a memory store does not know which node runs next</text>
+</svg>

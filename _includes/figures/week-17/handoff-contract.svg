@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w17-handoff-title w17-handoff-desc">
+<title id="w17-handoff-title">A handoff is a contract</title>
+<desc id="w17-handoff-desc">The document assignment carries run_id, case_id, specialist, purchase_order_id and source reference. It excludes the raw conversation, SQL rows, risk record and commercial policy. Every model is strict, closed, frozen and correlated.</desc>
+<defs>
+<marker id="w17-handoff-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-handoff-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-handoff-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-handoff-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="25" width="300" height="140" rx="10"/>
+<text class="fig-text" x="165" y="65.5" text-anchor="middle">DocumentAssignment</text>
+<text class="fig-small" x="165" y="83" text-anchor="middle">run_id, case_id</text>
+<text class="fig-small" x="165" y="100.5" text-anchor="middle">specialist = document</text>
+<text class="fig-small" x="165" y="118" text-anchor="middle">purchase_order_id</text>
+<text class="fig-small" x="165" y="135.5" text-anchor="middle">source (with SHA-256)</text>
+<rect class="fig-box-danger" x="345" y="25" width="190" height="140" rx="10"/>
+<text class="fig-text" x="440" y="65.5" text-anchor="middle">Excluded</text>
+<text class="fig-small" x="440" y="83" text-anchor="middle">raw conversation</text>
+<text class="fig-small" x="440" y="100.5" text-anchor="middle">SQL rows</text>
+<text class="fig-small" x="440" y="118" text-anchor="middle">risk record</text>
+<text class="fig-small" x="440" y="135.5" text-anchor="middle">commercial policy</text>
+<rect class="fig-box-alt" x="565" y="25" width="180" height="140" rx="10"/>
+<text class="fig-text" x="655" y="65.5" text-anchor="middle">Every model is</text>
+<text class="fig-small" x="655" y="83" text-anchor="middle">strict</text>
+<text class="fig-small" x="655" y="100.5" text-anchor="middle">closed</text>
+<text class="fig-small" x="655" y="118" text-anchor="middle">frozen</text>
+<text class="fig-small" x="655" y="135.5" text-anchor="middle">correlated</text>
+<text class="fig-small" x="380" y="200" text-anchor="middle">Give each role the minimum selected data for its job</text>
+</svg>

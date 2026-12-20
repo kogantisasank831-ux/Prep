@@ -3,8 +3,8 @@ layout: week
 week: 15
 phase: 4
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-08
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-15/
 title: "Make the control flow visible with LangGraph"
@@ -44,8 +44,26 @@ deterministic rule, retrieval is a local fixture and SQL runs against a disposab
 in-memory SQLite table. This isolates graph mechanics from model quality and
 provider availability.
 
+<figure class="lesson-figure">
+{% include figures/week-15/graph-topology.svg %}
+<figcaption><strong>Figure 1.</strong> Eight named nodes. Fixed edges carry the supported route; two conditional edges own the only branches.</figcaption>
+</figure>
+
+
 If graphs are new, start with the [beginner version]({{ '/weeks/week-15/beginner/' | relative_url }}).
 Read Week 14 first if the workflow-versus-agent distinction is not yet clear.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>declare a typed state contract and choose a reducer for each channel;</li>
+<li>build nodes that return partial updates and conditional edges with a closed set of destinations;</li>
+<li>validate a report before it can reach a human approval boundary;</li>
+<li>compile with a checkpointer and pause and resume the same thread with <code>interrupt()</code> and <code>Command</code>;</li>
+<li>keep code before an interrupt replay-safe; and</li>
+<li>explain what a graph does and does not guarantee compared with an unrestricted agent loop.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -92,6 +110,11 @@ If one node returns `{"evidence": ["document:contract-1501-v1:found"]}` and a
 later node returns `{"evidence": ["sql:price_analysis:PO-1501"]}`, the reducer
 keeps both entries. A node need not copy the entire state.
 
+<figure class="lesson-figure">
+{% include figures/week-15/reducers.svg %}
+<figcaption><strong>Figure 2.</strong> Nodes return only what changed. The reducer for each channel decides how that change is merged.</figcaption>
+</figure>
+
 Reducer choice is part of correctness:
 
 | Channel | Update rule | Why |
@@ -107,8 +130,43 @@ nothing leaves prior items in place. Use a deliberate overwrite or a different
 state design when clearing is required. Do not use an append reducer for values
 where duplicates would change meaning.
 
-**Checkpoint:** Does a reducer prove evidence is valid? No. It describes how
-updates combine. The validation node still checks source categories and fields.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does an append reducer prove that the evidence it collects is valid?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q1" value="0"><span>Yes, only valid entries are appended.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q1" value="1"><span>No. It only describes how updates combine; the validation node checks source categories and fields.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q1" value="2"><span>Yes, if the state is a TypedDict.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q1" value="3"><span>Only for SQL evidence.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Reducers are merge rules. Validation is a separate node that must still inspect what was collected.</p>
+</details>
+</div>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A node returns <code>{"evidence": []}</code> to clear stale evidence. What happens with the <code>operator.add</code> reducer?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q2" value="0"><span>The list is cleared.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q2" value="1"><span>Nothing is removed; adding an empty list leaves prior items in place.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q2" value="2"><span>The graph raises an error.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q2" value="3"><span>Only the last item is removed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> An additive reducer cannot express clearing. Use a deliberate overwrite or a different state design.</p>
+</details>
+</div>
 
 ## Nodes do work; edges own the route
 
@@ -152,6 +210,25 @@ The unsupported request ends without document or SQL work. Classification is not
 permission. If a later model replaces this rule, the route still needs a trusted
 allowlist, current authorization and validation.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A model later replaces the rule in <code>classify_query</code>. What still protects the route?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q3" value="0"><span>Nothing else is needed; the model chooses well.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q3" value="1"><span>A routing function that can only return allowlisted node names, plus authorization and validation.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q3" value="2"><span>The graph compiler.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q3" value="3"><span>The thread ID.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Classification is not permission. The conditional edge returns one of a closed set of destinations, and later checks still apply.</p>
+</details>
+</div>
+
 ## Keep data operations ordinary and testable
 
 LangGraph nodes are normal functions. Framework use does not require hiding
@@ -182,6 +259,25 @@ Every supported case still pauses. A recommendation of `no_review` means the
 business rule did not request additional procurement review; it does not grant
 the software authority to accept an order.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The contract search for <code>PO-1503</code> did not find the applicable term. What does the lab do?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q4" value="0"><span>Treats the threshold as zero.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q4" value="1"><span>Skips the contract check.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q4" value="2"><span>Produces <code>needs_human</code>; missing evidence is never a silent default.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q4" value="3"><span>Fails compilation.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> An explicit missing result is recorded and routed to a person, not converted into a number.</p>
+</details>
+</div>
+
 ## Validate before the human boundary
 
 Compilation checks graph structure, such as whether referenced nodes exist. It
@@ -200,9 +296,33 @@ It requires:
 A valid state produces a canonical report and SHA-256 digest. An invalid state
 routes directly to `END` with `validation_failed`; it never reaches approval.
 
+<figure class="lesson-figure">
+{% include figures/week-15/validate-report.svg %}
+<figcaption><strong>Figure 3.</strong> Compilation checks structure. This node checks that the report has every fact a reviewer needs.</figcaption>
+</figure>
+
 The digest is calculated over sorted compact JSON. It detects whether the report
 resumed for approval differs from the one displayed. It is not a signature,
 identity proof or authorization check.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What does the report digest prove when a reviewer resumes the graph?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q5" value="0"><span>That the reviewer is authorized.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q5" value="1"><span>That the report being approved is the same one that was displayed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q5" value="2"><span>That the recommendation is correct.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q5" value="3"><span>That the report was signed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> SHA-256 over canonical JSON detects change. Identity and authority are checked separately.</p>
+</details>
+</div>
 
 ## Compile with a checkpointer
 
@@ -237,6 +357,30 @@ python -m labs.week_15.demo resume-demo --case price-spike --decision reject
 Production recovery needs a durable supported checkpointer plus schema migration,
 retention, encryption, backup, concurrency and ownership decisions. Do not call
 an in-memory demo “durable” merely because its API uses checkpoints.
+
+<figure class="lesson-figure">
+{% include figures/week-15/checkpoint-thread.svg %}
+<figcaption><strong>Figure 4.</strong> The thread ID is a checkpoint cursor. Reusing it finds the paused state; it does not identify the caller.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The process running an <code>InMemorySaver</code> graph exits while a thread is paused. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q6" value="0"><span>The thread resumes on next start.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q6" value="1"><span>The paused state is lost; in-memory checkpoints live only in process memory.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q6" value="2"><span>LangGraph writes it to disk automatically.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q6" value="3"><span>It moves to long-term memory.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> In-memory checkpoints are for teaching and tests. Production recovery needs a durable checkpointer and its operations.</p>
+</details>
+</div>
 
 ## Interrupt once, then resume the same thread
 
@@ -278,7 +422,32 @@ deterministic and side-effect free. If a node must send email, charge money or
 write a durable record, separate proposal, approval and idempotent execution;
 never perform the effect before the interrupt.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>When the graph resumes, the approval node runs again from its first line. Where may you send the email notifying a supplier?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q7" value="0"><span>Just before <code>interrupt()</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q7" value="1"><span>Inside the node, before the interrupt, guarded by a flag.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q7" value="2"><span>After approval, as a separate idempotent step; never before the interrupt.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q7" value="3"><span>Anywhere; resume skips completed code.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Code before <code>interrupt()</code> can run more than once. Keep it deterministic and side-effect free.</p>
+</details>
+</div>
+
 ## Persistence is not all one thing
+
+<figure class="lesson-figure">
+{% include figures/week-15/persistence-kinds.svg %}
+<figcaption><strong>Figure 5.</strong> A checkpoint can resume execution without being the system of record.</figcaption>
+</figure>
+
 
 Distinguish three concerns:
 
@@ -291,6 +460,25 @@ Distinguish three concerns:
 A checkpoint can resume execution without being the system of record. Conversely,
 a business database can store a report without knowing which graph node should
 run next. Keep lifecycle, retention and access policies explicit for both.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is a graph checkpoint the system of record for an approved investigation?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q8" value="0"><span>Yes, it stores the full state.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q8" value="1"><span>No. It resumes execution; the accepted business record and audit history need their own store and policies.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q8" value="2"><span>Yes, if the saver is durable.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q8" value="3"><span>Only after approval.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Checkpoints and business records answer different questions and have different retention and access rules.</p>
+</details>
+</div>
 
 ## Test the graph as a program
 
@@ -360,7 +548,32 @@ resume.
 Named nodes improve trace structure, but production still needs correlated logs,
 metrics, redaction, failure categories and alert ownership.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A caller presents a valid <code>thread_id</code> for a paused case. May they approve it?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q9" value="0"><span>Yes, the ID proves access.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q9" value="1"><span>Only if the ID is unguessable.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q9" value="2"><span>Not on that basis; authenticate the caller and authorize access to the case separately.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q9" value="3"><span>Yes, if the digest matches.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> A thread ID is a checkpoint cursor, not identity. An interrupt only pauses; approval needs trusted, authorized input.</p>
+</details>
+</div>
+
 ## When is a graph more reliable than an unrestricted agent loop?
+
+<figure class="lesson-figure">
+{% include figures/week-15/graph-vs-loop.svg %}
+<figcaption><strong>Figure 6.</strong> Compare the contracts, not the frameworks.</figcaption>
+</figure>
+
 
 A graph can be more reliable when the valid lifecycle is expressible as reviewed
 state transitions. Named nodes narrow responsibility, typed state makes required
@@ -382,6 +595,25 @@ A concise interview answer:
 > that gives me a finite topology and testable invariants. I still evaluate any
 > model-driven node separately and operate persistence, concurrency and approval
 > as real system boundaries.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which design is likely less reliable than a small ordinary function?</legend>
+<label class="lesson-check-option"><input type="radio" name="w15-q10" value="0"><span>A graph with typed state and bounded routes.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w15-q10" value="1"><span>A graph with permissive state, unbounded cycles and no failure policy.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q10" value="2"><span>A sequential graph with one interrupt.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w15-q10" value="3"><span>A graph whose nodes are plain Python functions.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A graph shape adds nothing on its own. Without contracts and tests, it is just harder to read.</p>
+</details>
+</div>
 
 ## Independent exercises
 
@@ -415,6 +647,20 @@ selection, summarisation, expiry and incorrect-memory prevention.
 Use the [Week 15 assessment]({{ '/assessments/week-15/' | relative_url }}) to
 practise state contracts, routes, reducers, checkpoint boundaries, interrupts
 and report-bound resumption before moving to memory engineering.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>State is a typed snapshot; nodes return partial updates and each channel's reducer decides whether to append or replace.</li>
+<li>Conditional edges return one of a closed set of node names, so classification never becomes permission.</li>
+<li>Validation produces a canonical report and digest before approval; an incomplete state ends with <code>validation_failed</code>.</li>
+<li>A checkpointer stores progress per <code>thread_id</code>; <code>InMemorySaver</code> disappears with the process.</li>
+<li><code>interrupt()</code> pauses and <code>Command(resume=…)</code> continues the same thread, restarting the interrupted node, so pre-interrupt code must be side-effect free.</li>
+<li>Thread IDs, interrupts, reducers and compilation are not identity, approval, conflict resolution or business correctness.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

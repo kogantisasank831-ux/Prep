@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="w15-validate-title w15-validate-desc">
+<title id="w15-validate-title">Validation guards the approval boundary</title>
+<desc id="w15-validate-desc">validate_report checks for a SQL analysis record, a contract-search result, a known recommendation, a calculated variance and both kinds of evidence. A complete state produces a canonical report and SHA-256 digest and continues to approval. An incomplete state ends with validation_failed.</desc>
+<defs>
+<marker id="w15-validate-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-validate-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-validate-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-validate-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="30" width="260" height="140" rx="10"/>
+<text class="fig-text" x="145" y="61.75" text-anchor="middle">Required facts</text>
+<text class="fig-small" x="145" y="79.25" text-anchor="middle">SQL analysis record</text>
+<text class="fig-small" x="145" y="96.75" text-anchor="middle">contract result (or explicit miss)</text>
+<text class="fig-small" x="145" y="114.25" text-anchor="middle">known recommendation</text>
+<text class="fig-small" x="145" y="131.75" text-anchor="middle">calculated variance</text>
+<text class="fig-small" x="145" y="149.25" text-anchor="middle">SQL + document evidence</text>
+<rect class="fig-box-accent" x="330" y="30" width="180" height="60" rx="10"/>
+<text class="fig-text" x="420" y="56.75" text-anchor="middle">all present</text>
+<text class="fig-small" x="420" y="74.25" text-anchor="middle">canonical JSON + SHA-256</text>
+<rect class="fig-box-danger" x="330" y="110" width="180" height="60" rx="10"/>
+<text class="fig-text" x="420" y="136.75" text-anchor="middle">any missing</text>
+<text class="fig-small" x="420" y="154.25" text-anchor="middle">END: validation_failed</text>
+<rect class="fig-box-accent" x="565" y="30" width="180" height="60" rx="10"/>
+<text class="fig-text" x="655" y="56.75" text-anchor="middle">human_approval</text>
+<text class="fig-small" x="655" y="74.25" text-anchor="middle">shows report + digest</text>
+<polyline class="fig-arrow fig-arrow-accent" points="277,70 328,60" marker-end="url(#w15-validate-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="277,130 328,140" marker-end="url(#w15-validate-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="512,60 563,60" marker-end="url(#w15-validate-head-accent)"/>
+<text class="fig-small" x="655" y="130" text-anchor="middle">The digest detects change.</text>
+<text class="fig-small" x="655" y="150" text-anchor="middle">It is not a signature</text>
+<text class="fig-small" x="655" y="168" text-anchor="middle">or an authorization.</text>
+</svg>

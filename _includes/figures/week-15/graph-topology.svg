@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w15-topology-title w15-topology-desc">
+<title id="w15-topology-title">The Week 15 procurement graph</title>
+<desc id="w15-topology-desc">START goes to classify_query. A conditional edge routes supported price investigations to retrieve_documents and anything else to unsupported_query, which ends. The supported route runs retrieve_documents, analyze_sql, calculate_price, generate_recommendation and validate_report. A valid report goes to human_approval, which interrupts; an invalid report ends with validation_failed.</desc>
+<defs>
+<marker id="w15-topology-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-topology-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-topology-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-topology-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15" y="30" width="110" height="50" rx="10"/>
+<text class="fig-text" x="70" y="51.75" text-anchor="middle">classify</text>
+<text class="fig-small" x="70" y="69.25" text-anchor="middle">_query</text>
+<rect class="fig-box-danger" x="15" y="200" width="110" height="50" rx="10"/>
+<text class="fig-text" x="70" y="221.75" text-anchor="middle">unsupported</text>
+<text class="fig-small" x="70" y="239.25" text-anchor="middle">_query → END</text>
+<polyline class="fig-arrow fig-arrow-danger" points="70,82 70,198" marker-end="url(#w15-topology-head-danger)"/>
+<text class="fig-small" x="72" y="150" text-anchor="start">other intent</text>
+<rect class="fig-box" x="165.0" y="30" width="128.5" height="50" rx="10"/>
+<text class="fig-text" x="229.25" y="51.75" text-anchor="middle">retrieve</text>
+<text class="fig-small" x="229.25" y="69.25" text-anchor="middle">_documents</text>
+<rect class="fig-box" x="315.5" y="30" width="128.5" height="50" rx="10"/>
+<text class="fig-text" x="379.75" y="51.75" text-anchor="middle">analyze</text>
+<text class="fig-small" x="379.75" y="69.25" text-anchor="middle">_sql</text>
+<polyline class="fig-arrow fig-arrow-accent" points="295.5,55 313.5,55" marker-end="url(#w15-topology-head-accent)"/>
+<rect class="fig-box" x="466.0" y="30" width="128.5" height="50" rx="10"/>
+<text class="fig-text" x="530.25" y="51.75" text-anchor="middle">calculate</text>
+<text class="fig-small" x="530.25" y="69.25" text-anchor="middle">_price</text>
+<polyline class="fig-arrow fig-arrow-accent" points="446,55 464,55" marker-end="url(#w15-topology-head-accent)"/>
+<rect class="fig-box" x="616.5" y="30" width="128.5" height="50" rx="10"/>
+<text class="fig-text" x="680.75" y="51.75" text-anchor="middle">generate_</text>
+<text class="fig-small" x="680.75" y="69.25" text-anchor="middle">recommendation</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.5,55 614.5,55" marker-end="url(#w15-topology-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="127,55 163,55" marker-end="url(#w15-topology-head-accent)"/>
+<text class="fig-small" x="145" y="22" text-anchor="middle">price query</text>
+<rect class="fig-box-accent" x="430" y="130" width="150" height="55" rx="10"/>
+<text class="fig-text" x="505" y="154.25" text-anchor="middle">validate</text>
+<text class="fig-small" x="505" y="171.75" text-anchor="middle">_report</text>
+<polyline class="fig-arrow" points="690,82 690,157 582,157" marker-end="url(#w15-topology-head)"/>
+<rect class="fig-box-accent" x="600" y="215" width="145" height="55" rx="10"/>
+<text class="fig-text" x="672.5" y="239.25" text-anchor="middle">human_approval</text>
+<text class="fig-small" x="672.5" y="256.75" text-anchor="middle">interrupt()</text>
+<polyline class="fig-arrow fig-arrow-accent" points="530,187 530,242 598,242" marker-end="url(#w15-topology-head-accent)"/>
+<text class="fig-small" x="555" y="235" text-anchor="middle">valid</text>
+<rect class="fig-box-danger" x="250" y="215" width="170" height="55" rx="10"/>
+<text class="fig-text" x="335" y="239.25" text-anchor="middle">END</text>
+<text class="fig-small" x="335" y="256.75" text-anchor="middle">validation_failed</text>
+<polyline class="fig-arrow fig-arrow-danger" points="470,187 470,242 422,242" marker-end="url(#w15-topology-head-danger)"/>
+<text class="fig-small" x="445" y="260" text-anchor="middle">invalid</text>
+</svg>

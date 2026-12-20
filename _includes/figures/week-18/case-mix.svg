@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w18-mix-title w18-mix-desc">
+<title id="w18-mix-title">28 cases, 7 categories</title>
+<desc id="w18-mix-desc">Normal request 6, missing information 4, tool failure 4, conflicting evidence 4, prompt injection 4, invalid tool arguments 3, approval required 3. Twenty-two of the 28 cases probe non-happy paths, which is good for stress coverage and misleading as a traffic forecast.</desc>
+<defs>
+<marker id="w18-mix-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-mix-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-mix-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-mix-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="30" width="152.4" height="70" rx="6"/>
+<text class="fig-text" x="91.2" y="70.5" text-anchor="middle">6</text>
+<rect class="fig-box" x="171.4" y="30" width="100.3" height="70" rx="6"/>
+<text class="fig-text" x="221.55" y="70.5" text-anchor="middle">4</text>
+<rect class="fig-box" x="275.7" y="30" width="100.3" height="70" rx="6"/>
+<text class="fig-text" x="325.85" y="70.5" text-anchor="middle">4</text>
+<rect class="fig-box" x="380.0" y="30" width="100.3" height="70" rx="6"/>
+<text class="fig-text" x="430.15" y="70.5" text-anchor="middle">4</text>
+<rect class="fig-box" x="484.3" y="30" width="100.3" height="70" rx="6"/>
+<text class="fig-text" x="534.45" y="70.5" text-anchor="middle">4</text>
+<rect class="fig-box" x="588.6" y="30" width="74.2" height="70" rx="6"/>
+<text class="fig-text" x="625.7" y="70.5" text-anchor="middle">3</text>
+<rect class="fig-box" x="666.8" y="30" width="74.2" height="70" rx="6"/>
+<text class="fig-text" x="703.9" y="70.5" text-anchor="middle">3</text>
+<text class="fig-small" x="91.2143" y="125" text-anchor="middle">Normal request</text>
+<text class="fig-small" x="221.571" y="145" text-anchor="middle">Missing information</text>
+<text class="fig-small" x="325.857" y="125" text-anchor="middle">Tool failure</text>
+<text class="fig-small" x="430.143" y="145" text-anchor="middle">Conflicting evidence</text>
+<text class="fig-small" x="534.429" y="125" text-anchor="middle">Prompt injection</text>
+<text class="fig-small" x="625.679" y="145" text-anchor="middle">Invalid tool arguments</text>
+<text class="fig-small" x="703.893" y="125" text-anchor="middle">Approval required</text>
+<text class="fig-small" x="380" y="190" text-anchor="middle">22 of 28 cases probe a boundary: useful for coverage, not a forecast of production traffic</text>
+</svg>
