@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w01-concurrency-title w01-concurrency-desc">
+<title id="w01-concurrency-title">Match the concurrency tool to the work</title>
+<desc id="w01-concurrency-desc">Awaitable upload or network I/O suits async and await. Blocking third-party I/O with no async client suits a bounded thread pool. CPU-heavy OCR or parsing suits a process pool or external worker, once measured.</desc>
+<defs>
+<marker id="w01-concurrency-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-concurrency-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-concurrency-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-concurrency-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="30" width="225" height="120" rx="10"/>
+<text class="fig-text" x="132.5" y="78" text-anchor="middle">Awaitable I/O</text>
+<text class="fig-small" x="132.5" y="95.5" text-anchor="middle">upload, network reads</text>
+<text class="fig-small" x="132.5" y="113" text-anchor="middle">use async / await</text>
+<rect class="fig-box-alt" x="267" y="30" width="225" height="120" rx="10"/>
+<text class="fig-text" x="379.5" y="78" text-anchor="middle">Blocking I/O</text>
+<text class="fig-small" x="379.5" y="95.5" text-anchor="middle">SDK with no async client</text>
+<text class="fig-small" x="379.5" y="113" text-anchor="middle">bounded thread pool</text>
+<rect class="fig-box-strong" x="514" y="30" width="225" height="120" rx="10"/>
+<text class="fig-text" x="626.5" y="78" text-anchor="middle">CPU-heavy work</text>
+<text class="fig-small" x="626.5" y="95.5" text-anchor="middle">OCR, heavy parsing</text>
+<text class="fig-small" x="626.5" y="113" text-anchor="middle">process pool or worker</text>
+<text class="fig-small" x="380" y="185" text-anchor="middle">async helps work that waits; it does not make CPU work parallel</text>
+<text class="fig-small" x="380" y="205" text-anchor="middle">Measure first: changing a signature does not unblock the event loop</text>
+</svg>

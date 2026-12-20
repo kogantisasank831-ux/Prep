@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w03-path-title w03-path-desc">
+<title id="w03-path-title">The prompt-to-output path of a decoder-only model</title>
+<desc id="w03-path-desc">Text goes through the tokenizer to token IDs, then embedding lookup with position information, then N decoder blocks, an output projection to logits, and a decoding rule picks the next token, which is appended and the loop repeats.</desc>
+<defs>
+<marker id="w03-path-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-path-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-path-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-path-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="40" width="103.3" height="80" rx="10"/>
+<text class="fig-text" x="66.65" y="85.5" text-anchor="middle">Text</text>
+<rect class="fig-box" x="140.3" y="40" width="103.3" height="80" rx="10"/>
+<text class="fig-text" x="191.95" y="75.5" text-anchor="middle">Token</text>
+<text class="fig-text" x="191.95" y="95.5" text-anchor="middle">IDs</text>
+<polyline class="fig-arrow fig-arrow-accent" points="120.3,80 138.3,80" marker-end="url(#w03-path-head-accent)"/>
+<rect class="fig-box" x="265.7" y="40" width="103.3" height="80" rx="10"/>
+<text class="fig-text" x="317.35" y="68" text-anchor="middle">Vectors</text>
+<text class="fig-small" x="317.35" y="85.5" text-anchor="middle">embedding +</text>
+<text class="fig-small" x="317.35" y="103" text-anchor="middle">position</text>
+<polyline class="fig-arrow fig-arrow-accent" points="245.7,80 263.7,80" marker-end="url(#w03-path-head-accent)"/>
+<rect class="fig-box-alt" x="391.0" y="40" width="103.3" height="80" rx="10"/>
+<text class="fig-text" x="442.65" y="75.5" text-anchor="middle">Decoder</text>
+<text class="fig-text" x="442.65" y="95.5" text-anchor="middle">blocks × N</text>
+<polyline class="fig-arrow fig-arrow-accent" points="371,80 389,80" marker-end="url(#w03-path-head-accent)"/>
+<rect class="fig-box" x="516.3" y="40" width="103.3" height="80" rx="10"/>
+<text class="fig-text" x="567.95" y="68" text-anchor="middle">Logits</text>
+<text class="fig-small" x="567.95" y="85.5" text-anchor="middle">one per vocab</text>
+<text class="fig-small" x="567.95" y="103" text-anchor="middle">item</text>
+<polyline class="fig-arrow fig-arrow-accent" points="496.3,80 514.3,80" marker-end="url(#w03-path-head-accent)"/>
+<rect class="fig-box-accent" x="641.7" y="40" width="103.3" height="80" rx="10"/>
+<text class="fig-text" x="693.35" y="75.5" text-anchor="middle">Decoding</text>
+<text class="fig-text" x="693.35" y="95.5" text-anchor="middle">rule</text>
+<polyline class="fig-arrow fig-arrow-accent" points="621.7,80 639.7,80" marker-end="url(#w03-path-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="690,122 690,175 70,175 70,122" marker-end="url(#w03-path-head-accent)"/>
+<text class="fig-small" x="380" y="195" text-anchor="middle">append the chosen token and run again</text>
+<text class="fig-small" x="380" y="232" text-anchor="middle">One token per loop: a long answer takes time even when the prompt is processed quickly</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="w03-budget-title w03-budget-desc">
+<title id="w03-budget-title">The context window is one shared budget</title>
+<desc id="w03-budget-desc">A 4,096-token context with 3,850 prompt and template tokens and 512 requested output tokens overflows by 266 tokens.</desc>
+<defs>
+<marker id="w03-budget-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-budget-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-budget-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-budget-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="40" width="680" height="46" rx="6"/>
+<rect class="fig-box-alt" x="20" y="40" width="639" height="46" rx="6"/>
+<rect class="fig-box-danger" x="659" y="40" width="85" height="46" rx="6"/>
+<text class="fig-text" x="340" y="68" text-anchor="middle">3,850 prompt + template tokens</text>
+<text class="fig-small" x="700" y="68" text-anchor="middle">512 out</text>
+<text class="fig-small" x="20" y="30" text-anchor="start">0</text>
+<text class="fig-small" x="700" y="30" text-anchor="middle">4,096 limit</text>
+<text class="fig-small" x="380" y="150" text-anchor="middle">3,850 + 512 = 4,362 tokens: 266 over the limit, so both cannot be satisfied</text>
+<text class="fig-small" x="380" y="175" text-anchor="middle">Count with the real tokenizer and template, not by characters</text>
+</svg>

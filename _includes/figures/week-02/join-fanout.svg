@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w02-fanout-title w02-fanout-desc">
+<title id="w02-fanout-title">Join fan-out and the structural fix</title>
+<desc id="w02-fanout-desc">Joining one PO line worth USD 12,000 to two delivery items produces two rows and a summed value of USD 24,000. Aggregating delivery items to PO-line grain first gives one row and the correct USD 12,000.</desc>
+<defs>
+<marker id="w02-fanout-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-fanout-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-fanout-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-fanout-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="30" width="170" height="70" rx="10"/>
+<text class="fig-text" x="100" y="61.75" text-anchor="middle">PO line</text>
+<text class="fig-small" x="100" y="79.25" text-anchor="middle">1,000 kg × USD 12</text>
+<rect class="fig-box" x="240" y="15" width="170" height="45" rx="10"/>
+<text class="fig-small" x="325" y="41.75" text-anchor="middle">receipt 1</text>
+<rect class="fig-box" x="240" y="70" width="170" height="45" rx="10"/>
+<text class="fig-small" x="325" y="96.75" text-anchor="middle">receipt 2</text>
+<polyline class="fig-arrow fig-arrow-danger" points="187,55 238,38" marker-end="url(#w02-fanout-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="187,70 238,92" marker-end="url(#w02-fanout-head-danger)"/>
+<rect class="fig-box-danger" x="470" y="30" width="270" height="70" rx="10"/>
+<text class="fig-label fig-label-danger" x="605" y="50" text-anchor="middle">Wrong</text>
+<text class="fig-text" x="605" y="70" text-anchor="middle">SUM = USD 24,000</text>
+<text class="fig-small" x="605" y="87.5" text-anchor="middle">value counted once per receipt</text>
+<polyline class="fig-arrow fig-arrow-danger" points="412,65 468,65" marker-end="url(#w02-fanout-head-danger)"/>
+<rect class="fig-box" x="15" y="180" width="170" height="70" rx="10"/>
+<text class="fig-text" x="100" y="211.75" text-anchor="middle">PO line</text>
+<text class="fig-small" x="100" y="229.25" text-anchor="middle">1,000 kg × USD 12</text>
+<rect class="fig-box-alt" x="240" y="180" width="170" height="70" rx="10"/>
+<text class="fig-text" x="325" y="211.75" text-anchor="middle">receipts by line</text>
+<text class="fig-small" x="325" y="229.25" text-anchor="middle">aggregated first</text>
+<polyline class="fig-arrow fig-arrow-accent" points="187,215 238,215" marker-end="url(#w02-fanout-head-accent)"/>
+<text class="fig-small" x="212" y="207" text-anchor="middle">1 : 1</text>
+<rect class="fig-box-accent" x="470" y="180" width="270" height="70" rx="10"/>
+<text class="fig-label" x="605" y="200" text-anchor="middle">Right</text>
+<text class="fig-text" x="605" y="220" text-anchor="middle">SUM = USD 12,000</text>
+<text class="fig-small" x="605" y="237.5" text-anchor="middle">one receipt aggregate per line</text>
+<polyline class="fig-arrow fig-arrow-accent" points="412,215 468,215" marker-end="url(#w02-fanout-head-accent)"/>
+<text class="fig-small" x="380" y="285" text-anchor="middle">Fix the grain, not the symptom: SUM(DISTINCT ...) would also merge genuinely different lines</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-labelledby="w04-promote-title w04-promote-desc">
+<title id="w04-promote-title">Promote one versioned configuration deliberately</title>
+<desc id="w04-promote-desc">A candidate configuration goes through deterministic contract tests, a controlled evaluation with a frozen rubric and a review of failures, then a manual promotion. Production attempts are recorded append-only, and rollback returns to the exact previous configuration.</desc>
+<defs>
+<marker id="w04-promote-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-promote-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-promote-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-promote-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="128.4" height="70" rx="10"/>
+<text class="fig-text" x="79.2" y="60.5" text-anchor="middle">Candidate</text>
+<text class="fig-text" x="79.2" y="80.5" text-anchor="middle">configuration</text>
+<rect class="fig-box-alt" x="165.4" y="30" width="128.4" height="70" rx="10"/>
+<text class="fig-text" x="229.6" y="60.5" text-anchor="middle">Contract</text>
+<text class="fig-text" x="229.6" y="80.5" text-anchor="middle">tests</text>
+<polyline class="fig-arrow fig-arrow-accent" points="145.4,65 163.4,65" marker-end="url(#w04-promote-head-accent)"/>
+<rect class="fig-box-alt" x="315.8" y="30" width="128.4" height="70" rx="10"/>
+<text class="fig-text" x="380" y="60.5" text-anchor="middle">Frozen-rubric</text>
+<text class="fig-text" x="380" y="80.5" text-anchor="middle">evaluation</text>
+<polyline class="fig-arrow fig-arrow-accent" points="295.8,65 313.8,65" marker-end="url(#w04-promote-head-accent)"/>
+<rect class="fig-box-alt" x="466.2" y="30" width="128.4" height="70" rx="10"/>
+<text class="fig-text" x="530.4" y="60.5" text-anchor="middle">Failure</text>
+<text class="fig-text" x="530.4" y="80.5" text-anchor="middle">review</text>
+<polyline class="fig-arrow fig-arrow-accent" points="446.2,65 464.2,65" marker-end="url(#w04-promote-head-accent)"/>
+<rect class="fig-box-accent" x="616.6" y="30" width="128.4" height="70" rx="10"/>
+<text class="fig-text" x="680.8" y="60.5" text-anchor="middle">Manual</text>
+<text class="fig-text" x="680.8" y="80.5" text-anchor="middle">promotion</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.6,65 614.6,65" marker-end="url(#w04-promote-head-accent)"/>
+<rect class="fig-box-danger" x="470" y="150" width="275" height="60" rx="10"/>
+<text class="fig-text" x="607.5" y="176.75" text-anchor="middle">Rollback</text>
+<text class="fig-small" x="607.5" y="194.25" text-anchor="middle">return to the exact known configuration</text>
+<polyline class="fig-arrow fig-arrow-danger" points="683,102 683,148" marker-end="url(#w04-promote-head-danger)"/>
+<text class="fig-small" x="600" y="130" text-anchor="middle">metric degrades</text>
+<text class="fig-small" x="230" y="180" text-anchor="middle">prompt, examples, schema, evidence policy,</text>
+<text class="fig-small" x="230" y="198" text-anchor="middle">model, runtime and settings: all versioned</text>
+</svg>

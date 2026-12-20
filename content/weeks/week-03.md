@@ -3,8 +3,8 @@ layout: week
 week: 3
 phase: 1
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-07
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-03/
 title: "LLM foundations: from tokens to a local model comparison"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-03/beginner/
 ---
 
 Test your understanding with the [Week 3 assessment]({{ '/assessments/week-03/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on attention, sampling and controlled comparisons.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>trace a prompt from text to tokens, vectors, decoder blocks, logits and the next token;</li>
+<li>explain queries, keys and values, the causal mask and multiple attention heads;</li>
+<li>separate what pretraining, instruction tuning and preference alignment change;</li>
+<li>reason about the shared context budget and what sampling settings can and cannot fix;</li>
+<li>describe a local model server as an external boundary the harness must check; and</li>
+<li>design a comparison that keeps measurements apart from quality judgements.</li>
+</ul>
+</div>
 
 ## Your route through Week 3
 
@@ -49,6 +61,12 @@ You ask a language model to do something quite ordinary:
 One model keeps the date and the payment condition. Another changes the date, misses the approval requirement, or stops before finishing. Both may sound perfectly natural. So what happened between the prompt and the answer?
 
 We will follow this note through the model, starting with tokens and working up to the Transformer. Once that path makes sense, we will build a small local experiment to compare two models. The aim is to understand what we observed and how we measured it, rather than choose a winner from one convincing answer.
+
+<figure class="lesson-figure">
+{% include figures/week-03/prompt-to-output.svg %}
+<figcaption><strong>Figure 1.</strong> The whole route this lesson follows. Each box gets its own chapter, and the loop is why generation is autoregressive.</figcaption>
+</figure>
+
 
 The experiment uses local inference only. The Python harness can call the configured loopback server, but it must never send a generation request to a hosted service or paid API. Downloading model files is a separate network activity, handled outside the harness and governed separately.
 
@@ -123,7 +141,24 @@ It helps to separate three terms that often get called “embeddings”:
 
 Cosine similarity does not settle whether two vectors capture meaning, truth or retrieval usefulness. That depends on the model, layer, objective, normalization and task. Having an embedding table inside a generative model does not make it an appropriate standalone embedding service.
 
-**Check your understanding:** can the initial lookup for `approval` identify the kind of approval in our note? No. It provides the starting representation; the later layers add context.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can the initial embedding lookup for <code>approval</code> tell which kind of approval the note means?</legend>
+<label class="lesson-check-option"><input type="radio" name="w03-q1" value="0"><span>Yes, embeddings store the meaning of each word in context.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w03-q1" value="1"><span>No. The lookup is context-free; later layers add context.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q1" value="2"><span>Yes, if the token ID is unique.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q1" value="3"><span>Only for instruction-tuned models.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> An embedding table row is the same wherever the token appears. Contextual meaning comes from the decoder computation that follows.</p>
+</details>
+</div>
 
 Before opening those layers, let's see what the model ultimately needs to produce.
 
@@ -155,7 +190,24 @@ Our build caps output at 512 generated tokens. That limits length but does not g
 
 A probable continuation can still be false. The model might strongly prefer a plausible date because it fits learned patterns, even though that date is unsupported by the supplier note. Probability is a property of the learned distribution, not an external fact check.
 
-**Check your understanding:** does selecting one token at a time mean the model uses only the last token? No. It conditions the next distribution on the permitted prefix. We will now look at how information from that prefix reaches each position.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does generating one token at a time mean the model uses only the last token?</legend>
+<label class="lesson-check-option"><input type="radio" name="w03-q2" value="0"><span>Yes, earlier tokens are discarded.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w03-q2" value="1"><span>No. The next distribution is conditioned on the whole permitted prefix.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q2" value="2"><span>Only when temperature is zero.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q2" value="3"><span>Yes, unless the KV cache is disabled.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Each step sees everything before it. Selection is one token at a time; conditioning is on the full prefix.</p>
+</details>
+</div>
 
 ## 4. Why recurrent paths motivated direct interaction
 
@@ -196,11 +248,34 @@ output = weights V
 
 In the supplier note, the query at `approval` can score the keys at other positions, including `payment` and `first`. Softmax turns the permitted scores into weights. The head then takes a weighted sum of the values.
 
+<figure class="lesson-figure">
+{% include figures/week-03/attention-head.svg %}
+<figcaption><strong>Figure 2.</strong> Illustrative weights. Under the causal mask, “approval” can only look at itself and earlier tokens, so “first” is not yet visible to it.</figcaption>
+</figure>
+
+
 This is a learned, differentiable computation. It is not a database lookup, and the weights do not by themselves give a reliable explanation of the final answer. Projections, values, residual paths and subsequent layers also contribute. A large weight does not prove that a token was understood or causally responsible for the output.
 
 The factor `sqrt(d_k)` controls how dot-product magnitudes grow with key width. If there are `T` positions and each head uses width `d_k`, `Q` and `K` have shape `[T, d_k]`. Their product `QK^T` has roughly `T × T` scores. Full attention's score count and score-memory footprint therefore grow quadratically with sequence length.
 
-**Check your understanding:** suppose we keep queries and keys unchanged but permute the values. What happens? The matching weights can stay the same, but the information carried into the output changes. Keys influence where to look; values determine what arrives.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Keep queries and keys unchanged but permute the values. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w03-q3" value="0"><span>Nothing changes.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w03-q3" value="1"><span>The weights stay the same, but the information mixed into the output changes.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q3" value="2"><span>The weights change, but the output stays the same.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q3" value="3"><span>The causal mask breaks.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Queries and keys produce the weights, so they are unchanged. The values are what gets mixed, so the output now carries different information.</p>
+</details>
+</div>
 
 Before introducing more heads, we need to decide which positions a head may inspect.
 
@@ -212,15 +287,10 @@ Suppose the training text is `Northwind moved delivery`. While predicting `deliv
 
 A decoder-only model uses a **causal mask**. Each position can attend to itself and earlier positions, but cannot attend to later ones:
 
-```text
-allowed attention (row=query, column=key)
-
-        1  2  3  4
-q1      ✓  ×  ×  ×
-q2      ✓  ✓  ×  ×
-q3      ✓  ✓  ✓  ×
-q4      ✓  ✓  ✓  ✓
-```
+<figure class="lesson-figure">
+{% include figures/week-03/causal-mask.svg %}
+<figcaption><strong>Figure 3.</strong> Each position sees itself and what came before. Blocked scores never reach softmax.</figcaption>
+</figure>
 
 The implementation makes prohibited scores unavailable to softmax, commonly using a mask that acts like negative infinity before normalization. Implementations vary; the requirement is that a prediction at position `t` cannot use future tokens.
 
@@ -228,7 +298,24 @@ During generation, after `- Delivery moved`, the next token can use that prefix.
 
 This rule controls sequence visibility. It does not prevent prompt injection, memorization, unsupported statements or harmful output. It is not a safety policy.
 
-**Check your understanding:** why can a causally masked model use the entire user prompt when starting its answer? All prompt positions occur before the newly generated token, so they are permitted context.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why can a causally masked model use the entire user prompt when it starts its answer?</legend>
+<label class="lesson-check-option"><input type="radio" name="w03-q4" value="0"><span>The mask is switched off for prompts.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w03-q4" value="1"><span>All prompt positions come before the new token, so they are permitted.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q4" value="2"><span>Instruction tuning removes the mask.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q4" value="3"><span>It cannot; it sees only the last prompt token.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The mask blocks only later positions. Every prompt token is earlier than the first generated token.</p>
+</details>
+</div>
 
 ## 7. Multiple heads, multiple interaction spaces
 
@@ -342,19 +429,10 @@ This is why attention alone does not describe a Transformer. Attention, the FFN,
 
 We can now put the pieces together:
 
-```text
-text -> tokenizer -> token IDs -> embedding lookup + positional information
-                                      |
-                                      v
-                 [ masked multi-head attention -> residual/norm
-                   position-wise FFN          -> residual/norm ] x N blocks
-                                      |
-                                      v
-                              final hidden state at last position
-                                      |
-                                      v
-                           output projection -> logits -> decoding rule
-```
+<figure class="lesson-figure">
+{% include figures/week-03/decoder-block.svg %}
+<figcaption><strong>Figure 4.</strong> The bracketed block from the original sketch. Real models differ in where they normalize and how they add position.</figcaption>
+</figure>
 
 The bracketed decoder block repeats through the model's depth. Depending on the architecture, explicit position information affects the input to the stack or the query/key computation. Other designs derive order from causal structure without an explicit position embedding. Every decoder attention layer still follows the causal visibility rule.
 
@@ -364,7 +442,24 @@ Training and inference use the same autoregressive conditional formulation, but 
 
 This sketch leaves out backpropagation, optimizer state, quantization implementation, KV-cache capacity formulas, batching and kernel details. Those matter in other lessons; here we are tracing the causal model's path from text to output.
 
-**Check your understanding:** where does the 512-token cap act? In the decoding policy. It stops the loop after at most 512 generated tokens, even if the model would otherwise continue.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Where does the 512-token output cap act?</legend>
+<label class="lesson-check-option"><input type="radio" name="w03-q5" value="0"><span>Inside the attention layers.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q5" value="1"><span>In the tokenizer.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w03-q5" value="2"><span>In the decoding policy, which stops the loop after 512 generated tokens.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q5" value="3"><span>In the training objective.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> The cap is part of how we run generation, not part of the model. It ends the loop even if the model would continue.</p>
+</details>
+</div>
 
 ## 12. Pretraining learns a distribution, not a truth database
 
@@ -406,6 +501,12 @@ These are changes to learned behavior, not guarantees of truth. Instruction-tune
 
 Both artifacts in our comparison are **Instruct** variants. That is relevant to expected chat behavior, but it does not establish that either will follow every constraint. The chat template is also part of the effective input, so we record its identity alongside the model.
 
+<figure class="lesson-figure">
+{% include figures/week-03/training-stages.svg %}
+<figcaption><strong>Figure 5.</strong> An answer can be helpful, concise and wrong at the same time.</figcaption>
+</figure>
+
+
 Alignment includes objectives, datasets, annotator preferences, evaluation choices and deployment controls. It is not a single safety switch. Product authorization, deterministic validation and human approval remain responsibilities outside the model.
 
 **Check your understanding:** if the model produces three bullets but invents a date, did it fail every part of the task? No. It followed the format while failing factual support. Our rubric needs separate criteria for those behaviors.
@@ -429,13 +530,36 @@ context budget = prompt/template tokens + generated tokens
 
 This arithmetic illustrates the shared budget. The actual runtime may reject, truncate or otherwise handle an oversized request according to its configuration. Count with the active tokenizer and template instead of estimating in characters.
 
+<figure class="lesson-figure">
+{% include figures/week-03/context-budget.svg %}
+<figcaption><strong>Figure 6.</strong> Prompt and output share one workspace. A bigger window is capacity, not assured quality.</figcaption>
+</figure>
+
+
 More context helps when it adds relevant, clear evidence. It can hurt when it buries instructions, introduces conflicting claims, consumes output room, adds latency or places key evidence where the model uses it poorly.
 
 Suppose our two-sentence supplier note appears after thousands of tokens of unrelated policy. The request might fit, yet the model may miss the delivery date. A large advertised window describes capacity, not assured quality. This lesson leaves detailed KV-cache memory derivations and serving-capacity design for later.
 
 Context is also different from durable memory or retrieval quality. Passing every document ever seen can expose unnecessary sensitive information and make relevant facts harder to use.
 
-**Check your understanding:** if 200 useful tokens are surrounded by 3,000 irrelevant ones, should we first raise the context limit or remove distractions? Removing irrelevant material may help more. Evaluate the result rather than assume that extra capacity improves it.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>200 useful tokens are buried among 3,000 irrelevant ones. What should you try first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w03-q6" value="0"><span>Raise the context limit.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w03-q6" value="1"><span>Remove the distractions, then evaluate the result.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q6" value="2"><span>Raise the temperature.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q6" value="3"><span>Switch to streaming output.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> More capacity does not help the model find buried evidence. Removing irrelevant material often helps more, but measure rather than assume.</p>
+</details>
+</div>
 
 ## 15. Sampling changes selection, not knowledge
 
@@ -452,13 +576,36 @@ top-k=2: sample only from "18"/"20"
 top-p=.80: sample from the smallest prefix reaching .80 ("18"/"20")
 ```
 
+<figure class="lesson-figure">
+{% include figures/week-03/sampling.svg %}
+<figcaption><strong>Figure 7.</strong> The same example as the text, drawn as bars. Highlighted tokens are the ones top-k and top-p keep.</figcaption>
+</figure>
+
+
 The maximum output budget limits length. Stop tokens or strings can end generation according to the runtime's rules. A seed can help record and sometimes reproduce sampling in a fixed implementation, but it does not guarantee identical behavior across models, templates, tokenizers, kernels or runtime versions.
 
 For a controlled example, change one parameter at a time. If you change temperature and top-p together, you cannot easily attribute the difference to either. The baseline records all sampling settings, stop rules, seeds and streaming choices, and uses non-streaming requests. The exact ordering and semantics of decoding operations are runtime-defined.
 
 These settings select from the knowledge and context already available; they do not add facts. Greedy decoding can still choose an unsupported continuation.
 
-**Check your understanding:** if a model invents a date at temperature zero, is lowering temperature a complete remedy? No. Its most probable continuation can itself be wrong.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A model invents a date at temperature zero. Is lowering temperature further a complete remedy?</legend>
+<label class="lesson-check-option"><input type="radio" name="w03-q7" value="0"><span>Yes, lower temperature removes hallucinations.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w03-q7" value="1"><span>No. The most probable continuation can itself be wrong.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q7" value="2"><span>Yes, if top-p is also set to 1.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q7" value="3"><span>No, temperature only affects speed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Temperature reshapes the distribution; it does not add knowledge. If the top choice is unsupported, greedy decoding still picks it.</p>
+</details>
+</div>
 
 ## 16. Plausible falsehoods have several causes
 
@@ -545,7 +692,29 @@ Q4 quantization and sequential loading make this a reasonable experiment to atte
 
 A health response only establishes readiness at the checked boundary. It does not prove model quality, correct chat-template use, full GPU offload or comparative performance. Preserve process-lifecycle evidence and any lower-offload fallback so we know what actually ran.
 
-**Check your understanding:** why provide an expected model identity to the client? A server running the wrong model invalidates the comparison, even if it is responsive.
+<figure class="lesson-figure">
+{% include figures/week-03/local-boundary.svg %}
+<figcaption><strong>Figure 8.</strong> The harness never launches or swaps the model. It checks what is running before it trusts a single response.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why give the client an expected model identity?</legend>
+<label class="lesson-check-option"><input type="radio" name="w03-q8" value="0"><span>To pick the fastest model automatically.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w03-q8" value="1"><span>A server running the wrong model would invalidate the comparison, even if it responds.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q8" value="2"><span>Because <code>llama-server</code> requires it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w03-q8" value="3"><span>To download the model if it is missing.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A healthy server is not necessarily the right server. Checking identity first stops a responsive but wrong model from polluting the results.</p>
+</details>
+</div>
 
 The minimum experiment is straightforward:
 
@@ -1042,6 +1211,21 @@ Bring the pieces together in a comparison application using four reference-backe
 - The held-out suite is frozen before either model generates it; calibration changes create a new version.
 - The report states that results are bounded observations, lists confounders and order/thermal/cache limitations, and does not claim an overall winner from latency or one subjective score.
 - No model output executes a command or mutates a system of record.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Text becomes tokens, then context-free vectors; decoder blocks add context.</li>
+<li>Generation is a loop: compute a distribution, pick a token, append it, repeat.</li>
+<li>Attention mixes information between permitted positions; the causal mask hides the future, nothing more.</li>
+<li>Pretraining learns likely continuations; tuning and alignment change behaviour, not truth.</li>
+<li>Prompt and output share one context budget, and extra context can hurt as well as help.</li>
+<li>Sampling chooses among what the model already predicts; it cannot add facts.</li>
+<li>Treat the local model server as an external boundary, and record exactly what ran.</li>
+</ul>
+</div>
 
 ## Where this leads
 

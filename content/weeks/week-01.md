@@ -3,8 +3,8 @@ layout: week
 week: 1
 phase: 1
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-07
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-01/
 description: Build a typed, validated, and testable procurement-document extraction API with Python and FastAPI.
@@ -33,6 +33,25 @@ Start with the answer a downstream system needs, not with FastAPI, a directory d
 The service is intentionally narrow. It accepts multipart form data with `media_type`, `correlation_id`, and a `file`; it supports UTF-8 `.txt` documents only; and it returns either the stable result above or a safe, stable failure category. A caller uploads bytes. It does **not** submit a path on the application server. That distinction prevents the API from becoming a way to read files that happen to be accessible to the server process.
 
 We will build the explanation in the same order that a reliable implementation becomes necessary. First make one transformation trustworthy. Then decide where state belongs. Then make contracts precise, make failures useful, and make evidence safe. Only after those pieces are familiar will we assemble the HTTP application around them.
+
+<figure class="lesson-figure">
+{% include figures/week-01/request-flow.svg %}
+<figcaption><strong>Figure 1.</strong> The path one supplier note takes. Each box is a boundary you will build in its own chapter.</figcaption>
+</figure>
+
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>write pure transformations that are easy to test and reason about;</li>
+<li>decide when code deserves a class, and inject dependencies instead of creating them;</li>
+<li>tell what a type checker proves from what runtime validation must check;</li>
+<li>translate low-level exceptions into a stable failure vocabulary;</li>
+<li>log useful operational evidence without leaking document content;</li>
+<li>choose between async, threads and processes from the work that actually waits; and</li>
+<li>test the service from pure functions up to the HTTP endpoint.</li>
+</ul>
+</div>
 
 ## Your route through Week 1
 
@@ -65,7 +84,24 @@ For this first version, success means all of the following are true:
 
 The restriction is useful rather than arbitrary. Metadata does not prove what bytes contain, so the service checks metadata *and* strict decoding. Neither is a malware scan, document authenticity guarantee, or authorization policy. Those are separate concerns and are outside this bounded service.
 
-**Checkpoint.** Which field should a downstream system use to connect an extraction result to its request? `correlation_id`, not a filename: a filename is untrusted metadata and may be sensitive or non-unique.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which field should a downstream system use to connect an extraction result to its request?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q1" value="0"><span>The uploaded filename.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q1" value="1"><span><code>correlation_id</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q1" value="2"><span>The <code>character_count</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q1" value="3"><span>The upload timestamp.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A filename is untrusted caller metadata. It may be sensitive and is not guaranteed to be unique. The correlation ID exists to link events and results for one request.</p>
+</details>
+</div>
 
 The output tells us what must be true. Our next question is smaller: how can one of those truths be made easy to reason about?
 
@@ -94,7 +130,24 @@ There is no file access, clock, logging, dependency, or object state. The output
 
 **Boundary.** `text.strip()` would make an attractive but wrong implementation. It removes whitespace that may be meaningful to a procurement note or an upstream parser. The service may use `normalized_text.strip() == ""` to decide whether a document is empty, but it must return the original normalized text rather than the stripped text.
 
-**Checkpoint.** If input is `"  \r\n"`, should normalization return `"\n"` or `""`? It returns `"  \n"`; emptiness is a separate decision.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What does normalization return for the input <code>"  \r\n"</code>?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q2" value="0"><span><code>""</code></span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q2" value="1"><span><code>"\n"</code></span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q2" value="2"><span><code>"  \n"</code></span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q2" value="3"><span>It raises an empty-document error.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Normalization only rewrites newline representation and keeps other whitespace. Whether the document is empty is a separate decision, made later by the service.</p>
+</details>
+</div>
 
 This separation exposes the next pressure. Newline replacement needs no collaborator. Strictly decoding uploaded bytes does.
 
@@ -127,13 +180,36 @@ result = service.extract(command)
 
 Composition says “the service has a reader.” Inheritance would say “the service is a reader,” which is false. It would also mix orchestration with decoding policy and make replacement less direct.
 
+<figure class="lesson-figure">
+{% include figures/week-01/composition.svg %}
+<figcaption><strong>Figure 2.</strong> The service receives its reader. Production and tests pass different readers without patching anything.</figcaption>
+</figure>
+
+
 ### Methods are not all the same tool
 
 An instance method takes `self` because it uses instance state, as `extract()` uses `self._reader`. A class method takes `cls` and is useful when its behavior is based on class policy. The repository makes `_validate_command` a class method because it refers to `cls.supported_media_type` and `cls.supported_suffix`. A static method is simply a function placed on a class namespace; use one only when that location conveys a strong conceptual relationship. Do not add one merely to make an API look object-oriented.
 
 **Boundary.** A service that imports `Utf8TextReader` and constructs it inside every business method is harder to test: the test must patch a concrete dependency to simulate a decode failure. Constructor injection makes the test pass a small fake instead. This is not dependency injection theatre; it is a direct response to replaceability.
 
-**Checkpoint.** Where should a future PDF parser fit: subclass `DocumentExtractionService`, or provide an appropriate reader/parser dependency? Prefer the latter unless the service itself truly becomes a specialized kind of another service.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Where should a future PDF parser fit?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q3" value="0"><span>As a subclass of <code>DocumentExtractionService</code>.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q3" value="1"><span>As a reader or parser dependency passed to the service.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q3" value="2"><span>As a static method on the HTTP route.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q3" value="3"><span>Inside the Pydantic request model.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The service is not a kind of parser; it uses one. Supplying a new dependency keeps orchestration separate from format-specific decoding and keeps it easy to test.</p>
+</details>
+</div>
 
 The class now expresses ownership, but Python still has to communicate what may cross its methods. That is the role of static contracts.
 
@@ -192,7 +268,29 @@ class FixedReader:
 
 **Boundary.** Structural typing does not make an arbitrary object safe at runtime. Nor does a protocol need to model every possible parser operation. Start with the operation actually required; broad interfaces make both implementations and tests harder to understand.
 
-**Checkpoint.** Can a type checker prove `b"\xff"` is valid UTF-8? No. Validity of the bytes is runtime data, so it belongs in a runtime boundary.
+<figure class="lesson-figure">
+{% include figures/week-01/static-vs-runtime.svg %}
+<figcaption><strong>Figure 3.</strong> Type hints state intent about code; only runtime checks can judge the data a caller sends.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can a type checker prove that <code>b"\xff"</code> is valid UTF-8?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q4" value="0"><span>Yes, if the parameter is annotated as <code>bytes</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q4" value="1"><span>Yes, with <code>mypy --strict</code>.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q4" value="2"><span>No. Validity of the bytes is runtime data, so it belongs in a runtime boundary.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q4" value="3"><span>No, because Python ignores type hints entirely.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> A type checker knows the value is <code>bytes</code>, not what the bytes contain. (In fact <code>\xff</code> is never valid UTF-8.) Decoding at a runtime boundary is what checks it.</p>
+</details>
+</div>
 
 We now need a boundary that turns HTTP strings into trusted scalar values with explicit failures.
 
@@ -289,7 +387,24 @@ The choice of representation follows responsibility:
 
 **Boundary.** A dataclass annotation is still not runtime input validation. Constructing `ExtractionCommand(content="text")` is possible unless another check prevents it. That is acceptable because it is an internal type, built after the route has received bytes and the service owns further document policy.
 
-**Checkpoint.** Does freezing `ExtractionCommand` prove the contents are valid UTF-8? No. Immutability controls reassignment; decoding validates representation.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does freezing <code>ExtractionCommand</code> prove its contents are valid UTF-8?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q5" value="0"><span>Yes, frozen dataclasses validate their fields.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q5" value="1"><span>No. Immutability controls reassignment; decoding validates representation.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q5" value="2"><span>Yes, if every field has a type hint.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q5" value="3"><span>Only when <code>slots=True</code> is also set.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> <code>frozen=True</code> stops fields being reassigned after construction. It does not inspect values. The strict decode is still what proves the bytes are UTF-8.</p>
+</details>
+</div>
 
 The command tells us what to decode. Next we make the decoding policy replaceable and its failure meaningful.
 
@@ -328,7 +443,24 @@ The service depends on the `TextReader` protocol, not on `Utf8TextReader`. Compo
 
 **Boundary.** Strict decoding rejects invalid byte sequences. It does not check that a sentence is useful, that an encoding label is truthful, or that text is free of malicious instructions. Keep claims aligned with the control actually implemented.
 
-**Checkpoint.** Which layer should know about `UnicodeDecodeError`? The reader knows the codec error; the service should receive an application-relevant reader failure instead.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which layer should know about <code>UnicodeDecodeError</code>?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q6" value="0"><span>The HTTP route.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q6" value="1"><span>The reader, which then raises an application-level reader failure.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q6" value="2"><span>The Pydantic request model.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q6" value="3"><span>Every layer, so nothing is lost.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The reader owns the codec, so it knows the codec error. It translates it into <code>ReaderDecodingError</code>, and the service in turn speaks only in application terms.</p>
+</details>
+</div>
 
 Now we can name every important way the operation fails.
 
@@ -352,6 +484,12 @@ def _decode(self, command: ExtractionCommand) -> str:
 ```
 
 `raise ... from exc` retains the causal chain in `__cause__`. This supports diagnosis without copying a low-level exception message into a public response or log field. Translate where vocabulary changes: codec failure becomes document-decoding failure, which later becomes a documented client response. Do not wrap an exception merely to add another stack frame.
+
+<figure class="lesson-figure">
+{% include figures/week-01/error-translation.svg %}
+<figcaption><strong>Figure 4.</strong> One failure, three vocabularies. Each layer translates only when it can add meaning.</figcaption>
+</figure>
+
 
 The service validates its actual business policy before decode:
 
@@ -410,7 +548,29 @@ Inspect the value's origin as well as its name. The sample's start event records
 
 **Boundary.** A correlation ID must itself be handled as governed metadata. The constrained format here helps avoid uncontrolled values in logs, but it is not a substitute for an organizational retention policy. Filenames are often sensitive enough to exclude.
 
-**Checkpoint.** Why is logging a document’s character count usually safer than logging its text? The count supports capacity and outcome diagnosis without reproducing the document’s semantic content.
+<figure class="lesson-figure">
+{% include figures/week-01/safe-logging.svg %}
+<figcaption><strong>Figure 5.</strong> An on-call engineer needs to connect events and see what failed, not to read the document.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is logging a document’s character count usually safer than logging its text?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q7" value="0"><span>Counts are smaller, so logs are cheaper.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q7" value="1"><span>It supports diagnosis without reproducing the document’s content.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q7" value="2"><span>Log formatters cannot render long strings.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q7" value="3"><span>Character counts are encrypted by default.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A count helps with capacity and outcome questions but carries none of the supplier’s words. Raw text in logs spreads sensitive content to every system that reads them.</p>
+</details>
+</div>
 
 We have dealt with eager, bounded processing. The next concept is laziness, by itself—no event loop required.
 
@@ -481,13 +641,36 @@ Consider three workload shapes:
 | Blocking third-party I/O with no async client | Bounded thread pool, if justified | Keeps blocking wait off the event-loop thread. |
 | CPU-heavy OCR or parsing | Process pool or external worker, if measured and needed | Avoids starving the event loop; processes have serialization and lifecycle costs. |
 
+<figure class="lesson-figure">
+{% include figures/week-01/concurrency-choice.svg %}
+<figcaption><strong>Figure 6.</strong> The same three workload shapes as the table. The 1 MiB extraction path here needs none of the heavier options.</figcaption>
+</figure>
+
+
 For this service, sequential synchronous domain work is the simplest defensible choice. A route declared `async` that calls a slow blocking SDK directly can stall the event loop; changing the function signature does not repair that. Conversely, a thread pool is not a free optimization: it needs worker bounds, queue limits, error handling, observability, and shutdown behavior.
 
 Cancellation is cooperative. A task awaiting an operation can receive cancellation at an await point; a running thread is not safely force-cancelled by Python. Timeouts should be scoped to the operation with a defined cleanup policy. Backpressure means bounding admission and queued work so a surge does not turn into unbounded memory, file descriptors, or executor tasks.
 
 **Boundary.** Do not infer “async is faster.” It may increase throughput for waiting workloads, while adding overhead and failure modes. Do not make this 1 MiB, complete-read extraction path stream merely because the framework supports streaming.
 
-**Checkpoint.** If a future parser spends two seconds in CPU-bound OCR, what is the first question? Measure whether it blocks the event loop and characterize workload, not “where can I add `await`?”
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A future parser spends two seconds in CPU-bound OCR. What is the first question to ask?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q8" value="0"><span>Where can I add <code>await</code>?</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q8" value="1"><span>Does it block the event loop, and what kind of workload is it?</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q8" value="2"><span>Should the route become synchronous?</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q8" value="3"><span>How many threads can the server start?</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Adding <code>await</code> does not make CPU work yield. Measure whether it stalls the loop and characterize the workload before picking threads, processes or a worker.</p>
+</details>
+</div>
 
 The pieces are ready. Only now do we assemble the route around them.
 
@@ -540,13 +723,36 @@ The `code`/`message`/`correlation_id` body belongs to the application's document
 
 **Boundary.** A thin route is not a route with zero code. A bounded `UploadFile` read and 413 response are inherently HTTP concerns. Passing `UploadFile` into the service would make the service depend on FastAPI’s transport object and blur this boundary.
 
-**Checkpoint.** Why check both form `media_type` and `file.content_type`? They are independent, caller-controlled signals. Agreement is necessary but not sufficient; the agreed type must also be supported.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why does the route check both the form <code>media_type</code> and <code>file.content_type</code>?</legend>
+<label class="lesson-check-option"><input type="radio" name="w01-q9" value="0"><span>One of them is trusted, so it confirms the other.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w01-q9" value="1"><span>They are independent caller-controlled signals; both must agree and be supported.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q9" value="2"><span>FastAPI requires both to be present.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w01-q9" value="3"><span>Matching them proves the bytes are UTF-8.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Both come from the caller, so neither is proof. Agreement is necessary but not enough: the agreed type must also be supported, and decoding still has to succeed.</p>
+</details>
+</div>
 
 ## 12. Prove behavior in the same order it was built
 
 ### Question: which test fails closest to the defect?
 
 Use a proof ladder. Test deterministic, framework-free logic first; test boundaries next; test the composed HTTP path last. This produces failures with small search spaces and avoids making every policy test a multipart test.
+
+<figure class="lesson-figure">
+{% include figures/week-01/test-ladder.svg %}
+<figcaption><strong>Figure 7.</strong> Build confidence from the bottom up. A failure low on the ladder points at a small piece of code.</figcaption>
+</figure>
+
 
 1. **Pure domain functions.** Verify newline normalization and logical line counting with direct strings, including `\r\n`, `\r`, and whitespace preservation.
 2. **Pydantic request boundary.** Verify accepted safe identifiers, rejected spaces and path-like values, extra-field rejection, and field constraints.
@@ -927,6 +1133,22 @@ Try these without looking back. For each answer, name the boundary that owns the
 9. Blocking or CPU-heavy code run directly in it can block the event-loop thread.
 10. `UploadFile` is an HTTP-framework transport object; accepting it couples the domain service to FastAPI.
 11. `document_too_large`, mapped by the application to HTTP 413.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Start from the contract a downstream system needs, then build the smallest pieces that make it true.</li>
+<li>Keep transformations pure; give a class real state or a dependency to own.</li>
+<li>Inject collaborators such as the reader so tests can pass a fake instead of patching.</li>
+<li>Type hints describe code; runtime validation judges data. You need both.</li>
+<li>Translate exceptions only where the vocabulary changes, and keep the cause with <code>raise ... from</code>.</li>
+<li>Log identifiers, stages, codes and counts, never document text or filenames.</li>
+<li>Use async for waiting work, and measure before reaching for threads or processes.</li>
+<li>Test from pure functions up to the endpoint so failures point at small pieces.</li>
+</ul>
+</div>
 
 ## Where this foundation leads
 

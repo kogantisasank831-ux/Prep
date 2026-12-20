@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w04-retry-title w04-retry-desc">
+<title id="w04-retry-title">Transport retry versus validation repair</title>
+<desc id="w04-retry-desc">A transport failure such as a timeout leads to a bounded retry of the identical request. A schema or evidence failure on a response leads to a new, versioned repair request with the same source and schema. Both are capped and recorded.</desc>
+<defs>
+<marker id="w04-retry-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-retry-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-retry-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-retry-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="20" y="25" width="170" height="70" rx="10"/>
+<text class="fig-text" x="105" y="55.5" text-anchor="middle">Timeout or</text>
+<text class="fig-text" x="105" y="75.5" text-anchor="middle">connection reset</text>
+<rect class="fig-box-alt" x="240" y="25" width="250" height="70" rx="10"/>
+<text class="fig-text" x="365" y="56.75" text-anchor="middle">Retry the identical request</text>
+<text class="fig-small" x="365" y="74.25" text-anchor="middle">same messages, bounded</text>
+<polyline class="fig-arrow fig-arrow-alt" points="192,60 238,60" marker-end="url(#w04-retry-head-alt)"/>
+<rect class="fig-box-danger" x="20" y="150" width="170" height="70" rx="10"/>
+<text class="fig-text" x="105" y="180.5" text-anchor="middle">Schema or</text>
+<text class="fig-text" x="105" y="200.5" text-anchor="middle">evidence failure</text>
+<rect class="fig-box-accent" x="240" y="150" width="250" height="70" rx="10"/>
+<text class="fig-text" x="365" y="173" text-anchor="middle">New repair request</text>
+<text class="fig-small" x="365" y="190.5" text-anchor="middle">versioned repair prompt</text>
+<text class="fig-small" x="365" y="208" text-anchor="middle">same source and schema</text>
+<polyline class="fig-arrow fig-arrow-accent" points="192,185 238,185" marker-end="url(#w04-retry-head-accent)"/>
+<rect class="fig-box" x="545" y="85" width="200" height="80" rx="10"/>
+<text class="fig-text" x="645" y="113" text-anchor="middle">Cap reached?</text>
+<text class="fig-small" x="645" y="130.5" text-anchor="middle">record each attempt,</text>
+<text class="fig-small" x="645" y="148" text-anchor="middle">end as invalid / review</text>
+<polyline class="fig-arrow" points="492,60 543,110" marker-end="url(#w04-retry-head)"/>
+<polyline class="fig-arrow" points="492,185 543,140" marker-end="url(#w04-retry-head)"/>
+<text class="fig-small" x="380" y="252" text-anchor="middle">A retry that changes the prompt is a hidden new experiment, not recovery</text>
+</svg>

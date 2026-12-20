@@ -3,8 +3,8 @@ layout: week
 week: 4
 phase: 1
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-07
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-04/
 title: "Prompting and structured output: make extraction evidence defensible"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-04/beginner/
 ---
 
 Test your understanding with the [Week 4 assessment]({{ '/assessments/week-04/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on structured extraction, evidence checks and bounded recovery.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>design an output contract before writing the prompt;</li>
+<li>use a typed boundary to parse a model candidate, and separate schema checks from evidence checks;</li>
+<li>explain what message roles, few-shot examples and structured output can and cannot guarantee;</li>
+<li>tell a transport retry apart from a validation repair, and cap both;</li>
+<li>let application code, not the model, assign the final status; and</li>
+<li>evaluate prompt changes on held-out cases and promote or roll back deliberately.</li>
+</ul>
+</div>
 
 ## Turn a purchase confirmation into data a program can use
 
@@ -57,11 +69,10 @@ We will call this object a **candidate** until the application has checked it. T
 
 A confident answer cannot settle that question. The document might omit a date, repeat a label with conflicting values, or contain an instruction aimed at the model. The model might return perfect JSON with the wrong price. We therefore check the response in stages:
 
-```text
-received document -> untrusted model candidate -> structural validation
-                                                -> evidence/semantic checks
-                                                -> valid | invalid | needs_review
-```
+<figure class="lesson-figure">
+{% include figures/week-04/validation-stages.svg %}
+<figcaption><strong>Figure 1.</strong> A candidate earns a status by passing checks in order. A confident answer skips none of them.</figcaption>
+</figure>
 
 Our result contains the candidate, its provenance, and an application-assigned status. The payment phrase stays intact: `Net 30 after inspection approval` does not mean `Net 30`. Creating purchase orders, approving payments, retrieval, and tool execution belong to later work.
 
@@ -73,11 +84,34 @@ Every result must state these components:
 source document + output schema + validation policy + evidence rule + versioned configuration
 ```
 
+<figure class="lesson-figure">
+{% include figures/week-04/extraction-contract.svg %}
+<figcaption><strong>Figure 2.</strong> Five separate decisions. A self-reported confidence score is not one of them.</figcaption>
+</figure>
+
+
 These are five separate decisions. The source tells us which document we examined; the schema defines the fields and types; the validation policy defines permitted values; the evidence rule connects those values to source text; and the versioned configuration tells us how we obtained the response. Keeping them separate makes a failed extraction easier to explain.
 
 Model output can be JSON-valid yet wrong. Schema-valid output can be typed yet semantically wrong. A self-reported `confidence: 0.99` is merely another generated value unless calibration has been measured for a specified model, task, population, and decision rule. This design reports deterministic validation status and evidence/provenance instead.
 
-**Checkpoint.** Does `{"delivery_date": "2026-08-18"}` prove the document contains that date? No. JSON syntax and a date parser say nothing about the evidence. The application must compare the candidate against the document under its declared policy.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does <code>{"delivery_date": "2026-08-18"}</code> prove the document contains that date?</legend>
+<label class="lesson-check-option"><input type="radio" name="w04-q1" value="0"><span>Yes, it parses as a valid ISO date.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q1" value="1"><span>Yes, if the schema marks the field as required.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w04-q1" value="2"><span>No. Syntax and parsing say nothing about evidence; the application must compare it with the document.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q1" value="3"><span>Only when the model reports high confidence.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> A perfectly formatted date can still be invented. Only an evidence check against the source text can support it.</p>
+</details>
+</div>
 
 A model cannot satisfy an extraction contract that the application has not first made explicit.
 
@@ -231,7 +265,24 @@ The full lab additionally rejects repeated JSON keys and bounds candidate text t
 
 **Boundary.** Do not accept a model object because it contains the expected keys. `"quantity": "NaN"`, an unknown currency, a missing payment condition, a future-only field, and a typo in `delivery_date` are contract failures with different remediation paths.
 
-**Checkpoint.** Does a `date | None` annotation make a missing date valid? No. The `delivery_date` key remains required. It accepts ISO `YYYY-MM-DD` or explicit JSON `null`; null deterministically becomes application status `needs_review`, while a missing key remains schema-invalid.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a <code>date | None</code> annotation make a missing <code>delivery_date</code> key valid?</legend>
+<label class="lesson-check-option"><input type="radio" name="w04-q2" value="0"><span>Yes, <code>None</code> covers missing keys.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w04-q2" value="1"><span>No. The key is still required; explicit <code>null</code> becomes <code>needs_review</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q2" value="2"><span>Yes, Pydantic fills in <code>None</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q2" value="3"><span>Only in non-strict mode.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The annotation allows an explicit JSON <code>null</code>, which the application turns into <code>needs_review</code>. A missing key is still a schema failure.</p>
+</details>
+</div>
 
 Structural validation checks representation. It cannot establish what the document actually said.
 
@@ -343,7 +394,29 @@ def check_evidence(
 
 Compare quantities and prices as `Decimal` values: `12.0` and `12.00` represent the same amount here. Keep their original representations in protected source evidence if scale is significant to a different contract. Names, units, and payment conditions use exact text equality in this exercise. Names, units, whitespace, date formats, product aliases, and language variants need a separately specified normalization policy. A fuzzy matcher is not an excuse to accept a candidate because it is “close enough.” If a mismatch could change a financial, delivery, or approval meaning, surface it for review.
 
-**Checkpoint.** Is the evidence parser more trusted than the original document? No. It is deterministic code operating on untrusted text. It produces a reproducible interpretation under a narrow grammar; it does not authenticate the source document.
+<figure class="lesson-figure">
+{% include figures/week-04/schema-vs-evidence.svg %}
+<figcaption><strong>Figure 3.</strong> Two independent gates. Neither can stand in for the other.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is the deterministic evidence parser more trusted than the original document?</legend>
+<label class="lesson-check-option"><input type="radio" name="w04-q3" value="0"><span>Yes, deterministic code is always trusted.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w04-q3" value="1"><span>No. It is reproducible code over untrusted text; it does not authenticate the document.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q3" value="2"><span>Yes, because it uses a narrow grammar.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q3" value="3"><span>It depends on the model used.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Determinism gives a reproducible reading, not authenticity. A forged confirmation would parse just as cleanly.</p>
+</details>
+</div>
 
 There is an important design lesson in this small example: if every real input follows these labels reliably, the deterministic parser can already extract the data. An LLM would add cost and failure modes without a necessary capability. We retain the model boundary here to study prompting and validation. For free-form contracts, a new evidence policy would need reviewed source spans and ambiguity handling; this label parser is not a general fact checker.
 
@@ -398,7 +471,29 @@ application-owned system message
                 untrusted JSON candidate text
 ```
 
-**Checkpoint.** Does a system message outrank a malicious document as a security mechanism? No. It is a model-conditioning convention, not a privilege enforcement mechanism. The only final enforcement here is deterministic application code.
+<figure class="lesson-figure">
+{% include figures/week-04/message-roles.svg %}
+<figcaption><strong>Figure 4.</strong> A system message shapes behaviour; it is not a permission check.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a system message outrank a malicious document as a security mechanism?</legend>
+<label class="lesson-check-option"><input type="radio" name="w04-q4" value="0"><span>Yes, models always obey the system role first.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w04-q4" value="1"><span>No. It is a conditioning convention; enforcement is application code.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q4" value="2"><span>Yes, if the system message says to ignore documents.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q4" value="3"><span>Only with structured output enabled.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Roles organise context for the model, but injected text can still sway it. The decisive checks happen in code after the model responds.</p>
+</details>
+</div>
 
 With roles understood, choose the smallest prompting method that demonstrates the contract.
 
@@ -434,7 +529,24 @@ Insufficient: You are an infallible procurement auditor.
 
 **Boundary.** Few-shot examples and role wording influence output behavior. They do not replace schema validation, evidence checks, or an evaluation set. If adding an example changes a decision-critical field, record that as prompt sensitivity rather than calling the new answer more “intelligent.”
 
-**Checkpoint.** When is few-shot prompting justified? When a versioned, representative example resolves a known mapping ambiguity and a held-out evaluation shows the change improves the declared metric without unacceptable regressions.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>When is adding a few-shot example justified?</legend>
+<label class="lesson-check-option"><input type="radio" name="w04-q5" value="0"><span>Whenever output looks inconsistent.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w04-q5" value="1"><span>When a versioned, representative example fixes a known ambiguity and a held-out evaluation confirms the gain.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q5" value="2"><span>Always: more examples are better.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q5" value="3"><span>When the model is small.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> An example is a change to deployed behaviour. Add it for a specific ambiguity, then prove on held-out cases that it helps without unacceptable regressions.</p>
+</details>
+</div>
 
 Prompt wording can request JSON. That is not the same as receiving a constrained structured response.
 
@@ -497,7 +609,24 @@ class LocalStructuredModel(Protocol):
 
 The protocol permits a local server adapter, a subprocess adapter, or a deterministic fake in tests. It does not bind the domain to FastAPI, a hosted API, or any model family. “Local” changes where inference runs; it does not make model output, tool output, prompt content, or model artifacts trusted.
 
-**Checkpoint.** If constrained decoding keeps returning valid JSON, can the application delete `parse_candidate()` and `check_evidence()`? No. The decoding constraint addresses a generation interface. The application still owns type policy, semantic support, version checks, and final status.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Constrained decoding always returns valid JSON. Can you delete <code>parse_candidate()</code> and <code>check_evidence()</code>?</legend>
+<label class="lesson-check-option"><input type="radio" name="w04-q6" value="0"><span>Yes, the output is guaranteed valid.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q6" value="1"><span>Yes, but keep logging.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w04-q6" value="2"><span>No. Decoding constraints shape generation; the application still owns types, evidence and status.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q6" value="3"><span>Only <code>check_evidence()</code> can go.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Valid JSON is about syntax. Type policy, evidence support and the final decision are still the application’s job.</p>
+</details>
+</div>
 
 A constrained model call needs versioned inputs and a failure vocabulary before it can be retried safely.
 
@@ -554,6 +683,12 @@ Now distinguish a failure to receive a response from a response that fails the c
 A **transport retry** is for an unavailable or incomplete model interaction: local process down, connection reset, timeout, or invalid transport envelope. It resends the exact same immutable request to the same expected boundary under a bounded retry policy. It does not alter the prompt, schema, or document.
 
 A **validation repair** starts only after a response arrived and failed JSON parsing, schema validation, or evidence validation. It creates a new, explicitly versioned repair message that identifies the narrow failure category without treating the model's previous candidate as trusted evidence. A repair is a new attempt, not a hidden repeat of the original.
+
+<figure class="lesson-figure">
+{% include figures/week-04/retry-vs-repair.svg %}
+<figcaption><strong>Figure 5.</strong> Two failure paths with two different fixes. Both are bounded and both leave a record.</figcaption>
+</figure>
+
 
 ```text
 transport failure
@@ -635,7 +770,24 @@ Use only the delimited source document. Do not add fields or explanation.
 
 When the repair cap is reached, return `needs_review` with preserved attempts and reasons. Do not keep retrying until a desirable value appears. A schema failure can be `invalid`; a source that cannot meet the narrow evidence grammar can be `needs_review`; the precise taxonomy is application policy and must be stable.
 
-**Checkpoint.** Why must a transport retry use the same messages? Otherwise it is a new experiment with a hidden prompt change, not recovery from an unavailable boundary.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why must a transport retry use exactly the same messages?</legend>
+<label class="lesson-check-option"><input type="radio" name="w04-q7" value="0"><span>To save tokens.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w04-q7" value="1"><span>Otherwise it becomes a new experiment with a hidden prompt change.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q7" value="2"><span>Because the model caches the previous answer.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q7" value="3"><span>So the server can deduplicate it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A retry recovers from an unavailable boundary. Changing the prompt at the same time hides a behaviour change inside what looks like recovery.</p>
+</details>
+</div>
 
 The records make retry behavior auditable; tests make it safe to change.
 
@@ -1014,7 +1166,24 @@ Use deterministic generation when the local runtime supports it and record the p
 
 Human review is most useful at the semantic boundary. Blind the prompt and model identity when reviewers score outputs, retain source excerpts, and score field correctness separately from format. Do not let a model's self-reported confidence choose which answer wins.
 
-**Checkpoint.** If prompt B has a higher schema-pass rate but doubles the unsupported-date rate, is it better? Not under this contract. Structural validity and evidence support are separate required dimensions.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Prompt B raises the schema-pass rate but doubles the unsupported-date rate. Is it better?</legend>
+<label class="lesson-check-option"><input type="radio" name="w04-q8" value="0"><span>Yes, schema validity matters most.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q8" value="1"><span>Yes, if latency also drops.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w04-q8" value="2"><span>No. Structure and evidence support are separate required dimensions.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w04-q8" value="3"><span>It depends on temperature.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Both dimensions are required by the contract. A gain on one does not buy a regression on the other.</p>
+</details>
+</div>
 
 An evaluation only supports the configuration it tested. Promotion and rollback keep that boundary operational.
 
@@ -1023,6 +1192,12 @@ An evaluation only supports the configuration it tested. Promotion and rollback 
 ### What changes when a new prompt wins the held-out set?
 
 An evaluation result is evidence, not automatic authority to replace a working configuration. Promotion should name the exact candidate configuration: prompt and example bundle, repair message, schema, evidence policy, local model artifact, runtime/template, constrained-decoding setting, and generation configuration. A reviewer can then compare it against the current configuration on the same fixed evaluation set.
+
+<figure class="lesson-figure">
+{% include figures/week-04/promotion.svg %}
+<figcaption><strong>Figure 6.</strong> Prompts are deployed behaviour, so they get the same release and rollback discipline as code.</figcaption>
+</figure>
+
 
 ```text
 candidate configuration
@@ -1230,6 +1405,21 @@ You are done when you can demonstrate all of the following:
 - [ ] You can answer the structured-output interview question without suggesting that schema validation proves truth.
 
 Finish by updating your interview notebook, evaluation log, weekly changelog, and a short decision note on why the caller owns status. If you use only the offline lab this week, record real-model quality as unmeasured. In Week 5, the focus changes to finding relevant documents with embeddings; extraction remains a separate boundary.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Call model output a candidate until the application has checked it.</li>
+<li>Design the contract first: source, schema, validation policy, evidence rule and versioned configuration.</li>
+<li>Schema checks test shape; evidence checks test support. You need both.</li>
+<li>Message roles and structured output shape generation; they do not enforce policy.</li>
+<li>Retry identical requests for transport failures; repair with a new versioned request for validation failures; cap both.</li>
+<li>The application assigns <code>valid</code>, <code>invalid</code> or <code>needs_review</code>, never the model.</li>
+<li>Promote prompt changes on held-out evidence, and keep rollback ordinary.</li>
+</ul>
+</div>
 
 ## Next action: implement the narrow boundary first
 

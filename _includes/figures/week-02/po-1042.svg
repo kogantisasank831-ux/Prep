@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w02-po-title w02-po-desc">
+<title id="w02-po-title">PO-1042 quantities at the 30 June cutoff</title>
+<desc id="w02-po-desc">Bars for PO-1042: ordered 1,000 kg, delivered 900 kg, accepted 870 kg. 130 kg remain open, worth USD 1,560 at USD 12 per kg.</desc>
+<defs>
+<marker id="w02-po-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-po-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-po-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-po-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-text" x="110" y="56" text-anchor="end">Ordered</text>
+<rect class="fig-box" x="125" y="30" width="550" height="38" rx="6"/>
+<text class="fig-small" x="685" y="55" text-anchor="start">1,000 kg</text>
+<text class="fig-text" x="110" y="111" text-anchor="end">Delivered</text>
+<rect class="fig-box-alt" x="125" y="85" width="495" height="38" rx="6"/>
+<text class="fig-small" x="630" y="110" text-anchor="start">900 kg</text>
+<text class="fig-text" x="110" y="166" text-anchor="end">Accepted</text>
+<rect class="fig-box-accent" x="125" y="140" width="478.5" height="38" rx="6"/>
+<text class="fig-small" x="613.5" y="165" text-anchor="start">870 kg</text>
+<rect class="fig-box-danger" x="603.5" y="140" width="71.5" height="38" rx="6"/>
+<text class="fig-small" x="640" y="200" text-anchor="middle">130 kg open</text>
+<text class="fig-small" x="640" y="218" text-anchor="middle">USD 1,560</text>
+<text class="fig-small" x="380" y="238" text-anchor="middle">90% delivered and 87% accepted: name the definition before quoting a percentage</text>
+</svg>
