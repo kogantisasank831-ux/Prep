@@ -93,3 +93,41 @@ window.addEventListener("scroll", updateReadingProgress, { passive: true });
 window.addEventListener("resize", updateReadingProgress);
 setReadMode(localStorage.getItem(READ_MODE_STORAGE_KEY) === "true");
 updateReadingProgress();
+
+function setUpQuickCheck(check) {
+  const options = [...check.querySelectorAll(".lesson-check-option")];
+  const submit = check.querySelector(".lesson-check-submit");
+  const result = check.querySelector(".lesson-check-result");
+  const explanation = check.querySelector(".lesson-check-explanation");
+  if (!options.length || !submit || !result) return;
+
+  const clearMarks = () => {
+    for (const option of options) option.classList.remove("is-correct", "is-incorrect");
+    result.textContent = "";
+    result.classList.remove("is-correct", "is-incorrect");
+  };
+
+  for (const option of options) {
+    option.querySelector("input")?.addEventListener("change", clearMarks);
+  }
+
+  submit.hidden = false;
+  submit.addEventListener("click", () => {
+    const chosen = options.find((option) => option.querySelector("input")?.checked);
+    clearMarks();
+    if (!chosen) {
+      result.textContent = "Choose an answer first.";
+      return;
+    }
+    const correct = chosen.hasAttribute("data-correct");
+    chosen.classList.add(correct ? "is-correct" : "is-incorrect");
+    if (!correct) {
+      options.find((option) => option.hasAttribute("data-correct"))?.classList.add("is-correct");
+    }
+    result.textContent = correct ? "Correct." : "Not quite. The correct answer is highlighted.";
+    result.classList.add(correct ? "is-correct" : "is-incorrect");
+    if (explanation) explanation.open = true;
+  });
+}
+
+for (const check of document.querySelectorAll("[data-lesson-check]")) setUpQuickCheck(check);

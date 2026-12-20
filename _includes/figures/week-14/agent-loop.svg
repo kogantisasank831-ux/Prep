@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="w14-agent-title w14-agent-desc">
+<title id="w14-agent-title">The bounded agent loop</title>
+<desc id="w14-agent-desc">The planner proposes a structured action. The executor checks the allowlist, prerequisites, duplicates and the step budget, runs the tool and returns an observation. Rejections go back to the planner. Finish requires complete evidence and ends at awaiting approval.</desc>
+<defs>
+<marker id="w14-agent-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-agent-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-agent-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-agent-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-zone" x="10" y="10" width="230" height="270" rx="14"/>
+<text class="fig-label fig-label-alt" x="24" y="30">Model proposes</text>
+<rect class="fig-zone" x="270" y="10" width="480" height="270" rx="14"/>
+<text class="fig-label" x="284" y="30">Application decides and acts</text>
+<rect class="fig-box-alt" x="30" y="60" width="190" height="90" rx="10"/>
+<text class="fig-text" x="125" y="93" text-anchor="middle">Planner</text>
+<text class="fig-small" x="125" y="110.5" text-anchor="middle">sees state and the</text>
+<text class="fig-small" x="125" y="128" text-anchor="middle">allowed action list</text>
+<rect class="fig-box-accent" x="300" y="50" width="220" height="120" rx="10"/>
+<text class="fig-text" x="410" y="80.5" text-anchor="middle">Executor checks</text>
+<text class="fig-small" x="410" y="98" text-anchor="middle">action is in the allowlist</text>
+<text class="fig-small" x="410" y="115.5" text-anchor="middle">prerequisites are present</text>
+<text class="fig-small" x="410" y="133" text-anchor="middle">not already completed</text>
+<text class="fig-small" x="410" y="150.5" text-anchor="middle">step budget remains</text>
+<rect class="fig-box" x="560" y="60" width="170" height="90" rx="10"/>
+<text class="fig-text" x="645" y="93" text-anchor="middle">Tool</text>
+<text class="fig-small" x="645" y="110.5" text-anchor="middle">trusted implementation</text>
+<text class="fig-small" x="645" y="128" text-anchor="middle">typed result</text>
+<rect class="fig-box" x="300" y="200" width="430" height="60" rx="10"/>
+<text class="fig-text" x="515" y="226.75" text-anchor="middle">Observation added to state</text>
+<text class="fig-small" x="515" y="244.25" text-anchor="middle">fact stored in its typed slot, trace line written</text>
+<polyline class="fig-arrow fig-arrow-alt" points="222,90 298,90" marker-end="url(#w14-agent-head-alt)"/>
+<text class="fig-small" x="260" y="82" text-anchor="middle">proposal</text>
+<polyline class="fig-arrow fig-arrow-accent" points="522,105 558,105" marker-end="url(#w14-agent-head-accent)"/>
+<polyline class="fig-arrow" points="645,152 645,198" marker-end="url(#w14-agent-head)"/>
+<polyline class="fig-arrow" points="298,230 125,230 125,152" marker-end="url(#w14-agent-head)"/>
+<text class="fig-small" x="200" y="222" text-anchor="middle">next turn</text>
+<polyline class="fig-arrow fig-arrow-danger" points="300,140 222,140" marker-end="url(#w14-agent-head-danger)"/>
+<text class="fig-small" x="260" y="158" text-anchor="middle">rejected</text>
+<rect class="fig-box-alt" x="30" y="320" width="330" height="70" rx="10"/>
+<text class="fig-text" x="195" y="351.75" text-anchor="middle">planner says finish</text>
+<text class="fig-small" x="195" y="369.25" text-anchor="middle">evidence complete → build report → awaiting approval</text>
+<rect class="fig-box-danger" x="400" y="320" width="330" height="70" rx="10"/>
+<text class="fig-text" x="565" y="351.75" text-anchor="middle">step budget exhausted</text>
+<text class="fig-small" x="565" y="369.25" text-anchor="middle">stop with step_budget_exhausted</text>
+<polyline class="fig-arrow fig-arrow-alt" points="410,172 195,318" marker-end="url(#w14-agent-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="470,172 565,318" marker-end="url(#w14-agent-head-danger)"/>
+</svg>

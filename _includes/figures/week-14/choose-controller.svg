@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="w14-choose-title w14-choose-desc">
+<title id="w14-choose-title">Choosing the smallest controller that fits</title>
+<desc id="w14-choose-desc">Ask whether the route is known, whether the uncertainty sits in one decision, and whether the choices are bounded and read-only with labelled evaluations. Answers lead to a workflow, a workflow with one model node, a bounded agent, or keeping the route deterministic. Consequential writes always get a deterministic gate and human approval.</desc>
+<defs>
+<marker id="w14-choose-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-choose-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-choose-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-choose-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="20" width="300" height="70" rx="10"/>
+<text class="fig-text" x="170" y="50.5" text-anchor="middle">Is the route known, or</text>
+<text class="fig-text" x="170" y="70.5" text-anchor="middle">expressible as rules?</text>
+<rect class="fig-box-accent" x="450" y="28" width="280" height="54" rx="10"/>
+<text class="fig-text" x="590" y="60.5" text-anchor="middle">Deterministic workflow</text>
+<polyline class="fig-arrow fig-arrow-accent" points="322,55 448,55" marker-end="url(#w14-choose-head-accent)"/>
+<text class="fig-small" x="385" y="47" text-anchor="middle">yes</text>
+<polyline class="fig-arrow" points="170,92 170,123" marker-end="url(#w14-choose-head)"/>
+<text class="fig-small" x="182" y="113" text-anchor="start">no</text>
+<rect class="fig-box" x="20" y="125" width="300" height="70" rx="10"/>
+<text class="fig-text" x="170" y="155.5" text-anchor="middle">Is the uncertainty in</text>
+<text class="fig-text" x="170" y="175.5" text-anchor="middle">one decision?</text>
+<rect class="fig-box-alt" x="450" y="133" width="280" height="54" rx="10"/>
+<text class="fig-text" x="590" y="165.5" text-anchor="middle">Workflow + one model node</text>
+<polyline class="fig-arrow fig-arrow-accent" points="322,160 448,160" marker-end="url(#w14-choose-head-accent)"/>
+<text class="fig-small" x="385" y="152" text-anchor="middle">yes</text>
+<polyline class="fig-arrow" points="170,197 170,228" marker-end="url(#w14-choose-head)"/>
+<text class="fig-small" x="182" y="218" text-anchor="start">no</text>
+<rect class="fig-box" x="20" y="230" width="300" height="70" rx="10"/>
+<text class="fig-text" x="170" y="260.5" text-anchor="middle">Bounded read-only choices,</text>
+<text class="fig-text" x="170" y="280.5" text-anchor="middle">evals and step limits?</text>
+<rect class="fig-box-strong" x="450" y="238" width="280" height="54" rx="10"/>
+<text class="fig-text" x="590" y="270.5" text-anchor="middle">Bounded agent</text>
+<polyline class="fig-arrow fig-arrow-accent" points="322,265 448,265" marker-end="url(#w14-choose-head-accent)"/>
+<text class="fig-small" x="385" y="257" text-anchor="middle">yes</text>
+<polyline class="fig-arrow fig-arrow-danger" points="170,302 170,330" marker-end="url(#w14-choose-head-danger)"/>
+<text class="fig-small" x="182" y="322" text-anchor="start">no</text>
+<rect class="fig-box-danger" x="20" y="332" width="300" height="54" rx="10"/>
+<text class="fig-text" x="170" y="364.5" text-anchor="middle">Keep it deterministic for now</text>
+<rect class="fig-box-alt" x="450" y="340" width="280" height="70" rx="10"/>
+<text class="fig-text" x="590" y="363" text-anchor="middle">Any consequential write?</text>
+<text class="fig-small" x="590" y="380.5" text-anchor="middle">add a deterministic gate</text>
+<text class="fig-small" x="590" y="398" text-anchor="middle">and human approval, always</text>
+</svg>

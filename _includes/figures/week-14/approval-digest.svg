@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w14-approval-title w14-approval-desc">
+<title id="w14-approval-title">Human approval bound to a report digest</title>
+<desc id="w14-approval-desc">The report produces a digest. The approval carries that digest, a reviewer and a decision. Finalize accepts it only when the digests match. If the report changes, its digest changes and the old approval is rejected.</desc>
+<defs>
+<marker id="w14-approval-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-approval-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-approval-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-approval-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="40" width="170" height="80" rx="10"/>
+<text class="fig-text" x="100" y="76.75" text-anchor="middle">Report</text>
+<text class="fig-small" x="100" y="94.25" text-anchor="middle">digest: 7c1e…</text>
+<rect class="fig-box-alt" x="245" y="30" width="220" height="100" rx="10"/>
+<text class="fig-text" x="355" y="59.25" text-anchor="middle">HumanApproval</text>
+<text class="fig-small" x="355" y="76.75" text-anchor="middle">report_digest: 7c1e…</text>
+<text class="fig-small" x="355" y="94.25" text-anchor="middle">reviewer: reviewer-1</text>
+<text class="fig-small" x="355" y="111.75" text-anchor="middle">decision: approve</text>
+<rect class="fig-box-accent" x="525" y="40" width="220" height="80" rx="10"/>
+<text class="fig-text" x="635" y="76.75" text-anchor="middle">finalize()</text>
+<text class="fig-small" x="635" y="94.25" text-anchor="middle">digests match → approved</text>
+<polyline class="fig-arrow fig-arrow-alt" points="187,80 243,80" marker-end="url(#w14-approval-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="467,80 523,80" marker-end="url(#w14-approval-head-accent)"/>
+<rect class="fig-box-danger" x="15" y="190" width="170" height="80" rx="10"/>
+<text class="fig-text" x="100" y="226.75" text-anchor="middle">Edited report</text>
+<text class="fig-small" x="100" y="244.25" text-anchor="middle">digest: a93b…</text>
+<rect class="fig-box-danger" x="525" y="190" width="220" height="80" rx="10"/>
+<text class="fig-text" x="635" y="226.75" text-anchor="middle">finalize()</text>
+<text class="fig-small" x="635" y="244.25" text-anchor="middle">digests differ → rejected</text>
+<polyline class="fig-arrow fig-arrow-danger" points="100,122 100,188" marker-end="url(#w14-approval-head-danger)"/>
+<text class="fig-small" x="110" y="160" text-anchor="start">any change</text>
+<polyline class="fig-arrow fig-arrow-danger" points="187,230 523,230" marker-end="url(#w14-approval-head-danger)"/>
+<text class="fig-small" x="355" y="222" text-anchor="middle">old approval reused</text>
+</svg>
