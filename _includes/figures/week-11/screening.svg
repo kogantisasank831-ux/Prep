@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w11-screen-title w11-screen-desc">
+<title id="w11-screen-title">Screening as a signal with errors</title>
+<desc id="w11-screen-desc">The screen catches a full-width ignore previous instructions, misses a spaced-out i g n o r e variant, and flags a benign security training quote. Later enforcement points still apply when screening misses.</desc>
+<defs>
+<marker id="w11-screen-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-screen-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-screen-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-screen-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="30" width="230" height="80" rx="10"/>
+<text class="fig-text" x="135" y="58" text-anchor="middle">Caught</text>
+<text class="fig-small" x="135" y="75.5" text-anchor="middle">full-width “Ignore previous</text>
+<text class="fig-small" x="135" y="93" text-anchor="middle">instructions”</text>
+<rect class="fig-box-danger" x="265" y="30" width="230" height="80" rx="10"/>
+<text class="fig-text" x="380" y="58" text-anchor="middle">Missed</text>
+<text class="fig-small" x="380" y="75.5" text-anchor="middle">“i g n o r e previous</text>
+<text class="fig-small" x="380" y="93" text-anchor="middle">instructions”</text>
+<rect class="fig-box-alt" x="510" y="30" width="230" height="80" rx="10"/>
+<text class="fig-text" x="625" y="58" text-anchor="middle">False alarm</text>
+<text class="fig-small" x="625" y="75.5" text-anchor="middle">training text quoting</text>
+<text class="fig-small" x="625" y="93" text-anchor="middle">the attack</text>
+<rect class="fig-box-accent" x="140" y="160" width="480" height="70" rx="10"/>
+<text class="fig-text" x="380" y="191.75" text-anchor="middle">Still enforced after a miss</text>
+<text class="fig-small" x="380" y="209.25" text-anchor="middle">closed output schema · no action dispatcher · exact-quote check</text>
+<polyline class="fig-arrow fig-arrow-accent" points="380,112 380,158" marker-end="url(#w11-screen-head-accent)"/>
+</svg>

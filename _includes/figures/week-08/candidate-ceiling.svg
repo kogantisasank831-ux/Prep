@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w08-ceiling-title w08-ceiling-desc">
+<title id="w08-ceiling-title">The candidate ceiling</title>
+<desc id="w08-ceiling-desc">Gold evidence is three chunks. The six-candidate pool contains only two of them, so even a perfect reranker can reach at most two of three, a Recall@3 ceiling of two thirds.</desc>
+<defs>
+<marker id="w08-ceiling-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-ceiling-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-ceiling-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-ceiling-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="25" width="200" height="150" rx="10"/>
+<text class="fig-text" x="120" y="79.25" text-anchor="middle">Gold evidence</text>
+<text class="fig-small" x="120" y="96.75" text-anchor="middle">chunk A</text>
+<text class="fig-small" x="120" y="114.25" text-anchor="middle">chunk B</text>
+<text class="fig-small" x="120" y="131.75" text-anchor="middle">chunk C</text>
+<rect class="fig-box-alt" x="280" y="25" width="220" height="150" rx="10"/>
+<text class="fig-text" x="390" y="70.5" text-anchor="middle">Pool of 6</text>
+<text class="fig-small" x="390" y="88" text-anchor="middle">A  ✓</text>
+<text class="fig-small" x="390" y="105.5" text-anchor="middle">B  ✓</text>
+<text class="fig-small" x="390" y="123" text-anchor="middle">C  missing</text>
+<text class="fig-small" x="390" y="140.5" text-anchor="middle">+ 4 others</text>
+<rect class="fig-box-danger" x="560" y="50" width="185" height="100" rx="10"/>
+<text class="fig-text" x="652.5" y="88" text-anchor="middle">Best possible</text>
+<text class="fig-small" x="652.5" y="105.5" text-anchor="middle">Recall@3 ≤ 2/3</text>
+<text class="fig-small" x="652.5" y="123" text-anchor="middle">fix retrieval first</text>
+<polyline class="fig-arrow" points="222,100 278,100" marker-end="url(#w08-ceiling-head)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="502,100 558,100" marker-end="url(#w08-ceiling-head-danger)"/>
+</svg>

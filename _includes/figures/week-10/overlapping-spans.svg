@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w10-overlap-title w10-overlap-desc">
+<title id="w10-overlap-title">A 60 ms parent can contain two 40 ms children</title>
+<desc id="w10-overlap-desc">Parent span from 0 to 60 milliseconds. Child A runs from 5 to 45 ms and child B from 15 to 55 ms. They overlap, so their durations sum to 80 ms while the parent lasts 60 ms.</desc>
+<defs>
+<marker id="w10-overlap-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-overlap-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-overlap-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-overlap-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="60" y="30" width="540" height="34" rx="5"/>
+<text class="fig-small" x="66" y="52" text-anchor="start">parent 60 ms</text>
+<rect class="fig-box-alt" x="105" y="80" width="360" height="30" rx="5"/>
+<text class="fig-small" x="111" y="100" text-anchor="start">child A 40 ms</text>
+<rect class="fig-box-alt" x="195" y="122" width="360" height="30" rx="5"/>
+<text class="fig-small" x="201" y="142" text-anchor="start">child B 40 ms</text>
+<text class="fig-small" x="380" y="190" text-anchor="middle">Overlapping children: sum of durations 80 ms, wall time 60 ms. Never add child durations to get latency.</text>
+</svg>

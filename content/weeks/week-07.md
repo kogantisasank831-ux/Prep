@@ -3,8 +3,8 @@ layout: week
 week: 7
 phase: 2
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-08
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-07/
 title: "Sparse and hybrid retrieval: preserve exact evidence and semantic recall"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-07/beginner/
 ---
 
 Test your understanding with the [Week 7 assessment]({{ '/assessments/week-07/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on exact codes, BM25, authorized corpus scope and reciprocal rank fusion.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>write an explicit token contract so codes like <code>CW-1000</code> survive indexing;</li>
+<li>explain the three parts of BM25 that reward rare terms without runaway repetition;</li>
+<li>build the authorized corpus before either retriever computes anything;</li>
+<li>combine sparse and dense rankings with reciprocal rank fusion while keeping provenance;</li>
+<li>record a whole retrieval configuration in one manifest; and</li>
+<li>compare sparse, dense and hybrid retrieval on the same frozen, labelled evidence.</li>
+</ul>
+</div>
 
 ## Your route through Week 7
 
@@ -63,6 +75,12 @@ An authorized analyst can ask questions with materially different evidence needs
 | Commercial term | `Net 30 after inspection approval` | a generic invoice clause can crowd out the full condition |
 | Semantic paraphrase | `receiving-team sign-off before payment` | literal tokens differ from P-104’s `signs off` |
 
+<figure class="lesson-figure">
+{% include figures/week-07/query-classes.svg %}
+<figcaption><strong>Figure 1.</strong> The four query classes from the table, placed by which retriever tends to serve them.</figcaption>
+</figure>
+
+
 The central design question is:
 
 > How can sparse and dense retrieval be combined for codes, names, terms, and paraphrases while preserving authorization, reproducibility, provenance, and honest evaluation?
@@ -76,6 +94,12 @@ Follow the request in this order:
 3. Rank that corpus independently with versioned BM25 and dense scorers.
 4. Fuse accepted ranked candidates, retaining contributor ranks and raw scores.
 5. Return source-linked candidates or an empty outcome for review.
+
+<figure class="lesson-figure">
+{% include figures/week-07/hybrid-flow.svg %}
+<figcaption><strong>Figure 2.</strong> The five steps listed above. Authorization comes first so that neither retriever’s statistics include forbidden records.</figcaption>
+</figure>
+
 
 
 Retrieval relevance is not factual truth. A `CW-1000` match may be superseded, unauthorised for the current caller, or attached to a different agreement. No code below writes to a procurement system, generates an answer, or treats a ranking score as permission to act.
@@ -211,7 +235,32 @@ Treat aliases as versioned retrieval data. Record the target, source/evidence, o
 
 Query-time expansion and document-time expansion have different effects. The latter changes index statistics and storage; applying both can double-count a term. Compare code, supplier, and commercial-term queries separately. Include alias provenance in results, safe diagnostics, manifests, and labels so an operator can distinguish literal matching from assisted retrieval and explain regressions. An unversioned UI rewrite would hide that distinction.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What does the token contract control for <code>CW-1000</code>?</legend>
+<label class="lesson-check-option"><input type="radio" name="w07-q1" value="0"><span>How the embedding model represents it.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w07-q1" value="1"><span>Whether the code is kept, lowercased, split or discarded, which decides lexical matching.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q1" value="2"><span>Its BM25 weight only.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q1" value="3"><span>Whether the analyst may see it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> If the tokenizer splits or drops the code, no BM25 setting can match it later. Stating the contract makes that behavior testable.</p>
+</details>
+</div>
+
 ## 2. BM25 is a sparse ranking formula with corpus-dependent behavior
+
+<figure class="lesson-figure">
+{% include figures/week-07/bm25-parts.svg %}
+<figcaption><strong>Figure 3.</strong> Why a rare product code can rank well without letting repetition or length game the score.</figcaption>
+</figure>
+
 
 ### Why does `CW-1000` deserve more credit than `invoice`?
 
@@ -330,7 +379,32 @@ The implementation uses a positive `log(1 + …)` IDF variant and unique query t
 
 The formula also makes a security/reproducibility point: IDF and `avgdl` are corpus statistics. If unauthorised chunks remain in the index, they influence scores even when final display filters them away. Under this lesson’s partition-local statistics contract, that can expose private-corpus influence and makes scores depend on evidence outside the caller’s eligible snapshot. A separate design using approved public background statistics would need to declare that policy explicitly.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which three BM25 components make a rare identifier useful without unbounded repetition?</legend>
+<label class="lesson-check-option"><input type="radio" name="w07-q2" value="0"><span>Cosine, dot product and Euclidean distance.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w07-q2" value="1"><span>IDF, term-frequency saturation and document-length normalization.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q2" value="2"><span>Top-k, rank constant and weights.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q2" value="3"><span>Stemming, stop words and lowercasing.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> IDF rewards rarity, saturation limits repetition and length normalization stops long chunks from dominating.</p>
+</details>
+</div>
+
 ## 3. Build the authorised corpus before either retriever scores
+
+<figure class="lesson-figure">
+{% include figures/week-07/late-filter.svg %}
+<figcaption><strong>Figure 4.</strong> Filtering the final list is too late. Authorization has to shape the corpus each retriever sees.</figcaption>
+</figure>
+
 
 ### What may an unauthorized exact match influence?
 
@@ -518,6 +592,25 @@ The same discipline applies to dense candidates. A vector index that generates n
 
 Metadata filters are also part of the attack surface. The reference only permits `supplier` and `document_type`, with exact equality over stored values. Adding free-form fields, prefix search, ranges, or user-defined expressions broadens the query contract and can create enumeration paths. Give each predicate an explicit semantic meaning, type, authorization implication, and manifest identity. Filter values themselves can be commercially sensitive; logs should record a safe policy identifier rather than unrestricted query payloads.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is a metadata filter not the same as authorization?</legend>
+<label class="lesson-check-option"><input type="radio" name="w07-q3" value="0"><span>It is slower.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w07-q3" value="1"><span>It narrows records by field values; only a trusted access policy decides what the principal may read.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q3" value="2"><span>Metadata filters run after scoring.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q3" value="3"><span>They are the same thing.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A caller can request any filter. Whether they may read an object is decided by grants from trusted authentication, not by the query.</p>
+</details>
+</div>
+
 ## 4. Dense and sparse signals complement, but do not validate each other
 
 ### When does each retriever fail first?
@@ -631,6 +724,12 @@ RRF(chunk) = sum over contributors r of weight(r) / (rank_constant + rank_r(chun
 ```
 
 Weights are not free tuning knobs. If they differ from one, record an explicit governed configuration, reason, development split, and rollback target. The default configuration below uses equal weights. RRF sees only the candidate depth supplied by each retriever, so a useful fourth-ranked sparse candidate cannot be recovered if sparse depth is three. It can also retain duplicate chunks produced by overlap; measure duplicate rate and group source lineage before presenting results.
+
+<figure class="lesson-figure">
+{% include figures/week-07/rrf.svg %}
+<figcaption><strong>Figure 5.</strong> Illustrative ranks with rank constant 60 and equal weights. A record ranked well by both retrievers rises; BM25 and cosine scores are never added together.</figcaption>
+</figure>
+
 
 ```python
 @dataclass(frozen=True)
@@ -880,7 +979,32 @@ The normalization helper rejects nonfinite/bool values and handles extreme signe
 
 Contributor ranks and raw scores let an operator diagnose an RRF result: “P-107 appeared because BM25 ranked it first and dense did not contribute,” rather than inventing a misleading combined meaning. Keep raw scores internal/authorised where they may reveal corpus statistics; a user-facing result normally needs source provenance and a safe explanation of the retrieval path, not unrestricted diagnostics.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What does RRF preserve that min–max raw-score fusion does not?</legend>
+<label class="lesson-check-option"><input type="radio" name="w07-q4" value="0"><span>The exact raw scores.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w07-q4" value="1"><span>Rank evidence from each list, without pretending the scores share a unit.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q4" value="2"><span>Higher recall in every case.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q4" value="3"><span>Calibrated probabilities.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> BM25 and dense scores have different scales. RRF uses positions, so neither retriever dominates because of its units.</p>
+</details>
+</div>
+
 ## 6. Record the whole retrieval configuration in one manifest
+
+<figure class="lesson-figure">
+{% include figures/week-07/retrieval-manifest.svg %}
+<figcaption><strong>Figure 6.</strong> Everything needed to reproduce one hybrid result.</figcaption>
+</figure>
+
 
 ### What changed if a hybrid result changes tomorrow?
 
@@ -969,6 +1093,25 @@ def require_compatible(
 
 Build a new manifest when source/chunk policy, tokenization, alias policy, BM25 parameters, dense artifact/runtime/preprocessing/metric, metadata filtering/access partition, fusion weights, candidate depth, or top-k changes. Promotion is manual after invariant tests and held-out evaluation. Rollback selects a prior immutable manifest and its compatible corpus/index artifacts; it does not mutate old chunks or mix new dense vectors with an old token policy.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why are non-default fusion weights a governed change?</legend>
+<label class="lesson-check-option"><input type="radio" name="w07-q5" value="0"><span>They make queries slower.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w07-q5" value="1"><span>They change each retriever’s influence, so they need a rationale, evidence, a version and a rollback target.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q5" value="2"><span>They break RRF’s formula.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q5" value="3"><span>Weights are not allowed in RRF.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A weight is a behavior change. Treat it like any configuration change: justify it on development data and record how to undo it.</p>
+</details>
+</div>
+
 ## 7. Compare sparse, dense, and hybrid on the same frozen evidence
 
 ### What is a fair comparison?
@@ -1037,6 +1180,25 @@ Report both aggregate and subgroup behavior. For example, a hybrid policy may im
 Latency, cost, and memory need declared boundaries too. Record whether latency begins before or after authorization, whether it includes local embedding, BM25 construction, fusion, serialization, and cache lookup, plus corpus cardinality, vector dimension, hardware, concurrency, and cold/warm state. Separate raw chunk text/metadata storage, sparse postings/statistics, dense vectors, and index overhead. A configuration that wins one offline metric but exceeds the operator's local resource budget or harms p99 latency may not be deployable.
 
 Finally, define the empty/weak-result policy before evaluation. An empty authorised corpus after a filter, a zero-term BM25 query, and a low-confidence semantic candidate are different operational states. Preserve a safe status, manifest fingerprint, and allowed source provenance where applicable. Do not broaden filters, access another tenant, silently rewrite the query, or fabricate a conclusion to make the interface look helpful.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is support completeness stricter than Recall@k?</legend>
+<label class="lesson-check-option"><input type="radio" name="w07-q6" value="0"><span>It uses more queries.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w07-q6" value="1"><span>A relevant result can mention a topic; completeness needs every piece of evidence the reviewer requires.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q6" value="2"><span>It ignores ranking.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w07-q6" value="3"><span>It counts only exact matches.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Recall checks whether relevant items appear. Completeness checks whether the full evidence for the answer is present.</p>
+</details>
+</div>
 
 ## 8. Cumulative fixtures and contract tests
 
@@ -1350,6 +1512,20 @@ Pass the selected model's required `--query-prefix` and `--document-prefix`. `--
 Write a one-page decision note: corpus/query fingerprints, metadata/authorization scope, tokenizer and BM25 settings, dense identity, RRF constant/weights/depth, category metrics, and one failure with source locations. Explain why an exact code lookup needs token identity, why a paraphrase may benefit from another representation, and what evidence would justify changing the fusion policy.
 
 You are ready for the next week when you can calculate one BM25 and one RRF score, reproduce the comparison, trace a fused result to its contributors, and separate “retrieved a candidate” from “returned complete current evidence.” Reranking, broader query rewriting, duplicate control, and context construction belong to Week 8; they have not been silently added to this retrieval baseline.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Sparse and dense retrieval see different signals: exact codes and names versus paraphrases.</li>
+<li>Write down the token contract; it decides whether identifiers survive.</li>
+<li>BM25 rewards rare terms through IDF and limits repetition and length effects.</li>
+<li>Authorize the corpus before any scoring; late filters leak through statistics and timing.</li>
+<li>Fuse ranks with RRF instead of adding scores with different units, and keep contributor provenance.</li>
+<li>Record the whole configuration in a manifest and compare retrievers on the same frozen labels.</li>
+</ul>
+</div>
 
 ## Primary documentation
 

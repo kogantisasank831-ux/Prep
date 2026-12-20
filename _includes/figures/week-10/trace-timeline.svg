@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" role="img" aria-labelledby="w10-trace-title w10-trace-desc">
+<title id="w10-trace-title">A trace as a timeline of spans</title>
+<desc id="w10-trace-desc">A request span contains query planning, eligible snapshot, retrieval with one hybrid search per query variant, query fusion, rerank, deduplicate and context packing spans. Each child points to its parent; bars show intervals.</desc>
+<defs>
+<marker id="w10-trace-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-trace-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-trace-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-trace-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="20" y="33" text-anchor="start">request</text>
+<rect class="fig-box-accent" x="220" y="15" width="518" height="26" rx="5"/>
+<text class="fig-small" x="34" y="67" text-anchor="start">query_plan</text>
+<rect class="fig-box" x="227.4" y="49" width="44.4" height="26" rx="5"/>
+<text class="fig-small" x="34" y="101" text-anchor="start">eligible_snapshot</text>
+<rect class="fig-box" x="275.5" y="83" width="59.2" height="26" rx="5"/>
+<text class="fig-small" x="34" y="135" text-anchor="start">retrieval</text>
+<rect class="fig-box-alt" x="338.4" y="117" width="192.4" height="26" rx="5"/>
+<text class="fig-small" x="48" y="169" text-anchor="start">tool.hybrid_search</text>
+<rect class="fig-box" x="345.8" y="151" width="85.1" height="26" rx="5"/>
+<text class="fig-small" x="48" y="203" text-anchor="start">tool.hybrid_search</text>
+<rect class="fig-box" x="438.3" y="185" width="85.1" height="26" rx="5"/>
+<text class="fig-small" x="34" y="237" text-anchor="start">fusion + rerank + dedupe</text>
+<rect class="fig-box" x="538.2" y="219" width="111" height="26" rx="5"/>
+<text class="fig-small" x="34" y="271" text-anchor="start">context</text>
+<rect class="fig-box" x="656.6" y="253" width="74" height="26" rx="5"/>
+<text class="fig-small" x="380" y="308" text-anchor="middle">Indentation is parentage; horizontal extent is the interval. Sibling spans here run one after another.</text>
+</svg>

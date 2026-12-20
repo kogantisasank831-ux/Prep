@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w01-compose-title w01-compose-desc">
+<title id="w01-compose-title">Composition and constructor injection</title>
+<desc id="w01-compose-desc">DocumentExtractionService has a TextReader. In production the wiring function passes Utf8TextReader; in tests a small fake reader is passed instead.</desc>
+<defs>
+<marker id="w01-compose-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-compose-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-compose-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-compose-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="250" y="25" width="260" height="80" rx="10"/>
+<text class="fig-text" x="380" y="61.75" text-anchor="middle">DocumentExtractionService</text>
+<text class="fig-small" x="380" y="79.25" text-anchor="middle">orchestrates checks, decode, normalize</text>
+<rect class="fig-box-alt" x="270" y="150" width="220" height="60" rx="10"/>
+<text class="fig-text" x="380" y="176.75" text-anchor="middle">TextReader</text>
+<text class="fig-small" x="380" y="194.25" text-anchor="middle">protocol: decode(bytes) -&gt; str</text>
+<polyline class="fig-arrow fig-arrow-accent" points="380,107 380,148" marker-end="url(#w01-compose-head-accent)"/>
+<text class="fig-small" x="395" y="133" text-anchor="start">has a</text>
+<rect class="fig-box" x="20" y="160" width="200" height="70" rx="10"/>
+<text class="fig-text" x="120" y="191.75" text-anchor="middle">Utf8TextReader</text>
+<text class="fig-small" x="120" y="209.25" text-anchor="middle">production</text>
+<rect class="fig-box" x="540" y="160" width="200" height="70" rx="10"/>
+<text class="fig-text" x="640" y="191.75" text-anchor="middle">FixedReader / fake</text>
+<text class="fig-small" x="640" y="209.25" text-anchor="middle">unit tests</text>
+<polyline class="fig-arrow" points="222,190 268,185" marker-end="url(#w01-compose-head)"/>
+<polyline class="fig-arrow" points="538,190 492,185" marker-end="url(#w01-compose-head)"/>
+<rect class="fig-box" x="20" y="30" width="200" height="70" rx="10"/>
+<text class="fig-text" x="120" y="61.75" text-anchor="middle">get_extraction_service()</text>
+<text class="fig-small" x="120" y="79.25" text-anchor="middle">wiring at the outer edge</text>
+<polyline class="fig-arrow" points="222,65 248,65" marker-end="url(#w01-compose-head)"/>
+<text class="fig-small" x="640" y="60" text-anchor="middle">Not “is a reader”:</text>
+<text class="fig-small" x="640" y="78" text-anchor="middle">no inheritance needed</text>
+</svg>

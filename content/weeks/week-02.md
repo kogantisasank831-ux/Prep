@@ -3,8 +3,8 @@ layout: week
 week: 2
 phase: 1
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-07
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-02/
 title: "SQL and data modelling: make procurement facts trustworthy"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-02/beginner/
 ---
 
 Test your understanding with the [Week 2 assessment]({{ '/assessments/week-02/' | relative_url }}): a random ten-question paper from 100 questions, including written PostgreSQL queries with automatic checks.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>state the grain of a table or query result before choosing columns;</li>
+<li>spot join fan-out and fix it by aggregating to the right grain first;</li>
+<li>make reports reproducible with explicit cutoffs and half-open periods;</li>
+<li>use subqueries, CTEs and window functions for the questions they fit;</li>
+<li>back an index choice with an observed query plan rather than a guess; and</li>
+<li>explain how transactions and a shared lock order protect concurrent writes.</li>
+</ul>
+</div>
 
 ## Your route through Week 2
 
@@ -53,6 +65,12 @@ The verified synthetic fixture therefore gives this line-level state at the cuto
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `PO-1042` | 1,000 kg | 900 kg | 870 kg | 130 kg | USD 1,560 |
 
+<figure class="lesson-figure">
+{% include figures/week-02/po-1042.svg %}
+<figcaption><strong>Figure 1.</strong> The same order gives two different “fulfilment” numbers. This lesson uses accepted quantity.</figcaption>
+</figure>
+
+
 The arithmetic is easy. Trust is harder. Which row owns the ordered value? Why is accepted quantity the fulfillment fact? Did the query preserve orders with no receipt? Did two receipts duplicate the PO value? Was the cutoff supplied or taken from the machine clock?
 
 This lesson answers those questions in dependency order. We first decide what a row means, aggregate one table, connect tables safely, and only then build delayed-order and supplier metrics. PostgreSQL syntax serves the reasoning; it does not replace it.
@@ -65,11 +83,34 @@ Every analytical answer must declare four things:
 metric definition + source facts + time boundary + output grain
 ```
 
+<figure class="lesson-figure">
+{% include figures/week-02/result-contract.svg %}
+<figcaption><strong>Figure 2.</strong> Declare all four before you trust a result, including your own.</figcaption>
+</figure>
+
+
 For this lesson, fulfillment uses **accepted quantity**. Delivered quantity remains visible for rejection analysis. Monetary results remain separated by currency and unit unless an explicit conversion model exists. All data is synthetic, and invoices, payments, tax, FX, returns, and accounting recognition are outside the model.
 
 You need only basic `SELECT`, `WHERE`, and `ORDER BY`. By the end, you should be able to defend joins, aggregations, subqueries, CTEs, windows, date boundaries, indexes, normalization choices, and transaction behavior—not merely write their syntax.
 
-**Checkpoint.** Is `PO-1042` 90% fulfilled or 87% fulfilled? It is 90% physically delivered and 87% accepted. Calling either number simply “fulfillment” hides a business definition.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is <code>PO-1042</code> 90% or 87% fulfilled?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q1" value="0"><span>90%, because 900 kg arrived.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q1" value="1"><span>87%, and delivered quantity is irrelevant.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q1" value="2"><span>Both are true: 90% delivered and 87% accepted. “Fulfilled” needs a definition.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q1" value="3"><span>Neither, because the promise date has passed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Delivered and accepted are different facts. This lesson defines fulfilment as accepted quantity, but keeps delivered quantity visible so rejections can be analysed.</p>
+</details>
+</div>
 
 **Bridge.** Before calculating either percentage, we need to know what one row represents.
 
@@ -93,13 +134,10 @@ These are insertion, update, and deletion anomalies. Normalization separates fac
 | `delivery_items` | one received PO line in one receipt |
 | `commodity_prices` | one product/currency/unit/source observation on one date |
 
-```text
-supplier -> contract -> contract item
-    |                       |
-    +--> purchase order -> PO line <- delivery item <- delivery
-                              |
-                              +--> product <- commodity price
-```
+<figure class="lesson-figure">
+{% include figures/week-02/schema.svg %}
+<figcaption><strong>Figure 3.</strong> Nine tables, each with its own grain. A PO line can be received in pieces without its ordered value being copied.</figcaption>
+</figure>
 
 `PO-1042` appears once in `purchase_orders`, once per ordered product in `purchase_order_items`, once per receipt event in `deliveries`, and once per received line in each event's `delivery_items`. Those grains let a line be received in pieces without copying its order value.
 
@@ -162,7 +200,24 @@ A contract amendment creates a new immutable agreement version. A PO line copies
 
 The lab uses `NUMERIC(18,3)` for quantities and `NUMERIC(19,4)` for unit prices. These are domain choices, not universal standards. PostgreSQL `numeric` provides exact decimal arithmetic but also admits the special value `NaN`, so every financial and quantity constraint rejects it explicitly. Binary floating point and the locale-sensitive `money` type are unsuitable as the general price representation here. See [Numeric Types](https://www.postgresql.org/docs/18/datatype-numeric.html) and [Monetary Types](https://www.postgresql.org/docs/18/datatype-money.html).
 
-**Checkpoint.** Why does a PO line retain `contract_unit_price` after the agreement changes? Because the line is historical evidence of the order, not a live pointer whose meaning should drift.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why does a PO line keep its own <code>contract_unit_price</code> after the agreement changes?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q2" value="0"><span>To save a join at query time.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q2" value="1"><span>Because the line is historical evidence of the order, not a live pointer.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q2" value="2"><span>Because foreign keys cannot reference contracts.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q2" value="3"><span>It is a mistake that normalization should remove.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The order was placed at a price. If the line pointed at the live contract, its meaning would drift whenever the agreement changed.</p>
+</details>
+</div>
 
 **Bridge.** With row meanings fixed, begin with arithmetic inside a single table. Joins can wait.
 
@@ -195,7 +250,24 @@ Null is not zero. An aggregate over no qualifying rows can produce null; convert
 
 Do not add USD and EUR into a single total. Without FX data, the output grain includes currency. The same applies to incompatible physical units.
 
-**Checkpoint.** After `GROUP BY currency_code`, can the result safely display an arbitrary `purchase_order_id`? No. That column is neither the group key nor an aggregate and no longer belongs to the output grain.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>After <code>GROUP BY currency_code</code>, can the result show an arbitrary <code>purchase_order_id</code>?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q3" value="0"><span>Yes, PostgreSQL picks the first one.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q3" value="1"><span>Yes, if you add <code>ORDER BY</code>.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q3" value="2"><span>No. It is neither a group key nor an aggregate, so it is not part of the output grain.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q3" value="3"><span>Only when there is one currency.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Each output row now means one currency. A single PO ID cannot describe that row, so it does not belong unless it is grouped or aggregated.</p>
+</details>
+</div>
 
 **Bridge.** One table cannot tell us whether a line arrived. Now we connect grains deliberately.
 
@@ -225,6 +297,12 @@ GROUP BY po.po_number;
 ```
 
 The correction is structural: aggregate the many side to PO-line grain first, then join exactly one receipt aggregate to each monetary line.
+
+<figure class="lesson-figure">
+{% include figures/week-02/join-fanout.svg %}
+<figcaption><strong>Figure 4.</strong> A one-to-many join repeats the “one” side. Aggregate the many side to the line grain before joining.</figcaption>
+</figure>
+
 
 ```sql
 -- Output grain: one PO line as of a supplied cutoff.
@@ -260,7 +338,24 @@ ORDER BY po.po_number, poi.line_no;
 
 The lab contains a multi-line, multi-receipt regression fixture whose assertion fails if ordered value is summed after fan-out. That is stronger than hoping the totals look plausible.
 
-**Checkpoint.** Why not use `SUM(DISTINCT ordered_quantity * po_unit_price)` to repair fan-out? Equal-valued but genuinely different lines would collapse. Fix the grain, not the symptom.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why not use <code>SUM(DISTINCT ordered_quantity * po_unit_price)</code> to repair fan-out?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q4" value="0"><span>It is slower than a CTE.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q4" value="1"><span>Two genuinely different lines with equal value would collapse into one.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q4" value="2"><span>PostgreSQL does not allow <code>DISTINCT</code> inside <code>SUM</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q4" value="3"><span>It ignores null values.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> DISTINCT works on values, not on rows. Two real lines worth USD 600 each would be counted once. Fix the grain instead.</p>
+</details>
+</div>
 
 **Bridge.** The join is now structurally safe, but “late” still changes with time. We need a reproducible boundary.
 
@@ -291,7 +386,29 @@ For June, use `[2026-06-01, 2026-07-01)`. The same form works across month and y
 
 Business calendar facts such as `ordered_on`, `promised_on`, and `received_on` are `date`. The ingestion/audit instant is `timestamptz`. PostgreSQL's time types and time-zone behavior are described in [Date/Time Types](https://www.postgresql.org/docs/18/datatype-datetime.html).
 
-**Checkpoint.** Is a line promised on 30 June delayed at a 30 June cutoff? No. This lab requires `promised_on < as_of_date`.
+<figure class="lesson-figure">
+{% include figures/week-02/date-boundaries.svg %}
+<figcaption><strong>Figure 5.</strong> A supplied cutoff turns a live database into a snapshot that gives the same answer tomorrow.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is a line promised on 30 June delayed at a 30 June cutoff?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q5" value="0"><span>Yes, the cutoff day counts as late.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q5" value="1"><span>No. The lab requires <code>promised_on &lt; as_of_date</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q5" value="2"><span>It depends on the server time zone.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q5" value="3"><span>Only if nothing has been received.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> On the cutoff date the promise has not yet been missed. The rule is written explicitly so everyone reads the boundary the same way.</p>
+</details>
+</div>
 
 **Bridge.** With comparable dates defined, a query can ask a smaller question inside a larger one.
 
@@ -360,7 +477,24 @@ This is PostgreSQL syntax and behavior, documented under [LATERAL Subqueries](ht
 
 Contract variance and market variance remain separate. A later-only, wrong-source, wrong-currency, or wrong-unit price is not comparable. Null communicates unavailable evidence; zero would falsely claim exact agreement.
 
-**Checkpoint.** Why is `ORDER BY price_date DESC LIMIT 1` inside the lateral subquery? “Latest” is evaluated separately for the current PO line and its order date.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is <code>ORDER BY price_date DESC LIMIT 1</code> inside the lateral subquery?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q6" value="0"><span>To make the query faster.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q6" value="1"><span>Because “latest” must be found separately for each PO line and its order date.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q6" value="2"><span>Because <code>LIMIT</code> is not allowed in the outer query.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q6" value="3"><span>To remove duplicate products.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A lateral subquery runs per outer row, so each line gets the most recent price on or before its own order date, not one global latest price.</p>
+</details>
+</div>
 
 **Bridge.** The subquery solves one nested question. When several intermediate business facts must be composed, name them with CTEs.
 
@@ -420,7 +554,24 @@ For `PO-1042`, the verified fixture returns 870 kg accepted, 130 kg remaining, a
 
 A CTE is an expression choice, not an automatic optimization. PostgreSQL can fold or materialize non-recursive CTEs depending on the query and usage. Read [WITH Queries](https://www.postgresql.org/docs/18/queries-with.html) and inspect the actual plan before making a performance claim.
 
-**Checkpoint.** What would an inner join to `accepted_as_of` hide? Every PO line with no receipt—the exact work an open-order report must retain.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What would an inner join to <code>accepted_as_of</code> hide?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q7" value="0"><span>Lines that were over-delivered.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q7" value="1"><span>Every PO line with no receipt, which is exactly the open work.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q7" value="2"><span>Cancelled orders only.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q7" value="3"><span>Nothing; inner and left joins return the same rows here.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> An inner join keeps only matching rows. Lines with no receipt have no match, so the open-order report would silently drop them.</p>
+</details>
+</div>
 
 **Bridge.** CTEs name stages. Window functions let a stage compare rows without collapsing them.
 
@@ -429,6 +580,12 @@ A CTE is an expression choice, not an automatic optimization. PostgreSQL can fol
 ### Orienting question: on which receipt date did a line become fully accepted?
 
 `GROUP BY` reduces rows to one per group. A window function calculates across related rows while retaining each input row. For `PO-1042`, first aggregate same-day receipt rows, then run accepted quantity over receipt dates:
+
+<figure class="lesson-figure">
+{% include figures/week-02/window-vs-groupby.svg %}
+<figcaption><strong>Figure 6.</strong> Illustrative quantities. A running total answers “on which date did this line become complete?”, which a grouped total cannot.</figcaption>
+</figure>
+
 
 ```sql
 WITH receipt_day AS (
@@ -615,7 +772,24 @@ receipts before period_end
 
 Computing rejection per line, then averaging lines within an order and eligible orders within a supplier, avoids adding quantities with incompatible units. Receipts at or after `period_end` cannot retroactively change the ranking. The complete executable CTE is in [20_analytics.sql](../../labs/week-02/sql/20_analytics.sql); the synthetic result ranks `SUP-A` before `SUP-B`, while `SUP-C` is ineligible with only two completed orders.
 
-**Checkpoint.** Which analysis can answer “cash paid in March”? None. The model has no invoices or payments, and committed PO value is not cash flow.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which of the five analyses can answer “cash paid in March”?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q8" value="0"><span>Monthly committed spend.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q8" value="1"><span>Open committed value.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q8" value="2"><span>Supplier reliability.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q8" value="3"><span>None. The model has no invoices or payments.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>D.</strong> Committed PO value is not cash flow. Answering a question the data cannot support is worse than saying so.</p>
+</details>
+</div>
 
 **Bridge.** Correct results come before fast results. Index only the access paths the queries actually use.
 
@@ -676,7 +850,24 @@ SELECT ...;
 
 Freeze query, parameters, fixture scale, and server configuration. Compare correctness first, then estimates versus actual rows, buffers, plan shape, and time.
 
-**Checkpoint.** If an index scan appears after adding an index, have we proved production improvement? No. We observed one plan under one dataset and configuration.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>An index scan appears after you add an index. Have you proved a production improvement?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q9" value="0"><span>Yes, index scans are always faster.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q9" value="1"><span>No. You observed one plan for one dataset and configuration.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q9" value="2"><span>Yes, if <code>EXPLAIN</code> shows a lower cost.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q9" value="3"><span>Only if the table has more than a million rows.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Plans depend on data size, statistics and settings. The observation is evidence for this lab, not a guarantee elsewhere.</p>
+</details>
+</div>
 
 **Bridge.** Indexes help reads. They do not make a multi-statement write atomic or safe under concurrency.
 
@@ -710,7 +901,24 @@ ROLLBACK;  -- Replace with COMMIT only in a disposable copy you intend to mutate
 
 `\gset` is a `psql` meta-command. This example rolls back so it does not break the deterministic fixture counts. In a real write, commit only after every statement succeeds; if an insert violates a constraint, roll back so the header and earlier lines do not remain as a partial business object. Atomicity does not by itself define who may see which changes or how simultaneous writers interact. PostgreSQL's [Transaction Isolation](https://www.postgresql.org/docs/18/transaction-iso.html) covers visibility and isolation behavior.
 
-**Checkpoint.** Does `BEGIN` make invalid business data valid? No. Constraints and write protocols still reject it; the transaction controls the unit of commit or rollback.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does <code>BEGIN</code> make invalid business data valid?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q10" value="0"><span>Yes, until the transaction commits.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q10" value="1"><span>No. Constraints still reject it; a transaction only controls the unit of commit or rollback.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q10" value="2"><span>Yes, if the isolation level is serializable.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q10" value="3"><span>Only for deferred foreign keys.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A transaction groups work so it all commits or none does. Constraints and write rules still decide what is valid.</p>
+</details>
+</div>
 
 **Bridge.** Atomicity handles failure inside one workflow. Row locks handle two workflows competing for the same remaining quantity.
 
@@ -741,7 +949,29 @@ Those are observations under the recorded PostgreSQL lab, not universal timing g
 
 Direct inserts into delivery tables bypass the aggregate invariant. The current functions use `SECURITY INVOKER`, so they execute with the caller's privileges: revoking table writes would also stop these functions from writing. A protected production write boundary needs a separately reviewed ownership, role and function-security design. The lab demonstrates the locking protocol without claiming that this single-role setup enforces production authorization.
 
-**Checkpoint.** Why do delivery and cancellation both lock the header first? They serialize incompatible state transitions at one shared boundary and reduce inconsistent lock ordering.
+<figure class="lesson-figure">
+{% include figures/week-02/lock-order.svg %}
+<figcaption><strong>Figure 7.</strong> One shared boundary serializes incompatible changes. Session B waits, re-checks and either proceeds or is rejected.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why do delivery and cancellation both lock the PO header first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w02-q11" value="0"><span>Headers are smaller, so the lock is cheaper.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w02-q11" value="1"><span>It serializes incompatible changes at one shared boundary and keeps lock order consistent.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q11" value="2"><span>PostgreSQL always locks parents before children.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w02-q11" value="3"><span>To let both sessions run in parallel.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> If each writer locked rows in a different order, two sessions could deadlock or both pass their checks. A shared first lock makes one wait for the other.</p>
+</details>
+</div>
 
 **Bridge.** The normalized write model is now correct under the tested transition. Faster reads may still justify a derived model.
 
@@ -946,6 +1176,21 @@ Invoices, payments, taxes, FX, unit conversion, returns, corrections, authentica
 12. **Shared transition boundary:** delivery and cancellation compete over the same PO state. Locking its header first serializes that decision and gives both workflows a consistent order.
 13. **Missing lifecycle history:** current PO status cannot reconstruct which orders were issued or cancelled at every earlier month end.
 14. **A complete reliability policy:** fix the eligible completion window, minimum sample, OTIF/rejection/lateness definitions, units, missing evidence and rank tie rules together.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Every answer needs a metric definition, source facts, a time boundary and an output grain.</li>
+<li>Normalize facts that change at different rates into tables with clear grains and keys.</li>
+<li>One-to-many joins repeat the “one” side; aggregate the many side to the right grain first.</li>
+<li>Pass cutoffs explicitly and use half-open periods such as <code>[1 Jun, 1 Jul)</code>.</li>
+<li>Use CTEs to name business facts and window functions to compare rows without losing them.</li>
+<li>An observed plan is evidence for one setup, not proof of a production speed-up.</li>
+<li>Transactions decide what commits together; a shared lock order keeps concurrent writers consistent.</li>
+</ul>
+</div>
 
 ## Next action: trace `PO-1042` yourself
 

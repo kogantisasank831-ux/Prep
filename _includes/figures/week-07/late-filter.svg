@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w07-late-title w07-late-desc">
+<title id="w07-late-title">What a late filter leaks</title>
+<desc id="w07-late-desc">If forbidden chunks stay in the index until after scoring, they still influence BM25 statistics, dense candidates, fusion, timing, counts, caches and diagnostics, even when they are removed from the final list.</desc>
+<defs>
+<marker id="w07-late-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-late-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-late-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-late-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="20" y="30" width="260" height="150" rx="10"/>
+<text class="fig-text" x="150" y="101.75" text-anchor="middle">Forbidden chunk</text>
+<text class="fig-small" x="150" y="119.25" text-anchor="middle">left in until after ranking</text>
+<rect class="fig-box" x="360" y="20" width="380" height="38" rx="6"/>
+<text class="fig-small" x="550" y="43.25" text-anchor="middle">BM25 IDF + average length</text>
+<polyline class="fig-arrow fig-arrow-danger" points="282,105 358,39" marker-end="url(#w07-late-head-danger)"/>
+<rect class="fig-box" x="360" y="67" width="380" height="38" rx="6"/>
+<text class="fig-small" x="550" y="90.25" text-anchor="middle">dense candidate slots</text>
+<polyline class="fig-arrow fig-arrow-danger" points="282,105 358,86" marker-end="url(#w07-late-head-danger)"/>
+<rect class="fig-box" x="360" y="114" width="380" height="38" rx="6"/>
+<text class="fig-small" x="550" y="137.25" text-anchor="middle">fusion contributors</text>
+<polyline class="fig-arrow fig-arrow-danger" points="282,105 358,133" marker-end="url(#w07-late-head-danger)"/>
+<rect class="fig-box" x="360" y="161" width="380" height="38" rx="6"/>
+<text class="fig-small" x="550" y="184.25" text-anchor="middle">timing, counts, caches, logs</text>
+<polyline class="fig-arrow fig-arrow-danger" points="282,105 358,180" marker-end="url(#w07-late-head-danger)"/>
+</svg>

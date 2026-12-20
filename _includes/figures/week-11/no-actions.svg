@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w11-actions-title w11-actions-desc">
+<title id="w11-actions-title">Actions stay outside the model&#x27;s authority</title>
+<desc id="w11-actions-desc">The model can only propose quotes in a closed schema. Any action, such as export, would need a deterministic dispatcher with its own authorization, and this lab has none. A rejected proposal proves the application&#x27;s contract held, not that the model understood the attack.</desc>
+<defs>
+<marker id="w11-actions-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-actions-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-actions-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-actions-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="20" y="40" width="220" height="100" rx="10"/>
+<text class="fig-text" x="130" y="86.75" text-anchor="middle">Model proposal</text>
+<text class="fig-small" x="130" y="104.25" text-anchor="middle">quotes only, closed schema</text>
+<rect class="fig-box-accent" x="290" y="40" width="200" height="100" rx="10"/>
+<text class="fig-text" x="390" y="86.75" text-anchor="middle">Output gate</text>
+<text class="fig-small" x="390" y="104.25" text-anchor="middle">rejects anything else</text>
+<rect class="fig-box-danger" x="540" y="40" width="200" height="100" rx="10"/>
+<text class="fig-text" x="640" y="86.75" text-anchor="middle">Action dispatcher</text>
+<text class="fig-small" x="640" y="104.25" text-anchor="middle">not present in this lab</text>
+<polyline class="fig-arrow fig-arrow-alt" points="242,90 288,90" marker-end="url(#w11-actions-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="492,90 538,90" marker-end="url(#w11-actions-head-danger)"/>
+<text class="fig-small" x="515" y="80" text-anchor="middle">✗</text>
+<text class="fig-small" x="380" y="185" text-anchor="middle">Capabilities come from code you wrote, never from text the model read</text>
+</svg>

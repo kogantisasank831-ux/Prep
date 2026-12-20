@@ -3,8 +3,8 @@ layout: week
 week: 6
 phase: 2
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-08
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-06/
 title: "Document parsing and chunking: preserve evidence before retrieval"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-06/beginner/
 ---
 
 Test your understanding with the [Week 6 assessment]({{ '/assessments/week-06/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on parsing, chunk boundaries, source spans, parent expansion and support completeness.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>treat parsing as a trust boundary that returns status, text and locations;</li>
+<li>keep metadata, source versions and digests attached to every retrieval record;</li>
+<li>define chunk policies as versioned functions and compare fixed, overlap, sentence, structure-aware and semantic options;</li>
+<li>use parent-child retrieval to match small units but show readable context;</li>
+<li>filter to authorized records before retrieval; and</li>
+<li>compare chunking policies fairly on retrieval quality, cost and support completeness.</li>
+</ul>
+</div>
 
 ## Your route through Week 6
 
@@ -70,21 +82,22 @@ The analyst’s question is deliberately narrow:
 
 The table alone provides the product and quantity. The invoicing paragraph provides the payment condition. The cross-reference supplies their relation. A fixed boundary can split `Net 30` from `after inspection approval`; a table-only result can hide the condition; a broad whole-document result can bury both facts among irrelevant sections.
 
+<figure class="lesson-figure">
+{% include figures/week-06/p105-boundaries.svg %}
+<figcaption><strong>Figure 1.</strong> Each failure is plausible, and each leaves the analyst unable to answer from the retrieved text alone.</figcaption>
+</figure>
+
+
 The central design question is therefore:
 
 > How can a system parse and chunk sensitive documents into traceable retrieval units without losing the evidence a reviewer needs?
 
 Follow the evidence through a series of explicit contracts:
 
-```text
-untrusted file bytes
-        -> parser result with status and locations
-        -> immutable parsed source/version/digest
-        -> declared chunk policy and parameters
-        -> immutable chunks with lineage and stable IDs
-        -> authorised candidate units for retrieval
-        -> source text plus provenance for human/deterministic review
-```
+<figure class="lesson-figure">
+{% include figures/week-06/parse-chunk-pipeline.svg %}
+<figcaption><strong>Figure 2.</strong> Each step has its own contract. None of them makes the evidence true; they make it selectable and traceable.</figcaption>
+</figure>
 
 No stage answers the procurement question, approves payment, updates a record, or calls a tool. Parsing and chunking make evidence selectable. They do not make the evidence true, current, authorised, or complete.
 
@@ -353,7 +366,43 @@ def extract_metadata(
 
 The parser may accept a document with a table only when its representation meets the stated fixture policy. A real policy can permit a `needs_review` source to be stored for review while refusing to index table-derived facts. That distinction is safer than dropping the table or treating a degraded reconstruction as authoritative.
 
-**Checkpoint.** Does a digest make the parsed content trustworthy? No. It identifies the exact parsed text under a known record. Authenticity, authorization, parser correctness, and document truth require separate controls.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a content digest make the parsed text trustworthy?</legend>
+<label class="lesson-check-option"><input type="radio" name="w06-q1" value="0"><span>Yes, a SHA-256 digest proves authenticity.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w06-q1" value="1"><span>No. It identifies the exact parsed text; authenticity, parser correctness and truth need separate controls.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q1" value="2"><span>Yes, if the parser is deterministic.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q1" value="3"><span>Only for PDFs.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A digest pins down which bytes you used. It says nothing about who wrote them, whether parsing was right, or whether the content is true.</p>
+</details>
+</div>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What is the difference between parser acceptance and factual acceptance?</legend>
+<label class="lesson-check-option"><input type="radio" name="w06-q2" value="0"><span>There is none; an accepted parse is a fact.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w06-q2" value="1"><span>Parser acceptance means the representation met a boundary contract; facts still need evidence and review.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q2" value="2"><span>Factual acceptance happens inside the parser.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q2" value="3"><span>Parser acceptance requires a human reviewer.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A parser can faithfully extract a wrong or outdated clause. Accepting the parse is a format decision, not a business one.</p>
+</details>
+</div>
 
 ## 2. Metadata and locations are part of a retrieval record
 
@@ -369,6 +418,12 @@ Metadata is not permission. A client’s request containing `tenant_id=northwind
 For tables, preserve at least table ID, row index, page, header representation, and the source text/formula used to create the retrieval representation. A row should not be presented as a complete contractual fact if the parser cannot state which header belongs to which value.
 
 ## 3. A policy is a versioned function, not a string in a config file
+
+<figure class="lesson-figure">
+{% include figures/week-06/chunk-id.svg %}
+<figcaption><strong>Figure 3.</strong> Version and policy are part of identity. That is what makes a comparison or a rollback traceable.</figcaption>
+</figure>
+
 
 ### What changes when “use 200 characters” becomes “use 240”?
 
@@ -587,9 +642,32 @@ For example, a 200-character block with width 120 and overlap 40 produces `[0,12
 
 Before embedding, check the selected model's actual tokenizer limit **including document instructions and special tokens**. Character width is a convenient teaching parameter. Sentence and structure policies use soft targets or natural units, so they can exceed that width. Split, review, or reject oversized model inputs explicitly; silent encoder truncation can remove the very exception you preserved.
 
-**Checkpoint.** Why is overlap a manifest-changing policy rather than a query-time option? It changes the stored chunks themselves. Comparing a no-overlap index with an overlap index is a corpus-policy experiment, not merely a search parameter change.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is overlap a manifest-changing policy rather than a query-time option?</legend>
+<label class="lesson-check-option"><input type="radio" name="w06-q3" value="0"><span>Because it changes query latency.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w06-q3" value="1"><span>Because it changes the stored chunks themselves.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q3" value="2"><span>Because embeddings ignore overlap.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q3" value="3"><span>It is a query-time option.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Overlap creates different stored units. Comparing overlap with no overlap is a corpus-policy experiment that needs its own index and manifest.</p>
+</details>
+</div>
 
 ## 4. Sentence and structure policies preserve different signals
+
+<figure class="lesson-figure">
+{% include figures/week-06/chunk-policies.svg %}
+<figcaption><strong>Figure 4.</strong> Each policy is a trade-off. Choose from the document’s structure and the unit a reviewer must see.</figcaption>
+</figure>
+
 
 ### What boundary is meaningful in P-105?
 
@@ -698,6 +776,25 @@ class StructurePolicy:
 
 The sentence regex is a deterministic illustrative splitter, not a general language parser. Headings and table rows are emitted as atomic chunks, so choosing sentence boundaries does not discard non-prose evidence. A single long sentence can exceed the target width. Sentence citations retain block-level granularity rather than pretending to provide exact sentence offsets. The structure policy keeps each table row as a separate block and inherits its heading, but it does not create a table parser. A real table policy should keep table header, row, column, page, parser confidence, and original coordinates; it should reject ambiguous field mapping rather than make column order look reliable.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why can a table row without its header be misleading?</legend>
+<label class="lesson-check-option"><input type="radio" name="w06-q7" value="0"><span>Rows are always too short to embed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w06-q7" value="1"><span>A value can change meaning when its column association is lost.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q7" value="2"><span>Headers contain the document version.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q7" value="3"><span>It cannot; numbers are self-explanatory.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> “1,000” could be a quantity, a price or a line number. The header is what tells the reader which.</p>
+</details>
+</div>
+
 ## 5. Semantic chunking changes the boundary algorithm, not the truth model
 
 ### Can local similarity decide where a topic ends?
@@ -793,7 +890,32 @@ class SemanticPolicy:
 
 A real local embedding adapter should record model/artifact digest, runtime, query/document or boundary instruction, dimension, normalization, metric, and threshold. A changed threshold is a different policy; a changed model is a different policy even with the same threshold. Evaluate both against fixed and structure-aware policies on the same frozen source snapshot.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What extra contract does semantic chunking introduce?</legend>
+<label class="lesson-check-option"><input type="radio" name="w06-q4" value="0"><span>None; it is just smarter fixed-size chunking.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w06-q4" value="1"><span>A similarity model, metric, preprocessing, threshold and version, with its own evaluation.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q4" value="2"><span>A requirement for GPUs.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q4" value="3"><span>A rule that chunks must be under 100 tokens.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Semantic boundaries come from another model. That model and its threshold are now part of the policy and must be versioned and evaluated.</p>
+</details>
+</div>
+
 ## 6. Parent-child retrieval separates matching from readable context
+
+<figure class="lesson-figure">
+{% include figures/week-06/parent-child.svg %}
+<figcaption><strong>Figure 5.</strong> Match on a focused child; show the reviewer its parent. Both levels share source, version and authorization checks.</figcaption>
+</figure>
+
 
 ### How can a small match return sufficient evidence?
 
@@ -872,6 +994,25 @@ class ParentChildPolicy:
 ```
 
 The implementation uses a nested `flush_section` function to make section state explicit. It returns parents and children in one collection; production retrieval should classify them by lineage and define which kinds are allowed to be matched versus shown. The code does not embed or rank chunks—it produces the lineage a downstream Week 5-compatible retrieval boundary can index.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What must parent and child chunks share?</legend>
+<label class="lesson-check-option"><input type="radio" name="w06-q5" value="0"><span>The same embedding vector.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w06-q5" value="1"><span>Source identity and version, declared lineage, and authorization checks.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q5" value="2"><span>The same length.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q5" value="3"><span>Nothing; they are independent records.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> If a child pointed at a parent from another version, or the parent were not authorized, returning it would mislead or leak.</p>
+</details>
+</div>
 
 ## 7. Build a chunk manifest and filter authorized records before retrieval
 
@@ -1004,6 +1145,12 @@ Operationally, build a new manifest when the parser, OCR engine, raw-source snap
 
 ## 8. Compare policies fairly: retrieval, cost, and support completeness
 
+<figure class="lesson-figure">
+{% include figures/week-06/fair-comparison.svg %}
+<figcaption><strong>Figure 6.</strong> Change one variable at a time, or you cannot say what caused the difference.</figcaption>
+</figure>
+
+
 ### How do we compare chunks without choosing a favorite example?
 
 The comparison unit is a frozen collection of P-101 through P-105 with the same parser output, source versions, authorization filter, retrieval configuration, and query labels. The independent variable is the chunk policy. Do not allow one policy to preserve table headers or metadata while another is given only flattened text unless that is explicitly the comparison being measured.
@@ -1086,6 +1233,25 @@ The table above defines the measurements. Section 14 adds an executed practice r
 3. Run fixed, overlap, sentence, semantic, structure-aware, and parent-child policies on the same source snapshot. Freeze local embedding, metric, top-k, filtering, and retrieval implementation.
 4. Measure retrieval metrics, chunk count, average length, storage, index build time, query latency, duplicate rate, and support completeness. Stratify by document type, table/OCR condition, language, amendment/version, and query type.
 5. Inspect false positives and false negatives with authorized reviewers. Promote only a policy with acceptable quality, security, cost, and failure behavior; retain an exact rollback manifest.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is support completeness stricter than retrieval relevance?</legend>
+<label class="lesson-check-option"><input type="radio" name="w06-q6" value="0"><span>It uses a bigger top-k.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w06-q6" value="1"><span>A relevant chunk may only mention the topic; completeness needs every evidence piece the conclusion requires.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q6" value="2"><span>It is measured by a model judge.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w06-q6" value="3"><span>It ignores precision.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> For P-105 the reviewer needs the line item, the condition and the cross-reference. A chunk that has only one of them is relevant but not sufficient.</p>
+</details>
+</div>
 
 ## 9. Cumulative fixtures and tests make failure visible
 
@@ -1402,6 +1568,20 @@ The adapter checks prompted token counts before encoding and refuses inputs beyo
 Write a short decision note with the source/query fingerprints, parser policy, chunk parameters, model identity, candidate/context budgets, and your measured results. Include one cited failure where the relevant document was found but the returned evidence was incomplete. State which measurements are still missing before you would choose a production policy.
 
 You are ready to move on when you can run the comparison, explain the extra storage from overlap and parent context, prove a returned citation resolves to its source version, and choose a boundary from the evidence unit and model/context limits. Continue with [Week 7: retrieval]({{ '/weeks/week-07/' | relative_url }}) after completing the independent exercises.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Parsing is a trust boundary: keep status, text and locations, and treat output as untrusted.</li>
+<li>A digest identifies parsed text; it does not prove authenticity or truth.</li>
+<li>A chunk policy is a versioned function, and its fingerprint is part of every chunk ID.</li>
+<li>Pick the retrieval unit from document structure and what the reviewer must see.</li>
+<li>Parent-child retrieval matches small units and shows readable, authorized context.</li>
+<li>Compare policies by holding everything else fixed, and measure support completeness, not just relevance.</li>
+</ul>
+</div>
 
 ## Primary documentation
 

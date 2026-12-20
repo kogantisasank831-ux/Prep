@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-labelledby="w08-encoders-title w08-encoders-desc">
+<title id="w08-encoders-title">Bi-encoder versus cross-encoder</title>
+<desc id="w08-encoders-desc">A bi-encoder encodes the query and passage separately and compares vectors, so passage vectors can be prepared ahead of time. A cross-encoder reads the query and passage together and outputs one score for that pair.</desc>
+<defs>
+<marker id="w08-encoders-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-encoders-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-encoders-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-encoders-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-zone" x="10" y="10" width="360" height="215" rx="14"/>
+<text class="fig-label fig-label-alt" x="24" y="30">Bi-encoder</text>
+<rect class="fig-box" x="30" y="45" width="140" height="50" rx="10"/>
+<text class="fig-text" x="100" y="75.5" text-anchor="middle">Query</text>
+<rect class="fig-box" x="210" y="45" width="140" height="50" rx="10"/>
+<text class="fig-text" x="280" y="75.5" text-anchor="middle">Passage</text>
+<rect class="fig-box-alt" x="30" y="125" width="140" height="50" rx="10"/>
+<text class="fig-small" x="100" y="154.25" text-anchor="middle">query vector</text>
+<rect class="fig-box-alt" x="210" y="125" width="140" height="50" rx="10"/>
+<text class="fig-small" x="280" y="145.5" text-anchor="middle">passage vector</text>
+<text class="fig-small" x="280" y="163" text-anchor="middle">(precomputed)</text>
+<polyline class="fig-arrow fig-arrow-alt" points="100,97 100,123" marker-end="url(#w08-encoders-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="280,97 280,123" marker-end="url(#w08-encoders-head-alt)"/>
+<text class="fig-small" x="190" y="205" text-anchor="middle">compare: fast over a big collection</text>
+<rect class="fig-zone" x="390" y="10" width="360" height="215" rx="14"/>
+<text class="fig-label" x="404" y="30">Cross-encoder</text>
+<rect class="fig-box" x="420" y="45" width="300" height="50" rx="10"/>
+<text class="fig-text" x="570" y="75.5" text-anchor="middle">Query + passage, read together</text>
+<rect class="fig-box-accent" x="495" y="125" width="150" height="50" rx="10"/>
+<text class="fig-text" x="570" y="155.5" text-anchor="middle">pair score</text>
+<polyline class="fig-arrow fig-arrow-accent" points="570,97 570,123" marker-end="url(#w08-encoders-head-accent)"/>
+<text class="fig-small" x="570" y="205" text-anchor="middle">finer ordering of a shortlist</text>
+</svg>

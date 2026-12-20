@@ -3,8 +3,8 @@ layout: week
 week: 5
 phase: 2
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-08
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-05/
 title: "Embeddings and vector retrieval: find useful source passages"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-05/beginner/
 ---
 
 Test your understanding with the [Week 5 assessment]({{ '/assessments/week-05/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on vector math, authorized ranking, provenance and retrieval metrics.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>explain what an embedding is and why its model identity matters as much as its numbers;</li>
+<li>choose and interpret dot product, cosine similarity and Euclidean distance;</li>
+<li>state retrieval invariants, including authorizing before any score is computed;</li>
+<li>build an exact cosine index and use it as the baseline for approximate search;</li>
+<li>evaluate retrieval on held-out, task-aligned queries instead of benchmark folklore; and</li>
+<li>rebuild, promote and roll back an index through versioned manifests.</li>
+</ul>
+</div>
 
 ## Find the clause an analyst actually needs
 
@@ -55,20 +67,10 @@ The expected candidates are P-101 and P-104. P-103 is related to inspection and 
 
 Our first implementation follows a short path. Each result keeps its source identity, version, and text so the analyst can check it:
 
-```text
-untrusted sensitive documents
-        |
-        v
-bounded, immutable source records -----> versioned local embedding boundary
-        |                                         |
-        v                                         v
-tenant/object authorisation ------------> immutable vectors + manifest
-                                                  |
-authorised query -------------------------------> exact ranked candidates
-                                                  |
-                                                  v
-                                  source text + score + provenance for review
-```
+<figure class="lesson-figure">
+{% include figures/week-05/retrieval-path.svg %}
+<figcaption><strong>Figure 1.</strong> Everything here is retrieval. The output is a set of candidates for a person or a later stage to check.</figcaption>
+</figure>
 
 No component generates an answer, writes to a procurement system, approves payment, executes a tool, or broadens a caller’s access. A vector and a score are derived data, not a business decision. The original documents, vectors, query text, and result metadata may all be sensitive; do not treat numeric representation as de-identification.
 
@@ -78,7 +80,24 @@ The runnable examples let us test concrete behavior: an unauthorised object is e
 
 The scope stops at retrieval. Detailed long-document splitting is deferred to Week 6. This system returns only selected source records; it has no generated answer, external service, database infrastructure, or capability invocation.
 
-**Checkpoint.** If P-104 is retrieved, what may the caller conclude? Only that the stored P-104 text is a candidate relevant to the query under this model, metric, and index. The caller must inspect its text, identity, active version, and business context before asserting a payment rule.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>P-104 comes back from retrieval. What may the caller conclude?</legend>
+<label class="lesson-check-option"><input type="radio" name="w05-q1" value="0"><span>P-104 states the payment rule the analyst asked about.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w05-q1" value="1"><span>Only that its stored text is a relevant candidate under this model, metric and index.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q1" value="2"><span>That P-104 is the most authoritative document.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q1" value="3"><span>That the analyst is allowed to act on it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Retrieval nominates candidates. The caller still has to read the text, check its identity and version, and confirm the business context.</p>
+</details>
+</div>
 
 ### Before you begin
 
@@ -177,7 +196,24 @@ At a simple level, storing `N` vectors of dimension `D` requires storage proport
 
 That arithmetic explains why dimension affects storage, memory bandwidth, latency, hardware fit, and rebuild cost. It does not say “fewer dimensions are better.” Select a dimension/model pair from held-out retrieval evidence and operational budget, then pin it in the manifest.
 
-**Checkpoint.** Can a 768-dimensional query be compared with a 384-dimensional document vector? No. The operation is undefined. A dimension match is necessary, but it is not enough: two unrelated models can emit the same width.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can a 768-dimensional query vector be compared with a 384-dimensional document vector?</legend>
+<label class="lesson-check-option"><input type="radio" name="w05-q2" value="0"><span>Yes, after padding the shorter one with zeros.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q2" value="1"><span>Yes, cosine similarity handles different lengths.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w05-q2" value="2"><span>No. The operation is undefined, and even equal widths are not enough for compatibility.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q2" value="3"><span>Only if both come from the same vendor.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Different widths cannot be compared at all. Matching widths are necessary but not sufficient: two unrelated models can both emit 768 numbers with unrelated geometry.</p>
+</details>
+</div>
 
 For a concrete storage estimate, 100,000 vectors with 384 float32 coordinates need `100000 × 384 × 4 = 153,600,000` bytes, or 153.6 MB, for packed coordinates alone. At 768 dimensions that becomes 307.2 MB. Source text, IDs, metadata, index structures, and runtime allocations add to that amount. The lab's Python tuples and Python floats consume more than packed float32 storage; do not use this calculation as a measured process-memory result or a hardware-fit guarantee.
 
@@ -236,7 +272,29 @@ For normalized vectors, cosine similarity equals the dot product. The equality i
 
 The baseline below stores normalized vectors and still calls `cosine_similarity` for clarity. It rejects zero vectors instead of inventing a score. A real adapter must document whether it already normalizes vectors. Applying normalization twice is mathematically harmless for non-zero vectors but can obscure provenance; omitting required normalization changes rankings.
 
-**Checkpoint.** If cosine similarity is `0.91`, is the returned clause 91% true? No. The score records geometric alignment under one model and metric. Truth requires source review and domain validation.
+<figure class="lesson-figure">
+{% include figures/week-05/similarity-metrics.svg %}
+<figcaption><strong>Figure 2.</strong> The lesson’s own example, q = [1, 1] and d = [2, 0]. Pick the metric the embedding model documents, and keep normalization an explicit rule.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Cosine similarity is <code>0.91</code>. Is the returned clause 91% true?</legend>
+<label class="lesson-check-option"><input type="radio" name="w05-q3" value="0"><span>Yes, cosine is a probability.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q3" value="1"><span>Roughly, if the model is good.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w05-q3" value="2"><span>No. It measures geometric alignment under one model and metric.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q3" value="3"><span>Only if vectors are normalized.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Cosine is not a confidence or truth score. Whether a clause is correct needs source review and domain checks.</p>
+</details>
+</div>
 
 ## 4. State retrieval invariants before starting a local model
 
@@ -250,6 +308,12 @@ Before writing the search loop, agree on six rules that its tests can check:
 4. Every vector was produced under the exact model identity and preprocessing contract in the manifest.
 5. Authorization determines the candidate set before a score is computed. Ranking an object and filtering it afterward can leak existence, scores, or timing.
 6. Equal scores sort by stable `chunk_id`, not insertion order or runtime luck.
+
+<figure class="lesson-figure">
+{% include figures/week-05/authorize-first.svg %}
+<figcaption><strong>Figure 3.</strong> Rule 5 and rule 6 from the list. Forbidden records should never be scored at all.</figcaption>
+</figure>
+
 
 These are small but consequential contracts. They make a failure explicit at the right boundary rather than producing a plausible result after an incompatible rebuild or unauthorised search.
 
@@ -459,7 +523,24 @@ The narrow source-ID allowlist makes the colon-delimited chunk ID unambiguous; a
 
 The content digest lets an operator distinguish “P-101 version 1 with these exact bytes” from an identically titled but amended record. A digest does not prove source authenticity by itself; it proves identity of bytes relative to a trusted ingestion record.
 
-**Checkpoint.** Why include `document_version` in a chunk ID? A source title and document ID can survive an amendment. Retrieval must be able to show which immutable version supplied its evidence.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why include <code>document_version</code> in a chunk ID?</legend>
+<label class="lesson-check-option"><input type="radio" name="w05-q4" value="0"><span>To make IDs longer and harder to guess.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w05-q4" value="1"><span>Because a document ID can survive an amendment; retrieval must show which version supplied the evidence.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q4" value="2"><span>Because the embedding model needs it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q4" value="3"><span>To sort chunks by date.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> An amended contract keeps its ID but changes its text. Without the version, a result could not prove which wording it came from.</p>
+</details>
+</div>
 
 ## 6. Inject a local embedding adapter and version its behavior
 
@@ -1029,7 +1110,24 @@ assert index.manifest.chunk_policy == "one-short-document-one-chunk/v1"
 
 An operational manifest should additionally reference an immutable source snapshot, build command/config digest, approval state, and storage location. It should not embed document text or credentials. Keep source/document access checks authoritative at read time; an index manifest is not an access-control list.
 
-**Checkpoint.** Why is a matching dimension insufficient for compatibility? Two embeddings can both have five, 384, or 768 dimensions while using different models, artifacts, preprocessing, normalization, or query/document instructions. Their coordinates do not share a guaranteed geometry.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is a matching dimension not enough for two embeddings to be compatible?</legend>
+<label class="lesson-check-option"><input type="radio" name="w05-q5" value="0"><span>It is enough if both are normalized.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w05-q5" value="1"><span>Different models, preprocessing or instructions can share a width but not a geometry.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q5" value="2"><span>Because dimensions must also be powers of two.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q5" value="3"><span>It is enough for cosine, but not for dot product.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Width is just a count of numbers. Comparability comes from the same model, artifact, preprocessing, normalization and query/document convention.</p>
+</details>
+</div>
 
 ## 9. Dense retrieval and the exact baseline
 
@@ -1053,13 +1151,10 @@ Exact does not mean relevant. An exact scan returns the closest vectors under th
 
 At large `N × D`, exhaustive comparison can exceed latency or memory-bandwidth budgets. **Approximate nearest-neighbour (ANN)** methods inspect a strategically selected portion of vector space and return likely neighbours more quickly. Graph- and partition-based algorithms differ internally, but the contract is common: parameters exchange exact-neighbour recall, latency, build cost, and memory.
 
-```text
-exact scan: query -> compare with every authorised vector -> exact metric ranking
-
-ANN path:  query -> traverse/search a configured structure -> likely neighbours
-                                  |                          |
-                                  +---- tune and measure -----+
-```
+<figure class="lesson-figure">
+{% include figures/week-05/exact-vs-ann.svg %}
+<figcaption><strong>Figure 4.</strong> Keep the exact path as the yardstick, and adopt ANN only when measured latency or memory needs it.</figcaption>
+</figure>
 
 ANN is not a quality upgrade. It may miss the exact best neighbour, return a different order, require more memory than raw vectors, or show uneven latency across query types. An implementation can have high ANN recall and still retrieve semantically irrelevant passages because the embedding model is wrong for the task.
 
@@ -1073,7 +1168,24 @@ This is not relevance Recall@k. It asks whether ANN recovered the baseline’s v
 
 For an access-controlled corpus, make the filtering semantics part of the comparison. An ANN structure built over all tenants cannot authorize a query by searching all candidates and merely hiding the final text. The candidate generation itself must respect the allowed partition or trustworthy pre-filter. The teaching index filters frozen entries before exact scoring. That prevents forbidden result records from entering its ranking, but it is not a constant-time implementation or a proof against all timing side channels. Scalable multi-tenant ANN needs a separate partitioning/filtering and threat model.
 
-**Checkpoint.** If ANN recall@10 is 0.98, does that mean relevance Recall@10 is 0.98? No. It means the ANN result overlaps the exact vector neighbours at the configured cutoff. Both paths can be irrelevant to the user’s question.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>ANN recall@10 is 0.98. Does that mean relevance Recall@10 is 0.98?</legend>
+<label class="lesson-check-option"><input type="radio" name="w05-q6" value="0"><span>Yes, they are the same metric.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w05-q6" value="1"><span>No. It measures overlap with exact vector neighbours, not whether those are relevant.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q6" value="2"><span>Yes, if the exact search is correct.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q6" value="3"><span>No, it means 98% of queries returned results.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> ANN recall compares two vector searches. Both could miss what the analyst needs; relevance needs labelled queries.</p>
+</details>
+</div>
 
 ## 11. Domain-specific models require domain-specific evidence
 
@@ -1170,7 +1282,24 @@ Measure latency at a declared boundary: for example, from accepted authorized qu
 
 Stratify metrics by document type, language, query length, supplier/product-code presence, negation, temporal amendments, and tenant size where privacy permits. A model that improves average Recall@10 while failing all negation queries is unsafe for a contract-search use case. Inspect false positives and false negatives with authorised reviewers; do not log raw sensitive text into a general telemetry system.
 
-**Checkpoint.** Can an embedding benchmark replace your governed procurement evaluation set? No. Broad benchmarks are useful screening evidence, but only task-aligned held-out queries, labels, access constraints, and operating conditions establish suitability for this retrieval boundary.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can a public embedding benchmark replace your governed procurement evaluation set?</legend>
+<label class="lesson-check-option"><input type="radio" name="w05-q7" value="0"><span>Yes, if the model ranks highly.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w05-q7" value="1"><span>No. Only task-aligned held-out queries, labels and constraints show suitability here.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q7" value="2"><span>Yes, benchmarks are more rigorous.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q7" value="3"><span>Only for English documents.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Benchmarks are useful screening evidence. Suitability for this boundary needs queries, labels, access rules and conditions from this task.</p>
+</details>
+</div>
 
 ## 13. Semantic similarity can be operationally wrong
 
@@ -1200,7 +1329,29 @@ Choose `k` from workflow evidence, not habit. If a reviewer can inspect two pass
 
 Do not confuse top-k with a confidence threshold. A result appears at rank one even when every score is weak. A score threshold introduces another policy that requires calibration, an explicit empty-result outcome, and evaluation by query group. “No authorized result above threshold” means exactly that; it does not prove the source corpus contains no relevant fact.
 
-**Checkpoint.** Why is `top_k=100` not automatically safer? It can find more candidates, but it can swamp review with semantically adjacent text, increase sensitive-data exposure, and make the relevant source harder to identify.
+<figure class="lesson-figure">
+{% include figures/week-05/top-k.svg %}
+<figcaption><strong>Figure 5.</strong> Choose k for the person who reads the results, then check it on held-out queries.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is <code>top_k=100</code> not automatically safer?</legend>
+<label class="lesson-check-option"><input type="radio" name="w05-q8" value="0"><span>It is always slower than the latency budget.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w05-q8" value="1"><span>It can bury the relevant source in adjacent text and expose more sensitive data.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q8" value="2"><span>Indexes cannot return more than 10 results.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w05-q8" value="3"><span>It lowers cosine scores.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> More results can raise recall, but they also raise review effort, latency and exposure. The right k is a workflow decision.</p>
+</details>
+</div>
 
 ## 15. Rebuild, promotion, rollback, and observability
 
@@ -1210,21 +1361,10 @@ An index is a materialized view of an immutable corpus under a model configurati
 
 Use a controlled lifecycle:
 
-```text
-candidate manifest + immutable source snapshot
-        |
-        +--> loader/index invariant tests
-        +--> held-out relevance evaluation
-        +--> ANN comparison with exact baseline, if applicable
-        +--> latency, memory, subgroup, security review
-        |
-        v
-manual promotion of immutable manifest
-        |
-        +--> serve known index ID
-        |
-        +--> rollback by selecting prior approved manifest
-```
+<figure class="lesson-figure">
+{% include figures/week-05/index-lifecycle.svg %}
+<figcaption><strong>Figure 6.</strong> An index is a materialized view of one corpus under one model configuration. Rollback means choosing a known manifest, not re-embedding from memory.</figcaption>
+</figure>
 
 Rollback is manifest selection, not “embed everything again with whatever version worked last month.” Preserve prior approved artifacts/index snapshots according to retention policy, verify their digests, and record why promotion or rollback occurred. A cache keyed only by model nickname is unsafe because nicknames hide artifact and preprocessing changes.
 
@@ -1405,6 +1545,21 @@ Deliver a small procurement-search application with document loading, explicit i
 - [ ] My interview notebook answers all three roadmap questions: evaluation, semantically related mistakes, and top-k's recall/noise trade-off.
 
 Update your evaluation log and weekly changelog. Record an architecture decision on starting with exact retrieval and one short document per chunk. A real-model comparison can extend this baseline; Week 6 will test how document parsing and chunk choices change what the retriever can find.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>An embedding is model output; its identity includes artifact, preprocessing, dimension, metric and convention.</li>
+<li>Cosine compares direction, dot product adds magnitude, Euclidean measures distance. Use the one the model documents.</li>
+<li>A score is geometric alignment, not truth or confidence.</li>
+<li>Authorize before scoring, and break ties by a stable ID.</li>
+<li>Exact search is the yardstick; ANN recall is overlap with it, not relevance.</li>
+<li>Evaluate on task-aligned, held-out queries, and choose top-k for the reader.</li>
+<li>Rebuild on any contract change and promote or roll back by manifest.</li>
+</ul>
+</div>
 
 ## Next action: replace the teaching adapter only after the benchmark exists
 

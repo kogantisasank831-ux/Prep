@@ -3,8 +3,8 @@ layout: week
 week: 12
 phase: 3
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-08
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-12/
 title: "Deploy the guarded assistant as a service"
@@ -16,6 +16,19 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-12/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>define a small HTTP contract and keep transport status apart from answer outcome;</li>
+<li>establish identity in a trusted adapter before reading the question;</li>
+<li>persist sources with their permissions and filter before vector ranking;</li>
+<li>keep blocking work off the event loop and hold admission until work really ends;</li>
+<li>scope caches to identity and recheck permission on every hit;</li>
+<li>tell rate limits from concurrency limits, and stream only safe, complete results; and</li>
+<li>package the service with Compose and file-backed secrets.</li>
+</ul>
+</div>
 
 ## The assistant works. Can someone else run it?
 
@@ -45,6 +58,12 @@ The [Week 12 assessment]({{ '/assessments/week-12/' | relative_url }}) draws 10 
 
 ## Give the caller a small contract
 
+<figure class="lesson-figure">
+{% include figures/week-12/service-architecture.svg %}
+<figcaption><strong>Figure 1.</strong> What this week builds around the Week 11 assistant. Each box gets a section below.</figcaption>
+</figure>
+
+
 What should a client have to know? It needs a server address, a credential and a question. It should not need the Python classes used inside retrieval.
 
 The request body is deliberately familiar:
@@ -67,7 +86,24 @@ The server generates the request ID. It supports correlation across this executi
 
 Both ask endpoints consume the same strict raw envelope. Received body bytes are counted as they arrive, with a 4,096-byte bound and a three-second body-read deadline. Decoding then enforces the existing 1,000-character question, duplicate-key, nesting and UTF-8 rules. The declared OpenAPI model describes the body; the raw parser supplies the additional representation checks. A `Content-Length` assertion cannot authorize a larger actual body.
 
-**Checkpoint:** Should a client treat a 200 refusal as a successful answer-quality result? It should record the normal transport outcome and the refusal separately. Next, decide which identity is allowed to ask.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Should a client treat an HTTP 200 refusal as a successful answer?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q1" value="0"><span>Yes, 200 means success.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q1" value="1"><span>No. Record the transport outcome and the refusal separately.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q1" value="2"><span>No, refusals must return 4xx.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q1" value="3"><span>Yes, if the body is valid JSON.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The request worked; the assistant declined. Those are two facts and both should be visible.</p>
+</details>
+</div>
 
 ## Establish identity before reading the question
 
@@ -79,7 +115,24 @@ This is an intentionally small authentication adapter. It has no signup, account
 
 The distinction matters inside the database too. A signed-in analyst still needs a grant on a particular source version. The protected catalogue retains that decision, and the application database role cannot update it.
 
-**Checkpoint:** If North and South both use the name `analyst`, can that name alone select a document? The source identity must still include tenant and version. Follow that identity into storage.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>North and South both have a user called <code>analyst</code>. Can that name alone select a document?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q2" value="0"><span>Yes, names are unique enough.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q2" value="1"><span>No. Source identity must still include tenant and version.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q2" value="2"><span>Yes, within the same database.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q2" value="3"><span>Only for public documents.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Principal names can repeat across tenants. Identity and storage keys must carry the tenant.</p>
+</details>
+</div>
 
 ## Persist the source and its permission together
 
@@ -102,7 +155,24 @@ The placeholders are bound by Psycopg. The question does not become SQL, and the
 
 Two database identities have different jobs. The bootstrap process creates the isolated schema and inserts the synthetic fixture. The API's `rag_reader` role receives SELECT on the owned tables. Its requests also use read-only transactions. These permissions reduce the consequences of an application mistake; they do not turn a shared database credential into row-level tenant authentication. The fixed scoped query remains a boundary that needs tests.
 
-**Checkpoint:** Would a database password shared by the API prove which end user owns a request? It identifies the application's database role. End-user scope still comes from the trusted HTTP adapter.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does the API’s shared database password prove which end user made a request?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q3" value="0"><span>Yes, every request uses it.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q3" value="1"><span>No. It identifies the application’s database role; end-user scope comes from the HTTP adapter.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q3" value="2"><span>Yes, with row-level security.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q3" value="3"><span>Only in development.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The database sees the service, not the person. User scope has to be passed in from the trusted identity boundary.</p>
+</details>
+</div>
 
 ## Check the representation before vector ranking
 
@@ -129,9 +199,32 @@ At most twelve vector candidates proceed to the actual Week 11 guarded assistant
 
 The repository reads at most 256 scoped chunks before pin validation. This design makes the ordering easy to verify, but it reads more source data than a large indexed service would. Scaling it would require a reviewed storage/index contract that preserves authorization and integrity checks, followed by workload and recall measurements.
 
-**Checkpoint:** Does adding an ANN index automatically preserve these guarantees? Its filtering and recall behavior must be evaluated under the intended scope. The present exact eligible-set scan avoids making that untested claim.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does adding an ANN index automatically keep the filtering guarantees of the exact scan?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q4" value="0"><span>Yes, indexes don’t change results.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q4" value="1"><span>No. Its filtering and recall must be evaluated under the intended scope.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q4" value="2"><span>Yes, pgvector filters first.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q4" value="3"><span>Only for cosine distance.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> ANN indexes can interact with filters in surprising ways. Until that is measured, the exact eligible-set scan is the honest choice.</p>
+</details>
+</div>
 
 ## Let the event loop wait for I/O
+
+<figure class="lesson-figure">
+{% include figures/week-12/event-loop.svg %}
+<figcaption><strong>Figure 2.</strong> The adapter’s real I/O behavior decides whether the loop is free, not the function signature.</figcaption>
+</figure>
+
 
 An async endpoint can pause while a database operation is waiting. During that pause, the event loop can serve another ready task. Writing `async def` does not change the behavior of a blocking call placed inside it.
 
@@ -159,9 +252,32 @@ The existing guarded assistant is synchronous Python work. The service sends tha
 
 The two source reads also have a dependency: the later read checks whether the earlier computation is still returnable. Running them together would defeat that purpose, even though async tools can schedule independent operations concurrently.
 
-**Checkpoint:** If an async function calls a synchronous SDK directly, has the SDK become nonblocking? The adapter's actual I/O behavior decides that. Now account for what happens when the caller leaves.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>An async function calls a synchronous SDK directly. Has the SDK become non-blocking?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q5" value="0"><span>Yes, <code>async def</code> makes it non-blocking.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q5" value="1"><span>No. The SDK’s actual I/O behavior decides that.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q5" value="2"><span>Yes, if awaited.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q5" value="3"><span>Only on Linux.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Wrapping a blocking call in an async function still blocks the loop while it runs.</p>
+</details>
+</div>
 
 ## Keep admission until the work actually ends
+
+<figure class="lesson-figure">
+{% include figures/week-12/admission.svg %}
+<figcaption><strong>Figure 3.</strong> Releasing on cancel would let repeated cancellations run more work than the advertised bound.</figcaption>
+</figure>
+
 
 This process admits two expensive request pipelines at a time. A third request receives 503 with a retry hint instead of joining an unbounded queue. Admission is separate from how many requests are allowed during a minute.
 
@@ -173,7 +289,24 @@ This is bounded ownership, not a hard thread-kill mechanism. A replaced adapter 
 
 Database connects use a three-second connect setting; statements have a two-second server-side timeout, and each snapshot await has a four-second application timeout. These bounds cover different pieces of work. They are not a measured end-to-end latency promise or a process memory cap.
 
-**Checkpoint:** Why does the cancellation test check that a third request remains busy after the first caller cancels? It verifies the lifetime of actual work rather than only the lifetime of an HTTP await.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why does the cancellation test check that a third request is still refused after the first caller cancels?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q6" value="0"><span>To test the rate limiter.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q6" value="1"><span>It verifies the slot lasts as long as the real work, not just the HTTP await.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q6" value="2"><span>Because cancellation is not supported.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q6" value="3"><span>To measure latency.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The worker keeps running after the caller leaves. The test proves admission tracks that work.</p>
+</details>
+</div>
 
 ## Read a new snapshot before returning
 
@@ -185,9 +318,32 @@ This check is conservative: a relevant catalogue change can reject a response ev
 
 The real PostgreSQL integration test changes and commits a grant during the computation callback. That is important evidence: two in-memory dictionaries alone would not demonstrate the transaction behavior.
 
-**Checkpoint:** Would keeping a transaction open for the whole answer automatically make a later permission read current? Its isolation level and snapshot rules decide what it sees. A new transaction makes the intended visibility check explicit here.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Would keeping one transaction open for the whole answer make a later permission read current?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q7" value="0"><span>Yes, transactions always see the latest data.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q7" value="1"><span>No. Isolation and snapshot rules decide what it sees; a new transaction makes the check explicit.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q7" value="2"><span>Yes, with autocommit.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q7" value="3"><span>Only for reads.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A long transaction may read an old snapshot. Starting a fresh one for the final permission check makes visibility explicit.</p>
+</details>
+</div>
 
 ## Cache validated work within its scope
+
+<figure class="lesson-figure">
+{% include figures/week-12/cache-recheck.svg %}
+<figcaption><strong>Figure 4.</strong> Permission is a decision made at read time, every time.</figcaption>
+</figure>
+
 
 Two identical questions can have different answers for different principals or source versions. A question-only key would merge those cases.
 
@@ -207,9 +363,32 @@ Most importantly, a hit still performs the first scoped vector snapshot and the 
 
 HTTP responses separately use `Cache-Control: no-store`. The server's deliberate internal cache and a browser/proxy cache have different owners and rules.
 
-**Checkpoint:** Does a correct key make a cached answer permanently authorized? Permission is a current read decision, so the hit still needs its checks.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a correct cache key make a cached answer permanently authorized?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q8" value="0"><span>Yes, the key includes the principal.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q8" value="1"><span>No. Permission is a current read decision, so the hit still needs its checks.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q8" value="2"><span>Yes, until the TTL expires.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q8" value="3"><span>Only for the same tenant.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Access can be revoked between writing and reading the cache.</p>
+</details>
+</div>
 
 ## Distinguish rate from concurrency
+
+<figure class="lesson-figure">
+{% include figures/week-12/rate-vs-concurrency.svg %}
+<figcaption><strong>Figure 5.</strong> Two separate limits, two separate status codes.</figcaption>
+</figure>
+
 
 A rate limiter counts admitted attempts over time. An admission limiter bounds work currently in flight. Neither quantity can be inferred from a count of registered users.
 
@@ -235,7 +414,24 @@ A fixed window permits a burst around a window boundary. The limiter also lives 
 
 The container consequently runs one API worker. Uvicorn also has a connection/concurrency setting of sixteen; that server setting is a separate protective layer with its own refusal behavior, not the two-pipeline application contract.
 
-**Checkpoint:** Is a 429 interchangeable with a 503 busy response? They describe different constraints and should lead to different diagnosis.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is a 429 interchangeable with a 503 busy response?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q9" value="0"><span>Yes, both mean try later.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q9" value="1"><span>No. They describe different constraints and lead to different diagnosis.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q9" value="2"><span>Yes, clients treat them the same.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q9" value="3"><span>429 is for servers, 503 for clients.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> 429 says this principal used up its allowance; 503 says the service is at capacity right now.</p>
+</details>
+</div>
 
 ## Stream a result only after it is safe to release
 
@@ -260,7 +456,24 @@ This is a validated-result stream, with no model token generation. It deliberate
 
 Authentication, body, admission and dependency failures occur before streaming headers. Once a stream has started, a connection can still fail. Clients should require `done` before treating it as complete. There is no replay cursor, durable job or promise to finish after a disconnected client. The generator checks disconnection between its bounded frames. A POST/bearer stream also needs an HTTP streaming client that supports that contract; the browser's basic GET-oriented EventSource interface is not a direct replacement.
 
-**Checkpoint:** Does receiving a 200 streaming header prove the client received the full answer? The completion marker supplies an additional piece of transport evidence.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a 200 streaming header prove the client received the full answer?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q10" value="0"><span>Yes, 200 means complete.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q10" value="1"><span>No. A completion marker at the end supplies that evidence.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q10" value="2"><span>Yes, if Content-Length is set.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q10" value="3"><span>Only over HTTP/2.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Headers are sent first. A stream can still break partway; the completion marker shows it finished.</p>
+</details>
+</div>
 
 ## Configure the process without baking in secrets
 
@@ -284,7 +497,24 @@ Compose secrets are file mounts with explicit per-service access. This local arr
 
 A bad or missing secret prevents application startup. A changed file does not update credentials already loaded in memory. Database-role rotation also needs a coordinated database change; replacing one mounted file alone cannot change a stored password.
 
-**Checkpoint:** Why can deleting and regenerating local password files break an otherwise healthy persisted database? The stored role password and the newly supplied password would no longer agree.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why can regenerating local password files break a healthy persisted database?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q11" value="0"><span>New passwords are too long.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q11" value="1"><span>The stored role password no longer matches the newly supplied one.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q11" value="2"><span>Compose deletes the volume.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q11" value="3"><span>pgvector needs a reinstall.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The database kept the old password in its volume. The service now presents a different one.</p>
+</details>
+</div>
 
 ## Package the running boundary
 
@@ -298,7 +528,24 @@ The API joins a frontend bridge for host port publishing and the internal backen
 
 The Dockerfile pins Python 3.13.12; the database image pins a pgvector/PG17 versioned tag. Candidate CI records the built image ID and verifies the real stack. A production release would additionally require its image provenance, vulnerability policy, immutable promotion, recovery and ownership decisions.
 
-**Checkpoint:** Where does `localhost` point from inside the API container? It refers to that container. `db` is the service name used for the PostgreSQL connection.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Inside the API container, where does <code>localhost</code> point?</legend>
+<label class="lesson-check-option"><input type="radio" name="w12-q12" value="0"><span>To the host machine.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w12-q12" value="1"><span>To that container itself; use the <code>db</code> service name for PostgreSQL.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q12" value="2"><span>To the database container.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w12-q12" value="3"><span>To the Compose network gateway.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Each container has its own localhost. Compose service names are how containers reach each other.</p>
+</details>
+</div>
 
 ## Run the demonstration from a clean checkout
 
@@ -361,6 +608,21 @@ Try these independent exercises:
 | What remains before public hosting? | Identity/TLS, traffic and latency objectives, shared limits/cache policy, backups/recovery, image/security gates and an operating owner. |
 
 Your deliverable is a reproducible local service, an allowed/refused request comparison, real storage/HTTP evidence, and an honest explanation of the remaining deployment decisions. That completes the Phase 3 demonstration milestone. Week 13 introduces tool calling, where arguments and actual actions need their own authority checks. Use the [Week 12 assessment]({{ '/assessments/week-12/' | relative_url }}) to check the service concepts and Python syntax before presenting the build.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Keep the HTTP contract small, and report transport status and answer outcome separately.</li>
+<li>Identity comes from a trusted adapter before the body is read; tenant is part of every source identity.</li>
+<li>Persist sources with their permissions and filter before ranking.</li>
+<li><code>async def</code> doesn’t unblock a synchronous call; measure what actually waits.</li>
+<li>Hold an admission slot until the worker really ends, not until the caller leaves.</li>
+<li>Cache within scope and recheck permission on every hit.</li>
+<li>Rate limits (429) and concurrency limits (503) are different constraints.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

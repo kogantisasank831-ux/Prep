@@ -3,8 +3,8 @@ layout: week
 week: 8
 phase: 2
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-08
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-08/
 title: "Reranking and context construction: turn candidates into cited evidence"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-08/beginner/
 ---
 
 Test your understanding with the [Week 8 assessment]({{ '/assessments/week-08/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on reranking, protected rewrites, exact source spans, context budgets and citations.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>give first-stage retrieval and reranking separate jobs and limits;</li>
+<li>explain why a cross-encoder scores query–passage pairs differently from a bi-encoder;</li>
+<li>compare rerankers fairly on the same candidate pool;</li>
+<li>review query rewrites, deduplicate and compress without losing the answer;</li>
+<li>budget the context you actually serialize; and</li>
+<li>validate citations, and tell citation validity apart from support and correctness.</li>
+</ul>
+</div>
 
 ## The right document can still leave you without an answer
 
@@ -52,6 +64,12 @@ In this lab, authorization and metadata predicates determine the eligible corpus
 
 These are separate limits:
 
+<figure class="lesson-figure">
+{% include figures/week-08/two-stage.svg %}
+<figcaption><strong>Figure 1.</strong> The default teaching limits from the table below, drawn as a pipeline.</figcaption>
+</figure>
+
+
 | Limit | Default | What it controls |
 | --- | ---: | --- |
 | Retrieval depth per path | 8 | How far BM25 and the dense path can contribute |
@@ -64,9 +82,37 @@ Increasing retrieval depth can help a missing clause reach the shortlist. Increa
 
 Suppose the eligible gold evidence consists of three chunks and the six-candidate pool contains only two. Even a perfect reordering can return at most those two, so Recall@3 cannot exceed 2/3 for that request. If all three enter the pool but only two enter the top three, reranking has room to improve the result. Inspect that candidate ceiling before changing the scoring model.
 
-**Checkpoint:** If a payment clause is absent from all six candidates, which stage should you investigate first? Start with ingestion, chunking, eligibility and candidate retrieval. A reranker cannot score a passage it never receives.
+<figure class="lesson-figure">
+{% include figures/week-08/candidate-ceiling.svg %}
+<figcaption><strong>Figure 2.</strong> Inspect what reached the pool before you change the scoring model.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The payment clause is missing from all six candidates. Which stage do you investigate first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w08-q1" value="0"><span>The reranker’s model.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w08-q1" value="1"><span>Ingestion, chunking, eligibility and candidate retrieval.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q1" value="2"><span>The answer template.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q1" value="3"><span>The citation validator.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A reranker cannot score a passage it never receives. The miss happened upstream.</p>
+</details>
+</div>
 
 ## Why a cross-encoder sees a different problem
+
+<figure class="lesson-figure">
+{% include figures/week-08/bi-vs-cross.svg %}
+<figcaption><strong>Figure 3.</strong> One discovers candidates cheaply; the other spends query-dependent work to order a few.</figcaption>
+</figure>
+
 
 A bi-encoder represents a query and a passage separately. A similarity function compares those representations. Passage vectors can be prepared before the query arrives, which makes this useful for retrieving from a large collection.
 
@@ -101,7 +147,24 @@ print(scores)
 
 It counts unique-token overlap, adds bonuses for a few commercial phrases and contains a small payment-clause rule. It is useful for tracing a reranker boundary, but its improvement on visible procurement examples is partly constructed by those rules. It is **not** evidence of learned language understanding. The optional local model must pass the same output contract, and its effectiveness must be measured separately.
 
-**Checkpoint:** Can the default scorer prove a statement is commercially correct? No. It only assigns a teaching relevance score. We still need source identity, support and a clear answer policy.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can the default pair scorer prove a statement is commercially correct?</legend>
+<label class="lesson-check-option"><input type="radio" name="w08-q2" value="0"><span>Yes, a high score means correct.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w08-q2" value="1"><span>No. It assigns a teaching relevance score; source identity, support and an answer policy are still needed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q2" value="2"><span>Yes, if it is a cross-encoder.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q2" value="3"><span>Only above a 0.9 threshold.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Relevance ordering is not verification. Correctness needs evidence and rules beyond any ranking score.</p>
+</details>
+</div>
 
 ## Measure the reorder without changing the contest
 
@@ -131,7 +194,24 @@ For Q09, the important change is concrete:
 
 Block 8 carries the Net 30 clause. Block 9 links that condition to Schedule A. Block 6 supplies the 1,000 kg line item. All three have a job; replacing the supplier summary with the actual clause is what repairs this example.
 
-**Checkpoint:** Could MRR improve while the answer still lacks the quantity? Yes. MRR rewards the first relevant result. A question that needs three evidence units needs a completeness check too.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Could MRR improve while the answer still lacks the quantity?</legend>
+<label class="lesson-check-option"><input type="radio" name="w08-q3" value="0"><span>No, MRR measures completeness.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w08-q3" value="1"><span>Yes. MRR rewards the first relevant result; multi-part answers need a completeness check.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q3" value="2"><span>No, MRR would drop.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q3" value="3"><span>Only if k is larger than 3.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Moving one relevant chunk to the top helps MRR even if another required chunk is still missing.</p>
+</details>
+</div>
 
 ## A rewrite must keep the question's constraints
 
@@ -157,7 +237,24 @@ This check catches specific lexical losses. It cannot prove equivalence. “Appr
 
 Principal identity and metadata filters remain structured request fields. A rewritten query cannot grant access to another tenant or change a supplier predicate. If a future LLM proposes a query, validate its output as data at that boundary; do not let it choose authorization policy.
 
-**Checkpoint:** Why retain the original query even when a rewrite looks good? It preserves an independent retrieval path for exact wording and makes it possible to inspect what the variant added or displaced.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why keep the original query even when a rewrite looks good?</legend>
+<label class="lesson-check-option"><input type="radio" name="w08-q4" value="0"><span>To double the candidate count.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w08-q4" value="1"><span>It keeps an independent path for exact wording and shows what the variant added or displaced.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q4" value="2"><span>Rewrites cannot be cached.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q4" value="3"><span>The reranker requires two queries.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A rewrite can drop a code, quantity or condition. The original remains the ground truth for what was asked.</p>
+</details>
+</div>
 
 ## Multi-query retrieval adds opportunities and work
 
@@ -187,7 +284,29 @@ This conservative rule will miss semantic duplicates and repeated headers embedd
 
 Deduplication follows scoring here so the highest-ranked copy survives. Source diversity can be a later selection objective, but do not maximize diversity at the expense of required clauses from the same document. Inspect the answer's evidence structure before adding a diversity heuristic.
 
-**Checkpoint:** Should two different versions with the same paragraph be collapsed by exact text alone? No. First decide which version the question is permitted to use. Text equality does not settle effective dates or authority.
+<figure class="lesson-figure">
+{% include figures/week-08/dedupe.svg %}
+<figcaption><strong>Figure 4.</strong> Text equality is not enough to collapse records. Authority, version and complementary meaning come first.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Should two different versions with the same paragraph be collapsed by exact text alone?</legend>
+<label class="lesson-check-option"><input type="radio" name="w08-q5" value="0"><span>Yes, identical text is a duplicate.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w08-q5" value="1"><span>No. First decide which version the question may use.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q5" value="2"><span>Yes, keep the newer one automatically.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q5" value="3"><span>Only if their digests match.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Equal text does not settle effective dates or authority. Choose the permitted version, then deduplicate.</p>
+</details>
+</div>
 
 ## Compression changes what evidence the reader receives
 
@@ -207,9 +326,32 @@ This is an experiment, not the default policy. Sentences can depend on headings,
 
 Abstractive compression adds another boundary: a model creates new text that may alter a number, merge sources or erase a negation. To adopt it, preserve source alignment, evaluate required facts and conditions, validate structured output and compare with an extractive baseline. Do not label a generated summary as a verbatim source quote.
 
-**Checkpoint:** Why are valid citation offsets insufficient to approve compression? They prove where a surviving quote came from. They say nothing about the source material the compressor discarded.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why are valid citation offsets not enough to approve compression?</legend>
+<label class="lesson-check-option"><input type="radio" name="w08-q6" value="0"><span>Offsets can be negative.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w08-q6" value="1"><span>They prove where a surviving quote came from, not what the compressor discarded.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q6" value="2"><span>Compression changes the source digest.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q6" value="3"><span>Offsets are measured in tokens.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A compressor can keep an exact sentence and drop its qualifier. Offsets cannot detect a missing condition.</p>
+</details>
+</div>
 
 ## Budget the context you actually serialize
+
+<figure class="lesson-figure">
+{% include figures/week-08/context-budget.svg %}
+<figcaption><strong>Figure 5.</strong> Illustrative proportions. Overhead counts against the budget just like source text.</figcaption>
+</figure>
+
 
 Five hundred characters of source text do not produce a five-hundred-character context. The envelope also includes citation labels, document/version identifiers, locations, separators and JSON escaping. Counting only paragraph lengths makes the budget misleading.
 
@@ -243,9 +385,32 @@ To test your generator, hold evidence membership, wording, total length, questio
 
 Adding filler changes length and content as well as position. Changing which chunks fit changes evidence membership. Record those changes instead of calling the entire difference a lost-in-the-middle effect. The current lab assembles context and has no generative model, so it reports **no measurement of position effects**.
 
-**Checkpoint:** Does a 100% context-support score prove a model will use the evidence? No. The needed text can be present and the generator can still overlook or misinterpret it.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a 100% context-support score prove a model will use the evidence?</legend>
+<label class="lesson-check-option"><input type="radio" name="w08-q7" value="0"><span>Yes, the evidence is present.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w08-q7" value="1"><span>No. A generator can still overlook or misread text that is present.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q7" value="2"><span>Yes, if context order is fixed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q7" value="3"><span>Only for short contexts.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Context support measures what was given to the model, not how the model used it.</p>
+</details>
+</div>
 
 ## A citation needs a resolvable source and a supported claim
+
+<figure class="lesson-figure">
+{% include figures/week-08/citation-questions.svg %}
+<figcaption><strong>Figure 6.</strong> Each question needs its own check. Passing the first says nothing about the other two.</figcaption>
+</figure>
+
 
 There are at least three distinct questions to ask of a cited answer:
 
@@ -260,6 +425,25 @@ Source locations are the Week 6 parsed-layout labels: page, block and table row 
 The answer builder emits each selected quote with its validated label. It does not ask an LLM to synthesize a commercial recommendation. `evidence_available` means at least one eligible span survived selection; it does not mean the answer is complete. The comparison's support-atom check is a separate, limited check of declared fixture facts in specifically labelled evidence.
 
 If you later generate prose, make claims and evidence alignment explicit. Reject invented labels and foreign sources outside the context. Evaluate unsupported inferences, contradictions, numeric relationships, omissions and abstention. The phrase “the cited source exists” should never stand in for “the answer is supported.”
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What does citation validation prove in this lab?</legend>
+<label class="lesson-check-option"><input type="radio" name="w08-q8" value="0"><span>That the answer is correct.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w08-q8" value="1"><span>That the cited text is an authorized stored source and the quote matches its exact offsets.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q8" value="2"><span>That the evidence entails the claim.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w08-q8" value="3"><span>That no relevant evidence was missed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Validation is about identity and exact quoting. Entailment and completeness need separate evaluation.</p>
+</details>
+</div>
 
 ## Assemble Procurement Knowledge Assistant v1
 
@@ -395,6 +579,20 @@ For each exercise, retain the request, source/configuration identity, observed r
 You are ready to move on when you can run the assistant from ingestion to citations, explain the missing-clause repair, reproduce the paired summary, demonstrate a denied-source case and a context-budget failure, and show why compression or a rewrite can silently change support. Keep the runnable lab, a short decision note, comparison output and a list of unmeasured properties in your weekly project record.
 
 This is also the roadmap's first application milestone. You have a concrete system to discuss: describe the local teaching scope, the deterministic boundaries and the measurement limits honestly. Week 9 builds the broader evaluation discipline around it: datasets, retrieval and answer metrics, groundedness, unavailable answers and regression tracking.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Retrieval finds candidates; reranking orders a bounded pool. Each stage has its own limit.</li>
+<li>A reranker’s ceiling is the evidence that reached its pool.</li>
+<li>Bi-encoders compare precomputed vectors; cross-encoders score each query–passage pair.</li>
+<li>Keep the original query beside rewrites, and deduplicate only what adds nothing.</li>
+<li>Budget the whole serialized context, overhead included, and never slice evidence mid-sentence.</li>
+<li>A valid citation is not the same as a supported or correct answer.</li>
+</ul>
+</div>
 
 ## Primary sources
 

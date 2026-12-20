@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w13-retry-title w13-retry-desc">
+<title id="w13-retry-title">Retry, correction and unknown outcome</title>
+<desc id="w13-retry-desc">A retry repeats an admitted operation under the retry policy. A correction is a new proposed call that is validated again. A timed-out write is an unknown outcome, so planning stops instead of guessing.</desc>
+<defs>
+<marker id="w13-retry-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-retry-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-retry-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-retry-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="20" y="25" width="230" height="150" rx="10"/>
+<text class="fig-text" x="135" y="79.25" text-anchor="middle">Retry</text>
+<text class="fig-small" x="135" y="96.75" text-anchor="middle">same admitted operation</text>
+<text class="fig-small" x="135" y="114.25" text-anchor="middle">repeated under policy</text>
+<text class="fig-small" x="135" y="131.75" text-anchor="middle">for transient failures</text>
+<rect class="fig-box" x="265" y="25" width="230" height="150" rx="10"/>
+<text class="fig-text" x="380" y="79.25" text-anchor="middle">Correction</text>
+<text class="fig-small" x="380" y="96.75" text-anchor="middle">a new proposed call</text>
+<text class="fig-small" x="380" y="114.25" text-anchor="middle">validated from scratch</text>
+<text class="fig-small" x="380" y="131.75" text-anchor="middle">uses call budget</text>
+<rect class="fig-box-danger" x="510" y="25" width="230" height="150" rx="10"/>
+<text class="fig-text" x="625" y="79.25" text-anchor="middle">Unknown outcome</text>
+<text class="fig-small" x="625" y="96.75" text-anchor="middle">write timed out after admission</text>
+<text class="fig-small" x="625" y="114.25" text-anchor="middle">don’t claim it failed</text>
+<text class="fig-small" x="625" y="131.75" text-anchor="middle">stop planning</text>
+<text class="fig-small" x="380" y="210" text-anchor="middle">A timeout is a control signal, not evidence that nothing happened</text>
+</svg>

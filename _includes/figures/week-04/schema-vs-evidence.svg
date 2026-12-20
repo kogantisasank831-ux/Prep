@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w04-checks-title w04-checks-desc">
+<title id="w04-checks-title">Schema checks and evidence checks answer different questions</title>
+<desc id="w04-checks-desc">Schema checks ask whether the candidate has the right shape and types. Evidence checks ask whether each value is supported by the source document. A candidate can pass the first and fail the second.</desc>
+<defs>
+<marker id="w04-checks-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-checks-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-checks-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w04-checks-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="20" y="25" width="340" height="150" rx="10"/>
+<text class="fig-label" x="190" y="67.5" text-anchor="middle">Shape</text>
+<text class="fig-text" x="190" y="87.5" text-anchor="middle">Schema check</text>
+<text class="fig-small" x="190" y="105" text-anchor="middle">Right fields? Right types?</text>
+<text class="fig-small" x="190" y="122.5" text-anchor="middle">ISO date? Decimal quantity?</text>
+<text class="fig-small" x="190" y="140" text-anchor="middle">No extra keys?</text>
+<rect class="fig-box-accent" x="400" y="25" width="340" height="150" rx="10"/>
+<text class="fig-label" x="570" y="67.5" text-anchor="middle">Support</text>
+<text class="fig-text" x="570" y="87.5" text-anchor="middle">Evidence check</text>
+<text class="fig-small" x="570" y="105" text-anchor="middle">Does the document say 2026-08-18?</text>
+<text class="fig-small" x="570" y="122.5" text-anchor="middle">Is USD 12.00 the stated price?</text>
+<text class="fig-small" x="570" y="140" text-anchor="middle">Any conflicting labels?</text>
+<text class="fig-small" x="380" y="210" text-anchor="middle">Pass both to be valid. Wrong price in perfect JSON passes the first and fails the second.</text>
+</svg>

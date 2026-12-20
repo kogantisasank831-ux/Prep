@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-labelledby="w01-logs-title w01-logs-desc">
+<title id="w01-logs-title">What to log and what to keep out</title>
+<desc id="w01-logs-desc">Log the correlation ID, stage, failure code, media type and counts. Keep raw supplier text, filenames, arbitrary request metadata and raw decoder messages out of logs.</desc>
+<defs>
+<marker id="w01-logs-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-logs-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-logs-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-logs-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="25" width="340" height="190" rx="10"/>
+<text class="fig-label" x="190" y="73.75" text-anchor="middle">Log it</text>
+<text class="fig-text" x="190" y="93.75" text-anchor="middle">correlation_id</text>
+<text class="fig-text" x="190" y="113.75" text-anchor="middle">event name and stage</text>
+<text class="fig-text" x="190" y="133.75" text-anchor="middle">stable failure code</text>
+<text class="fig-text" x="190" y="153.75" text-anchor="middle">media type</text>
+<text class="fig-text" x="190" y="173.75" text-anchor="middle">character and line counts</text>
+<rect class="fig-box-danger" x="400" y="25" width="340" height="190" rx="10"/>
+<text class="fig-label fig-label-danger" x="570" y="73.75" text-anchor="middle">Keep it out</text>
+<text class="fig-text" x="570" y="93.75" text-anchor="middle">raw supplier text</text>
+<text class="fig-text" x="570" y="113.75" text-anchor="middle">filenames</text>
+<text class="fig-text" x="570" y="133.75" text-anchor="middle">arbitrary request metadata</text>
+<text class="fig-text" x="570" y="153.75" text-anchor="middle">raw decoder messages</text>
+<text class="fig-text" x="570" y="173.75" text-anchor="middle">unreviewed caller values</text>
+</svg>

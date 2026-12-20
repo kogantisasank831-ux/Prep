@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w07-manifest-title w07-manifest-desc">
+<title id="w07-manifest-title">What a hybrid retrieval manifest records</title>
+<desc id="w07-manifest-desc">Source and chunk snapshot, token and BM25 configuration, dense model configuration, access partition and filter, fusion configuration with rank constant, weights and depth, and top-k.</desc>
+<defs>
+<marker id="w07-manifest-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-manifest-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-manifest-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-manifest-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="25" width="225" height="60" rx="8"/>
+<text class="fig-text" x="132.5" y="60.5" text-anchor="middle">Source + chunk snapshot</text>
+<rect class="fig-box-alt" x="267" y="25" width="225" height="60" rx="8"/>
+<text class="fig-text" x="379.5" y="60.5" text-anchor="middle">Token contract + BM25 k1, b</text>
+<rect class="fig-box" x="514" y="25" width="225" height="60" rx="8"/>
+<text class="fig-text" x="626.5" y="60.5" text-anchor="middle">Dense model + metric</text>
+<rect class="fig-box" x="20" y="105" width="225" height="60" rx="8"/>
+<text class="fig-text" x="132.5" y="140.5" text-anchor="middle">Access partition + filter</text>
+<rect class="fig-box-alt" x="267" y="105" width="225" height="60" rx="8"/>
+<text class="fig-text" x="379.5" y="140.5" text-anchor="middle">RRF constant, weights, depth</text>
+<rect class="fig-box" x="514" y="105" width="225" height="60" rx="8"/>
+<text class="fig-text" x="626.5" y="140.5" text-anchor="middle">Final top-k</text>
+<text class="fig-small" x="380" y="200" text-anchor="middle">Change any one and it is a new configuration, with its own evaluation and rollback target</text>
+</svg>

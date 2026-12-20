@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="w02-contract-title w02-contract-desc">
+<title id="w02-contract-title">The four parts of every analytical answer</title>
+<desc id="w02-contract-desc">Metric definition, source facts, time boundary and output grain together make an answer someone can trust.</desc>
+<defs>
+<marker id="w02-contract-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-contract-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-contract-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-contract-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15.0" y="25" width="110.0" height="70" rx="10"/>
+<text class="fig-text" x="70" y="55.5" text-anchor="middle">Metric</text>
+<text class="fig-text" x="70" y="75.5" text-anchor="middle">definition</text>
+<rect class="fig-box" x="165.0" y="25" width="110.0" height="70" rx="10"/>
+<text class="fig-text" x="220" y="55.5" text-anchor="middle">Source</text>
+<text class="fig-text" x="220" y="75.5" text-anchor="middle">facts</text>
+<polyline class="fig-arrow" points="127,60 163,60" marker-end="url(#w02-contract-head)"/>
+<rect class="fig-box" x="315.0" y="25" width="110.0" height="70" rx="10"/>
+<text class="fig-text" x="370" y="55.5" text-anchor="middle">Time</text>
+<text class="fig-text" x="370" y="75.5" text-anchor="middle">boundary</text>
+<polyline class="fig-arrow" points="277,60 313,60" marker-end="url(#w02-contract-head)"/>
+<rect class="fig-box-alt" x="465.0" y="25" width="110.0" height="70" rx="10"/>
+<text class="fig-text" x="520" y="55.5" text-anchor="middle">Output</text>
+<text class="fig-text" x="520" y="75.5" text-anchor="middle">grain</text>
+<polyline class="fig-arrow" points="427,60 463,60" marker-end="url(#w02-contract-head)"/>
+<rect class="fig-box-accent" x="615" y="25" width="130" height="70" rx="10"/>
+<text class="fig-text" x="680" y="55.5" text-anchor="middle">Answer you</text>
+<text class="fig-text" x="680" y="75.5" text-anchor="middle">can defend</text>
+<polyline class="fig-arrow fig-arrow-accent" points="577,60 613,60" marker-end="url(#w02-contract-head-accent)"/>
+<text class="fig-small" x="290" y="130" text-anchor="middle">e.g. accepted quantity · delivery_items · as of 30 June · one row per PO line</text>
+<text class="fig-small" x="290" y="160" text-anchor="middle">Leave one out and two people can read the same number differently</text>
+</svg>

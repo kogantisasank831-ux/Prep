@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="w06-chunkid-title w06-chunkid-desc">
+<title id="w06-chunkid-title">What goes into a stable chunk ID</title>
+<desc id="w06-chunkid-desc">A chunk ID combines source document ID, source version, policy fingerprint and position, so the same text under another edition or policy cannot collide.</desc>
+<defs>
+<marker id="w06-chunkid-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-chunkid-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-chunkid-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-chunkid-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="25" width="110.5" height="64" rx="10"/>
+<text class="fig-text" x="70.25" y="52.5" text-anchor="middle">Source</text>
+<text class="fig-text" x="70.25" y="72.5" text-anchor="middle">document ID</text>
+<rect class="fig-box" x="151.5" y="25" width="110.5" height="64" rx="10"/>
+<text class="fig-text" x="206.75" y="52.5" text-anchor="middle">Source</text>
+<text class="fig-text" x="206.75" y="72.5" text-anchor="middle">version</text>
+<polyline class="fig-arrow" points="127.5,57 149.5,57" marker-end="url(#w06-chunkid-head)"/>
+<rect class="fig-box-alt" x="288.0" y="25" width="110.5" height="64" rx="10"/>
+<text class="fig-text" x="343.25" y="52.5" text-anchor="middle">Policy</text>
+<text class="fig-text" x="343.25" y="72.5" text-anchor="middle">fingerprint</text>
+<polyline class="fig-arrow" points="264,57 286,57" marker-end="url(#w06-chunkid-head)"/>
+<rect class="fig-box" x="424.5" y="25" width="110.5" height="64" rx="10"/>
+<text class="fig-text" x="479.75" y="52.5" text-anchor="middle">Position</text>
+<text class="fig-text" x="479.75" y="72.5" text-anchor="middle">in source</text>
+<polyline class="fig-arrow" points="400.5,57 422.5,57" marker-end="url(#w06-chunkid-head)"/>
+<rect class="fig-box-accent" x="585" y="25" width="160" height="64" rx="10"/>
+<text class="fig-text" x="665" y="62.5" text-anchor="middle">Chunk ID</text>
+<polyline class="fig-arrow fig-arrow-accent" points="547,57 583,57" marker-end="url(#w06-chunkid-head-accent)"/>
+<text class="fig-small" x="380" y="130" text-anchor="middle">Same words under a new edition or a new policy are a different retrieval unit</text>
+<text class="fig-small" x="380" y="155" text-anchor="middle">Change any part and the ID changes, so old and new chunks never silently mix</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w08-dedupe-title w08-dedupe-desc">
+<title id="w08-dedupe-title">Deduplicate redundancy without deleting the answer</title>
+<desc id="w08-dedupe-desc">Remove a chunk only when it adds nothing. Two chunks from one agreement can carry a fact, a condition and a cross-reference together. Two versions with identical text still need a version decision first.</desc>
+<defs>
+<marker id="w08-dedupe-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-dedupe-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-dedupe-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-dedupe-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="25" width="230" height="170" rx="10"/>
+<text class="fig-label" x="135" y="67.5" text-anchor="middle">Keep all</text>
+<text class="fig-text" x="135" y="87.5" text-anchor="middle">Same agreement,</text>
+<text class="fig-text" x="135" y="107.5" text-anchor="middle">three chunks</text>
+<text class="fig-small" x="135" y="125" text-anchor="middle">line item</text>
+<text class="fig-small" x="135" y="142.5" text-anchor="middle">payment condition</text>
+<text class="fig-small" x="135" y="160" text-anchor="middle">cross-reference</text>
+<rect class="fig-box-alt" x="265" y="25" width="230" height="170" rx="10"/>
+<text class="fig-label fig-label-alt" x="380" y="76.25" text-anchor="middle">Decide</text>
+<text class="fig-text" x="380" y="96.25" text-anchor="middle">Two versions,</text>
+<text class="fig-text" x="380" y="116.25" text-anchor="middle">same paragraph</text>
+<text class="fig-small" x="380" y="133.75" text-anchor="middle">decide which version</text>
+<text class="fig-small" x="380" y="151.25" text-anchor="middle">applies first</text>
+<rect class="fig-box" x="510" y="25" width="230" height="170" rx="10"/>
+<text class="fig-label" x="625" y="76.25" text-anchor="middle">Safe to drop</text>
+<text class="fig-text" x="625" y="96.25" text-anchor="middle">Overlap copy</text>
+<text class="fig-text" x="625" y="116.25" text-anchor="middle">of one span</text>
+<text class="fig-small" x="625" y="133.75" text-anchor="middle">same source + version</text>
+<text class="fig-small" x="625" y="151.25" text-anchor="middle">adds nothing new</text>
+</svg>

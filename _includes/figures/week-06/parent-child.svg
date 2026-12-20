@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w06-parent-title w06-parent-desc">
+<title id="w06-parent-title">Parent-child retrieval</title>
+<desc id="w06-parent-desc">A small child chunk such as the invoicing sentence is matched by the query. The system returns its parent section, including the heading and cross-reference, after checking authorization for both.</desc>
+<defs>
+<marker id="w06-parent-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-parent-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-parent-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-parent-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="20" y="30" width="250" height="200" rx="10"/>
+<text class="fig-label fig-label-alt" x="145" y="55" text-anchor="middle">Parent: Section 3</text>
+<rect class="fig-box" x="40" y="75" width="210" height="40" rx="6"/>
+<text class="fig-small" x="145" y="99.25" text-anchor="middle">Invoicing heading</text>
+<rect class="fig-box-accent" x="40" y="125" width="210" height="40" rx="6"/>
+<text class="fig-small" x="145" y="149.25" text-anchor="middle">Net 30 after inspection approval</text>
+<rect class="fig-box" x="40" y="175" width="210" height="40" rx="6"/>
+<text class="fig-small" x="145" y="199.25" text-anchor="middle">controls Schedule A</text>
+<rect class="fig-box" x="330" y="110" width="170" height="70" rx="10"/>
+<text class="fig-text" x="415" y="140.5" text-anchor="middle">Query matches</text>
+<text class="fig-text" x="415" y="160.5" text-anchor="middle">the child</text>
+<polyline class="fig-arrow fig-arrow-accent" points="328,145 252,145" marker-end="url(#w06-parent-head-accent)"/>
+<rect class="fig-box-accent" x="560" y="80" width="185" height="130" rx="10"/>
+<text class="fig-text" x="652.5" y="115.5" text-anchor="middle">Return the parent</text>
+<text class="fig-small" x="652.5" y="133" text-anchor="middle">heading + clause +</text>
+<text class="fig-small" x="652.5" y="150.5" text-anchor="middle">cross-reference</text>
+<text class="fig-small" x="652.5" y="168" text-anchor="middle">same version, both</text>
+<text class="fig-small" x="652.5" y="185.5" text-anchor="middle">authorized</text>
+<polyline class="fig-arrow fig-arrow-accent" points="272,60 420,60 560,100" marker-end="url(#w06-parent-head-accent)"/>
+</svg>

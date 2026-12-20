@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w05-path-title w05-path-desc">
+<title id="w05-path-title">The Week 5 retrieval path</title>
+<desc id="w05-path-desc">Bounded immutable source records go through tenant and object authorization and a versioned local embedding boundary into immutable vectors and a manifest. An authorized query produces exact ranked candidates, returned as source text, score and provenance for review.</desc>
+<defs>
+<marker id="w05-path-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-path-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-path-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-path-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="20" width="200" height="60" rx="10"/>
+<text class="fig-text" x="115" y="46.75" text-anchor="middle">Source records</text>
+<text class="fig-small" x="115" y="64.25" text-anchor="middle">bounded, immutable</text>
+<rect class="fig-box-alt" x="280" y="20" width="220" height="60" rx="10"/>
+<text class="fig-text" x="390" y="46.75" text-anchor="middle">Local embedding</text>
+<text class="fig-small" x="390" y="64.25" text-anchor="middle">versioned boundary</text>
+<rect class="fig-box-accent" x="15" y="120" width="200" height="60" rx="10"/>
+<text class="fig-text" x="115" y="146.75" text-anchor="middle">Authorization</text>
+<text class="fig-small" x="115" y="164.25" text-anchor="middle">tenant + object</text>
+<rect class="fig-box" x="280" y="120" width="220" height="60" rx="10"/>
+<text class="fig-text" x="390" y="146.75" text-anchor="middle">Vectors + manifest</text>
+<text class="fig-small" x="390" y="164.25" text-anchor="middle">immutable</text>
+<rect class="fig-box-alt" x="560" y="120" width="185" height="60" rx="10"/>
+<text class="fig-text" x="652.5" y="146.75" text-anchor="middle">Exact ranking</text>
+<text class="fig-small" x="652.5" y="164.25" text-anchor="middle">authorized only</text>
+<rect class="fig-box-accent" x="560" y="220" width="185" height="64" rx="10"/>
+<text class="fig-text" x="652.5" y="248.75" text-anchor="middle">For review:</text>
+<text class="fig-small" x="652.5" y="266.25" text-anchor="middle">text, score, provenance</text>
+<rect class="fig-box" x="280" y="220" width="220" height="60" rx="10"/>
+<text class="fig-text" x="390" y="255.5" text-anchor="middle">Authorized query</text>
+<polyline class="fig-arrow" points="217,50 278,50" marker-end="url(#w05-path-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="115,82 115,118" marker-end="url(#w05-path-head-accent)"/>
+<polyline class="fig-arrow" points="390,82 390,118" marker-end="url(#w05-path-head)"/>
+<polyline class="fig-arrow" points="502,150 558,150" marker-end="url(#w05-path-head)"/>
+<polyline class="fig-arrow" points="502,250 530,250 530,165 558,165" marker-end="url(#w05-path-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="652,182 652,218" marker-end="url(#w05-path-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="217,150 278,150" marker-end="url(#w05-path-head-accent)"/>
+<text class="fig-small" x="248" y="142" text-anchor="middle">filter first</text>
+<text class="fig-small" x="130" y="240" text-anchor="middle">No answer is generated;</text>
+<text class="fig-small" x="130" y="258" text-anchor="middle">a score is not a decision</text>
+</svg>

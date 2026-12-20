@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w03-sampling-title w03-sampling-desc">
+<title id="w03-sampling-title">Greedy, top-k and top-p on one distribution</title>
+<desc id="w03-sampling-desc">Next token after Delivery moved to: 18 at 0.55, 20 at 0.25, August at 0.12, other at 0.08. Greedy picks 18. Top-k of 2 samples from 18 and 20. Top-p of 0.80 also keeps 18 and 20.</desc>
+<defs>
+<marker id="w03-sampling-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-sampling-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-sampling-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w03-sampling-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-text" x="115" y="52" text-anchor="end">“18”</text>
+<rect class="fig-box-accent" x="130" y="30" width="286" height="32" rx="5"/>
+<text class="fig-small" x="426" y="51" text-anchor="start">0.55</text>
+<text class="fig-text" x="115" y="97" text-anchor="end">“20”</text>
+<rect class="fig-box-accent" x="130" y="75" width="130" height="32" rx="5"/>
+<text class="fig-small" x="270" y="96" text-anchor="start">0.25</text>
+<text class="fig-text" x="115" y="142" text-anchor="end">“August”</text>
+<rect class="fig-box" x="130" y="120" width="62.4" height="32" rx="5"/>
+<text class="fig-small" x="202.4" y="141" text-anchor="start">0.12</text>
+<text class="fig-text" x="115" y="187" text-anchor="end">other</text>
+<rect class="fig-box" x="130" y="165" width="41.6" height="32" rx="5"/>
+<text class="fig-small" x="181.6" y="186" text-anchor="start">0.08</text>
+<text class="fig-small" x="560" y="50" text-anchor="start">greedy → “18”</text>
+<text class="fig-small" x="560" y="95" text-anchor="start">top-k = 2 → 18 or 20</text>
+<text class="fig-small" x="560" y="140" text-anchor="start">top-p = 0.80 → 18 or 20</text>
+<text class="fig-small" x="380" y="230" text-anchor="middle">These settings choose among existing options; they never add a fact the model lacks</text>
+</svg>

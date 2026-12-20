@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w01-errors-title w01-errors-desc">
+<title id="w01-errors-title">Translating a decode failure into a stable response</title>
+<desc id="w01-errors-desc">UnicodeDecodeError in the reader becomes ReaderDecodingError, the service raises DocumentDecodingError from it, and the application exception handler returns a 422 JSON error with a stable code and the correlation ID.</desc>
+<defs>
+<marker id="w01-errors-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-errors-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-errors-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w01-errors-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="15.0" y="30" width="160.0" height="90" rx="10"/>
+<text class="fig-text" x="95" y="61.75" text-anchor="middle">UnicodeDecode</text>
+<text class="fig-text" x="95" y="81.75" text-anchor="middle">Error</text>
+<text class="fig-small" x="95" y="99.25" text-anchor="middle">Python codec</text>
+<rect class="fig-box" x="205.0" y="30" width="160.0" height="90" rx="10"/>
+<text class="fig-text" x="285" y="61.75" text-anchor="middle">ReaderDecoding</text>
+<text class="fig-text" x="285" y="81.75" text-anchor="middle">Error</text>
+<text class="fig-small" x="285" y="99.25" text-anchor="middle">reader layer</text>
+<polyline class="fig-arrow fig-arrow-danger" points="177,75 203,75" marker-end="url(#w01-errors-head-danger)"/>
+<rect class="fig-box-alt" x="395.0" y="30" width="160.0" height="90" rx="10"/>
+<text class="fig-text" x="475" y="61.75" text-anchor="middle">DocumentDecoding</text>
+<text class="fig-text" x="475" y="81.75" text-anchor="middle">Error</text>
+<text class="fig-small" x="475" y="99.25" text-anchor="middle">service layer</text>
+<polyline class="fig-arrow fig-arrow-danger" points="367,75 393,75" marker-end="url(#w01-errors-head-danger)"/>
+<rect class="fig-box-accent" x="585.0" y="30" width="160.0" height="90" rx="10"/>
+<text class="fig-text" x="665" y="71.75" text-anchor="middle">422 JSON error</text>
+<text class="fig-small" x="665" y="89.25" text-anchor="middle">code + correlation ID</text>
+<polyline class="fig-arrow fig-arrow-danger" points="557,75 583,75" marker-end="url(#w01-errors-head-danger)"/>
+<text class="fig-small" x="380" y="150" text-anchor="middle">raise ... from exc keeps the cause in __cause__ for diagnosis</text>
+<text class="fig-small" x="380" y="175" text-anchor="middle">The client sees a documented category, never a traceback or the bytes</text>
+<rect class="fig-zone" x="15" y="195" width="730" height="40" rx="14"/>
+<text class="fig-text" x="380" y="220" text-anchor="middle">Translate only where the vocabulary changes</text>
+</svg>

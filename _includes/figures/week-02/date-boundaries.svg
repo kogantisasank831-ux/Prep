@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w02-dates-title w02-dates-desc">
+<title id="w02-dates-title">Explicit cutoffs and half-open periods</title>
+<desc id="w02-dates-desc">A June report covers 1 June inclusive up to 1 July exclusive. A line promised on 30 June is not delayed at a 30 June cutoff, because delay requires promised_on to be before as_of_date.</desc>
+<defs>
+<marker id="w02-dates-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-dates-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-dates-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w02-dates-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polyline class="fig-arrow" points="30,90 730,90" marker-end="url(#w02-dates-head)"/>
+<polyline class="fig-arrow" points="90,82 90,98"/>
+<text class="fig-small" x="90" y="118" text-anchor="middle">1 Jun</text>
+<polyline class="fig-arrow" points="520,82 520,98"/>
+<text class="fig-small" x="520" y="118" text-anchor="middle">30 Jun</text>
+<polyline class="fig-arrow" points="640,82 640,98"/>
+<text class="fig-small" x="640" y="118" text-anchor="middle">1 Jul</text>
+<rect class="fig-box-accent" x="90" y="40" width="550" height="30" rx="6"/>
+<text class="fig-small" x="365" y="60" text-anchor="middle">[2026-06-01, 2026-07-01)  includes 1 June, excludes 1 July</text>
+<rect class="fig-box-alt" x="400" y="145" width="340" height="60" rx="10"/>
+<text class="fig-text" x="570" y="171.75" text-anchor="middle">promised 30 Jun, cutoff 30 Jun</text>
+<text class="fig-small" x="570" y="189.25" text-anchor="middle">not delayed: needs promised_on &lt; as_of_date</text>
+<rect class="fig-box" x="20" y="145" width="340" height="60" rx="10"/>
+<text class="fig-text" x="190" y="171.75" text-anchor="middle">Pass :&#x27;as_of_date&#x27; explicitly</text>
+<text class="fig-small" x="190" y="189.25" text-anchor="middle">never CURRENT_DATE in a reproducible report</text>
+</svg>

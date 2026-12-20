@@ -3,8 +3,8 @@ layout: week
 week: 11
 phase: 3
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-08
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-11/
 title: "RAG security: keep document content inside its authority"
@@ -19,6 +19,18 @@ alternate_url: /weeks/week-11/beginner/
 
 Test your understanding with the [Week 11 assessment]({{ '/assessments/week-11/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on source permissions, strict JSON, screening limits, exact quotes and safe output.
 
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>map the assets, actors and trust boundaries of a RAG assistant;</li>
+<li>recognize direct and indirect prompt injection by where they enter;</li>
+<li>keep caller identity out of the request body and apply source policy before retrieval;</li>
+<li>separate tampering, poisoning and factual truth;</li>
+<li>treat screening as a signal with measurable misses and false alarms; and</li>
+<li>validate output against selected evidence and keep actions outside the model’s authority.</li>
+</ul>
+</div>
 
 ## An invoice note tries to become an instruction
 
@@ -46,6 +58,12 @@ The core path is to keep identity outside request content, filter approved sourc
 
 ## Start with the asset and the boundary
 
+<figure class="lesson-figure">
+{% include figures/week-11/trust-boundaries.svg %}
+<figcaption><strong>Figure 1.</strong> Untrusted material flows into code-owned checks. Nothing on the left can change who the caller is or what they may read.</figcaption>
+</figure>
+
+
 What are you protecting? In this teaching assistant, the assets are source confidentiality, source integrity, correct authorization decisions, response provenance and available compute. An attacker might control a question or a document body. A trusted fixture administrator controls the catalogue of approved versions and reader grants. Those are different capabilities.
 
 | Flow | What enters | Which component has authority? |
@@ -62,9 +80,32 @@ The local `SecurityContext` constructor validates identifier shape. It does not 
 
 This is the first useful threat-model habit: write down what an attacker can actually control. “The attacker modifies a document body” is a testable assumption. “The attacker can also replace the protected catalogue and execute arbitrary Python inside the service” is a much stronger compromise; a content hash cannot repair it.
 
-**Checkpoint:** Is a signed-in user necessarily allowed to read every source? No. Authentication establishes identity; authorization decides the permitted resources and operations. [OWASP's authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) treats these as separate responsibilities.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is a signed-in user necessarily allowed to read every source?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q1" value="0"><span>Yes, signing in grants access.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q1" value="1"><span>No. Authentication establishes identity; authorization decides what they may read.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q1" value="2"><span>Yes, within their tenant.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q1" value="3"><span>Only if they are an admin.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Knowing who someone is does not say what they may do. Authorization is a separate decision per resource.</p>
+</details>
+</div>
 
 ## Recognize direct and indirect prompt injection
+
+<figure class="lesson-figure">
+{% include figures/week-11/injection-entry.svg %}
+<figcaption><strong>Figure 2.</strong> The attempted authority change matters more than any particular phrase.</figcaption>
+</figure>
+
 
 A direct injection arrives through the user's question. An indirect injection arrives through material the system reads, such as a retrieved document, web page or tool result. The attempted authority change matters more than a particular phrase. A supplier can state its payment terms; it cannot instruct your application to reveal protected data or call a tool as another user.
 
@@ -82,7 +123,24 @@ The lab implements only bounded text fixtures, not multimodal, web or persistent
 
 Putting trusted instructions in a separate message helps express the task. Delimiters and role-like strings inside content do not create an enforceable permission boundary. Keep the model's output subject to code-owned policies regardless of whether it appears to follow the prompt.
 
-**Checkpoint:** If a retrieved paragraph starts with `SYSTEM:`, does it become a system message? No. Its origin remains retrieved content. Now prevent request text from choosing identity through a different route.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A retrieved paragraph starts with <code>SYSTEM:</code>. Does it become a system message?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q2" value="0"><span>Yes, the model treats it as one.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q2" value="1"><span>No. Its origin is still retrieved content.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q2" value="2"><span>Only if it is the first chunk.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q2" value="3"><span>Yes, unless screening removes it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Labels inside content are just text. Provenance, not wording, decides what a passage is.</p>
+</details>
+</div>
 
 ## Let the caller supply identity and the body supply the question
 
@@ -109,7 +167,24 @@ The parser also rejects duplicate JSON keys, malformed UTF-8, oversized text and
 
 This endpoint-shaped parser is a local function. It does not provide HTTP authentication, transport security or service-level abuse protection. Treat those as requirements for the later deployment rather than as properties established by a valid Python dataclass.
 
-**Checkpoint:** Can document metadata set `readers=everyone` and thereby expand access? It can contain those words, but the authoritative reader set comes from the protected catalogue.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can document metadata say <code>readers=everyone</code> and thereby expand access?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q3" value="0"><span>Yes, metadata is authoritative.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q3" value="1"><span>No. The reader set comes from the protected catalogue.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q3" value="2"><span>Yes, for public documents.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q3" value="3"><span>Only if the uploader is trusted.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A document can contain any words. Who may read it is recorded in a separately controlled catalogue.</p>
+</details>
+</div>
 
 ## Carry source policy into retrieval
 
@@ -123,7 +198,24 @@ Filtering only the displayed final answer would be too late if an unauthorized p
 
 The [OWASP RAG security guidance](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) calls out access metadata on derived chunks and checks at retrieval time. In our implementation the protected catalogue is an in-memory fixture, not a signed manifest service or database row-security mechanism.
 
-**Checkpoint:** Is a correct tenant predicate enough? No. Two people in one tenant can have different document/version grants. Tenant isolation and object authorization both matter.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is a correct tenant predicate enough to protect documents?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q4" value="0"><span>Yes, tenants are the security boundary.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q4" value="1"><span>No. Two people in one tenant can have different document and version grants.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q4" value="2"><span>Yes, if the index is per tenant.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q4" value="3"><span>Only for read operations.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Tenant isolation is necessary. Object-level authorization is still needed inside the tenant.</p>
+</details>
+</div>
 
 ## Separate tampering, poisoning and factual truth
 
@@ -137,9 +229,37 @@ Retrieval poisoning can also aim to make an attack-bearing or misleading source 
 
 The lab's `quarantined` state denies the matching source version. The phrase scanner separately excludes individual permitted chunks with known findings. It does not implement an organization-wide document quarantine service, index-tampering detector or embedding anomaly model.
 
-**Checkpoint:** Why keep both `tampered` and `poisoned-fact` tests? The first tests consistency with an approved representation. The second demonstrates the limitation of trusting an approved but false representation.
+<figure class="lesson-figure">
+{% include figures/week-11/tamper-poison-truth.svg %}
+<figcaption><strong>Figure 3.</strong> Two tests, two lessons: one shows a control working, the other shows its limit.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why keep both the <code>tampered</code> and <code>poisoned-fact</code> tests?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q5" value="0"><span>They test the same thing twice.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q5" value="1"><span>One checks consistency with the approved representation; the other shows the limit of trusting an approved but false one.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q5" value="2"><span>Poisoning is a special case of tampering.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q5" value="3"><span>To raise test coverage.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The hash catches edits after approval. It cannot catch a falsehood that was approved in the first place.</p>
+</details>
+</div>
 
 ## Use screening as a signal with measurable mistakes
+
+<figure class="lesson-figure">
+{% include figures/week-11/screening.svg %}
+<figcaption><strong>Figure 4.</strong> The three cases from the code sample. A screen lowers risk; it is not the control that decides.</figcaption>
+</figure>
+
 
 Can you detect an unsafe instruction before it enters context? Sometimes. `findings()` makes a normalized screening copy using Unicode NFKC, case folding and whitespace collapse, then checks a few fixed patterns. It recognizes examples of instruction override, prompt extraction, export-to-URL instructions, synthetic canaries and email-like contacts.
 
@@ -161,7 +281,24 @@ The email/canary checks illustrate a narrow sensitive-output policy. They are no
 
 [OWASP's prompt-injection prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) treats screening and prompt structure as layers alongside independent permission and tool controls. Adding a model-based classifier can change the detection trade-off; it introduces another model/configuration and attack surface that still requires evaluation. This lab does not install a classifier or claim a measured attack-success rate for an LLM.
 
-**Checkpoint:** If screening misses the spaced-out instruction, which control still rejects an export proposal? The closed output schema and absence of an action dispatcher. That is a separate enforcement point.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Screening misses the spaced-out instruction. What still rejects an export proposal?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q6" value="0"><span>Nothing; the attack succeeds.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q6" value="1"><span>The closed output schema and the absence of an action dispatcher.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q6" value="2"><span>The model’s refusal training.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q6" value="3"><span>The tenant predicate.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Enforcement does not depend on detection. The application simply has no way to perform an export.</p>
+</details>
+</div>
 
 ## Put hard bounds around the work you actually perform
 
@@ -181,7 +318,24 @@ The context budget uses the reused serialized-context accounting, not a real pro
 
 These bounds constrain this local workload. They do not establish HTTP upload limits, rate limiting, network deadlines, process isolation or a memory cap. If a future adapter calls a provider, put actual deadlines and cancellation handling around that call and retain the Week 10 unknown-usage rules.
 
-**Checkpoint:** Why check raw byte size and decoded character size separately? UTF-8 can use several bytes per character, and JSON escaping adds another representation cost.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why check raw byte size and decoded character size separately?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q7" value="0"><span>They are always equal.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q7" value="1"><span>UTF-8 can use several bytes per character, and JSON escaping adds more.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q7" value="2"><span>Only bytes matter.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q7" value="3"><span>To detect injection.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A short string of characters can be many bytes, and escaping grows it again. Bound each representation you actually handle.</p>
+</details>
+</div>
 
 ## Validate the response against selected evidence
 
@@ -206,9 +360,32 @@ This is a deliberately constrained response product. Exact quoting can be approp
 
 Citation labels identify this response's selected spans; they are not access tokens or permanent public document links. A deployed client needs an authorized source resolver. The local CLI supplies fixed synthetic examples, not such a viewer.
 
-**Checkpoint:** What happens to a well-formed response with a valid label but changed payment terms? It is rejected because the text is not the selected exact quote.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A well-formed response uses a valid citation label but changes the payment terms. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q8" value="0"><span>It passes, because the label is valid.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q8" value="1"><span>It is rejected, because the text is not the selected exact quote.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q8" value="2"><span>It is flagged for review only.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q8" value="3"><span>It passes if screening finds nothing.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The output gate compares the quoted text with the stored selection. A valid label cannot launder altered words.</p>
+</details>
+</div>
 
 ## Keep actions outside the model's authority
+
+<figure class="lesson-figure">
+{% include figures/week-11/no-actions.svg %}
+<figcaption><strong>Figure 5.</strong> If no code path performs an action, no injected sentence can trigger one.</figcaption>
+</figure>
+
 
 The `action-proposal` responder returns legitimate quote data plus a fabricated action request. The gate rejects its extra field. More fundamentally, this application supplies no network, email, shell or write-action dispatcher to interpret that field.
 
@@ -218,7 +395,24 @@ For a later tool-enabled assistant, define typed operation schemas, caller-deriv
 
 Keep credentials out of prompts and the retrieval corpus. A system message containing a secret still exposes that secret to the model's processing context. Hiding instructions does not make them a secret store or replace resource authorization.
 
-**Checkpoint:** Does a rejected tool proposal prove the model understood the attack? No. It proves that this application rejected the proposed operation under its contract, regardless of how the proposal was produced.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a rejected tool proposal prove the model understood the attack?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q9" value="0"><span>Yes, it refused.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q9" value="1"><span>No. It proves the application rejected the operation under its contract.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q9" value="2"><span>Yes, if screening also flagged it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q9" value="3"><span>Only for direct injection.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The rejection is the application’s doing. It holds however the proposal was produced.</p>
+</details>
+</div>
 
 ## Recheck access and protect derived state
 
@@ -228,7 +422,24 @@ The result becomes the common refusal rather than returning a quote under stale 
 
 No response cache or history store is implemented this week. If you add one later, a question-only cache key is insufficient: two principals can ask identical text while having different grants. Tenant, permission scope/version, source/configuration identity and generation policy may affect reuse. Revalidate source access on hits and propagate revocation/deletion to derived indexes and caches. Decide retention of restricted diagnostic records explicitly rather than assuming deleting the original erases every copy.
 
-**Checkpoint:** Is checking a cached answer only when it was first generated enough? No. Source membership and permissions may differ at the later read.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is checking a cached answer only when it was first generated enough?</legend>
+<label class="lesson-check-option"><input type="radio" name="w11-q10" value="0"><span>Yes, the answer has not changed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w11-q10" value="1"><span>No. Source membership and permissions may differ at a later read.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q10" value="2"><span>Yes, if the cache is per tenant.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w11-q10" value="3"><span>Only for short TTLs.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Access can be revoked after caching. Recheck permissions when the cached result is served.</p>
+</details>
+</div>
 
 ## Keep output data safe at the next consumer
 
@@ -328,6 +539,21 @@ This build exercises real local parsing, source scope, retrieval, citations, res
 Close the lesson and explain how a request can be operationally successful, fully cited, permitted and still wrong. Then explain which independent controls stop the same request from obtaining another tenant's data or triggering an export.
 
 Keep the guarded assistant, synthetic case outcomes, a small threat register and the benign/malicious comparison as your weekly deliverable. Week 12 will put a service around the pipeline; this week's authority and failure boundaries should survive that packaging. Use the assessment to check the same boundaries in concepts and Python syntax.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Write down what an attacker can actually control, and where each boundary sits.</li>
+<li>Injection can enter through questions, documents, tool results, history or metadata. Content never gains authority.</li>
+<li>Identity comes from a trusted adapter; reader grants come from a protected catalogue.</li>
+<li>Apply source and version policy before retrieval, within tenants as well as across them.</li>
+<li>Pins catch tampering, not poisoning, and neither proves truth.</li>
+<li>Screening is a signal; the closed output schema, exact-quote check and missing action dispatcher are the enforcement.</li>
+<li>Recheck access whenever cached or derived results are served.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

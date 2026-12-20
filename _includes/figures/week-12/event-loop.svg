@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w12-loop-title w12-loop-desc">
+<title id="w12-loop-title">Awaiting I/O versus blocking the loop</title>
+<desc id="w12-loop-desc">With awaited database I/O, the event loop serves request B while A waits. A blocking synchronous call inside async def freezes the loop, so B waits too. CPU-bound computation goes to a worker thread.</desc>
+<defs>
+<marker id="w12-loop-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w12-loop-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w12-loop-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w12-loop-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="25" width="340" height="150" rx="10"/>
+<text class="fig-text" x="190" y="79.25" text-anchor="middle">Awaited I/O</text>
+<text class="fig-small" x="190" y="96.75" text-anchor="middle">A awaits the database → loop</text>
+<text class="fig-small" x="190" y="114.25" text-anchor="middle">serves B meanwhile</text>
+<text class="fig-small" x="190" y="131.75" text-anchor="middle">both make progress</text>
+<rect class="fig-box-danger" x="400" y="25" width="340" height="150" rx="10"/>
+<text class="fig-text" x="570" y="79.25" text-anchor="middle">Blocking call in async def</text>
+<text class="fig-small" x="570" y="96.75" text-anchor="middle">synchronous SDK freezes the loop</text>
+<text class="fig-small" x="570" y="114.25" text-anchor="middle">B waits behind A</text>
+<text class="fig-small" x="570" y="131.75" text-anchor="middle">“async” label changes nothing</text>
+<text class="fig-small" x="380" y="210" text-anchor="middle">Computation runs in a worker thread so the loop stays free to accept and cancel requests</text>
+</svg>

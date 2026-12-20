@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="w11-boundaries-title w11-boundaries-desc">
+<title id="w11-boundaries-title">Trust boundaries in the guarded assistant</title>
+<desc id="w11-boundaries-desc">Untrusted: the caller&#x27;s question and document bodies. Trusted: the identity adapter, the protected catalogue of approved versions and readers, the policy filter before retrieval and the deterministic output gate. Evidence can supply facts but cannot add capabilities.</desc>
+<defs>
+<marker id="w11-boundaries-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-boundaries-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-boundaries-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-boundaries-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-zone" x="10" y="10" width="230" height="265" rx="14"/>
+<text class="fig-label fig-label-danger" x="24" y="30">Untrusted input</text>
+<rect class="fig-box-danger" x="30" y="45" width="190" height="60" rx="10"/>
+<text class="fig-text" x="125" y="71.75" text-anchor="middle">Question JSON</text>
+<text class="fig-small" x="125" y="89.25" text-anchor="middle">from the caller</text>
+<rect class="fig-box-danger" x="30" y="125" width="190" height="60" rx="10"/>
+<text class="fig-text" x="125" y="151.75" text-anchor="middle">Document bodies</text>
+<text class="fig-small" x="125" y="169.25" text-anchor="middle">may carry instructions</text>
+<rect class="fig-box-danger" x="30" y="205" width="190" height="55" rx="10"/>
+<text class="fig-text" x="125" y="229.25" text-anchor="middle">Responder proposal</text>
+<text class="fig-small" x="125" y="246.75" text-anchor="middle">untrusted JSON</text>
+<rect class="fig-zone" x="260" y="10" width="490" height="265" rx="14"/>
+<text class="fig-label" x="274" y="30">Code-owned authority</text>
+<rect class="fig-box-accent" x="280" y="45" width="210" height="60" rx="10"/>
+<text class="fig-text" x="385" y="71.75" text-anchor="middle">Identity adapter</text>
+<text class="fig-small" x="385" y="89.25" text-anchor="middle">tenant, principal</text>
+<rect class="fig-box-accent" x="520" y="45" width="210" height="60" rx="10"/>
+<text class="fig-text" x="625" y="71.75" text-anchor="middle">Protected catalogue</text>
+<text class="fig-small" x="625" y="89.25" text-anchor="middle">versions, readers, pins</text>
+<rect class="fig-box-alt" x="280" y="125" width="450" height="60" rx="10"/>
+<text class="fig-text" x="505" y="151.75" text-anchor="middle">Policy filter before retrieval</text>
+<text class="fig-small" x="505" y="169.25" text-anchor="middle">eligible approved versions only</text>
+<rect class="fig-box-accent" x="280" y="205" width="450" height="55" rx="10"/>
+<text class="fig-text" x="505" y="229.25" text-anchor="middle">Output gate</text>
+<text class="fig-small" x="505" y="246.75" text-anchor="middle">shape, labels, exact quotes, current access</text>
+<polyline class="fig-arrow fig-arrow-danger" points="222,75 278,75" marker-end="url(#w11-boundaries-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="222,155 278,155" marker-end="url(#w11-boundaries-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="222,232 278,232" marker-end="url(#w11-boundaries-head-danger)"/>
+</svg>
