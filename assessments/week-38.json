@@ -1,0 +1,3172 @@
+{
+  "schema_version": 1,
+  "week": 38,
+  "version": "1.0.0",
+  "title": "Kubernetes for GenAI services",
+  "source_lesson": "/weeks/week-38/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W38-Q001",
+      "type": "single",
+      "topic": "Control plane",
+      "difficulty": "foundation",
+      "prompt": "Which component is the only one that reads and writes etcd directly?",
+      "explanation": "Every other component, including the scheduler, controllers and kubelets, talks to the API server; only the API server talks to etcd.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "kube-scheduler"
+        },
+        {
+          "id": "o2",
+          "text": "kube-apiserver"
+        },
+        {
+          "id": "o3",
+          "text": "kubelet"
+        },
+        {
+          "id": "o4",
+          "text": "kube-proxy"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q002",
+      "type": "single",
+      "topic": "Worker nodes",
+      "difficulty": "foundation",
+      "prompt": "Which agent runs on every worker node and starts the containers of the pods bound to that node?",
+      "explanation": "The kubelet watches for pods bound to its node, asks the container runtime to start them, runs probes and reports status.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "kubelet"
+        },
+        {
+          "id": "o2",
+          "text": "kube-controller-manager"
+        },
+        {
+          "id": "o3",
+          "text": "etcd"
+        },
+        {
+          "id": "o4",
+          "text": "cloud-controller-manager"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W38-Q003",
+      "type": "single",
+      "topic": "Pods",
+      "difficulty": "foundation",
+      "prompt": "What is a pod?",
+      "explanation": "A pod is the smallest unit Kubernetes runs: its containers share one IP and port space and can share volumes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A physical or virtual machine in the cluster"
+        },
+        {
+          "id": "o2",
+          "text": "A copy of the control plane on a worker"
+        },
+        {
+          "id": "o3",
+          "text": "A load-balancing rule for a Service"
+        },
+        {
+          "id": "o4",
+          "text": "One or more containers that share a network namespace and are scheduled together"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q004",
+      "type": "single",
+      "topic": "Replicas",
+      "difficulty": "foundation",
+      "prompt": "Which object keeps a fixed number of identical pods running?",
+      "explanation": "A ReplicaSet counts pods matching its selector and creates or deletes the difference. Deployments manage ReplicaSets for you.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Service"
+        },
+        {
+          "id": "o2",
+          "text": "ConfigMap"
+        },
+        {
+          "id": "o3",
+          "text": "ReplicaSet"
+        },
+        {
+          "id": "o4",
+          "text": "Namespace"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q005",
+      "type": "single",
+      "topic": "Probes",
+      "difficulty": "foundation",
+      "prompt": "What happens when a pod's readiness probe fails?",
+      "explanation": "Readiness controls traffic; liveness controls restarts. A not-ready pod simply stops receiving new traffic.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Its container is restarted"
+        },
+        {
+          "id": "o2",
+          "text": "It is removed from its Services' endpoints but keeps running"
+        },
+        {
+          "id": "o3",
+          "text": "The pod is deleted and rescheduled on another node"
+        },
+        {
+          "id": "o4",
+          "text": "Its node is cordoned"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q006",
+      "type": "single",
+      "topic": "Services",
+      "difficulty": "foundation",
+      "prompt": "Which Service type is reachable only from inside the cluster?",
+      "explanation": "ClusterIP gives a virtual IP that exists only inside the cluster; NodePort and LoadBalancer expose it outside.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "ClusterIP"
+        },
+        {
+          "id": "o2",
+          "text": "NodePort"
+        },
+        {
+          "id": "o3",
+          "text": "LoadBalancer"
+        },
+        {
+          "id": "o4",
+          "text": "A Service with externalTrafficPolicy: Local"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W38-Q007",
+      "type": "single",
+      "topic": "Scheduling",
+      "difficulty": "foundation",
+      "prompt": "What does the scheduler compare to decide whether a pod fits on a node?",
+      "explanation": "Fit is about reservations, not usage: a node at 5 % CPU whose CPU is fully requested is full.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The node's current CPU and memory usage"
+        },
+        {
+          "id": "o2",
+          "text": "The traffic the node's Services receive"
+        },
+        {
+          "id": "o3",
+          "text": "How many Services select pods on the node"
+        },
+        {
+          "id": "o4",
+          "text": "The pod's requests against the node's allocatable minus requests already reserved"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q008",
+      "type": "single",
+      "topic": "Load balancing",
+      "difficulty": "foundation",
+      "prompt": "What does a layer-4 load balancer balance?",
+      "explanation": "Layer 4 sees IPs, ports and connections; it picks a backend when a connection opens and keeps it for the connection's life.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "HTTP requests by path"
+        },
+        {
+          "id": "o2",
+          "text": "Generated tokens"
+        },
+        {
+          "id": "o3",
+          "text": "Connections"
+        },
+        {
+          "id": "o4",
+          "text": "DNS queries"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q009",
+      "type": "single",
+      "topic": "Autoscaling",
+      "difficulty": "foundation",
+      "prompt": "An HPA targets 6 in-flight requests per pod. Two pods average 9. How many replicas does it want?",
+      "explanation": "desired = ceil(2 x 9 / 6) = 3. The ratio 1.5 is well outside the 10 % tolerance.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "2"
+        },
+        {
+          "id": "o2",
+          "text": "3"
+        },
+        {
+          "id": "o3",
+          "text": "4"
+        },
+        {
+          "id": "o4",
+          "text": "5"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q010",
+      "type": "single",
+      "topic": "Taints",
+      "difficulty": "foundation",
+      "prompt": "What does a NoSchedule taint on a node do?",
+      "explanation": "Taints repel; tolerations let specific pods (for example GPU pods) through. Selectors and affinity attract.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Keeps pods off the node unless they tolerate the taint"
+        },
+        {
+          "id": "o2",
+          "text": "Marks the node as not ready"
+        },
+        {
+          "id": "o3",
+          "text": "Caps the CPU each pod may use"
+        },
+        {
+          "id": "o4",
+          "text": "Adds a label that nodeSelectors can match"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W38-Q011",
+      "type": "single",
+      "topic": "Scheduling",
+      "difficulty": "applied",
+      "prompt": "A pod is Pending with: 0/5 nodes are available: 2 Insufficient nvidia.com/gpu, 3 node(s) didn't match Pod's node affinity/selector. What is the right fix?",
+      "explanation": "Two nodes are the right kind but full; three are the wrong kind. The pod needs GPU capacity, not looser rules.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Remove the nodeSelector so it can run on the CPU nodes"
+        },
+        {
+          "id": "o2",
+          "text": "Raise the pod's GPU limit"
+        },
+        {
+          "id": "o3",
+          "text": "Add a toleration for the GPU taint"
+        },
+        {
+          "id": "o4",
+          "text": "Add a GPU node or free a GPU (for example through the cluster autoscaler)"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q012",
+      "type": "single",
+      "topic": "Probes",
+      "difficulty": "applied",
+      "prompt": "A liveness probe sends a full prompt to the model. Under heavy load the busiest pods keep restarting. Why?",
+      "explanation": "Liveness must be cheap and narrow. A probe that does real work fails exactly when the pod is busiest, turning load into restarts.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Readiness probes always restart pods under load"
+        },
+        {
+          "id": "o2",
+          "text": "The scheduler moves busy pods to quieter nodes"
+        },
+        {
+          "id": "o3",
+          "text": "The probe times out under load, so kubelet restarts the pods that are busiest"
+        },
+        {
+          "id": "o4",
+          "text": "Liveness probes count toward the HPA metric"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q013",
+      "type": "single",
+      "topic": "Probes",
+      "difficulty": "applied",
+      "prompt": "A model server needs four minutes to load weights, but its liveness probe kills it after 30 seconds. What is the best fix?",
+      "explanation": "A startup probe holds liveness and readiness off until it passes, for up to failureThreshold x periodSeconds.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Add more replicas"
+        },
+        {
+          "id": "o2",
+          "text": "Add a startup probe that allows four or more minutes before liveness applies"
+        },
+        {
+          "id": "o3",
+          "text": "Set a CPU limit"
+        },
+        {
+          "id": "o4",
+          "text": "Remove the readiness probe"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q014",
+      "type": "single",
+      "topic": "Rollouts",
+      "difficulty": "applied",
+      "prompt": "A Deployment has 4 replicas, maxSurge 25 % and maxUnavailable 25 %. What is the most pods that can exist during the rollout?",
+      "explanation": "maxSurge rounds up: 25 % of 4 is 1, so at most 4 + 1 = 5 pods exist at once.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "5"
+        },
+        {
+          "id": "o2",
+          "text": "4"
+        },
+        {
+          "id": "o3",
+          "text": "6"
+        },
+        {
+          "id": "o4",
+          "text": "8"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W38-Q015",
+      "type": "single",
+      "topic": "Rollouts",
+      "difficulty": "applied",
+      "prompt": "A GPU Deployment uses maxSurge 1 and maxUnavailable 0, and every GPU in the cluster is in use. What happens on rollout?",
+      "explanation": "With no unavailability allowed, nothing old is removed until the new pod is ready, and it cannot be placed without a free GPU.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Kubernetes evicts an old pod to make room"
+        },
+        {
+          "id": "o2",
+          "text": "The new pod shares a GPU with an old one"
+        },
+        {
+          "id": "o3",
+          "text": "The rollout completes normally"
+        },
+        {
+          "id": "o4",
+          "text": "The surge pod stays Pending and the rollout stalls"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q016",
+      "type": "single",
+      "topic": "Services",
+      "difficulty": "applied",
+      "prompt": "A client sends ten requests over one kept-alive HTTP/2 connection to a ClusterIP Service with three ready pods. How are they spread?",
+      "explanation": "kube-proxy chooses a backend per connection. Every request on that connection goes to the same pod.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Round robin across the three pods"
+        },
+        {
+          "id": "o2",
+          "text": "Each request picks a pod at random"
+        },
+        {
+          "id": "o3",
+          "text": "All ten reach the same pod"
+        },
+        {
+          "id": "o4",
+          "text": "The least-loaded pod gets each request"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q017",
+      "type": "single",
+      "topic": "External traffic",
+      "difficulty": "applied",
+      "prompt": "With externalTrafficPolicy: Local, node A hosts two pods and node B one. The cloud load balancer splits evenly over the nodes that pass its health check. What share does node B's pod get?",
+      "explanation": "Each of the two nodes gets 1/2; node A splits its half between two pods (1/4 each), node B's single pod keeps 1/2.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "1/3"
+        },
+        {
+          "id": "o2",
+          "text": "1/2"
+        },
+        {
+          "id": "o3",
+          "text": "1/4"
+        },
+        {
+          "id": "o4",
+          "text": "2/3"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q018",
+      "type": "single",
+      "topic": "External traffic",
+      "difficulty": "applied",
+      "prompt": "Why would you choose externalTrafficPolicy: Local?",
+      "explanation": "Local forwards only to pods on the receiving node, so there is no SNAT and no extra hop, at the cost of node-weighted load.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "To keep the client's IP and avoid a second hop between nodes"
+        },
+        {
+          "id": "o2",
+          "text": "To spread load evenly per pod whatever the placement"
+        },
+        {
+          "id": "o3",
+          "text": "To make every node pass the load balancer's health check"
+        },
+        {
+          "id": "o4",
+          "text": "To let the Service terminate TLS"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W38-Q019",
+      "type": "single",
+      "topic": "Topology",
+      "difficulty": "applied",
+      "prompt": "A Service uses trafficDistribution: PreferSameZone. A client in zone c sends a request, and zone c has no ready endpoint. What happens?",
+      "explanation": "PreferSameZone is a preference: same-zone endpoints when there are any, otherwise all ready endpoints.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The connection is refused"
+        },
+        {
+          "id": "o2",
+          "text": "It waits until a pod in zone c is ready"
+        },
+        {
+          "id": "o3",
+          "text": "It goes only to endpoints on the client's node"
+        },
+        {
+          "id": "o4",
+          "text": "It is sent to ready endpoints in other zones"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q020",
+      "type": "single",
+      "topic": "LLM balancing",
+      "difficulty": "applied",
+      "prompt": "Replicas each batch four requests, and request lengths vary from 0.5 to 25 seconds. Which per-request policy gives the best tail latency?",
+      "explanation": "Request count is not work. A load-aware policy avoids queueing behind long generations while other replicas idle.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Round robin"
+        },
+        {
+          "id": "o2",
+          "text": "Random"
+        },
+        {
+          "id": "o3",
+          "text": "Least requests in flight"
+        },
+        {
+          "id": "o4",
+          "text": "Hashing on client IP"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q021",
+      "type": "single",
+      "topic": "Hashing",
+      "difficulty": "applied",
+      "prompt": "With hash(key) % N, roughly what share of keys move when N goes from 4 to 5?",
+      "explanation": "A key stays only if k % 4 == k % 5, which holds for about one key in five. A hash ring moves about 1/5 instead.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "About 20 %"
+        },
+        {
+          "id": "o2",
+          "text": "About 80 %"
+        },
+        {
+          "id": "o3",
+          "text": "About 50 %"
+        },
+        {
+          "id": "o4",
+          "text": "All of them"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q022",
+      "type": "single",
+      "topic": "Autoscaling",
+      "difficulty": "applied",
+      "prompt": "An HPA targets 70 % CPU for a GPU-bound model server whose CPU reaches only 24 % at full load. What happens in a traffic spike?",
+      "explanation": "The metric never approaches the target. Scale on in-flight requests or queue length, the signal that saturates first.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It never scales up"
+        },
+        {
+          "id": "o2",
+          "text": "It scales up as soon as the queue grows"
+        },
+        {
+          "id": "o3",
+          "text": "It scales up after the stabilisation window"
+        },
+        {
+          "id": "o4",
+          "text": "It scales down to the minimum"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W38-Q023",
+      "type": "single",
+      "topic": "Autoscaling",
+      "difficulty": "applied",
+      "prompt": "Exam evenings start at 19:00 every weekday. A new GPU pod needs seven minutes from scale-up to ready; demand ramps in five. What is the best plan?",
+      "explanation": "A reactive loop cannot beat a cold start longer than the ramp. A scheduled floor covers the known peak for less than a fixed fleet.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Lower the HPA target to 1 so it reacts faster"
+        },
+        {
+          "id": "o2",
+          "text": "Set the scale-down stabilisation window to 0"
+        },
+        {
+          "id": "o3",
+          "text": "Use a Vertical Pod Autoscaler instead"
+        },
+        {
+          "id": "o4",
+          "text": "Raise minReplicas on a schedule before the peak and let the HPA handle surprises"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q024",
+      "type": "single",
+      "topic": "Autoscaling",
+      "difficulty": "applied",
+      "prompt": "An HPA scaled a Deployment to 8. CI then applies the manifest, which still says replicas: 3. What happens?",
+      "explanation": "Remove spec.replicas from a Deployment an HPA manages, or every apply fights the autoscaler.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The HPA blocks the apply"
+        },
+        {
+          "id": "o2",
+          "text": "The manifest is ignored because an HPA exists"
+        },
+        {
+          "id": "o3",
+          "text": "The count is reset to 3 until the HPA scales it again"
+        },
+        {
+          "id": "o4",
+          "text": "The Deployment keeps 8 and warns"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q025",
+      "type": "single",
+      "topic": "Disruptions",
+      "difficulty": "applied",
+      "prompt": "A PodDisruptionBudget sets minAvailable: 3 for a Deployment with 3 replicas. What does kubectl drain do on a node hosting one of them?",
+      "explanation": "Evicting any pod would leave 2 < 3 available, so the Eviction API refuses. Such a budget blocks every node upgrade.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It evicts the pod and lets the Deployment recreate it"
+        },
+        {
+          "id": "o2",
+          "text": "It keeps retrying and the eviction is refused"
+        },
+        {
+          "id": "o3",
+          "text": "It deletes the PDB"
+        },
+        {
+          "id": "o4",
+          "text": "It moves the pod to another node without a restart"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q026",
+      "type": "single",
+      "topic": "Services",
+      "difficulty": "applied",
+      "prompt": "Pods are Running and Ready, but their Service has no endpoints. What is the most likely cause?",
+      "explanation": "Endpoints come from the label selector. A typo in one label selects nothing, and nothing errors.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The Service's selector does not match the pods' labels"
+        },
+        {
+          "id": "o2",
+          "text": "The pods have no liveness probe"
+        },
+        {
+          "id": "o3",
+          "text": "The Service type is ClusterIP"
+        },
+        {
+          "id": "o4",
+          "text": "The nodes are tainted"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W38-Q027",
+      "type": "single",
+      "topic": "Resources",
+      "difficulty": "applied",
+      "prompt": "A container is repeatedly OOMKilled. Which change addresses it?",
+      "explanation": "OOMKilled means memory above the limit. CPU, replicas and probes do not change one container's memory use.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Raise its CPU limit"
+        },
+        {
+          "id": "o2",
+          "text": "Add more replicas"
+        },
+        {
+          "id": "o3",
+          "text": "Add a readiness probe"
+        },
+        {
+          "id": "o4",
+          "text": "Raise its memory request and limit to its observed peak, or fix the leak"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q028",
+      "type": "single",
+      "topic": "Resources",
+      "difficulty": "applied",
+      "prompt": "What happens when a container uses more CPU than its CPU limit?",
+      "explanation": "CPU is compressible. Throttling with low average CPU is a classic cause of tail latency; many teams drop CPU limits for this reason.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is killed and restarted"
+        },
+        {
+          "id": "o2",
+          "text": "Its pod is evicted"
+        },
+        {
+          "id": "o3",
+          "text": "It is throttled, which shows up as latency"
+        },
+        {
+          "id": "o4",
+          "text": "The node is cordoned"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q029",
+      "type": "single",
+      "topic": "Gateway API",
+      "difficulty": "applied",
+      "prompt": "You want 10 % of /v1/answer traffic to reach a new model version. Which object expresses that?",
+      "explanation": "Layer-7 routes match paths and headers and split traffic by weight; Services alone cannot.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A Service of type NodePort"
+        },
+        {
+          "id": "o2",
+          "text": "An HTTPRoute with weighted backendRefs"
+        },
+        {
+          "id": "o3",
+          "text": "A PodDisruptionBudget"
+        },
+        {
+          "id": "o4",
+          "text": "A nodeSelector on the new Deployment"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q030",
+      "type": "single",
+      "topic": "GPUs",
+      "difficulty": "applied",
+      "prompt": "A model is sharded across four GPU nodes. Placing its pods one at a time can strand GPUs on half-started groups. Which idea addresses this?",
+      "explanation": "A group that is useless until complete should be placed together or not at all; LeaderWorkerSet, Kueue and workload-aware scheduling address this.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Gang (all-or-nothing) scheduling"
+        },
+        {
+          "id": "o2",
+          "text": "Topology spread constraints"
+        },
+        {
+          "id": "o3",
+          "text": "Pod priority and preemption"
+        },
+        {
+          "id": "o4",
+          "text": "MostAllocated bin packing"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W38-Q031",
+      "type": "multiple",
+      "topic": "Control plane",
+      "difficulty": "foundation",
+      "prompt": "Which are control-plane components?",
+      "explanation": "The API server, etcd, scheduler and controller managers make up the control plane; kubelets and runtimes run on every node.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "kube-apiserver"
+        },
+        {
+          "id": "o2",
+          "text": "etcd"
+        },
+        {
+          "id": "o3",
+          "text": "kube-scheduler"
+        },
+        {
+          "id": "o4",
+          "text": "kubelet"
+        },
+        {
+          "id": "o5",
+          "text": "the container runtime"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q032",
+      "type": "multiple",
+      "topic": "Worker nodes",
+      "difficulty": "foundation",
+      "prompt": "Which run on each worker node?",
+      "explanation": "Workers run the node agent, a CRI runtime and Service networking; cluster state lives in the control plane.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A container runtime such as containerd"
+        },
+        {
+          "id": "o2",
+          "text": "kube-proxy or an eBPF data plane"
+        },
+        {
+          "id": "o3",
+          "text": "etcd"
+        },
+        {
+          "id": "o4",
+          "text": "kube-scheduler"
+        },
+        {
+          "id": "o5",
+          "text": "kubelet"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q033",
+      "type": "multiple",
+      "topic": "Pods",
+      "difficulty": "foundation",
+      "prompt": "What do the containers in one pod share?",
+      "explanation": "A pod is co-scheduled onto one node with a shared network namespace and optional shared volumes; each container has its own image and limits.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The same node"
+        },
+        {
+          "id": "o2",
+          "text": "The same container image"
+        },
+        {
+          "id": "o3",
+          "text": "The same memory limit"
+        },
+        {
+          "id": "o4",
+          "text": "One IP address and port space"
+        },
+        {
+          "id": "o5",
+          "text": "Volumes declared in the pod"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q034",
+      "type": "multiple",
+      "topic": "Services",
+      "difficulty": "foundation",
+      "prompt": "Which are Service types?",
+      "explanation": "Gateway is a Gateway API object and ReplicaSet a workload controller; ClusterIP, NodePort, LoadBalancer and ExternalName are Service types.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Gateway"
+        },
+        {
+          "id": "o2",
+          "text": "ReplicaSet"
+        },
+        {
+          "id": "o3",
+          "text": "ClusterIP"
+        },
+        {
+          "id": "o4",
+          "text": "NodePort"
+        },
+        {
+          "id": "o5",
+          "text": "LoadBalancer"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q035",
+      "type": "multiple",
+      "topic": "Load balancing",
+      "difficulty": "foundation",
+      "prompt": "Which are load-balancing algorithms?",
+      "explanation": "Taints control placement and rolling updates control releases; the others choose a backend.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Rolling update"
+        },
+        {
+          "id": "o2",
+          "text": "Round robin"
+        },
+        {
+          "id": "o3",
+          "text": "Least connections"
+        },
+        {
+          "id": "o4",
+          "text": "Power of two choices"
+        },
+        {
+          "id": "o5",
+          "text": "Taints and tolerations"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q036",
+      "type": "multiple",
+      "topic": "Probes",
+      "difficulty": "foundation",
+      "prompt": "Which probe types can a container define?",
+      "explanation": "Kubernetes has startup, readiness and liveness probes, each as httpGet, tcpSocket, grpc or exec.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "startupProbe"
+        },
+        {
+          "id": "o2",
+          "text": "readinessProbe"
+        },
+        {
+          "id": "o3",
+          "text": "livenessProbe"
+        },
+        {
+          "id": "o4",
+          "text": "schedulingProbe"
+        },
+        {
+          "id": "o5",
+          "text": "trafficProbe"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q037",
+      "type": "multiple",
+      "topic": "Controllers",
+      "difficulty": "foundation",
+      "prompt": "Which are workload controllers?",
+      "explanation": "Deployments, StatefulSets, DaemonSets and Jobs run pods; Services and EndpointSlices route to them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "StatefulSet"
+        },
+        {
+          "id": "o2",
+          "text": "DaemonSet"
+        },
+        {
+          "id": "o3",
+          "text": "Service"
+        },
+        {
+          "id": "o4",
+          "text": "EndpointSlice"
+        },
+        {
+          "id": "o5",
+          "text": "Deployment"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q038",
+      "type": "multiple",
+      "topic": "Scheduling",
+      "difficulty": "applied",
+      "prompt": "Which make a node fail the scheduler's filter for a pod?",
+      "explanation": "Filters use requests, taints, selectors and affinity. Measured usage and Services do not decide fit.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A nodeSelector the node's labels do not match"
+        },
+        {
+          "id": "o2",
+          "text": "The node's measured CPU usage is 90 % although requests fit"
+        },
+        {
+          "id": "o3",
+          "text": "The node already hosts a Service's endpoints"
+        },
+        {
+          "id": "o4",
+          "text": "Not enough unreserved memory for the pod's request"
+        },
+        {
+          "id": "o5",
+          "text": "A taint the pod does not tolerate"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q039",
+      "type": "multiple",
+      "topic": "Layer 7",
+      "difficulty": "applied",
+      "prompt": "Which can a layer-7 load balancer do that a layer-4 one cannot?",
+      "explanation": "Layer 7 parses HTTP, so it can route, retry and weight per request; forwarding arbitrary TCP untouched is a layer-4 strength.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Forward any TCP protocol without parsing it"
+        },
+        {
+          "id": "o2",
+          "text": "Preserve the original TCP connection end to end"
+        },
+        {
+          "id": "o3",
+          "text": "Route by URL path"
+        },
+        {
+          "id": "o4",
+          "text": "Choose a backend for each request on a shared connection"
+        },
+        {
+          "id": "o5",
+          "text": "Split traffic by weight per request"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q040",
+      "type": "multiple",
+      "topic": "LLM balancing",
+      "difficulty": "applied",
+      "prompt": "Why does round robin do poorly for LLM serving?",
+      "explanation": "Equal counts are not equal work; a replica that drew long generations queues while others idle.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It always sends traffic to one replica"
+        },
+        {
+          "id": "o2",
+          "text": "Generation lengths vary by 20x or more"
+        },
+        {
+          "id": "o3",
+          "text": "It ignores how many requests each replica has in flight"
+        },
+        {
+          "id": "o4",
+          "text": "Replicas cannot batch round-robin traffic"
+        },
+        {
+          "id": "o5",
+          "text": "Round robin needs sticky sessions"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q041",
+      "type": "multiple",
+      "topic": "External traffic",
+      "difficulty": "applied",
+      "prompt": "Which are true of externalTrafficPolicy: Cluster?",
+      "explanation": "Cluster forwards to any ready endpoint after SNAT; the health-check and no-hop properties belong to Local.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Load is even across pods whatever the placement"
+        },
+        {
+          "id": "o2",
+          "text": "Many requests take an extra hop to another node"
+        },
+        {
+          "id": "o3",
+          "text": "Pods see a node's IP instead of the client's"
+        },
+        {
+          "id": "o4",
+          "text": "Nodes without a local pod fail the load balancer's health check"
+        },
+        {
+          "id": "o5",
+          "text": "Traffic never leaves the receiving node"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q042",
+      "type": "multiple",
+      "topic": "Autoscaling",
+      "difficulty": "applied",
+      "prompt": "Which are good HPA signals for a GPU model server?",
+      "explanation": "Scale on what saturates first; for GPU servers that is the batch and its queue, not CPU.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Queue length per pod"
+        },
+        {
+          "id": "o2",
+          "text": "CPU utilisation"
+        },
+        {
+          "id": "o3",
+          "text": "The number of pod restarts"
+        },
+        {
+          "id": "o4",
+          "text": "The pod's memory request"
+        },
+        {
+          "id": "o5",
+          "text": "In-flight requests per pod"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q043",
+      "type": "multiple",
+      "topic": "Cold start",
+      "difficulty": "applied",
+      "prompt": "Which shorten or hide a GPU model server's cold start?",
+      "explanation": "Caching shortens the chain; spares and scheduled floors hide it. The other two change neither.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Raising the replica floor before a known peak"
+        },
+        {
+          "id": "o2",
+          "text": "Shortening the scale-down stabilisation window"
+        },
+        {
+          "id": "o3",
+          "text": "Raising the liveness failure threshold"
+        },
+        {
+          "id": "o4",
+          "text": "Caching images and weights on node-local disk"
+        },
+        {
+          "id": "o5",
+          "text": "Keeping a warm spare GPU node"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q044",
+      "type": "multiple",
+      "topic": "Disruptions",
+      "difficulty": "applied",
+      "prompt": "A Deployment has 3 replicas. Which PodDisruptionBudgets block every drain?",
+      "explanation": "If no single eviction is allowed at the normal replica count, drains and node upgrades stall.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "maxUnavailable: 1"
+        },
+        {
+          "id": "o2",
+          "text": "minAvailable: 1"
+        },
+        {
+          "id": "o3",
+          "text": "minAvailable: 3"
+        },
+        {
+          "id": "o4",
+          "text": "maxUnavailable: 0"
+        },
+        {
+          "id": "o5",
+          "text": "minAvailable: 2"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q045",
+      "type": "multiple",
+      "topic": "Scheduling",
+      "difficulty": "applied",
+      "prompt": "Which can leave a pod in phase Pending?",
+      "explanation": "Pending covers waiting for a node and for containers to start; probe failures happen after the pod is Running.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Its liveness probe is failing"
+        },
+        {
+          "id": "o2",
+          "text": "No node has enough unreserved CPU"
+        },
+        {
+          "id": "o3",
+          "text": "Required anti-affinity cannot be satisfied"
+        },
+        {
+          "id": "o4",
+          "text": "Its image is still being pulled"
+        },
+        {
+          "id": "o5",
+          "text": "Its readiness probe is failing"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W38-Q046",
+      "type": "multiple",
+      "topic": "Hashing",
+      "difficulty": "applied",
+      "prompt": "Which are true of consistent hashing with virtual nodes?",
+      "explanation": "Rings give stickiness with little remapping, but they are blind to load: a hot key overloads its owner.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Adding a replica moves about 1/N of the keys"
+        },
+        {
+          "id": "o2",
+          "text": "The same key keeps reaching the same replica while membership is stable"
+        },
+        {
+          "id": "o3",
+          "text": "It balances load evenly even with one very hot key"
+        },
+        {
+          "id": "o4",
+          "text": "It needs each replica's current queue length"
+        },
+        {
+          "id": "o5",
+          "text": "It moves most keys when a replica is added"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W38-Q047",
+      "type": "multiple",
+      "topic": "Rollouts",
+      "difficulty": "applied",
+      "prompt": "Every GPU is in use. Which let a GPU Deployment's rollout finish?",
+      "explanation": "Either give up one replica during the rollout or provide the GPU the surge pod needs; both zero is invalid.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Adding a spare GPU node before the rollout"
+        },
+        {
+          "id": "o2",
+          "text": "maxSurge: 1 with maxUnavailable: 0 alone"
+        },
+        {
+          "id": "o3",
+          "text": "maxSurge: 0 with maxUnavailable: 0"
+        },
+        {
+          "id": "o4",
+          "text": "Setting a CPU limit on the pods"
+        },
+        {
+          "id": "o5",
+          "text": "maxSurge: 0 with maxUnavailable: 1"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q048",
+      "type": "multiple",
+      "topic": "Probes",
+      "difficulty": "applied",
+      "prompt": "Which belong in a model server's readiness check?",
+      "explanation": "Readiness means 'can serve a request now'. A full generation is slow and fails under load.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The request queue is below its shedding limit"
+        },
+        {
+          "id": "o2",
+          "text": "A full generation with a long prompt"
+        },
+        {
+          "id": "o3",
+          "text": "The number of nodes in the cluster"
+        },
+        {
+          "id": "o4",
+          "text": "Weights are loaded"
+        },
+        {
+          "id": "o5",
+          "text": "Warm-up has finished"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q049",
+      "type": "multiple",
+      "topic": "Gateway API",
+      "difficulty": "applied",
+      "prompt": "Which are true in 2026?",
+      "explanation": "Ingress still exists but is frozen; new routing work goes to the Gateway API, whose HTTPRoute matches and weights per request.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The Ingress API has been removed from Kubernetes"
+        },
+        {
+          "id": "o2",
+          "text": "Gateway API only supports TCP routes"
+        },
+        {
+          "id": "o3",
+          "text": "The Gateway API separates GatewayClass, Gateway and Routes by role"
+        },
+        {
+          "id": "o4",
+          "text": "The community Ingress NGINX controller was retired in March 2026"
+        },
+        {
+          "id": "o5",
+          "text": "HTTPRoute supports weighted backends"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W38-Q050",
+      "type": "multiple",
+      "topic": "LLM balancing",
+      "difficulty": "applied",
+      "prompt": "Which can leave one LLM replica overloaded while others idle?",
+      "explanation": "Pinning by connection or by key ignores load; load-aware choices spread the work.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Round robin with equal-length requests"
+        },
+        {
+          "id": "o2",
+          "text": "A few long-lived HTTP/2 connections behind layer-4 balancing"
+        },
+        {
+          "id": "o3",
+          "text": "Hashing on session id when one session is very busy"
+        },
+        {
+          "id": "o4",
+          "text": "Least-request balancing with fresh load data"
+        },
+        {
+          "id": "o5",
+          "text": "Power-of-two choices"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W38-Q051",
+      "type": "match",
+      "topic": "Control plane",
+      "difficulty": "foundation",
+      "prompt": "Match each component to its job.",
+      "explanation": "The API server is the front door, etcd the memory, the scheduler the placer and the kubelet the node agent.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "kube-apiserver"
+        },
+        {
+          "id": "l2",
+          "text": "etcd"
+        },
+        {
+          "id": "l3",
+          "text": "kube-scheduler"
+        },
+        {
+          "id": "l4",
+          "text": "kubelet"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Binds unscheduled pods to nodes"
+        },
+        {
+          "id": "r2",
+          "text": "Validates and stores every object"
+        },
+        {
+          "id": "r3",
+          "text": "Starts and checks containers on its node"
+        },
+        {
+          "id": "r4",
+          "text": "Consistent key-value store of cluster state"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W38-Q052",
+      "type": "match",
+      "topic": "Services",
+      "difficulty": "foundation",
+      "prompt": "Match each Service form to how it is reached.",
+      "explanation": "Each type builds on the last; headless skips the virtual IP so clients choose pods.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "ClusterIP"
+        },
+        {
+          "id": "l2",
+          "text": "NodePort"
+        },
+        {
+          "id": "l3",
+          "text": "LoadBalancer"
+        },
+        {
+          "id": "l4",
+          "text": "Headless Service"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "The same port on every node"
+        },
+        {
+          "id": "r2",
+          "text": "DNS returns each ready pod's IP"
+        },
+        {
+          "id": "r3",
+          "text": "A virtual IP inside the cluster"
+        },
+        {
+          "id": "r4",
+          "text": "A cloud load balancer in front"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W38-Q053",
+      "type": "match",
+      "topic": "Probes",
+      "difficulty": "foundation",
+      "prompt": "Match each mechanism to what it does.",
+      "explanation": "Startup protects slow starts, readiness gates traffic, liveness restarts, and preStop helps drain.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "startupProbe"
+        },
+        {
+          "id": "l2",
+          "text": "readinessProbe"
+        },
+        {
+          "id": "l3",
+          "text": "livenessProbe"
+        },
+        {
+          "id": "l4",
+          "text": "preStop hook"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Runs before the container gets SIGTERM"
+        },
+        {
+          "id": "r2",
+          "text": "Restarts the container when failing"
+        },
+        {
+          "id": "r3",
+          "text": "Removes the pod from endpoints while failing"
+        },
+        {
+          "id": "r4",
+          "text": "Holds other probes until the app has started"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W38-Q054",
+      "type": "match",
+      "topic": "Controllers",
+      "difficulty": "foundation",
+      "prompt": "Match each controller to its use.",
+      "explanation": "Pick the controller by the workload's shape: stateless, stateful, per-node or finite.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Deployment"
+        },
+        {
+          "id": "l2",
+          "text": "StatefulSet"
+        },
+        {
+          "id": "l3",
+          "text": "DaemonSet"
+        },
+        {
+          "id": "l4",
+          "text": "Job"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "One pod on every node"
+        },
+        {
+          "id": "r2",
+          "text": "Runs pods to completion"
+        },
+        {
+          "id": "r3",
+          "text": "Stable names and a volume per pod"
+        },
+        {
+          "id": "r4",
+          "text": "Stateless replicas with rolling updates"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W38-Q055",
+      "type": "match",
+      "topic": "Algorithms",
+      "difficulty": "foundation",
+      "prompt": "Match each algorithm to its rule.",
+      "explanation": "Only the load-aware rules look at current work; hashing trades balance for stickiness.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Round robin"
+        },
+        {
+          "id": "l2",
+          "text": "Least requests"
+        },
+        {
+          "id": "l3",
+          "text": "Power of two choices"
+        },
+        {
+          "id": "l4",
+          "text": "Consistent hashing"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Fewest requests in flight"
+        },
+        {
+          "id": "r2",
+          "text": "Take turns"
+        },
+        {
+          "id": "r3",
+          "text": "The same key goes to the same backend"
+        },
+        {
+          "id": "r4",
+          "text": "Sample two, take the less loaded"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W38-Q056",
+      "type": "match",
+      "topic": "Scheduling",
+      "difficulty": "applied",
+      "prompt": "Match each Pending reason to its usual fix.",
+      "explanation": "Each filter has its own fix; reading the reason saves guessing.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Insufficient nvidia.com/gpu"
+        },
+        {
+          "id": "l2",
+          "text": "had untolerated taint"
+        },
+        {
+          "id": "l3",
+          "text": "didn't match Pod's node affinity/selector"
+        },
+        {
+          "id": "l4",
+          "text": "didn't match pod anti-affinity rules"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Fix the selector or label the right nodes"
+        },
+        {
+          "id": "r2",
+          "text": "Add GPU capacity (cluster autoscaler)"
+        },
+        {
+          "id": "r3",
+          "text": "Add nodes or relax the anti-affinity"
+        },
+        {
+          "id": "r4",
+          "text": "Add the toleration if the pod belongs there"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W38-Q057",
+      "type": "match",
+      "topic": "Resources",
+      "difficulty": "applied",
+      "prompt": "Match each term to its meaning.",
+      "explanation": "QoS class decides eviction order under memory pressure: BestEffort first, Guaranteed last.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Guaranteed"
+        },
+        {
+          "id": "l2",
+          "text": "Burstable"
+        },
+        {
+          "id": "l3",
+          "text": "BestEffort"
+        },
+        {
+          "id": "l4",
+          "text": "OOMKilled"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Some requests set, below limits"
+        },
+        {
+          "id": "r2",
+          "text": "Memory use went over the limit"
+        },
+        {
+          "id": "r3",
+          "text": "Requests equal limits for CPU and memory"
+        },
+        {
+          "id": "r4",
+          "text": "No requests or limits at all"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W38-Q058",
+      "type": "match",
+      "topic": "Autoscaling",
+      "difficulty": "applied",
+      "prompt": "Match each HPA metric type to an example.",
+      "explanation": "Pods metrics suit per-replica load such as a model server's in-flight requests.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Resource"
+        },
+        {
+          "id": "l2",
+          "text": "Pods"
+        },
+        {
+          "id": "l3",
+          "text": "Object"
+        },
+        {
+          "id": "l4",
+          "text": "External"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Depth of a message queue outside the cluster"
+        },
+        {
+          "id": "r2",
+          "text": "Requests per second on one Ingress or Gateway"
+        },
+        {
+          "id": "r3",
+          "text": "In-flight requests averaged per pod"
+        },
+        {
+          "id": "r4",
+          "text": "CPU utilisation as a share of requests"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W38-Q059",
+      "type": "match",
+      "topic": "Autoscaling",
+      "difficulty": "applied",
+      "prompt": "Match each autoscaler to what it changes.",
+      "explanation": "Pod count, pod size and node count are separate loops that must work together.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Horizontal Pod Autoscaler"
+        },
+        {
+          "id": "l2",
+          "text": "Vertical Pod Autoscaler"
+        },
+        {
+          "id": "l3",
+          "text": "Cluster Autoscaler"
+        },
+        {
+          "id": "l4",
+          "text": "KEDA"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "The number of nodes in node groups"
+        },
+        {
+          "id": "r2",
+          "text": "Replicas from event sources, including to zero"
+        },
+        {
+          "id": "r3",
+          "text": "Pods' resource requests"
+        },
+        {
+          "id": "r4",
+          "text": "A workload's replica count"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W38-Q060",
+      "type": "match",
+      "topic": "Traffic",
+      "difficulty": "applied",
+      "prompt": "Match each setting to its effect.",
+      "explanation": "These settings trade evenness, hops, client identity and cross-zone cost.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "externalTrafficPolicy: Local"
+        },
+        {
+          "id": "l2",
+          "text": "externalTrafficPolicy: Cluster"
+        },
+        {
+          "id": "l3",
+          "text": "trafficDistribution: PreferSameZone"
+        },
+        {
+          "id": "l4",
+          "text": "clusterIP: None"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Even per pod; extra hop and SNAT"
+        },
+        {
+          "id": "r2",
+          "text": "Client IP kept; load weighted by node"
+        },
+        {
+          "id": "r3",
+          "text": "Clients resolve and choose pods themselves"
+        },
+        {
+          "id": "r4",
+          "text": "Same-zone endpoints when there are any"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W38-Q061",
+      "type": "match",
+      "topic": "Load balancers",
+      "difficulty": "applied",
+      "prompt": "Match each component to the balancing it does.",
+      "explanation": "Where the balancer sits and which layer it reads decide what it can do.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "kube-proxy"
+        },
+        {
+          "id": "l2",
+          "text": "Cloud network load balancer"
+        },
+        {
+          "id": "l3",
+          "text": "HTTPRoute on a Gateway"
+        },
+        {
+          "id": "l4",
+          "text": "Service mesh proxy"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Per-request, layer 7, into the cluster"
+        },
+        {
+          "id": "r2",
+          "text": "Per-connection, layer 4, inside the cluster"
+        },
+        {
+          "id": "r3",
+          "text": "Per-request, layer 7, between services"
+        },
+        {
+          "id": "r4",
+          "text": "Per-connection, layer 4, into the cluster"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W38-Q062",
+      "type": "match",
+      "topic": "Networking",
+      "difficulty": "applied",
+      "prompt": "Match each Service data plane to its status.",
+      "explanation": "Choose the data plane on purpose: new clusters increasingly use nftables or eBPF.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "iptables mode"
+        },
+        {
+          "id": "l2",
+          "text": "nftables mode"
+        },
+        {
+          "id": "l3",
+          "text": "IPVS mode"
+        },
+        {
+          "id": "l4",
+          "text": "eBPF data plane"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Stable since 1.33 and scales better"
+        },
+        {
+          "id": "r2",
+          "text": "Can replace kube-proxy entirely"
+        },
+        {
+          "id": "r3",
+          "text": "Long-standing kube-proxy mode with rules per endpoint"
+        },
+        {
+          "id": "r4",
+          "text": "Deprecated in 1.35 with removal scheduled"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W38-Q063",
+      "type": "match",
+      "topic": "GPUs",
+      "difficulty": "applied",
+      "prompt": "Match each GPU mechanism to what it provides.",
+      "explanation": "Whole GPUs, isolated slices, shared time and attribute-based claims suit different model sizes.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Device plugin"
+        },
+        {
+          "id": "l2",
+          "text": "MIG partitioning"
+        },
+        {
+          "id": "l3",
+          "text": "Time-slicing"
+        },
+        {
+          "id": "l4",
+          "text": "Dynamic Resource Allocation"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Claims devices by their attributes"
+        },
+        {
+          "id": "r2",
+          "text": "Shared GPU without isolation"
+        },
+        {
+          "id": "r3",
+          "text": "Isolated hardware slices of one GPU"
+        },
+        {
+          "id": "r4",
+          "text": "Advertises nvidia.com/gpu to the kubelet"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W38-Q064",
+      "type": "match",
+      "topic": "Disruptions",
+      "difficulty": "applied",
+      "prompt": "Match each term to its role in maintenance.",
+      "explanation": "Drains respect budgets; grace periods let streams finish.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "PodDisruptionBudget"
+        },
+        {
+          "id": "l2",
+          "text": "cordon"
+        },
+        {
+          "id": "l3",
+          "text": "drain"
+        },
+        {
+          "id": "l4",
+          "text": "terminationGracePeriodSeconds"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Cordons, then evicts the node's pods"
+        },
+        {
+          "id": "r2",
+          "text": "Time between SIGTERM and SIGKILL"
+        },
+        {
+          "id": "r3",
+          "text": "Stops new pods landing on a node"
+        },
+        {
+          "id": "r4",
+          "text": "Limits voluntary evictions of an app"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W38-Q065",
+      "type": "match",
+      "topic": "Gateway API",
+      "difficulty": "applied",
+      "prompt": "Match each Gateway API resource to its usual owner.",
+      "explanation": "The API splits responsibility by role, which Ingress did not.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "GatewayClass"
+        },
+        {
+          "id": "l2",
+          "text": "Gateway"
+        },
+        {
+          "id": "l3",
+          "text": "HTTPRoute"
+        },
+        {
+          "id": "l4",
+          "text": "ReferenceGrant"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Cluster operator: listeners and TLS"
+        },
+        {
+          "id": "r2",
+          "text": "Platform or infrastructure provider"
+        },
+        {
+          "id": "r3",
+          "text": "Namespace owner allowing a cross-namespace reference"
+        },
+        {
+          "id": "r4",
+          "text": "Application team: matches and weights"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W38-Q066",
+      "type": "short",
+      "topic": "Worker nodes",
+      "difficulty": "foundation",
+      "prompt": "Name the node agent that starts a pod's containers and runs its probes. One word.",
+      "explanation": "The kubelet runs on every node and reports pod and node status to the API server.",
+      "accepted": [
+        "kubelet"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q067",
+      "type": "short",
+      "topic": "Control plane",
+      "difficulty": "foundation",
+      "prompt": "Name the key-value store that holds a cluster's state. One word.",
+      "explanation": "etcd uses Raft for consistency; only the API server reads and writes it.",
+      "accepted": [
+        "etcd"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q068",
+      "type": "short",
+      "topic": "Services",
+      "difficulty": "foundation",
+      "prompt": "What is the default Service type? One word.",
+      "explanation": "Without a type, a Service gets a cluster-internal virtual IP.",
+      "accepted": [
+        "ClusterIP"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q069",
+      "type": "short",
+      "topic": "Replicas",
+      "difficulty": "foundation",
+      "prompt": "Which object owns ReplicaSets and performs rolling updates? One word.",
+      "explanation": "A Deployment creates a new ReplicaSet per template change and shifts pods between them.",
+      "accepted": [
+        "Deployment"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q070",
+      "type": "short",
+      "topic": "Pods",
+      "difficulty": "foundation",
+      "prompt": "What is a pod's phase while it waits for a node? One word.",
+      "explanation": "Pending lasts until the pod is bound and its containers have started.",
+      "accepted": [
+        "Pending"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q071",
+      "type": "short",
+      "topic": "Resources",
+      "difficulty": "applied",
+      "prompt": "What termination reason does Kubernetes report when a container exceeds its memory limit? One word.",
+      "explanation": "Memory is not compressible, so the kernel kills the process and the kubelet reports OOMKilled.",
+      "accepted": [
+        "OOMKilled"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q072",
+      "type": "short",
+      "topic": "Autoscaling",
+      "difficulty": "applied",
+      "prompt": "An HPA has 4 replicas averaging 9 in-flight requests against a target of 6. How many replicas does it want? Give a number.",
+      "explanation": "desired = ceil(4 x 9 / 6) = 6; the ratio 1.5 is outside the tolerance.",
+      "accepted": [
+        "6"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q073",
+      "type": "short",
+      "topic": "Rollouts",
+      "difficulty": "applied",
+      "prompt": "A Deployment has 10 replicas and maxSurge: 25%. How many surge pods may it create? Give a number.",
+      "explanation": "maxSurge rounds up: 2.5 becomes 3.",
+      "accepted": [
+        "3"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q074",
+      "type": "short",
+      "topic": "Rollouts",
+      "difficulty": "applied",
+      "prompt": "A Deployment has 10 replicas and maxUnavailable: 25%. How many pods may be unavailable? Give a number.",
+      "explanation": "maxUnavailable rounds down: 2.5 becomes 2.",
+      "accepted": [
+        "2"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q075",
+      "type": "short",
+      "topic": "Disruptions",
+      "difficulty": "applied",
+      "prompt": "Which kubectl subcommand marks a node unschedulable without evicting its pods? One word.",
+      "explanation": "cordon sets spec.unschedulable; drain cordons and then evicts.",
+      "accepted": [
+        "cordon",
+        "kubectl cordon"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q076",
+      "type": "short",
+      "topic": "Topology",
+      "difficulty": "applied",
+      "prompt": "Which trafficDistribution value keeps Service traffic in the client's zone when it can? One word.",
+      "explanation": "PreferSameZone (formerly PreferClose) is stable since Kubernetes 1.35.",
+      "accepted": [
+        "PreferSameZone"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q077",
+      "type": "short",
+      "topic": "External traffic",
+      "difficulty": "applied",
+      "prompt": "Which externalTrafficPolicy value preserves the client's source IP? One word.",
+      "explanation": "Local avoids SNAT by only using endpoints on the receiving node.",
+      "accepted": [
+        "Local"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q078",
+      "type": "short",
+      "topic": "Services",
+      "difficulty": "applied",
+      "prompt": "What is the lowest port in the default NodePort range? Give a number.",
+      "explanation": "By default NodePorts come from 30000-32767.",
+      "accepted": [
+        "30000"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q079",
+      "type": "short",
+      "topic": "GPUs",
+      "difficulty": "applied",
+      "prompt": "Which extended resource name does the NVIDIA device plugin advertise for whole GPUs?",
+      "explanation": "Pods request it in resources; limits must equal requests for extended resources.",
+      "accepted": [
+        "nvidia.com/gpu"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q080",
+      "type": "short",
+      "topic": "Autoscaling",
+      "difficulty": "applied",
+      "prompt": "What is the HPA's default scale-down stabilisation window, in seconds? Give a number.",
+      "explanation": "Scale-down uses the highest recommendation over the last 300 seconds so a short dip does not drop warm pods.",
+      "accepted": [
+        "300"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W38-Q081",
+      "type": "code",
+      "topic": "HPA formula",
+      "difficulty": "foundation",
+      "prompt": "Implement hpa_desired(current, metric, target, min_replicas=1, max_replicas=10, tolerance=0.1). If abs(metric / target - 1) <= tolerance return current, otherwise ceil(current * metric / target). Clamp the result to [min_replicas, max_replicas]. Raise ValueError if target is not positive.",
+      "explanation": "The reference implements hpa_desired exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: hpa formula.",
+      "starter": "def hpa_desired(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef hpa_desired(current, metric, target, min_replicas=1, max_replicas=10, tolerance=0.1):\n    if target <= 0:\n        raise ValueError('target')\n    ratio = metric / target\n    desired = current if abs(ratio - 1) <= tolerance else math.ceil(current * ratio)\n    return max(min_replicas, min(max_replicas, desired))\n",
+      "checks": [
+        {
+          "label": "Scales up",
+          "code": "assert hpa_desired(2, 9, 6) == 3"
+        },
+        {
+          "label": "Inside tolerance",
+          "code": "assert hpa_desired(2, 6.5, 6) == 2"
+        },
+        {
+          "label": "Scales down",
+          "code": "assert hpa_desired(4, 3, 6) == 2"
+        },
+        {
+          "label": "Clamps",
+          "code": "assert hpa_desired(3, 100, 6) == 10 and hpa_desired(5, 0, 6, min_replicas=2) == 2"
+        },
+        {
+          "label": "Rejects zero target",
+          "code": "assert raises(ValueError, hpa_desired, 2, 1, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q082",
+      "type": "code",
+      "topic": "Rollout bounds",
+      "difficulty": "foundation",
+      "prompt": "Implement resolve_bound(value, replicas, round_up). value is an int (return it; raise ValueError if negative) or a string like '25%'. For a percentage compute replicas * percent / 100 and round up if round_up else down. Raise ValueError for any other string.",
+      "explanation": "The reference implements resolve_bound exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: rollout bounds.",
+      "starter": "def resolve_bound(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef resolve_bound(value, replicas, round_up):\n    if isinstance(value, int):\n        if value < 0:\n            raise ValueError('negative')\n        return value\n    if not isinstance(value, str) or not value.endswith('%') or not value[:-1].isdigit():\n        raise ValueError(value)\n    exact = replicas * int(value[:-1]) / 100\n    return math.ceil(exact) if round_up else math.floor(exact)\n",
+      "checks": [
+        {
+          "label": "Surge rounds up",
+          "code": "assert resolve_bound('25%', 3, True) == 1"
+        },
+        {
+          "label": "Unavailable rounds down",
+          "code": "assert resolve_bound('25%', 3, False) == 0"
+        },
+        {
+          "label": "Exact",
+          "code": "assert resolve_bound('50%', 10, False) == 5"
+        },
+        {
+          "label": "Integer passes through",
+          "code": "assert resolve_bound(2, 9, False) == 2"
+        },
+        {
+          "label": "Rejects junk",
+          "code": "assert raises(ValueError, resolve_bound, 'abc', 4, True) and raises(ValueError, resolve_bound, -1, 4, True)"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q083",
+      "type": "code",
+      "topic": "Fit",
+      "difficulty": "foundation",
+      "prompt": "Implement fits(free, request). Both are dicts with optional keys 'cpu_m', 'memory_mi' and 'gpu' (a missing key means 0). Return True only if every requested amount is at most the free amount.",
+      "explanation": "The reference implements fits exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: fit.",
+      "starter": "def fits(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def fits(free, request):\n    keys = ('cpu_m', 'memory_mi', 'gpu')\n    return all(request.get(k, 0) <= free.get(k, 0) for k in keys)\n",
+      "checks": [
+        {
+          "label": "Fits",
+          "code": "assert fits({'cpu_m': 1000, 'memory_mi': 2048}, {'cpu_m': 500, 'memory_mi': 512})"
+        },
+        {
+          "label": "CPU short",
+          "code": "assert not fits({'cpu_m': 400, 'memory_mi': 2048}, {'cpu_m': 500, 'memory_mi': 512})"
+        },
+        {
+          "label": "Memory short",
+          "code": "assert not fits({'cpu_m': 4000, 'memory_mi': 256}, {'cpu_m': 500, 'memory_mi': 512})"
+        },
+        {
+          "label": "GPU missing",
+          "code": "assert not fits({'cpu_m': 8000, 'memory_mi': 65536}, {'cpu_m': 4000, 'gpu': 1})"
+        },
+        {
+          "label": "Exact fit",
+          "code": "assert fits({'cpu_m': 500, 'memory_mi': 512, 'gpu': 1}, {'cpu_m': 500, 'memory_mi': 512, 'gpu': 1})"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q084",
+      "type": "code",
+      "topic": "Endpoints",
+      "difficulty": "foundation",
+      "prompt": "Implement ready_endpoints(pods, selector). pods is a list of dicts with 'name', 'labels' (dict), 'phase' and 'ready'. Return the sorted names of pods whose labels contain every key-value pair in selector, whose phase is 'Running' and which are ready.",
+      "explanation": "The reference implements ready_endpoints exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: endpoints.",
+      "starter": "def ready_endpoints(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def ready_endpoints(pods, selector):\n    return sorted(\n        p['name'] for p in pods\n        if all(p['labels'].get(k) == v for k, v in selector.items())\n        and p['phase'] == 'Running' and p['ready']\n    )\n",
+      "checks": [
+        {
+          "label": "Basic",
+          "code": "assert ready_endpoints([{'name': 'b', 'labels': {'app': 'x'}, 'phase': 'Running', 'ready': True}, {'name': 'a', 'labels': {'app': 'x'}, 'phase': 'Running', 'ready': True}], {'app': 'x'}) == ['a', 'b']"
+        },
+        {
+          "label": "Skips not ready",
+          "code": "assert ready_endpoints([{'name': 'a', 'labels': {'app': 'x'}, 'phase': 'Running', 'ready': False}], {'app': 'x'}) == []"
+        },
+        {
+          "label": "Skips pending",
+          "code": "assert ready_endpoints([{'name': 'a', 'labels': {'app': 'x'}, 'phase': 'Pending', 'ready': False}], {'app': 'x'}) == []"
+        },
+        {
+          "label": "Needs every label",
+          "code": "assert ready_endpoints([{'name': 'a', 'labels': {'app': 'x'}, 'phase': 'Running', 'ready': True}], {'app': 'x', 'tier': 'web'}) == []"
+        },
+        {
+          "label": "Extra labels fine",
+          "code": "assert ready_endpoints([{'name': 'a', 'labels': {'app': 'x', 'v': '2'}, 'phase': 'Running', 'ready': True}], {'app': 'x'}) == ['a']"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q085",
+      "type": "code",
+      "topic": "Weighted round robin",
+      "difficulty": "foundation",
+      "prompt": "Implement weighted_round_robin(weights, n). weights maps backend names to non-negative ints in insertion order. One cycle lists each backend weight times in a row, in order (for {'a': 2, 'b': 1} the cycle is a, a, b). Return the first n picks, repeating cycles. Raise ValueError if every weight is zero.",
+      "explanation": "The reference implements weighted_round_robin exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: weighted round robin.",
+      "starter": "def weighted_round_robin(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def weighted_round_robin(weights, n):\n    cycle = [name for name, w in weights.items() for _ in range(w)]\n    if not cycle:\n        raise ValueError('no weight')\n    return [cycle[i % len(cycle)] for i in range(n)]\n",
+      "checks": [
+        {
+          "label": "Two to one",
+          "code": "assert weighted_round_robin({'a': 2, 'b': 1}, 6) == ['a', 'a', 'b', 'a', 'a', 'b']"
+        },
+        {
+          "label": "Equal",
+          "code": "assert weighted_round_robin({'x': 1, 'y': 1}, 3) == ['x', 'y', 'x']"
+        },
+        {
+          "label": "Zero weight skipped",
+          "code": "assert weighted_round_robin({'a': 0, 'b': 1}, 2) == ['b', 'b']"
+        },
+        {
+          "label": "Canary 9 to 1",
+          "code": "assert weighted_round_robin({'stable': 9, 'canary': 1}, 10).count('canary') == 1"
+        },
+        {
+          "label": "All zero",
+          "code": "assert raises(ValueError, weighted_round_robin, {'a': 0}, 3)"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q086",
+      "type": "code",
+      "topic": "QoS",
+      "difficulty": "foundation",
+      "prompt": "Implement qos_class(containers). Each container is a dict with optional 'requests' and 'limits' dicts (keys 'cpu', 'memory'). A request left out but with a limit set defaults to that limit. Return 'BestEffort' if no container sets any request or limit; 'Guaranteed' if every container has CPU and memory limits and (after defaulting) requests equal to them; otherwise 'Burstable'.",
+      "explanation": "The reference implements qos_class exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: qos.",
+      "starter": "def qos_class(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def qos_class(containers):\n    if not any(c.get('requests') or c.get('limits') for c in containers):\n        return 'BestEffort'\n    for c in containers:\n        limits = c.get('limits', {})\n        requests = {**limits, **c.get('requests', {})}\n        for key in ('cpu', 'memory'):\n            if key not in limits or requests.get(key) != limits[key]:\n                return 'Burstable'\n    return 'Guaranteed'\n",
+      "checks": [
+        {
+          "label": "Best effort",
+          "code": "assert qos_class([{}]) == 'BestEffort'"
+        },
+        {
+          "label": "Guaranteed",
+          "code": "assert qos_class([{'requests': {'cpu': '1', 'memory': '1Gi'}, 'limits': {'cpu': '1', 'memory': '1Gi'}}]) == 'Guaranteed'"
+        },
+        {
+          "label": "Defaulted requests",
+          "code": "assert qos_class([{'limits': {'cpu': '1', 'memory': '1Gi'}}]) == 'Guaranteed'"
+        },
+        {
+          "label": "No CPU limit",
+          "code": "assert qos_class([{'requests': {'cpu': '1', 'memory': '1Gi'}, 'limits': {'memory': '1Gi'}}]) == 'Burstable'"
+        },
+        {
+          "label": "One burstable container",
+          "code": "assert qos_class([{'limits': {'cpu': '1', 'memory': '1Gi'}}, {'requests': {'cpu': '100m'}}]) == 'Burstable'"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q087",
+      "type": "code",
+      "topic": "CPU units",
+      "difficulty": "foundation",
+      "prompt": "Implement parse_cpu(text) returning millicores as an int: '500m' -> 500, '2' -> 2000, '0.25' -> 250, '1.5' -> 1500. Raise ValueError for an empty string, a negative value or anything else that is not a number.",
+      "explanation": "The reference implements parse_cpu exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: cpu units.",
+      "starter": "def parse_cpu(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef parse_cpu(text):\n    match = re.fullmatch(r'(\\d+)m|(\\d+(?:\\.\\d+)?)', text.strip())\n    if not match:\n        raise ValueError(text)\n    if match.group(1) is not None:\n        return int(match.group(1))\n    return round(float(match.group(2)) * 1000)\n",
+      "checks": [
+        {
+          "label": "Millicores",
+          "code": "assert parse_cpu('500m') == 500"
+        },
+        {
+          "label": "Whole cores",
+          "code": "assert parse_cpu('2') == 2000"
+        },
+        {
+          "label": "Fractions",
+          "code": "assert parse_cpu('0.25') == 250 and parse_cpu('1.5') == 1500"
+        },
+        {
+          "label": "Rejects junk",
+          "code": "assert raises(ValueError, parse_cpu, 'two') and raises(ValueError, parse_cpu, '')"
+        },
+        {
+          "label": "Rejects negative",
+          "code": "assert raises(ValueError, parse_cpu, '-1')"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q088",
+      "type": "code",
+      "topic": "Pending message",
+      "difficulty": "applied",
+      "prompt": "Implement pending_message(total, reasons). reasons maps node names to the reason each was rejected. Group equal reasons, sort them alphabetically and return '0/<total> nodes are available: <count> <reason>, <count> <reason>.' with a full stop at the end.",
+      "explanation": "The reference implements pending_message exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: pending message.",
+      "starter": "def pending_message(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from collections import Counter\ndef pending_message(total, reasons):\n    parts = [f'{n} {r}' for r, n in sorted(Counter(reasons.values()).items())]\n    return f'0/{total} nodes are available: ' + ', '.join(parts) + '.'\n",
+      "checks": [
+        {
+          "label": "One reason",
+          "code": "assert pending_message(2, {'a': 'Insufficient cpu', 'b': 'Insufficient cpu'}) == '0/2 nodes are available: 2 Insufficient cpu.'"
+        },
+        {
+          "label": "Sorted",
+          "code": "assert pending_message(3, {'a': 'node(s) were unschedulable', 'b': 'Insufficient memory', 'c': 'Insufficient memory'}) == '0/3 nodes are available: 2 Insufficient memory, 1 node(s) were unschedulable.'"
+        },
+        {
+          "label": "GPU census",
+          "code": "assert pending_message(5, {'g1': 'Insufficient nvidia.com/gpu', 'g2': 'Insufficient nvidia.com/gpu', 'c1': \"node(s) didn't match Pod's node affinity/selector\", 'c2': \"node(s) didn't match Pod's node affinity/selector\", 'c3': \"node(s) didn't match Pod's node affinity/selector\"}) == \"0/5 nodes are available: 2 Insufficient nvidia.com/gpu, 3 node(s) didn't match Pod's node affinity/selector.\""
+        },
+        {
+          "label": "Total is given",
+          "code": "assert pending_message(9, {'a': 'Insufficient cpu'}).startswith('0/9 ')"
+        },
+        {
+          "label": "Ends with a full stop",
+          "code": "assert pending_message(1, {'a': 'x'}) == '0/1 nodes are available: 1 x.'"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q089",
+      "type": "code",
+      "topic": "Scoring",
+      "difficulty": "applied",
+      "prompt": "Implement least_allocated_score(capacity, allocated, request), each a (cpu_m, memory_mi) tuple. After adding request to allocated, compute the used share of CPU and of memory, average them, and return round(100 * (1 - average)).",
+      "explanation": "The reference implements least_allocated_score exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: scoring.",
+      "starter": "def least_allocated_score(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def least_allocated_score(capacity, allocated, request):\n    cpu = (allocated[0] + request[0]) / capacity[0]\n    mem = (allocated[1] + request[1]) / capacity[1]\n    return round(100 * (1 - (cpu + mem) / 2))\n",
+      "checks": [
+        {
+          "label": "Empty node",
+          "code": "assert least_allocated_score((4000, 16384), (0, 0), (500, 512)) == 92"
+        },
+        {
+          "label": "Half used",
+          "code": "assert least_allocated_score((4000, 16384), (1500, 7680), (500, 512)) == 50"
+        },
+        {
+          "label": "Full after",
+          "code": "assert least_allocated_score((1000, 1000), (500, 500), (500, 500)) == 0"
+        },
+        {
+          "label": "Unequal shares",
+          "code": "assert least_allocated_score((1000, 1000), (0, 0), (1000, 0)) == 50"
+        },
+        {
+          "label": "Prefers emptier",
+          "code": "assert least_allocated_score((4000, 16384), (0, 0), (1000, 1024)) > least_allocated_score((4000, 16384), (2000, 1024), (1000, 1024))"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q090",
+      "type": "code",
+      "topic": "Scheduling",
+      "difficulty": "applied",
+      "prompt": "Implement pick_node(nodes, pod). Each node is a dict with 'name', 'free_cpu', 'free_mem', 'taints' (list of keys) and 'labels' (dict). pod has 'cpu', 'mem', 'tolerations' (list of keys) and 'selector' (dict). Keep nodes where every taint is tolerated, every selector pair matches the labels, and the pod's cpu and mem fit. Return the name of the kept node with the most free CPU left after placement (ties: alphabetically first), or None.",
+      "explanation": "The reference implements pick_node exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: scheduling.",
+      "starter": "def pick_node(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def pick_node(nodes, pod):\n    kept = [\n        n for n in nodes\n        if all(t in pod['tolerations'] for t in n['taints'])\n        and all(n['labels'].get(k) == v for k, v in pod['selector'].items())\n        and pod['cpu'] <= n['free_cpu'] and pod['mem'] <= n['free_mem']\n    ]\n    if not kept:\n        return None\n    return min(kept, key=lambda n: (-(n['free_cpu'] - pod['cpu']), n['name']))['name']\n",
+      "checks": [
+        {
+          "label": "Most free CPU",
+          "code": "assert pick_node([{'name': 'a', 'free_cpu': 1000, 'free_mem': 4096, 'taints': [], 'labels': {}}, {'name': 'b', 'free_cpu': 3000, 'free_mem': 4096, 'taints': [], 'labels': {}}], {'cpu': 500, 'mem': 512, 'tolerations': [], 'selector': {}}) == 'b'"
+        },
+        {
+          "label": "Taint repels",
+          "code": "assert pick_node([{'name': 'gpu', 'free_cpu': 8000, 'free_mem': 65536, 'taints': ['nvidia.com/gpu'], 'labels': {}}, {'name': 'cpu', 'free_cpu': 1000, 'free_mem': 4096, 'taints': [], 'labels': {}}], {'cpu': 500, 'mem': 512, 'tolerations': [], 'selector': {}}) == 'cpu'"
+        },
+        {
+          "label": "Selector",
+          "code": "assert pick_node([{'name': 'a', 'free_cpu': 8000, 'free_mem': 65536, 'taints': ['nvidia.com/gpu'], 'labels': {'pool': 'gpu'}}, {'name': 'b', 'free_cpu': 9000, 'free_mem': 65536, 'taints': [], 'labels': {}}], {'cpu': 4000, 'mem': 1024, 'tolerations': ['nvidia.com/gpu'], 'selector': {'pool': 'gpu'}}) == 'a'"
+        },
+        {
+          "label": "Nothing fits",
+          "code": "assert pick_node([{'name': 'a', 'free_cpu': 100, 'free_mem': 4096, 'taints': [], 'labels': {}}], {'cpu': 500, 'mem': 512, 'tolerations': [], 'selector': {}}) is None"
+        },
+        {
+          "label": "Tie by name",
+          "code": "assert pick_node([{'name': 'z', 'free_cpu': 1000, 'free_mem': 4096, 'taints': [], 'labels': {}}, {'name': 'm', 'free_cpu': 1000, 'free_mem': 4096, 'taints': [], 'labels': {}}], {'cpu': 500, 'mem': 512, 'tolerations': [], 'selector': {}}) == 'm'"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q091",
+      "type": "code",
+      "topic": "Rolling update",
+      "difficulty": "applied",
+      "prompt": "Implement rollout_steps(replicas, surge, unavailable) with integer bounds (not both zero; else ValueError). Start with old=replicas, new=0, new_ready=0 and record (old, new, new_ready). Repeat until old == 0 and new_ready == replicas: set new_ready = new; remove old pods while old + new_ready stays at least replicas - unavailable; add new pods (at most replicas in total new) while old + new stays at most replicas + surge; record the tuple. Return the list.",
+      "explanation": "The reference implements rollout_steps exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: rolling update.",
+      "starter": "def rollout_steps(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def rollout_steps(replicas, surge, unavailable):\n    if surge == 0 and unavailable == 0:\n        raise ValueError('both zero')\n    old, new, ready = replicas, 0, 0\n    steps = [(old, new, ready)]\n    while not (old == 0 and ready == replicas):\n        ready = new\n        old -= min(old, max(0, old + ready - (replicas - unavailable)))\n        new += min(replicas - new, max(0, replicas + surge - (old + new)))\n        steps.append((old, new, ready))\n    return steps\n",
+      "checks": [
+        {
+          "label": "Default 4",
+          "code": "assert rollout_steps(4, 1, 1) == [(4, 0, 0), (3, 2, 0), (1, 4, 2), (0, 4, 4)]"
+        },
+        {
+          "label": "Surge only",
+          "code": "assert rollout_steps(3, 1, 0) == [(3, 0, 0), (3, 1, 0), (2, 2, 1), (1, 3, 2), (0, 3, 3)]"
+        },
+        {
+          "label": "GPU style",
+          "code": "assert rollout_steps(2, 0, 1) == [(2, 0, 0), (1, 1, 0), (0, 2, 1), (0, 2, 2)]"
+        },
+        {
+          "label": "Never above surge",
+          "code": "assert all(o + n <= 12 for o, n, _ in rollout_steps(10, 2, 0))"
+        },
+        {
+          "label": "Both zero",
+          "code": "assert raises(ValueError, rollout_steps, 3, 0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q092",
+      "type": "code",
+      "topic": "externalTrafficPolicy",
+      "difficulty": "applied",
+      "prompt": "Implement local_shares(pods_per_node) for externalTrafficPolicy: Local. pods_per_node maps node names to their number of ready pods. The load balancer splits traffic evenly over nodes with at least one pod, and each node splits its part evenly over its pods. Return a dict mapping each such node to the share of one of its pods, rounded to 4 places.",
+      "explanation": "The reference implements local_shares exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: externaltrafficpolicy.",
+      "starter": "def local_shares(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def local_shares(pods_per_node):\n    live = {n: k for n, k in pods_per_node.items() if k > 0}\n    if not live:\n        return {}\n    return {n: round(1 / len(live) / k, 4) for n, k in live.items()}\n",
+      "checks": [
+        {
+          "label": "Uneven",
+          "code": "assert local_shares({'a': 2, 'b': 1}) == {'a': 0.25, 'b': 0.5}"
+        },
+        {
+          "label": "Lab case",
+          "code": "assert local_shares({'a1': 2, 'b1': 1, 'c1': 1}) == {'a1': 0.1667, 'b1': 0.3333, 'c1': 0.3333}"
+        },
+        {
+          "label": "Empty nodes ignored",
+          "code": "assert local_shares({'a': 1, 'b': 0, 'c': 1}) == {'a': 0.5, 'c': 0.5}"
+        },
+        {
+          "label": "Even",
+          "code": "assert local_shares({'a': 2, 'b': 2}) == {'a': 0.25, 'b': 0.25}"
+        },
+        {
+          "label": "No pods",
+          "code": "assert local_shares({'a': 0}) == {}"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q093",
+      "type": "code",
+      "topic": "externalTrafficPolicy",
+      "difficulty": "applied",
+      "prompt": "Implement cross_node_share(pods_per_node, nodes) for externalTrafficPolicy: Cluster. The load balancer splits traffic evenly over every node in nodes; each node forwards evenly to all ready pods in the cluster. pods_per_node gives ready pods per node (missing means 0). Return the share of traffic that is forwarded to a pod on a different node, rounded to 4 places. Raise ValueError if there are no pods.",
+      "explanation": "The reference implements cross_node_share exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: externaltrafficpolicy.",
+      "starter": "def cross_node_share(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def cross_node_share(pods_per_node, nodes):\n    total = sum(pods_per_node.values())\n    if total == 0:\n        raise ValueError('no pods')\n    return round(sum((1 - pods_per_node.get(n, 0) / total) / len(nodes) for n in nodes), 4)\n",
+      "checks": [
+        {
+          "label": "Lab case",
+          "code": "assert cross_node_share({'a': 2, 'b': 1, 'c': 1}, ['a', 'b', 'c', 'g1', 'g2']) == 0.8"
+        },
+        {
+          "label": "One node, all local",
+          "code": "assert cross_node_share({'a': 3}, ['a']) == 0.0"
+        },
+        {
+          "label": "Two nodes",
+          "code": "assert cross_node_share({'a': 1, 'b': 1}, ['a', 'b']) == 0.5"
+        },
+        {
+          "label": "Nodes without pods",
+          "code": "assert cross_node_share({'a': 1}, ['a', 'b']) == 0.5"
+        },
+        {
+          "label": "No pods",
+          "code": "assert raises(ValueError, cross_node_share, {}, ['a'])"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q094",
+      "type": "code",
+      "topic": "Topology",
+      "difficulty": "applied",
+      "prompt": "Implement prefer_same_zone(endpoints, client_zone). endpoints is a list of (name, zone, ready) tuples. Return the names (in input order) of ready endpoints in client_zone if there are any; otherwise the names of all ready endpoints.",
+      "explanation": "The reference implements prefer_same_zone exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: topology.",
+      "starter": "def prefer_same_zone(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def prefer_same_zone(endpoints, client_zone):\n    ready = [(n, z) for n, z, r in endpoints if r]\n    local = [n for n, z in ready if z == client_zone]\n    return local or [n for n, _ in ready]\n",
+      "checks": [
+        {
+          "label": "Local first",
+          "code": "assert prefer_same_zone([('a', 'z1', True), ('b', 'z2', True)], 'z1') == ['a']"
+        },
+        {
+          "label": "Fallback",
+          "code": "assert prefer_same_zone([('a', 'z1', True), ('b', 'z2', True)], 'z3') == ['a', 'b']"
+        },
+        {
+          "label": "Not-ready local ignored",
+          "code": "assert prefer_same_zone([('a', 'z1', False), ('b', 'z2', True)], 'z1') == ['b']"
+        },
+        {
+          "label": "Several local",
+          "code": "assert prefer_same_zone([('a', 'z1', True), ('b', 'z2', True), ('c', 'z1', True)], 'z1') == ['a', 'c']"
+        },
+        {
+          "label": "Nothing ready",
+          "code": "assert prefer_same_zone([('a', 'z1', False)], 'z1') == []"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q095",
+      "type": "code",
+      "topic": "Power of two",
+      "difficulty": "applied",
+      "prompt": "Implement power_of_two(loads, i, j): given in-flight counts per replica and two sampled indices, return the index with the lower load (the lower index on a tie). Raise ValueError if i == j or either index is out of range.",
+      "explanation": "The reference implements power_of_two exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: power of two.",
+      "starter": "def power_of_two(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def power_of_two(loads, i, j):\n    if i == j or not (0 <= i < len(loads) and 0 <= j < len(loads)):\n        raise ValueError('bad sample')\n    return i if (loads[i], i) <= (loads[j], j) else j\n",
+      "checks": [
+        {
+          "label": "Less loaded",
+          "code": "assert power_of_two([5, 1, 3], 0, 1) == 1"
+        },
+        {
+          "label": "Order does not matter",
+          "code": "assert power_of_two([5, 1, 3], 1, 0) == 1"
+        },
+        {
+          "label": "Tie to lower index",
+          "code": "assert power_of_two([2, 2, 2], 2, 1) == 1"
+        },
+        {
+          "label": "Same index",
+          "code": "assert raises(ValueError, power_of_two, [1, 2], 1, 1)"
+        },
+        {
+          "label": "Out of range",
+          "code": "assert raises(ValueError, power_of_two, [1, 2], 0, 2)"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q096",
+      "type": "code",
+      "topic": "Consistent hashing",
+      "difficulty": "applied",
+      "prompt": "Implement ring_owner(members, key, vnodes=8). Hash text with the first 8 bytes of SHA-256 as a big-endian int. Each member gets points hash(f'{member}#{i}') for i in range(vnodes). The owner is the member of the first point strictly greater than hash(key), wrapping to the first point. Raise ValueError if members is empty.",
+      "explanation": "The reference implements ring_owner exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: consistent hashing.",
+      "starter": "def ring_owner(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import bisect\nimport hashlib\ndef _h(text):\n    return int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], 'big')\ndef ring_owner(members, key, vnodes=8):\n    if not members:\n        raise ValueError('empty ring')\n    points = sorted((_h(f'{m}#{i}'), m) for m in members for i in range(vnodes))\n    index = bisect.bisect([p for p, _ in points], _h(key)) % len(points)\n    return points[index][1]\n",
+      "checks": [
+        {
+          "label": "Known owner",
+          "code": "assert ring_owner(['llm-0', 'llm-1', 'llm-2', 'llm-3'], 'session-7') == 'llm-2'"
+        },
+        {
+          "label": "Another key",
+          "code": "assert ring_owner(['llm-0', 'llm-1', 'llm-2', 'llm-3'], 'session-8') == 'llm-3'"
+        },
+        {
+          "label": "Wraps around",
+          "code": "assert ring_owner(['a', 'b', 'c'], 'user-18', vnodes=2) == 'b'"
+        },
+        {
+          "label": "Most keys stay",
+          "code": "assert sum(ring_owner(['a', 'b', 'c', 'd'], f'k{i}') == ring_owner(['a', 'b', 'c', 'd', 'e'], f'k{i}') for i in range(400)) == 347"
+        },
+        {
+          "label": "Empty ring",
+          "code": "assert raises(ValueError, ring_owner, [], 'x')"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q097",
+      "type": "code",
+      "topic": "Rehashing",
+      "difficulty": "applied",
+      "prompt": "Implement modulo_moved(keys, before, after): keys is a list of non-negative ints. Return the share of keys whose bucket key % before differs from key % after, rounded to 3 places. Raise ValueError if keys is empty.",
+      "explanation": "The reference implements modulo_moved exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: rehashing.",
+      "starter": "def modulo_moved(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def modulo_moved(keys, before, after):\n    if not keys:\n        raise ValueError('no keys')\n    return round(sum(k % before != k % after for k in keys) / len(keys), 3)\n",
+      "checks": [
+        {
+          "label": "Four to five",
+          "code": "assert modulo_moved(list(range(1000)), 4, 5) == 0.8"
+        },
+        {
+          "label": "Same size",
+          "code": "assert modulo_moved(list(range(50)), 3, 3) == 0.0"
+        },
+        {
+          "label": "Doubling",
+          "code": "assert modulo_moved(list(range(100)), 2, 4) == 0.5"
+        },
+        {
+          "label": "Small set",
+          "code": "assert modulo_moved([0, 1, 2, 3], 2, 3) == 0.5"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, modulo_moved, [], 2, 3)"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q098",
+      "type": "code",
+      "topic": "Queueing",
+      "difficulty": "applied",
+      "prompt": "Implement queue_waits(arrivals_ms, service_ms, slots). Requests arrive in order at arrivals_ms[i] and each takes service_ms[i] on one of slots parallel slots. Each request starts on the slot that frees earliest (or at arrival if that is later). Return each request's wait (start minus arrival) as a list.",
+      "explanation": "The reference implements queue_waits exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: queueing.",
+      "starter": "def queue_waits(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import heapq\ndef queue_waits(arrivals_ms, service_ms, slots):\n    free = [0] * slots\n    waits = []\n    for at, took in zip(arrivals_ms, service_ms):\n        start = max(at, heapq.heappop(free))\n        heapq.heappush(free, start + took)\n        waits.append(start - at)\n    return waits\n",
+      "checks": [
+        {
+          "label": "No queue",
+          "code": "assert queue_waits([0, 10, 20], [5, 5, 5], 1) == [0, 0, 0]"
+        },
+        {
+          "label": "One slot queues",
+          "code": "assert queue_waits([0, 0, 0], [10, 10, 10], 1) == [0, 10, 20]"
+        },
+        {
+          "label": "Two slots",
+          "code": "assert queue_waits([0, 0, 0], [10, 10, 10], 2) == [0, 0, 10]"
+        },
+        {
+          "label": "Long request blocks",
+          "code": "assert queue_waits([0, 1, 2], [100, 5, 5], 2) == [0, 0, 4]"
+        },
+        {
+          "label": "Empty",
+          "code": "assert queue_waits([], [], 3) == []"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q099",
+      "type": "code",
+      "topic": "Cold start",
+      "difficulty": "applied",
+      "prompt": "Implement first_ready_s(rise_s, hpa_period_s, free_node, node_boot_s, pull_s, load_s). The HPA acts at the first multiple of hpa_period_s at or after rise_s. Then, if free_node is False, a node must boot. Then the image pulls and the weights load. Return the second at which the new pod is ready.",
+      "explanation": "The reference implements first_ready_s exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: cold start.",
+      "starter": "def first_ready_s(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef first_ready_s(rise_s, hpa_period_s, free_node, node_boot_s, pull_s, load_s):\n    act = math.ceil(rise_s / hpa_period_s) * hpa_period_s\n    return act + (0 if free_node else node_boot_s) + pull_s + load_s\n",
+      "checks": [
+        {
+          "label": "Free node",
+          "code": "assert first_ready_s(600, 15, True, 300, 60, 90) == 750"
+        },
+        {
+          "label": "Needs a node",
+          "code": "assert first_ready_s(600, 15, False, 300, 60, 90) == 1050"
+        },
+        {
+          "label": "Aligns to the HPA period",
+          "code": "assert first_ready_s(601, 15, True, 0, 0, 0) == 615"
+        },
+        {
+          "label": "Already aligned",
+          "code": "assert first_ready_s(30, 15, True, 0, 10, 0) == 40"
+        },
+        {
+          "label": "Seven minutes",
+          "code": "assert first_ready_s(0, 15, False, 300, 30, 120) == 450"
+        }
+      ]
+    },
+    {
+      "id": "W38-Q100",
+      "type": "code",
+      "topic": "Disruption budget",
+      "difficulty": "applied",
+      "prompt": "Implement eviction_allowed(replicas, ready, min_available=None, max_unavailable=None). Exactly one bound must be given (else ValueError). Evicting one ready pod is allowed if afterwards ready - 1 >= min_available, or replicas - (ready - 1) <= max_unavailable.",
+      "explanation": "The reference implements eviction_allowed exactly as specified with the standard library. It practises one checkable piece of the Week 38 lab: disruption budget.",
+      "starter": "def eviction_allowed(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def eviction_allowed(replicas, ready, min_available=None, max_unavailable=None):\n    if (min_available is None) == (max_unavailable is None):\n        raise ValueError('give exactly one bound')\n    if min_available is not None:\n        return ready - 1 >= min_available\n    return replicas - (ready - 1) <= max_unavailable\n",
+      "checks": [
+        {
+          "label": "minAvailable allows",
+          "code": "assert eviction_allowed(3, 3, min_available=2)"
+        },
+        {
+          "label": "minAvailable blocks",
+          "code": "assert not eviction_allowed(3, 3, min_available=3)"
+        },
+        {
+          "label": "maxUnavailable allows",
+          "code": "assert eviction_allowed(3, 3, max_unavailable=1)"
+        },
+        {
+          "label": "Already one down",
+          "code": "assert not eviction_allowed(3, 2, max_unavailable=1)"
+        },
+        {
+          "label": "Exactly one bound",
+          "code": "assert raises(ValueError, eviction_allowed, 3, 3) and raises(ValueError, eviction_allowed, 3, 3, 1, 1)"
+        }
+      ]
+    }
+  ]
+}

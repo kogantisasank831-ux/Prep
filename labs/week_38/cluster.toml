@@ -1,0 +1,88 @@
+# Week 38 cluster for Harbourlight Tutors (fictional). AskTutor is a homework
+# help assistant: a gateway, a retriever and a GPU model server. Sizes are
+# illustrative planning numbers, not a cloud provider's machine types.
+
+[cluster]
+name = "harbourlight-prod"
+scoring = "LeastAllocated"   # or "MostAllocated" (bin packing)
+zone_spread_weight = 40      # how much the scheduler prefers the least-used zone
+
+[[nodes]]
+name = "cpu-a1"
+zone = "eu-west-a"
+cpu_m = 4000
+memory_mi = 16384
+
+[[nodes]]
+name = "cpu-b1"
+zone = "eu-west-b"
+cpu_m = 4000
+memory_mi = 16384
+
+[[nodes]]
+name = "cpu-c1"
+zone = "eu-west-c"
+cpu_m = 4000
+memory_mi = 16384
+
+[[nodes]]
+name = "gpu-a1"
+zone = "eu-west-a"
+cpu_m = 8000
+memory_mi = 65536
+gpu = 1
+labels = { pool = "gpu", accelerator = "l4-24gb" }
+taints = ["nvidia.com/gpu=present:NoSchedule"]
+
+[[nodes]]
+name = "gpu-b1"
+zone = "eu-west-b"
+cpu_m = 8000
+memory_mi = 65536
+gpu = 1
+labels = { pool = "gpu", accelerator = "l4-24gb" }
+taints = ["nvidia.com/gpu=present:NoSchedule"]
+
+[[apps]]
+name = "gateway"
+image = "ghcr.io/harbourlight/asktutor-gateway:1.4.2"
+replicas = 3
+cpu_m = 500
+memory_mi = 512
+port = 8080
+spread = "zone"               # soft: prefer different zones
+one_per_node = false
+
+[[apps]]
+name = "retriever"
+image = "ghcr.io/harbourlight/asktutor-retriever:2.1.0"
+replicas = 2
+cpu_m = 1000
+memory_mi = 4096
+port = 8090
+spread = "zone"
+one_per_node = false
+
+[[apps]]
+name = "llm"
+image = "ghcr.io/harbourlight/asktutor-llm:0.9.3"
+replicas = 2
+cpu_m = 4000
+memory_mi = 32768
+gpu = 1
+port = 8000
+node_selector = { pool = "gpu" }
+tolerations = ["nvidia.com/gpu"]
+spread = "zone"
+one_per_node = false
+startup_s = 150               # image pull plus loading weights into GPU memory
+
+[autoscale]
+tick_s = 15
+gpu_node_boot_s = 300         # a new GPU node joins and is ready to schedule
+gpu_node_max = 8
+llm_max_replicas = 6          # HPA maxReplicas for the llm Deployment
+llm_target_inflight = 6       # HPA target: in-flight requests per llm pod
+llm_capacity_inflight = 8     # above this the pod queues and latency breaks the SLO
+llm_cpu_target_percent = 70   # the tempting but wrong metric for a GPU server
+scale_down_stabilisation_s = 300

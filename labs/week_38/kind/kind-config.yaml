@@ -1,0 +1,17 @@
+# A local four-node cluster: one control plane and three workers, each worker
+# labelled with a pretend zone so zone spreading and PreferSameZone can be
+# seen. Create it with:
+#   kind create cluster --name w38 --config labs/week_38/kind/kind-config.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: zone-a
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: zone-b
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: zone-c
