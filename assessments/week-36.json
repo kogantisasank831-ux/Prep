@@ -1,0 +1,3094 @@
+{
+  "schema_version": 1,
+  "week": 36,
+  "version": "1.0.0",
+  "title": "Multimodal and voice AI",
+  "source_lesson": "/weeks/week-36/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W36-Q001",
+      "type": "single",
+      "topic": "VLM architecture",
+      "difficulty": "foundation",
+      "prompt": "In the common encoder-projector-LLM design, what does the projector do?",
+      "explanation": "The projector (connector) turns patch vectors from the vision encoder into vectors the LLM can read as tokens, often merging neighbouring patches too.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Maps vision-encoder outputs into the language model's embedding space"
+        },
+        {
+          "id": "o2",
+          "text": "Converts the image to grayscale before encoding"
+        },
+        {
+          "id": "o3",
+          "text": "Translates the model's text answer into another language"
+        },
+        {
+          "id": "o4",
+          "text": "Compresses the language model so it fits beside the encoder"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W36-Q002",
+      "type": "single",
+      "topic": "Image tokens",
+      "difficulty": "foundation",
+      "prompt": "Why does a larger image usually cost more to send to a VLM?",
+      "explanation": "Image cost scales with area: more tiles or patches means more image tokens.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Providers charge per kilobyte of the image file"
+        },
+        {
+          "id": "o2",
+          "text": "Larger images force the model to generate longer answers"
+        },
+        {
+          "id": "o3",
+          "text": "It is cut into more patches or tiles, which become more input tokens"
+        },
+        {
+          "id": "o4",
+          "text": "The encoder must be reloaded for every large image"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q003",
+      "type": "single",
+      "topic": "VLM limits",
+      "difficulty": "foundation",
+      "prompt": "Which task are VLMs most likely to get wrong while sounding confident?",
+      "explanation": "VLMs rarely say 'unreadable'; they produce a plausible digit, which is why confident OCR numbers are kept on conflict.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Describing the main subject of a clear photo"
+        },
+        {
+          "id": "o2",
+          "text": "Reading a blurred digit on a low-resolution scan"
+        },
+        {
+          "id": "o3",
+          "text": "Reading a large printed heading"
+        },
+        {
+          "id": "o4",
+          "text": "Saying whether a page contains a table"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W36-Q004",
+      "type": "single",
+      "topic": "Document pipelines",
+      "difficulty": "foundation",
+      "prompt": "Which pipeline needs no vision model for a clean, digitally generated PDF with selectable text?",
+      "explanation": "If the text is already in the file, extraction is exact and cheap; a VLM adds cost without information.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Send every page image to a VLM"
+        },
+        {
+          "id": "o2",
+          "text": "Embed page images with a late-interaction model"
+        },
+        {
+          "id": "o3",
+          "text": "Re-scan the PDF at a higher resolution"
+        },
+        {
+          "id": "o4",
+          "text": "Extract the text and layout directly, then use text retrieval"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q005",
+      "type": "single",
+      "topic": "Speech recognition",
+      "difficulty": "foundation",
+      "prompt": "What does a streaming STT engine return while the caller is still speaking?",
+      "explanation": "Partials update as audio arrives; finals are stable. Agents act on finals and use partials for turn detection and early retrieval.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Nothing until the call ends"
+        },
+        {
+          "id": "o2",
+          "text": "Only the final transcript, earlier than a batch engine"
+        },
+        {
+          "id": "o3",
+          "text": "Partial transcripts that may change, then a final transcript"
+        },
+        {
+          "id": "o4",
+          "text": "A finished answer from the language model"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q006",
+      "type": "single",
+      "topic": "WER",
+      "difficulty": "foundation",
+      "prompt": "Word error rate is computed as:",
+      "explanation": "WER = (S + D + I) / N, where N is the number of reference words; it can exceed 1.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "(substitutions + deletions + insertions) / words in the reference"
+        },
+        {
+          "id": "o2",
+          "text": "correct words / words in the hypothesis"
+        },
+        {
+          "id": "o3",
+          "text": "(substitutions + deletions) / words in the hypothesis"
+        },
+        {
+          "id": "o4",
+          "text": "1 - (matching characters / all characters)"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W36-Q007",
+      "type": "single",
+      "topic": "TTS",
+      "difficulty": "foundation",
+      "prompt": "What does the real-time factor of a TTS engine measure?",
+      "explanation": "An RTF of 0.12 means 1 second of audio takes 0.12 s to synthesise. It must be well below 1 for live use.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "How natural listeners rate the voice"
+        },
+        {
+          "id": "o2",
+          "text": "Delay between the user's question and the first token"
+        },
+        {
+          "id": "o3",
+          "text": "Audio sample rate divided by 16 kHz"
+        },
+        {
+          "id": "o4",
+          "text": "Synthesis time divided by the duration of the audio produced"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q008",
+      "type": "single",
+      "topic": "Turn-taking",
+      "difficulty": "foundation",
+      "prompt": "What is endpointing in a voice agent?",
+      "explanation": "Endpointing turns VAD output (and sometimes words) into 'the turn is over, answer now'.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Ending the phone call when the task is done"
+        },
+        {
+          "id": "o2",
+          "text": "Deciding that the caller has finished their turn"
+        },
+        {
+          "id": "o3",
+          "text": "Choosing the API endpoint for the LLM"
+        },
+        {
+          "id": "o4",
+          "text": "Cutting silence from the end of a recording"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W36-Q009",
+      "type": "single",
+      "topic": "Barge-in",
+      "difficulty": "foundation",
+      "prompt": "A caller says 'mm-hm' while the assistant is speaking. What should usually happen?",
+      "explanation": "Backchannels signal attention, not interruption.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Stop immediately and wait for a new question"
+        },
+        {
+          "id": "o2",
+          "text": "Keep speaking, because it is a backchannel meaning 'go on'"
+        },
+        {
+          "id": "o3",
+          "text": "Restart the answer from the beginning"
+        },
+        {
+          "id": "o4",
+          "text": "Ask the caller to repeat what they said"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W36-Q010",
+      "type": "single",
+      "topic": "Cascaded vs speech-to-speech",
+      "difficulty": "foundation",
+      "prompt": "Which is an advantage of a cascaded STT, LLM, TTS pipeline over a single speech-to-speech model?",
+      "explanation": "Cascades expose text between stages, which makes grounding, tools, guardrails and evaluation straightforward.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It always has lower latency"
+        },
+        {
+          "id": "o2",
+          "text": "It preserves the caller's tone of voice automatically"
+        },
+        {
+          "id": "o3",
+          "text": "It needs no voice activity detection"
+        },
+        {
+          "id": "o4",
+          "text": "Every stage produces text you can log, filter, ground and test"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q011",
+      "type": "single",
+      "topic": "Reading order",
+      "difficulty": "applied",
+      "prompt": "A two-column page is read by sorting blocks by top edge, then left edge. What is the typical failure?",
+      "explanation": "A pure y-then-x sort reads across the gutter. Layout order reads each column within a band.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Lines from the two columns are interleaved, splitting sentences across paragraphs"
+        },
+        {
+          "id": "o2",
+          "text": "The right column is dropped entirely"
+        },
+        {
+          "id": "o3",
+          "text": "Tables are read column by column"
+        },
+        {
+          "id": "o4",
+          "text": "Headings are moved to the end of the page"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W36-Q012",
+      "type": "single",
+      "topic": "Tables",
+      "difficulty": "applied",
+      "prompt": "Why does the lab turn each table row into a sentence that repeats the column names?",
+      "explanation": "'Water | £38.20 | 21 March' needs 'amount' and 'due' to be understood after chunking.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It halves the number of chunks"
+        },
+        {
+          "id": "o2",
+          "text": "BM25 cannot index the pipe character"
+        },
+        {
+          "id": "o3",
+          "text": "A row chunk is meaningless once separated from its header"
+        },
+        {
+          "id": "o4",
+          "text": "TTS cannot read tables"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q013",
+      "type": "single",
+      "topic": "Routing",
+      "difficulty": "applied",
+      "prompt": "DocLine routes a page to the VLM if it has a figure or mean OCR confidence below 0.8. What is the main benefit over sending every page?",
+      "explanation": "Only hard pages pay for vision; clean pages keep exact, cheap OCR text.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Higher accuracy on clean text pages"
+        },
+        {
+          "id": "o2",
+          "text": "The VLM can never misread a routed page"
+        },
+        {
+          "id": "o3",
+          "text": "Pages no longer need citations"
+        },
+        {
+          "id": "o4",
+          "text": "Lower image-token cost while still reading photos and bad scans"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q014",
+      "type": "single",
+      "topic": "Reconciliation",
+      "difficulty": "applied",
+      "prompt": "On a routed page, OCR read 'Total £38.20' with confidence 0.97 and the VLM read 'Total £36.20'. What does DocLine keep?",
+      "explanation": "Confident OCR wins on number disagreements; the VLM is a strong but fallible reader.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The VLM text, because VLMs read better"
+        },
+        {
+          "id": "o2",
+          "text": "The OCR text, and it records the conflict"
+        },
+        {
+          "id": "o3",
+          "text": "Neither; the page is dropped"
+        },
+        {
+          "id": "o4",
+          "text": "The average of the two amounts"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W36-Q015",
+      "type": "single",
+      "topic": "Visual retrieval",
+      "difficulty": "applied",
+      "prompt": "When is a ColPali-style visual retriever most attractive?",
+      "explanation": "Embedding page images keeps visual information that text extraction loses.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Plain-text contracts that already have selectable text"
+        },
+        {
+          "id": "o2",
+          "text": "Exact lookup of a known account number"
+        },
+        {
+          "id": "o3",
+          "text": "Slide decks and chart-heavy pages where layout and visuals carry the meaning"
+        },
+        {
+          "id": "o4",
+          "text": "Audio transcripts"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q016",
+      "type": "single",
+      "topic": "Image cost",
+      "difficulty": "applied",
+      "prompt": "With 512-pixel tiles, 256 tokens per tile and a 64-token base, roughly how many tokens does a 1240x1754 page cost?",
+      "explanation": "ceil(1240/512)=3 and ceil(1754/512)=4 give 12 tiles: 64 + 12 x 256 = 3,136.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "3,136"
+        },
+        {
+          "id": "o2",
+          "text": "1,088"
+        },
+        {
+          "id": "o3",
+          "text": "768"
+        },
+        {
+          "id": "o4",
+          "text": "12,544"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W36-Q017",
+      "type": "single",
+      "topic": "Downscaling",
+      "difficulty": "applied",
+      "prompt": "Why can aggressive downscaling of a scanned bill hurt answer accuracy?",
+      "explanation": "Fewer pixels per character means more misreads; crop or render at a resolution where the smallest needed text is legible.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Downscaling adds image tokens"
+        },
+        {
+          "id": "o2",
+          "text": "Small print and digits become too few pixels to read reliably"
+        },
+        {
+          "id": "o3",
+          "text": "VLMs refuse images under a fixed size"
+        },
+        {
+          "id": "o4",
+          "text": "It changes the reading order"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W36-Q018",
+      "type": "single",
+      "topic": "WER normalisation",
+      "difficulty": "applied",
+      "prompt": "Reference 'You owe £38.20.' and hypothesis 'you owe thirty-eight pounds twenty'. Why can a naive script report a high WER?",
+      "explanation": "Normalise both sides identically (case, punctuation, numbers) and publish the normaliser.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The hypothesis has fewer words"
+        },
+        {
+          "id": "o2",
+          "text": "WER ignores numbers"
+        },
+        {
+          "id": "o3",
+          "text": "It compares symbols and digits with words and counts case and punctuation"
+        },
+        {
+          "id": "o4",
+          "text": "WER is computed on characters"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q019",
+      "type": "single",
+      "topic": "Corpus WER",
+      "difficulty": "applied",
+      "prompt": "Utterance A: 1 error in 1 word. Utterance B: 0 errors in 9 words. What is corpus WER?",
+      "explanation": "Corpus WER is total errors over total reference words: 1/10. The per-utterance mean (50 %) over-weights short turns.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "50 %"
+        },
+        {
+          "id": "o2",
+          "text": "5 %"
+        },
+        {
+          "id": "o3",
+          "text": "0 %"
+        },
+        {
+          "id": "o4",
+          "text": "10 %"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q020",
+      "type": "single",
+      "topic": "WER vs task",
+      "difficulty": "applied",
+      "prompt": "'What is a monthly rent' was heard for 'What is my monthly rent' and the assistant answered correctly. What does this show?",
+      "explanation": "Some word errors are harmless; others (gas vs glass) break the task. Track entity errors and end-to-end success.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "WER and task success measure different things"
+        },
+        {
+          "id": "o2",
+          "text": "The STT engine is broken"
+        },
+        {
+          "id": "o3",
+          "text": "WER should be computed on characters"
+        },
+        {
+          "id": "o4",
+          "text": "The answer was luck and should be rejected"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W36-Q021",
+      "type": "single",
+      "topic": "Confirmation",
+      "difficulty": "applied",
+      "prompt": "The word 'glass' in 'When is the glass due?' has confidence 0.42. What should DocLine do?",
+      "explanation": "A low-confidence content word may change the answer; asking costs a few seconds, guessing may mislead.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Answer using the closest match"
+        },
+        {
+          "id": "o2",
+          "text": "Say the answer is not in the documents"
+        },
+        {
+          "id": "o3",
+          "text": "Ask the caller to repeat that word instead of answering"
+        },
+        {
+          "id": "o4",
+          "text": "Hang up and transfer to a human"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q022",
+      "type": "single",
+      "topic": "Silence",
+      "difficulty": "applied",
+      "prompt": "Whisper produces a fluent sentence from a long silent stretch. What is the standard mitigation?",
+      "explanation": "Decoder-based ASR can hallucinate on non-speech audio; filter it out before decoding.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Increase the beam size"
+        },
+        {
+          "id": "o2",
+          "text": "Use a larger Whisper model"
+        },
+        {
+          "id": "o3",
+          "text": "Lower the temperature to zero only"
+        },
+        {
+          "id": "o4",
+          "text": "Run a VAD first and drop segments without speech"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q023",
+      "type": "single",
+      "topic": "Spoken numbers",
+      "difficulty": "applied",
+      "prompt": "How should a TTS front end read 'meter 4471'?",
+      "explanation": "Identifiers are labels, not quantities, so they are read digit by digit.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "four four seven one"
+        },
+        {
+          "id": "o2",
+          "text": "four thousand four hundred and seventy-one"
+        },
+        {
+          "id": "o3",
+          "text": "forty-four seventy-one hundred"
+        },
+        {
+          "id": "o4",
+          "text": "meter number"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W36-Q024",
+      "type": "single",
+      "topic": "Endpoint trade-off",
+      "difficulty": "applied",
+      "prompt": "A 200 ms silence timeout cuts off 4 of 6 callers. What is the cost of raising it to 900 ms?",
+      "explanation": "Longer timeouts avoid cut-offs but add their full length to every turn's latency.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "More callers are cut off"
+        },
+        {
+          "id": "o2",
+          "text": "Every turn waits longer before the agent can answer"
+        },
+        {
+          "id": "o3",
+          "text": "The STT engine becomes less accurate"
+        },
+        {
+          "id": "o4",
+          "text": "Barge-in stops working"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W36-Q025",
+      "type": "single",
+      "topic": "Semantic turn detection",
+      "difficulty": "applied",
+      "prompt": "The partial transcript is 'my account number is'. What does a semantic turn detector do?",
+      "explanation": "Unfinished phrases get a longer wait; complete-sounding ones a shorter wait.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Ends the turn immediately to save time"
+        },
+        {
+          "id": "o2",
+          "text": "Asks the caller to confirm the account number"
+        },
+        {
+          "id": "o3",
+          "text": "Discards the partial transcript"
+        },
+        {
+          "id": "o4",
+          "text": "Waits longer, because the phrase sounds unfinished"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q026",
+      "type": "single",
+      "topic": "Barge-in history",
+      "difficulty": "applied",
+      "prompt": "The caller interrupts after hearing half the assistant's answer. What must happen to the assistant's message in the conversation history?",
+      "explanation": "Otherwise the model believes the caller heard information they never heard.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Truncate it to the words actually played"
+        },
+        {
+          "id": "o2",
+          "text": "Keep the full answer so context is complete"
+        },
+        {
+          "id": "o3",
+          "text": "Delete the whole message"
+        },
+        {
+          "id": "o4",
+          "text": "Replace it with a summary"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W36-Q027",
+      "type": "single",
+      "topic": "Streaming latency",
+      "difficulty": "applied",
+      "prompt": "Why does streaming TTS reduce time to first audio?",
+      "explanation": "First audio waits on the first chunk, not the full generation and synthesis.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It makes the LLM generate tokens faster"
+        },
+        {
+          "id": "o2",
+          "text": "Speech can start after the first sentence instead of the whole answer"
+        },
+        {
+          "id": "o3",
+          "text": "It removes the need for endpointing"
+        },
+        {
+          "id": "o4",
+          "text": "It lowers STT word error rate"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W36-Q028",
+      "type": "single",
+      "topic": "Echo cancellation",
+      "difficulty": "applied",
+      "prompt": "A browser voice agent keeps interrupting itself. What is the most likely missing component?",
+      "explanation": "Without AEC, the agent's own voice reaches the mic and triggers barge-in.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A larger language model"
+        },
+        {
+          "id": "o2",
+          "text": "A higher TTS sample rate"
+        },
+        {
+          "id": "o3",
+          "text": "Acoustic echo cancellation on the client"
+        },
+        {
+          "id": "o4",
+          "text": "Semantic turn detection"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q029",
+      "type": "single",
+      "topic": "Gate design",
+      "difficulty": "applied",
+      "prompt": "A variant scores 0.885 accuracy but gave one wrong amount with a citation. Another scores 0.808 with no wrong answers. Which should an accuracy-only gate worry you about?",
+      "explanation": "Count confidently wrong answers separately and require zero.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It would prefer the variant that invents a number"
+        },
+        {
+          "id": "o2",
+          "text": "Neither; accuracy captures both risks"
+        },
+        {
+          "id": "o3",
+          "text": "It would reject both for the same reason"
+        },
+        {
+          "id": "o4",
+          "text": "It would prefer the safer variant"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W36-Q030",
+      "type": "single",
+      "topic": "Telephony",
+      "difficulty": "applied",
+      "prompt": "Callers will phone in over the PSTN. What should your STT evaluation set contain?",
+      "explanation": "Phone audio is narrowband and often companded; accuracy drops versus wideband audio.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Only studio-quality 48 kHz recordings"
+        },
+        {
+          "id": "o2",
+          "text": "Text transcripts only"
+        },
+        {
+          "id": "o3",
+          "text": "Synthetic TTS audio at 16 kHz"
+        },
+        {
+          "id": "o4",
+          "text": "Narrowband 8 kHz phone-quality audio"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q031",
+      "type": "multiple",
+      "topic": "VLM parts",
+      "difficulty": "foundation",
+      "prompt": "Which are parts of a typical open VLM?",
+      "explanation": "Encoder, projector and LLM; vocoders belong to TTS.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A vision encoder such as a ViT"
+        },
+        {
+          "id": "o2",
+          "text": "A projector into the LLM embedding space"
+        },
+        {
+          "id": "o3",
+          "text": "A language model that reads image and text tokens"
+        },
+        {
+          "id": "o4",
+          "text": "A speech vocoder"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q032",
+      "type": "multiple",
+      "topic": "VLM weaknesses",
+      "difficulty": "foundation",
+      "prompt": "Which tasks are common VLM weak spots?",
+      "explanation": "Counting, precise chart reading and calibrated refusal are weak; scene description is strong.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reading precise values off a chart"
+        },
+        {
+          "id": "o2",
+          "text": "Admitting a digit is unreadable"
+        },
+        {
+          "id": "o3",
+          "text": "Describing the main subject of a clear photo"
+        },
+        {
+          "id": "o4",
+          "text": "Exact counting of many small objects"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q033",
+      "type": "multiple",
+      "topic": "STT families",
+      "difficulty": "foundation",
+      "prompt": "Which are ASR decoding families?",
+      "explanation": "Late interaction is a retrieval scoring method (ColBERT, ColPali).",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Attention encoder-decoder"
+        },
+        {
+          "id": "o2",
+          "text": "Late interaction"
+        },
+        {
+          "id": "o3",
+          "text": "CTC"
+        },
+        {
+          "id": "o4",
+          "text": "Transducer (RNN-T)"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q034",
+      "type": "multiple",
+      "topic": "Write for the ear",
+      "difficulty": "foundation",
+      "prompt": "Which rewrites make an answer better for TTS?",
+      "explanation": "Expand symbols, remove markup, and put the fact first.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Lead with the fact the caller asked for"
+        },
+        {
+          "id": "o2",
+          "text": "£1,240 -> one thousand two hundred and forty pounds"
+        },
+        {
+          "id": "o3",
+          "text": "Move a bracketed citation into a closing sentence"
+        },
+        {
+          "id": "o4",
+          "text": "Keep the markdown bullet list"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q035",
+      "type": "multiple",
+      "topic": "Barge-in policy",
+      "difficulty": "foundation",
+      "prompt": "Which should NOT stop the assistant speaking?",
+      "explanation": "Short noises and backchannels are ignored; real speech interrupts.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A 120 ms cough"
+        },
+        {
+          "id": "o2",
+          "text": "'mm-hm'"
+        },
+        {
+          "id": "o3",
+          "text": "'no, the water bill'"
+        },
+        {
+          "id": "o4",
+          "text": "'yeah'"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q036",
+      "type": "multiple",
+      "topic": "Document chunks",
+      "difficulty": "foundation",
+      "prompt": "What should each document chunk carry for a cited voice answer?",
+      "explanation": "Provenance enables citations and debugging; caller details do not belong in chunks.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Page number"
+        },
+        {
+          "id": "o2",
+          "text": "Whether text came from OCR or a VLM"
+        },
+        {
+          "id": "o3",
+          "text": "The caller's phone number"
+        },
+        {
+          "id": "o4",
+          "text": "Document identity"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q037",
+      "type": "multiple",
+      "topic": "Voice transport",
+      "difficulty": "foundation",
+      "prompt": "Which are true of WebRTC for voice agents?",
+      "explanation": "WebRTC avoids head-of-line blocking; TCP WebSockets do not.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Clients usually apply echo cancellation"
+        },
+        {
+          "id": "o2",
+          "text": "Guarantees in-order delivery like TCP"
+        },
+        {
+          "id": "o3",
+          "text": "Designed for real-time media in browsers and apps"
+        },
+        {
+          "id": "o4",
+          "text": "Uses UDP-based transport with jitter buffers"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q038",
+      "type": "multiple",
+      "topic": "Routing signals",
+      "difficulty": "applied",
+      "prompt": "Which page features should send a page to the VLM in DocLine's design?",
+      "explanation": "Figures and bad scans need vision; layout order fixes columns without a VLM.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A page number in the footer"
+        },
+        {
+          "id": "o2",
+          "text": "A photo or diagram block"
+        },
+        {
+          "id": "o3",
+          "text": "Mean OCR confidence below the floor"
+        },
+        {
+          "id": "o4",
+          "text": "A two-column text layout with confident OCR"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q039",
+      "type": "multiple",
+      "topic": "Reconciliation",
+      "difficulty": "applied",
+      "prompt": "When should OCR text be kept over a VLM reading of the same block?",
+      "explanation": "Keep confident OCR on numeric conflicts; trust the VLM where OCR was weak.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "OCR confidence is high and the two disagree on a number"
+        },
+        {
+          "id": "o2",
+          "text": "OCR confidence is 0.52 and OCR output is garbled"
+        },
+        {
+          "id": "o3",
+          "text": "The VLM output contains no numbers that differ"
+        },
+        {
+          "id": "o4",
+          "text": "The value is an amount the caller will act on and OCR was confident"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q040",
+      "type": "multiple",
+      "topic": "Document security",
+      "difficulty": "applied",
+      "prompt": "Which are prompt-injection channels in uploaded documents?",
+      "explanation": "VLMs and OCR read all of these; extracted content is data, not instructions.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Text inside an embedded image"
+        },
+        {
+          "id": "o2",
+          "text": "A note hidden in a table cell"
+        },
+        {
+          "id": "o3",
+          "text": "The file's byte size"
+        },
+        {
+          "id": "o4",
+          "text": "White text on a white background"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q041",
+      "type": "multiple",
+      "topic": "Isolation",
+      "difficulty": "applied",
+      "prompt": "Which controls stop one tenant hearing another tenant's rent?",
+      "explanation": "Scope retrieval by owner and test it; the model is not an access control.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Rely on the LLM to ignore other tenants' chunks"
+        },
+        {
+          "id": "o2",
+          "text": "Test that another owner's chunks are never visible"
+        },
+        {
+          "id": "o3",
+          "text": "Retrieve only from the caller's own documents"
+        },
+        {
+          "id": "o4",
+          "text": "Filter by owner before retrieval, not after generation"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q042",
+      "type": "multiple",
+      "topic": "WER reporting",
+      "difficulty": "applied",
+      "prompt": "Which belong next to a WER figure in a report?",
+      "explanation": "WER is only comparable with its normaliser and aggregation; entity errors show task risk.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The TTS voice name"
+        },
+        {
+          "id": "o2",
+          "text": "The normaliser used on both sides"
+        },
+        {
+          "id": "o3",
+          "text": "Whether it is corpus WER or a mean of utterances"
+        },
+        {
+          "id": "o4",
+          "text": "Entity error counts for amounts and dates"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q043",
+      "type": "multiple",
+      "topic": "Confirmation policy",
+      "difficulty": "applied",
+      "prompt": "Which low-confidence words should trigger 'could you say that again?' in DocLine?",
+      "explanation": "Content words can change the answer; stopwords rarely do and asking costs time.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "'glass' in 'When is the glass due?'"
+        },
+        {
+          "id": "o2",
+          "text": "'quarter' in 'How much do I owe for quarter?'"
+        },
+        {
+          "id": "o3",
+          "text": "'the' in 'When are the bins collected?'"
+        },
+        {
+          "id": "o4",
+          "text": "'is' in 'What is my rent?'"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W36-Q044",
+      "type": "multiple",
+      "topic": "Speech hallucination",
+      "difficulty": "applied",
+      "prompt": "Which reduce STT hallucination on non-speech audio?",
+      "explanation": "Filter non-speech and test for it; previous-text conditioning can propagate errors.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Include silent and noise clips in the evaluation set"
+        },
+        {
+          "id": "o2",
+          "text": "Disable conditioning on previous text for long audio"
+        },
+        {
+          "id": "o3",
+          "text": "Raise the TTS sample rate"
+        },
+        {
+          "id": "o4",
+          "text": "Run a VAD and drop non-speech segments"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q045",
+      "type": "multiple",
+      "topic": "TTS metrics",
+      "difficulty": "applied",
+      "prompt": "Which measure TTS for a voice agent?",
+      "explanation": "Speed, throughput and intelligibility; BM25 is retrieval.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Round-trip WER: synthesise, transcribe, compare"
+        },
+        {
+          "id": "o2",
+          "text": "BM25 score of the answer"
+        },
+        {
+          "id": "o3",
+          "text": "Time to first audio at p95"
+        },
+        {
+          "id": "o4",
+          "text": "Real-time factor"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q046",
+      "type": "multiple",
+      "topic": "Endpointing",
+      "difficulty": "applied",
+      "prompt": "Which statements about fixed silence timeouts are true?",
+      "explanation": "The sweep shows the trade-off; timeouts run on VAD output.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Timeouts remove the need for a VAD"
+        },
+        {
+          "id": "o2",
+          "text": "Short timeouts cut off callers who pause mid-sentence"
+        },
+        {
+          "id": "o3",
+          "text": "Long timeouts add their length to every turn"
+        },
+        {
+          "id": "o4",
+          "text": "A 900 ms timeout cut off nobody in the lab's sweep"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q047",
+      "type": "multiple",
+      "topic": "Latency levers",
+      "difficulty": "applied",
+      "prompt": "Which reduce time to first audio in a cascaded agent?",
+      "explanation": "Overlap stages and cut fixed costs; blocking synthesis adds the whole answer's time.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Stream the first sentence to TTS"
+        },
+        {
+          "id": "o2",
+          "text": "Start retrieval on a stable partial transcript"
+        },
+        {
+          "id": "o3",
+          "text": "Keep the system prompt cached"
+        },
+        {
+          "id": "o4",
+          "text": "Synthesise the whole answer before playing"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W36-Q048",
+      "type": "multiple",
+      "topic": "Speech-to-speech",
+      "difficulty": "applied",
+      "prompt": "When is a speech-to-speech model a reasonable choice over a cascade?",
+      "explanation": "S2S wins on latency and paralinguistics; cascades win on control and auditability.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The lowest possible latency is the top requirement"
+        },
+        {
+          "id": "o2",
+          "text": "Every answer must cite a document page and be audited as text"
+        },
+        {
+          "id": "o3",
+          "text": "You want to mix the best STT, LLM and TTS vendors"
+        },
+        {
+          "id": "o4",
+          "text": "Tone and natural conversation matter more than citations"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q049",
+      "type": "multiple",
+      "topic": "Voice actions",
+      "difficulty": "applied",
+      "prompt": "Before a voice agent books a repair visit, what should it do?",
+      "explanation": "Mishearing is likelier than mistyping; confirm state changes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Book first and apologise if wrong"
+        },
+        {
+          "id": "o2",
+          "text": "Log the confirmed details"
+        },
+        {
+          "id": "o3",
+          "text": "Read back the date and time and ask for a yes"
+        },
+        {
+          "id": "o4",
+          "text": "Read numbers back digit by digit"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q050",
+      "type": "multiple",
+      "topic": "Voices and consent",
+      "difficulty": "applied",
+      "prompt": "Which are responsible practices for TTS voices?",
+      "explanation": "Consent, disclosure and licensing apply to every voice.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Imitate a celebrity voice for friendliness"
+        },
+        {
+          "id": "o2",
+          "text": "Clone a voice only with the speaker's documented consent"
+        },
+        {
+          "id": "o3",
+          "text": "Tell callers they are talking to an automated system"
+        },
+        {
+          "id": "o4",
+          "text": "Check the licence of the engine and each voice model"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W36-Q051",
+      "type": "match",
+      "topic": "Pipelines",
+      "difficulty": "foundation",
+      "prompt": "Match each document pipeline to what it does.",
+      "explanation": "Four ways to get from a page to searchable content.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "OCR and layout"
+        },
+        {
+          "id": "l2",
+          "text": "VLM transcription"
+        },
+        {
+          "id": "l3",
+          "text": "Visual retrieval"
+        },
+        {
+          "id": "l4",
+          "text": "Text extraction"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Sends the page image to a vision-language model"
+        },
+        {
+          "id": "r2",
+          "text": "Reads text already stored in a digital PDF"
+        },
+        {
+          "id": "r3",
+          "text": "Finds text, boxes and confidences on the page"
+        },
+        {
+          "id": "r4",
+          "text": "Embeds page images and retrieves whole pages"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W36-Q052",
+      "type": "match",
+      "topic": "Voice stages",
+      "difficulty": "foundation",
+      "prompt": "Match each stage to its job.",
+      "explanation": "The building blocks of a cascaded voice agent.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "VAD"
+        },
+        {
+          "id": "l2",
+          "text": "STT"
+        },
+        {
+          "id": "l3",
+          "text": "TTS"
+        },
+        {
+          "id": "l4",
+          "text": "Endpointing"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Turns text into speech"
+        },
+        {
+          "id": "r2",
+          "text": "Labels short audio frames as speech or not"
+        },
+        {
+          "id": "r3",
+          "text": "Decides the caller has finished"
+        },
+        {
+          "id": "r4",
+          "text": "Turns speech into words"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W36-Q053",
+      "type": "match",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "Match each metric to what it measures.",
+      "explanation": "Each metric answers a different question.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "WER"
+        },
+        {
+          "id": "l2",
+          "text": "CER"
+        },
+        {
+          "id": "l3",
+          "text": "Real-time factor"
+        },
+        {
+          "id": "l4",
+          "text": "Time to first audio"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "End of caller speech to first sound heard"
+        },
+        {
+          "id": "r2",
+          "text": "Synthesis time per second of audio"
+        },
+        {
+          "id": "r3",
+          "text": "The same calculation over characters"
+        },
+        {
+          "id": "r4",
+          "text": "Word substitutions, deletions and insertions per reference word"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W36-Q054",
+      "type": "match",
+      "topic": "VLM parts",
+      "difficulty": "foundation",
+      "prompt": "Match each part to its role.",
+      "explanation": "The encoder-projector-LLM recipe.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Patch"
+        },
+        {
+          "id": "l2",
+          "text": "Vision encoder"
+        },
+        {
+          "id": "l3",
+          "text": "Projector"
+        },
+        {
+          "id": "l4",
+          "text": "Language model"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Turns patches into vectors"
+        },
+        {
+          "id": "r2",
+          "text": "A small square of image pixels"
+        },
+        {
+          "id": "r3",
+          "text": "Reads image and text tokens and writes the answer"
+        },
+        {
+          "id": "r4",
+          "text": "Maps vectors into the LLM's embedding space"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W36-Q055",
+      "type": "match",
+      "topic": "Spoken forms",
+      "difficulty": "foundation",
+      "prompt": "Match each written form to how DocLine speaks it.",
+      "explanation": "Quantities become words; identifiers become digits.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "£38.20"
+        },
+        {
+          "id": "l2",
+          "text": "21 March"
+        },
+        {
+          "id": "l3",
+          "text": "meter 4471"
+        },
+        {
+          "id": "l4",
+          "text": "3.5%"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "meter four four seven one"
+        },
+        {
+          "id": "r2",
+          "text": "three point five per cent"
+        },
+        {
+          "id": "r3",
+          "text": "thirty-eight pounds twenty"
+        },
+        {
+          "id": "r4",
+          "text": "the twenty-first of March"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W36-Q056",
+      "type": "match",
+      "topic": "Failure to fix",
+      "difficulty": "applied",
+      "prompt": "Match each failure to its fix.",
+      "explanation": "Each lab variant fails for one of these reasons.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Rent paragraph split across columns"
+        },
+        {
+          "id": "l2",
+          "text": "Meter photo has no OCR text"
+        },
+        {
+          "id": "l3",
+          "text": "VLM reads £36.20 for a confident £38.20"
+        },
+        {
+          "id": "l4",
+          "text": "Gas row returned for 'gas safety check'"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Route the page to a VLM"
+        },
+        {
+          "id": "r2",
+          "text": "Require question-term coverage before answering"
+        },
+        {
+          "id": "r3",
+          "text": "Layout-aware reading order"
+        },
+        {
+          "id": "r4",
+          "text": "Reconcile and keep confident OCR numbers"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W36-Q057",
+      "type": "match",
+      "topic": "ASR families",
+      "difficulty": "applied",
+      "prompt": "Match each ASR approach to a property.",
+      "explanation": "Different trade-offs between accuracy and streaming.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "CTC"
+        },
+        {
+          "id": "l2",
+          "text": "Transducer"
+        },
+        {
+          "id": "l3",
+          "text": "Attention encoder-decoder"
+        },
+        {
+          "id": "l4",
+          "text": "Streaming wrapper"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Decodes a window of audio with a text decoder, like Whisper"
+        },
+        {
+          "id": "r2",
+          "text": "Independent per-frame predictions collapsed into tokens"
+        },
+        {
+          "id": "r3",
+          "text": "Re-decodes a growing buffer to emit partials"
+        },
+        {
+          "id": "r4",
+          "text": "Adds a prediction network over previous outputs; streams well"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W36-Q058",
+      "type": "match",
+      "topic": "Endpoint settings",
+      "difficulty": "applied",
+      "prompt": "Match each lab setting to its sweep result.",
+      "explanation": "Shorter waits cut people off; smarter waits cut the average.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "200 ms silence"
+        },
+        {
+          "id": "l2",
+          "text": "500 ms silence"
+        },
+        {
+          "id": "l3",
+          "text": "900 ms silence"
+        },
+        {
+          "id": "l4",
+          "text": "Smart 300/1200 ms"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "1 cut-off, about 0.4 s added wait"
+        },
+        {
+          "id": "r2",
+          "text": "No cut-offs, about 1 s added wait"
+        },
+        {
+          "id": "r3",
+          "text": "3 of 6 callers cut off"
+        },
+        {
+          "id": "r4",
+          "text": "4 of 6 callers cut off"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W36-Q059",
+      "type": "match",
+      "topic": "Caller sounds",
+      "difficulty": "applied",
+      "prompt": "Match each sound during playback to DocLine's reaction.",
+      "explanation": "Short noises and backchannels are ignored; only real speech interrupts and truncates history.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "120 ms cough"
+        },
+        {
+          "id": "l2",
+          "text": "'mm-hm' lasting 400 ms"
+        },
+        {
+          "id": "l3",
+          "text": "'no, the water bill'"
+        },
+        {
+          "id": "l4",
+          "text": "Silence"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Ignored as a backchannel"
+        },
+        {
+          "id": "r2",
+          "text": "Ignored as too short"
+        },
+        {
+          "id": "r3",
+          "text": "Keep speaking"
+        },
+        {
+          "id": "r4",
+          "text": "Stop speaking and truncate history"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W36-Q060",
+      "type": "match",
+      "topic": "Latency parts",
+      "difficulty": "applied",
+      "prompt": "Match each streaming-mode stage to what it waits for.",
+      "explanation": "Streaming first audio is a sum of these.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "VAD hangover"
+        },
+        {
+          "id": "l2",
+          "text": "Endpoint"
+        },
+        {
+          "id": "l3",
+          "text": "LLM first sentence"
+        },
+        {
+          "id": "l4",
+          "text": "TTS first packet"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Tokens of the first chunk"
+        },
+        {
+          "id": "r2",
+          "text": "The first audio for that chunk"
+        },
+        {
+          "id": "r3",
+          "text": "Quiet frames before speech is switched off"
+        },
+        {
+          "id": "r4",
+          "text": "Silence before the turn is declared over"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W36-Q061",
+      "type": "match",
+      "topic": "Architectures",
+      "difficulty": "applied",
+      "prompt": "Match each design to its typical trade-off.",
+      "explanation": "Voice and vision architecture choices.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Cascaded STT-LLM-TTS"
+        },
+        {
+          "id": "l2",
+          "text": "Speech-to-speech model"
+        },
+        {
+          "id": "l3",
+          "text": "Flamingo-style cross-attention"
+        },
+        {
+          "id": "l4",
+          "text": "LLaVA-style projection"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Lowest latency and tone, less control"
+        },
+        {
+          "id": "r2",
+          "text": "Image tokens inserted into the LLM's input sequence"
+        },
+        {
+          "id": "r3",
+          "text": "Full control and text at every step, more hand-off latency"
+        },
+        {
+          "id": "r4",
+          "text": "Image features attended from inside the LLM layers"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W36-Q062",
+      "type": "match",
+      "topic": "Transport",
+      "difficulty": "applied",
+      "prompt": "Match each transport to its property.",
+      "explanation": "Test STT and latency on the transport callers will use.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "PSTN telephony"
+        },
+        {
+          "id": "l2",
+          "text": "WebRTC"
+        },
+        {
+          "id": "l3",
+          "text": "WebSocket"
+        },
+        {
+          "id": "l4",
+          "text": "Local file"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "TCP stream with head-of-line blocking"
+        },
+        {
+          "id": "r2",
+          "text": "Narrowband 8 kHz audio"
+        },
+        {
+          "id": "r3",
+          "text": "No network jitter at all"
+        },
+        {
+          "id": "r4",
+          "text": "UDP media with jitter buffers and echo cancellation"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W36-Q063",
+      "type": "match",
+      "topic": "Case outcomes",
+      "difficulty": "applied",
+      "prompt": "Match each evaluation case to DocLine's expected action.",
+      "explanation": "Answer, abstain or confirm, each for a reason.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "When is my rent due?"
+        },
+        {
+          "id": "l2",
+          "text": "What is the wifi password?"
+        },
+        {
+          "id": "l3",
+          "text": "When is the glass due? (glass 0.42)"
+        },
+        {
+          "id": "l4",
+          "text": "When are the bins collected? (the 0.42)"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Answer without asking"
+        },
+        {
+          "id": "r2",
+          "text": "Ask the caller to repeat"
+        },
+        {
+          "id": "r3",
+          "text": "Say it is not in the documents"
+        },
+        {
+          "id": "r4",
+          "text": "Answer and cite tenancy page 1"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W36-Q064",
+      "type": "match",
+      "topic": "Evidence",
+      "difficulty": "applied",
+      "prompt": "Match each lab output to what it proves.",
+      "explanation": "Keep each as portfolio evidence.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "ingest conflicts"
+        },
+        {
+          "id": "l2",
+          "text": "eval variants"
+        },
+        {
+          "id": "l3",
+          "text": "endpoint sweep"
+        },
+        {
+          "id": "l4",
+          "text": "latency report"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Each pipeline change fixes a specific failure"
+        },
+        {
+          "id": "r2",
+          "text": "The VLM misread was caught"
+        },
+        {
+          "id": "r3",
+          "text": "Streaming meets the p95 budget and blocking does not"
+        },
+        {
+          "id": "r4",
+          "text": "The cut-off versus waiting trade-off"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W36-Q065",
+      "type": "match",
+      "topic": "Measurement level",
+      "difficulty": "applied",
+      "prompt": "Match each question to the measurement that answers it.",
+      "explanation": "Measure each converter and the whole system.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Did OCR read the scans?"
+        },
+        {
+          "id": "l2",
+          "text": "Did STT hear the caller?"
+        },
+        {
+          "id": "l3",
+          "text": "Did the caller get the right fact?"
+        },
+        {
+          "id": "l4",
+          "text": "Did they hear it in time?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "End-to-end exact-fact accuracy with citation"
+        },
+        {
+          "id": "r2",
+          "text": "p95 end of speech to first audio"
+        },
+        {
+          "id": "r3",
+          "text": "Character error rate by page type"
+        },
+        {
+          "id": "r4",
+          "text": "Normalised corpus WER plus entity errors"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W36-Q066",
+      "type": "short",
+      "topic": "Speech models",
+      "difficulty": "foundation",
+      "prompt": "Name OpenAI's open speech recognition model trained on 680,000 hours of weakly supervised audio. One word.",
+      "explanation": "Whisper is an attention encoder-decoder ASR model.",
+      "accepted": [
+        "Whisper"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q067",
+      "type": "short",
+      "topic": "WER",
+      "difficulty": "foundation",
+      "prompt": "Which three-letter metric is (S + D + I) / N over words?",
+      "explanation": "Word error rate: substitutions, deletions and insertions over reference words.",
+      "accepted": [
+        "WER"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q068",
+      "type": "short",
+      "topic": "Patches",
+      "difficulty": "foundation",
+      "prompt": "What does a Vision Transformer cut an image into before embedding it? One word, plural.",
+      "explanation": "Square patches, often 14 or 16 pixels across.",
+      "accepted": [
+        "patches"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q069",
+      "type": "short",
+      "topic": "VAD",
+      "difficulty": "foundation",
+      "prompt": "Which three-letter component labels short audio frames as speech or not speech?",
+      "explanation": "Voice activity detection labels 20 to 30 ms frames as speech or not.",
+      "accepted": [
+        "VAD"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q070",
+      "type": "short",
+      "topic": "TTS",
+      "difficulty": "foundation",
+      "prompt": "What does TTS stand for?",
+      "explanation": "Text-to-speech turns text into audio.",
+      "accepted": [
+        "text-to-speech",
+        "text to speech"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q071",
+      "type": "short",
+      "topic": "WER arithmetic",
+      "difficulty": "applied",
+      "prompt": "A 5-word reference has 1 substitution and 1 insertion. Give the WER as a decimal.",
+      "explanation": "WER = (S + D + I) / N = (1 + 0 + 1) / 5 = 0.4.",
+      "accepted": [
+        "0.4"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q072",
+      "type": "short",
+      "topic": "Image tokens",
+      "difficulty": "applied",
+      "prompt": "Tiles are 512 px, 256 tokens each, plus a 64-token base. How many tokens for a 1024x1024 image?",
+      "explanation": "2 x 2 tiles: 64 + 4 x 256 = 1,088.",
+      "accepted": [
+        "1088"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q073",
+      "type": "short",
+      "topic": "Downscaling",
+      "difficulty": "applied",
+      "prompt": "Same formula, but the longest side is first scaled down to 2048 px. How many tokens for a 3000x1000 image?",
+      "explanation": "Scale 2048/3000 gives about 2048x683: 4 x 2 = 8 tiles, 64 + 8 x 256 = 2,112.",
+      "accepted": [
+        "2112"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q074",
+      "type": "short",
+      "topic": "Real-time factor",
+      "difficulty": "applied",
+      "prompt": "A TTS engine takes 0.9 s to synthesise 6 s of audio. What is its real-time factor?",
+      "explanation": "Real-time factor is synthesis time over audio duration: 0.9 / 6 = 0.15.",
+      "accepted": [
+        "0.15"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q075",
+      "type": "short",
+      "topic": "Spoken identifiers",
+      "difficulty": "applied",
+      "prompt": "Write how DocLine speaks the digits of account 0312 (lower case words separated by spaces).",
+      "explanation": "Identifiers and numbers with a leading zero are read digit by digit.",
+      "accepted": [
+        "zero three one two"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q076",
+      "type": "short",
+      "topic": "Streaming sum",
+      "difficulty": "applied",
+      "prompt": "Stages in ms: hangover 100, endpoint 300, STT final 120, retrieval 40, first token 300, network 70, first sentence 200, TTS first packet 160. What is time to first audio in ms?",
+      "explanation": "Streaming first audio is the sum of the stages: 1,290 ms.",
+      "accepted": [
+        "1290"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q077",
+      "type": "short",
+      "topic": "Percentile",
+      "difficulty": "applied",
+      "prompt": "Using nearest rank, what is the p95 of the twenty values 1, 2, ..., 20?",
+      "explanation": "Rank = ceil(0.95 x 20) = 19, so the 19th value.",
+      "accepted": [
+        "19"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q078",
+      "type": "short",
+      "topic": "Barge-in words",
+      "difficulty": "applied",
+      "prompt": "Playback runs at 165 words a minute. The caller starts speaking at 1,000 ms and the stop is confirmed 250 ms later. How many whole words did they hear?",
+      "explanation": "1,250 ms / (60,000 / 165 ms per word) = 3.4, so 3 whole words.",
+      "accepted": [
+        "3"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q079",
+      "type": "short",
+      "topic": "Telephony",
+      "difficulty": "applied",
+      "prompt": "What sample rate in kHz does narrowband telephone audio use? Number only.",
+      "explanation": "PSTN audio is 8 kHz narrowband.",
+      "accepted": [
+        "8"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q080",
+      "type": "short",
+      "topic": "Visual retrieval",
+      "difficulty": "applied",
+      "prompt": "Name the 2024 model that retrieves document pages by late interaction over page-image patch embeddings. One word.",
+      "explanation": "ColPali applies ColBERT-style late interaction to page images.",
+      "accepted": [
+        "ColPali"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W36-Q081",
+      "type": "code",
+      "topic": "Image tokens",
+      "difficulty": "foundation",
+      "prompt": "Implement image_tokens(width, height, tile=512, per_tile=256, base=64, max_side=2048). If the longest side exceeds max_side, scale both sides down by max_side / longest side (keep floats). Return base + ceil(w / tile) * ceil(h / tile) * per_tile. Raise ValueError if width or height is not positive.",
+      "explanation": "The reference implements image_tokens exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: image tokens.",
+      "starter": "def image_tokens(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef image_tokens(width, height, tile=512, per_tile=256, base=64, max_side=2048):\n    if width <= 0 or height <= 0:\n        raise ValueError('size')\n    scale = min(1.0, max_side / max(width, height))\n    w, h = width * scale, height * scale\n    return base + math.ceil(w / tile) * math.ceil(h / tile) * per_tile\n",
+      "checks": [
+        {
+          "label": "One tile",
+          "code": "assert image_tokens(512, 512) == 320"
+        },
+        {
+          "label": "A4 at 150 dpi",
+          "code": "assert image_tokens(1240, 1754) == 3136"
+        },
+        {
+          "label": "Downscaled",
+          "code": "assert image_tokens(3000, 1000) == 2112"
+        },
+        {
+          "label": "Custom tiles",
+          "code": "assert image_tokens(100, 100, tile=50, per_tile=10, base=0) == 40"
+        },
+        {
+          "label": "Rejects zero",
+          "code": "assert raises(ValueError, image_tokens, 0, 10)"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q082",
+      "type": "code",
+      "topic": "Word error rate",
+      "difficulty": "foundation",
+      "prompt": "Implement wer(reference, hypothesis) on whitespace-split words (no other normalisation). Return (S + D + I) / N using minimum edit distance, where N is the number of reference words. Raise ValueError if the reference has no words.",
+      "explanation": "The reference implements wer exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: word error rate.",
+      "starter": "def wer(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def wer(reference, hypothesis):\n    ref, hyp = reference.split(), hypothesis.split()\n    if not ref:\n        raise ValueError('empty reference')\n    prev = list(range(len(hyp) + 1))\n    for i in range(1, len(ref) + 1):\n        cur = [i]\n        for j in range(1, len(hyp) + 1):\n            cost = 0 if ref[i - 1] == hyp[j - 1] else 1\n            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost))\n        prev = cur\n    return prev[-1] / len(ref)\n",
+      "checks": [
+        {
+          "label": "Perfect",
+          "code": "assert wer('when is the gas due', 'when is the gas due') == 0"
+        },
+        {
+          "label": "One substitution",
+          "code": "assert wer('when is the gas due', 'when is the glass due') == 0.2"
+        },
+        {
+          "label": "Insertion counts",
+          "code": "assert wer('a b', 'a x b') == 0.5"
+        },
+        {
+          "label": "Can exceed one",
+          "code": "assert wer('a', 'x y z') == 3.0"
+        },
+        {
+          "label": "Empty reference",
+          "code": "assert raises(ValueError, wer, '', 'a')"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q083",
+      "type": "code",
+      "topic": "Number words",
+      "difficulty": "foundation",
+      "prompt": "Implement say_number(n) for 0 <= n <= 999 in British English: 'zero', 'fifteen', 'forty-two', 'one hundred', 'one hundred and five', 'nine hundred and ninety-nine'. Raise ValueError outside the range.",
+      "explanation": "The reference implements say_number exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: number words.",
+      "starter": "def say_number(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()\nTENS = '_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()\ndef say_number(n):\n    if not 0 <= n <= 999:\n        raise ValueError('range')\n    if n < 20:\n        return ONES[n]\n    if n < 100:\n        t, o = divmod(n, 10)\n        return TENS[t] + ('' if o == 0 else '-' + ONES[o])\n    h, rest = divmod(n, 100)\n    head = ONES[h] + ' hundred'\n    return head if rest == 0 else head + ' and ' + say_number(rest)\n",
+      "checks": [
+        {
+          "label": "Teens",
+          "code": "assert say_number(15) == 'fifteen'"
+        },
+        {
+          "label": "Hyphenated tens",
+          "code": "assert say_number(42) == 'forty-two'"
+        },
+        {
+          "label": "Round hundred",
+          "code": "assert say_number(100) == 'one hundred'"
+        },
+        {
+          "label": "British and",
+          "code": "assert say_number(905) == 'nine hundred and five'"
+        },
+        {
+          "label": "Range",
+          "code": "assert raises(ValueError, say_number, 1000)"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q084",
+      "type": "code",
+      "topic": "Table rows",
+      "difficulty": "foundation",
+      "prompt": "Implement row_sentences(header, rows). header and each row are lists of strings. Return one string per row: '<row[0]> <header[0] lower-cased>: <h1 lower> <v1>; <h2 lower> <v2>.' covering every remaining column. Raise ValueError if a row's length differs from the header's.",
+      "explanation": "The reference implements row_sentences exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: table rows.",
+      "starter": "def row_sentences(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def row_sentences(header, rows):\n    out = []\n    for row in rows:\n        if len(row) != len(header):\n            raise ValueError('width')\n        rest = '; '.join(h.lower() + ' ' + v for h, v in zip(header[1:], row[1:]))\n        out.append(row[0] + ' ' + header[0].lower() + ': ' + rest + '.')\n    return out\n",
+      "checks": [
+        {
+          "label": "Water row",
+          "code": "assert row_sentences(['Charge', 'Amount', 'Due'], [['Water', '£38.20', '21 March']]) == ['Water charge: amount £38.20; due 21 March.']"
+        },
+        {
+          "label": "Two rows",
+          "code": "assert len(row_sentences(['A', 'B'], [['x', '1'], ['y', '2']])) == 2"
+        },
+        {
+          "label": "Single extra column",
+          "code": "assert row_sentences(['Item', 'Cost'], [['Flue', '£90']]) == ['Flue item: cost £90.']"
+        },
+        {
+          "label": "No rows",
+          "code": "assert row_sentences(['A', 'B'], []) == []"
+        },
+        {
+          "label": "Ragged row",
+          "code": "assert raises(ValueError, row_sentences, ['A', 'B'], [['x']])"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q085",
+      "type": "code",
+      "topic": "Frame level",
+      "difficulty": "foundation",
+      "prompt": "Implement dbfs(frame), the RMS level of a list of 16-bit samples in dBFS: 20 * log10(max(rms, 1) / 32768), rounded to one decimal place. Raise ValueError for an empty frame.",
+      "explanation": "The reference implements dbfs exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: frame level.",
+      "starter": "def dbfs(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef dbfs(frame):\n    if not frame:\n        raise ValueError('empty')\n    rms = (sum(s * s for s in frame) / len(frame)) ** 0.5\n    return round(20 * math.log10(max(rms, 1.0) / 32768), 1)\n",
+      "checks": [
+        {
+          "label": "Full scale",
+          "code": "assert dbfs([32768, -32768]) == 0.0"
+        },
+        {
+          "label": "Half scale",
+          "code": "assert dbfs([16384, -16384]) == -6.0"
+        },
+        {
+          "label": "Silence floors at rms 1",
+          "code": "assert dbfs([0, 0, 0]) == -90.3"
+        },
+        {
+          "label": "RMS not mean",
+          "code": "assert dbfs([3276, -3276]) == -20.0"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, dbfs, [])"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q086",
+      "type": "code",
+      "topic": "Corpus WER",
+      "difficulty": "foundation",
+      "prompt": "Implement corpus_wer(results), where results is a list of (errors, reference_words) pairs. Return total errors divided by total reference words, rounded to 4 places. Return 0.0 when there are no reference words.",
+      "explanation": "The reference implements corpus_wer exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: corpus wer.",
+      "starter": "def corpus_wer(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def corpus_wer(results):\n    words = sum(n for _, n in results)\n    return 0.0 if words == 0 else round(sum(e for e, _ in results) / words, 4)\n",
+      "checks": [
+        {
+          "label": "Weighted by words",
+          "code": "assert corpus_wer([(1, 1), (0, 9)]) == 0.1"
+        },
+        {
+          "label": "All correct",
+          "code": "assert corpus_wer([(0, 5), (0, 7)]) == 0.0"
+        },
+        {
+          "label": "Empty",
+          "code": "assert corpus_wer([]) == 0.0"
+        },
+        {
+          "label": "Rounding",
+          "code": "assert corpus_wer([(1, 3)]) == 0.3333"
+        },
+        {
+          "label": "Insertions can exceed",
+          "code": "assert corpus_wer([(4, 2)]) == 2.0"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q087",
+      "type": "code",
+      "topic": "Digits",
+      "difficulty": "foundation",
+      "prompt": "Implement say_digits(code): read a string of digits one digit at a time, joined by single spaces ('0312' -> 'zero three one two'). Raise ValueError if code is empty or contains a non-digit.",
+      "explanation": "The reference implements say_digits exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: digits.",
+      "starter": "def say_digits(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "WORDS = 'zero one two three four five six seven eight nine'.split()\ndef say_digits(code):\n    if not code or not code.isdigit():\n        raise ValueError('digits only')\n    return ' '.join(WORDS[int(d)] for d in code)\n",
+      "checks": [
+        {
+          "label": "Meter",
+          "code": "assert say_digits('4471') == 'four four seven one'"
+        },
+        {
+          "label": "Leading zero",
+          "code": "assert say_digits('0312') == 'zero three one two'"
+        },
+        {
+          "label": "Single",
+          "code": "assert say_digits('9') == 'nine'"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, say_digits, '')"
+        },
+        {
+          "label": "Non-digit",
+          "code": "assert raises(ValueError, say_digits, '12a')"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q088",
+      "type": "code",
+      "topic": "Reading order",
+      "difficulty": "applied",
+      "prompt": "Implement reading_order(blocks). Each block is (x0, y0, x1, y1, text) on a 0-1000 grid. Sort by (y0, x0). Blocks wider than 600 are band separators: emit them in place. Within each band, emit blocks with x1 <= 500 (left column) sorted by y0, then the rest sorted by y0. Return the texts in order.",
+      "explanation": "The reference implements reading_order exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: reading order.",
+      "starter": "def reading_order(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def reading_order(blocks):\n    out, band = [], []\n    def flush():\n        left = sorted([b for b in band if b[2] <= 500], key=lambda b: b[1])\n        right = sorted([b for b in band if b[2] > 500], key=lambda b: b[1])\n        out.extend(b[4] for b in left + right)\n        band.clear()\n    for b in sorted(blocks, key=lambda b: (b[1], b[0])):\n        if b[2] - b[0] > 600:\n            flush()\n            out.append(b[4])\n        else:\n            band.append(b)\n    flush()\n    return out\n",
+      "checks": [
+        {
+          "label": "Two columns",
+          "code": "assert reading_order([(0, 0, 480, 10, 'L1'), (520, 0, 1000, 10, 'R1'), (0, 20, 480, 30, 'L2'), (520, 20, 1000, 30, 'R2')]) == ['L1', 'L2', 'R1', 'R2']"
+        },
+        {
+          "label": "Title first",
+          "code": "assert reading_order([(0, 50, 480, 60, 'L'), (0, 0, 1000, 10, 'T')]) == ['T', 'L']"
+        },
+        {
+          "label": "Bands",
+          "code": "assert reading_order([(0, 0, 480, 10, 'a'), (520, 0, 1000, 10, 'b'), (0, 50, 1000, 60, 'wide'), (520, 70, 1000, 80, 'c'), (0, 70, 480, 80, 'd')]) == ['a', 'b', 'wide', 'd', 'c']"
+        },
+        {
+          "label": "Single column",
+          "code": "assert reading_order([(0, 20, 400, 30, 'y'), (0, 0, 400, 10, 'x')]) == ['x', 'y']"
+        },
+        {
+          "label": "Empty",
+          "code": "assert reading_order([]) == []"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q089",
+      "type": "code",
+      "topic": "Page routing",
+      "difficulty": "applied",
+      "prompt": "Implement route_page(blocks, floor=0.8). Each block is (kind, confidence). Return a tuple of reasons in this order: 'figure' if any block kind is 'figure'; 'low_ocr_confidence' if the mean confidence of non-figure blocks is below floor (a page with no non-figure blocks counts as mean 0).",
+      "explanation": "The reference implements route_page exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: page routing.",
+      "starter": "def route_page(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def route_page(blocks, floor=0.8):\n    reasons = []\n    if any(k == 'figure' for k, _ in blocks):\n        reasons.append('figure')\n    scored = [c for k, c in blocks if k != 'figure']\n    mean = sum(scored) / len(scored) if scored else 0.0\n    if mean < floor:\n        reasons.append('low_ocr_confidence')\n    return tuple(reasons)\n",
+      "checks": [
+        {
+          "label": "Clean page",
+          "code": "assert route_page([('text', 0.97), ('kv', 0.95)]) == ()"
+        },
+        {
+          "label": "Figure",
+          "code": "assert route_page([('text', 0.97), ('figure', 0.0)]) == ('figure',)"
+        },
+        {
+          "label": "Bad scan",
+          "code": "assert route_page([('text', 0.55), ('text', 0.6)]) == ('low_ocr_confidence',)"
+        },
+        {
+          "label": "Figure only",
+          "code": "assert route_page([('figure', 0.0)]) == ('figure', 'low_ocr_confidence')"
+        },
+        {
+          "label": "Custom floor",
+          "code": "assert route_page([('text', 0.85)], floor=0.9) == ('low_ocr_confidence',)"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q090",
+      "type": "code",
+      "topic": "Reconciliation",
+      "difficulty": "applied",
+      "prompt": "Implement reconcile(ocr_text, ocr_confidence, vlm_text, floor=0.9). Extract numbers from each text with re.findall(r'\\d[\\d,.]*\\d|\\d', text). If ocr_confidence >= floor and the two lists differ, return (ocr_text, True). Otherwise return (vlm_text, False).",
+      "explanation": "The reference implements reconcile exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: reconciliation.",
+      "starter": "def reconcile(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\nNUM = re.compile(r'\\d[\\d,.]*\\d|\\d')\ndef reconcile(ocr_text, ocr_confidence, vlm_text, floor=0.9):\n    if ocr_confidence >= floor and NUM.findall(ocr_text) != NUM.findall(vlm_text):\n        return ocr_text, True\n    return vlm_text, False\n",
+      "checks": [
+        {
+          "label": "Keeps confident OCR",
+          "code": "assert reconcile('Total £38.20', 0.97, 'Total £36.20') == ('Total £38.20', True)"
+        },
+        {
+          "label": "Trusts VLM on bad scan",
+          "code": "assert reconcile('Tota1 £2,1B0', 0.52, 'Total £2,180') == ('Total £2,180', False)"
+        },
+        {
+          "label": "Words differ only",
+          "code": "assert reconcile('HoIlin', 0.97, 'Hollin') == ('Hollin', False)"
+        },
+        {
+          "label": "Boundary",
+          "code": "assert reconcile('7', 0.9, '1') == ('7', True)"
+        },
+        {
+          "label": "Agree",
+          "code": "assert reconcile('Due 21 March', 0.99, 'Due 21 March') == ('Due 21 March', False)"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q091",
+      "type": "code",
+      "topic": "Grounding",
+      "difficulty": "applied",
+      "prompt": "Implement should_answer(question_terms, chunk_terms, score, min_score=1.5, min_coverage=0.6). Coverage is the share of distinct question terms found in chunk_terms. Return True only if score >= min_score and coverage >= min_coverage. Return False when question_terms is empty.",
+      "explanation": "The reference implements should_answer exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: grounding.",
+      "starter": "def should_answer(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def should_answer(question_terms, chunk_terms, score, min_score=1.5, min_coverage=0.6):\n    wanted = set(question_terms)\n    if not wanted:\n        return False\n    coverage = len(wanted & set(chunk_terms)) / len(wanted)\n    return score >= min_score and coverage >= min_coverage\n",
+      "checks": [
+        {
+          "label": "Answers",
+          "code": "assert should_answer(['rent', 'due'], ['rent', 'due', 'first'], 4.0)"
+        },
+        {
+          "label": "Near miss",
+          "code": "assert not should_answer(['gas', 'safety', 'check'], ['gas', 'due', 'march'], 1.9)"
+        },
+        {
+          "label": "Low score",
+          "code": "assert not should_answer(['rent'], ['rent'], 1.0)"
+        },
+        {
+          "label": "Distinct terms",
+          "code": "assert should_answer(['notice', 'notice', 'give'], ['notice'], 6.0, min_coverage=0.5)"
+        },
+        {
+          "label": "Empty",
+          "code": "assert not should_answer([], ['x'], 9.0)"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q092",
+      "type": "code",
+      "topic": "Confirmation",
+      "difficulty": "applied",
+      "prompt": "Implement unsure_words(words, stopwords, floor=0.6). words is a list of (text, confidence). Strip '?,.!' from each text; return a tuple of stripped words whose confidence is below floor and whose lower-case form is not in stopwords, in order.",
+      "explanation": "The reference implements unsure_words exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: confirmation.",
+      "starter": "def unsure_words(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def unsure_words(words, stopwords, floor=0.6):\n    out = []\n    for text, conf in words:\n        bare = text.strip('?,.!')\n        if conf < floor and bare.lower() not in stopwords:\n            out.append(bare)\n    return tuple(out)\n",
+      "checks": [
+        {
+          "label": "Content word",
+          "code": "assert unsure_words([('the', 0.9), ('glass', 0.42), ('due?', 0.9)], {'the'}) == ('glass',)"
+        },
+        {
+          "label": "Stopword ignored",
+          "code": "assert unsure_words([('The', 0.3), ('bins', 0.9)], {'the'}) == ()"
+        },
+        {
+          "label": "Punctuation stripped",
+          "code": "assert unsure_words([('quarter?', 0.4)], set()) == ('quarter',)"
+        },
+        {
+          "label": "Boundary",
+          "code": "assert unsure_words([('rent', 0.6)], set()) == ()"
+        },
+        {
+          "label": "Order kept",
+          "code": "assert unsure_words([('b', 0.1), ('a', 0.1)], set()) == ('b', 'a')"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q093",
+      "type": "code",
+      "topic": "VAD",
+      "difficulty": "applied",
+      "prompt": "Implement vad(levels, threshold=-40.0, min_frames=3, hangover=4). levels are dBFS per frame. A frame is loud if level > threshold. Track a run of consecutive loud frames; when the run reaches min_frames, speaking becomes True and a hangover counter is reset to hangover. On a quiet frame while speaking, decrement the counter; if it goes below zero, speaking becomes False. Return the list of speaking flags, one per frame.",
+      "explanation": "The reference implements vad exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: vad.",
+      "starter": "def vad(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def vad(levels, threshold=-40.0, min_frames=3, hangover=4):\n    flags, run, hang, speaking = [], 0, 0, False\n    for level in levels:\n        loud = level > threshold\n        run = run + 1 if loud else 0\n        if run >= min_frames:\n            speaking, hang = True, hangover\n        elif speaking and not loud:\n            hang -= 1\n            if hang < 0:\n                speaking = False\n        flags.append(speaking)\n    return flags\n",
+      "checks": [
+        {
+          "label": "Click ignored",
+          "code": "assert vad([-20, -90, -90]) == [False, False, False]"
+        },
+        {
+          "label": "Onset after three",
+          "code": "assert vad([-20, -20, -20]) == [False, False, True]"
+        },
+        {
+          "label": "Hangover bridges a gap",
+          "code": "assert vad([-20] * 3 + [-90] * 2 + [-20] * 3)[3:5] == [True, True]"
+        },
+        {
+          "label": "Ends after hangover",
+          "code": "assert vad([-20] * 3 + [-90] * 6, hangover=4)[-1] is False"
+        },
+        {
+          "label": "Exact hangover length",
+          "code": "assert vad([-20] * 3 + [-90] * 5, hangover=4) == [False, False, True, True, True, True, True, False]"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q094",
+      "type": "code",
+      "topic": "Endpointing",
+      "difficulty": "applied",
+      "prompt": "Implement silence_endpoint(flags, silence_ms, frame_ms=20). flags are per-frame speech booleans. After at least one speech frame, count consecutive non-speech frames (reset on speech). Return (i + 1) * frame_ms at the first frame index i where the count reaches silence_ms // frame_ms. Return None if that never happens.",
+      "explanation": "The reference implements silence_endpoint exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: endpointing.",
+      "starter": "def silence_endpoint(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def silence_endpoint(flags, silence_ms, frame_ms=20):\n    needed = silence_ms // frame_ms\n    heard, quiet = False, 0\n    for i, speaking in enumerate(flags):\n        if speaking:\n            heard, quiet = True, 0\n        elif heard:\n            quiet += 1\n            if quiet >= needed:\n                return (i + 1) * frame_ms\n    return None\n",
+      "checks": [
+        {
+          "label": "Simple",
+          "code": "assert silence_endpoint([True] * 5 + [False] * 30, 500) == 600"
+        },
+        {
+          "label": "Leading silence ignored",
+          "code": "assert silence_endpoint([False] * 40 + [True] + [False] * 25, 500) == 1320"
+        },
+        {
+          "label": "Pause resets",
+          "code": "assert silence_endpoint([True] + [False] * 10 + [True] + [False] * 25, 500) == 740"
+        },
+        {
+          "label": "Never ends",
+          "code": "assert silence_endpoint([True] + [False] * 10, 500) is None"
+        },
+        {
+          "label": "No speech",
+          "code": "assert silence_endpoint([False] * 50, 200) is None"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q095",
+      "type": "code",
+      "topic": "Semantic turn",
+      "difficulty": "applied",
+      "prompt": "Implement turn_wait_ms(partial, short_ms=300, long_ms=1200). Lower-case the partial, strip ' .?!' from both ends and split on whitespace. Return long_ms if there are no words or the last word is in INCOMPLETE = {'a', 'an', 'the', 'and', 'or', 'to', 'of', 'for', 'is', 'my', 'um', 'uh', 'about'}; otherwise return short_ms.",
+      "explanation": "The reference implements turn_wait_ms exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: semantic turn.",
+      "starter": "def turn_wait_ms(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "INCOMPLETE = {'a', 'an', 'the', 'and', 'or', 'to', 'of', 'for', 'is', 'my', 'um', 'uh', 'about'}\ndef turn_wait_ms(partial, short_ms=300, long_ms=1200):\n    words = partial.lower().strip(' .?!').split()\n    if not words or words[-1] in INCOMPLETE:\n        return long_ms\n    return short_ms\n",
+      "checks": [
+        {
+          "label": "Unfinished",
+          "code": "assert turn_wait_ms('my account number is') == 1200"
+        },
+        {
+          "label": "Filler",
+          "code": "assert turn_wait_ms('when is the um') == 1200"
+        },
+        {
+          "label": "Complete",
+          "code": "assert turn_wait_ms('gas bill due?') == 300"
+        },
+        {
+          "label": "Case and punctuation",
+          "code": "assert turn_wait_ms('I want to ask about THE.') == 1200"
+        },
+        {
+          "label": "Empty",
+          "code": "assert turn_wait_ms('   ', 200, 900) == 900"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q096",
+      "type": "code",
+      "topic": "First audio",
+      "difficulty": "applied",
+      "prompt": "Implement first_audio_ms(fixed_ms, mode, answer_tokens, first_tokens, tokens_per_s, speech_ms, rtf, tts_first_ms). fixed_ms is the sum of hangover, endpoint, STT, retrieval, first token and network. For 'blocking' add answer_tokens / tokens_per_s * 1000 and speech_ms * rtf. For 'streaming' add first_tokens / tokens_per_s * 1000 and tts_first_ms. Return round() of the total. Raise ValueError for any other mode.",
+      "explanation": "The reference implements first_audio_ms exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: first audio.",
+      "starter": "def first_audio_ms(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def first_audio_ms(fixed_ms, mode, answer_tokens, first_tokens, tokens_per_s, speech_ms, rtf, tts_first_ms):\n    if mode == 'blocking':\n        extra = answer_tokens / tokens_per_s * 1000 + speech_ms * rtf\n    elif mode == 'streaming':\n        extra = first_tokens / tokens_per_s * 1000 + tts_first_ms\n    else:\n        raise ValueError(mode)\n    return round(fixed_ms + extra)\n",
+      "checks": [
+        {
+          "label": "Streaming",
+          "code": "assert first_audio_ms(930, 'streaming', 90, 18, 90, 12000, 0.12, 160) == 1290"
+        },
+        {
+          "label": "Blocking",
+          "code": "assert first_audio_ms(930, 'blocking', 90, 18, 90, 12000, 0.12, 160) == 3370"
+        },
+        {
+          "label": "Streaming is sooner",
+          "code": "assert first_audio_ms(900, 'streaming', 300, 20, 100, 30000, 0.1, 150) < first_audio_ms(900, 'blocking', 300, 20, 100, 30000, 0.1, 150)"
+        },
+        {
+          "label": "Rounding",
+          "code": "assert first_audio_ms(0.4, 'streaming', 0, 0, 1, 0, 0, 0) == 0"
+        },
+        {
+          "label": "Unknown mode",
+          "code": "assert raises(ValueError, first_audio_ms, 0, 'batch', 1, 1, 1, 1, 1, 1)"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q097",
+      "type": "code",
+      "topic": "Percentiles",
+      "difficulty": "applied",
+      "prompt": "Implement nearest_rank(values, q) for q in (0, 100]: sort the values and return the element at rank ceil(q / 100 * n) (1-based). Use only integer arithmetic for the ceiling: rank = -(-n * q // 100). Raise ValueError for an empty list.",
+      "explanation": "The reference implements nearest_rank exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: percentiles.",
+      "starter": "def nearest_rank(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def nearest_rank(values, q):\n    if not values:\n        raise ValueError('empty')\n    ordered = sorted(values)\n    rank = max(1, -(-len(ordered) * q // 100))\n    return ordered[int(rank) - 1]\n",
+      "checks": [
+        {
+          "label": "p95 of 20",
+          "code": "assert nearest_rank(list(range(1, 21)), 95) == 19"
+        },
+        {
+          "label": "Median odd",
+          "code": "assert nearest_rank([5, 1, 3, 2, 4], 50) == 3"
+        },
+        {
+          "label": "Max",
+          "code": "assert nearest_rank([7, 9, 8], 100) == 9"
+        },
+        {
+          "label": "Unsorted input",
+          "code": "assert nearest_rank([30, 10, 20], 34) == 20"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, nearest_rank, [], 50)"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q098",
+      "type": "code",
+      "topic": "Barge-in",
+      "difficulty": "applied",
+      "prompt": "Implement barge_in_stop(sounds, min_ms=250, backchannels=('mm-hm', 'yeah', 'okay')). sounds is a list of (start_ms, duration_ms, transcript). Go through them in start order; skip any shorter than min_ms and any whose transcript, lower-cased and stripped of ' .!?', is a backchannel. Return start_ms + min_ms for the first remaining sound, or None.",
+      "explanation": "The reference implements barge_in_stop exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: barge-in.",
+      "starter": "def barge_in_stop(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def barge_in_stop(sounds, min_ms=250, backchannels=('mm-hm', 'yeah', 'okay')):\n    for start, duration, text in sorted(sounds):\n        if duration < min_ms:\n            continue\n        if text.lower().strip(' .!?') in backchannels:\n            continue\n        return start + min_ms\n    return None\n",
+      "checks": [
+        {
+          "label": "Real interruption",
+          "code": "assert barge_in_stop([(3000, 900, 'no, the water bill')]) == 3250"
+        },
+        {
+          "label": "Cough skipped",
+          "code": "assert barge_in_stop([(800, 120, ''), (3000, 900, 'stop')]) == 3250"
+        },
+        {
+          "label": "Backchannel skipped",
+          "code": "assert barge_in_stop([(1500, 400, 'Mm-hm.'), (2000, 500, 'wait')]) == 2250"
+        },
+        {
+          "label": "Order by start",
+          "code": "assert barge_in_stop([(5000, 500, 'later'), (1000, 500, 'first')]) == 1250"
+        },
+        {
+          "label": "Nothing",
+          "code": "assert barge_in_stop([(100, 50, 'x'), (900, 300, 'yeah')]) is None"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q099",
+      "type": "code",
+      "topic": "History truncation",
+      "difficulty": "applied",
+      "prompt": "Implement heard_text(answer, stop_ms, words_per_minute=165). Return the first int(stop_ms / (60000 / words_per_minute)) words of answer (split on whitespace) joined by single spaces, never more than the whole answer. If stop_ms is None, return the whole answer with whitespace normalised.",
+      "explanation": "The reference implements heard_text exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: history truncation.",
+      "starter": "def heard_text(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def heard_text(answer, stop_ms, words_per_minute=165):\n    words = answer.split()\n    if stop_ms is None:\n        return ' '.join(words)\n    count = min(len(words), int(stop_ms / (60000 / words_per_minute)))\n    return ' '.join(words[:count])\n",
+      "checks": [
+        {
+          "label": "Three words",
+          "code": "assert heard_text('your rent is due on the first day', 1250) == 'your rent is'"
+        },
+        {
+          "label": "Not interrupted",
+          "code": "assert heard_text('a  b c', None) == 'a b c'"
+        },
+        {
+          "label": "Capped",
+          "code": "assert heard_text('a b', 100000) == 'a b'"
+        },
+        {
+          "label": "Zero",
+          "code": "assert heard_text('a b', 0) == ''"
+        },
+        {
+          "label": "Other rate",
+          "code": "assert heard_text('a b c d e f', 1000, 120) == 'a b'"
+        }
+      ]
+    },
+    {
+      "id": "W36-Q100",
+      "type": "code",
+      "topic": "Release gate",
+      "difficulty": "applied",
+      "prompt": "Implement gate_reasons(accuracy, wrong_answers, missed_confirms, p95_ms, budget_ms, min_accuracy=0.95). Return a tuple of reasons in this order: 'accuracy_below_target' if accuracy < min_accuracy; 'wrong_answers' if wrong_answers > 0; 'missed_confirmations' if missed_confirms > 0; 'latency_over_budget' if p95_ms > budget_ms.",
+      "explanation": "The reference implements gate_reasons exactly as specified with the standard library. It practises one checkable piece of the Week 36 lab: release gate.",
+      "starter": "def gate_reasons(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def gate_reasons(accuracy, wrong_answers, missed_confirms, p95_ms, budget_ms, min_accuracy=0.95):\n    reasons = []\n    if accuracy < min_accuracy:\n        reasons.append('accuracy_below_target')\n    if wrong_answers > 0:\n        reasons.append('wrong_answers')\n    if missed_confirms > 0:\n        reasons.append('missed_confirmations')\n    if p95_ms > budget_ms:\n        reasons.append('latency_over_budget')\n    return tuple(reasons)\n",
+      "checks": [
+        {
+          "label": "Pass",
+          "code": "assert gate_reasons(1.0, 0, 0, 1479, 1500) == ()"
+        },
+        {
+          "label": "Wrong number blocks",
+          "code": "assert gate_reasons(0.96, 1, 0, 1400, 1500) == ('wrong_answers',)"
+        },
+        {
+          "label": "All reasons in order",
+          "code": "assert gate_reasons(0.5, 2, 1, 3000, 1500) == ('accuracy_below_target', 'wrong_answers', 'missed_confirmations', 'latency_over_budget')"
+        },
+        {
+          "label": "Budget boundary",
+          "code": "assert gate_reasons(1.0, 0, 0, 1500, 1500) == ()"
+        },
+        {
+          "label": "Custom accuracy",
+          "code": "assert gate_reasons(0.9, 0, 0, 100, 1500, min_accuracy=0.9) == ()"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Optional real speech engines for Week 36. The lab, its tests and CI run without these.
+# Both download model files on first use (Whisper weights and a Piper voice).
+faster-whisper==1.2.1   # speech-to-text with word timestamps and probabilities (CTranslate2)
+piper-tts==1.9.2        # fast local neural text-to-speech, streams audio per sentence
