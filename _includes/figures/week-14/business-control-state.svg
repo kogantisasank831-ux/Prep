@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="w14-state-title w14-state-desc">
+<title id="w14-state-title">Business state and control state kept apart</title>
+<desc id="w14-state-desc">InvestigationState holds typed business facts and separate control facts. Readiness for the report is derived from the business facts, not from a model sentence.</desc>
+<defs>
+<marker id="w14-state-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-state-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-state-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-state-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-zone" x="10" y="10" width="740" height="230" rx="14"/>
+<text class="fig-label" x="24" y="30">InvestigationState</text>
+<rect class="fig-box-accent" x="30" y="45" width="330" height="180" rx="10"/>
+<text class="fig-label" x="195" y="88.75" text-anchor="middle">Business state (typed facts)</text>
+<text class="fig-text" x="195" y="108.75" text-anchor="middle">order</text>
+<text class="fig-text" x="195" y="128.75" text-anchor="middle">supplier</text>
+<text class="fig-text" x="195" y="148.75" text-anchor="middle">reference_price</text>
+<text class="fig-text" x="195" y="168.75" text-anchor="middle">variance</text>
+<text class="fig-text" x="195" y="188.75" text-anchor="middle">contract_terms</text>
+<rect class="fig-box-alt" x="400" y="45" width="330" height="180" rx="10"/>
+<text class="fig-label fig-label-alt" x="565" y="101.25" text-anchor="middle">Control state</text>
+<text class="fig-text" x="565" y="121.25" text-anchor="middle">completed actions</text>
+<text class="fig-text" x="565" y="141.25" text-anchor="middle">last_error</text>
+<text class="fig-small" x="565" y="158.75" text-anchor="middle">which step may run next,</text>
+<text class="fig-small" x="565" y="176.25" text-anchor="middle">attempts and approval status</text>
+<rect class="fig-box-strong" x="160" y="270" width="440" height="50" rx="10"/>
+<text class="fig-text" x="380" y="300.5" text-anchor="middle">ready_for_report(): are all five facts present?</text>
+<polyline class="fig-arrow fig-arrow-accent" points="195,225 195,268" marker-end="url(#w14-state-head-accent)"/>
+<text class="fig-small" x="565" y="262" text-anchor="middle">A model saying “done” does not fill a slot</text>
+</svg>

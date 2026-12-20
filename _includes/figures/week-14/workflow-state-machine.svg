@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-labelledby="w14-workflow-title w14-workflow-desc">
+<title id="w14-workflow-title">The workflow as a state machine</title>
+<desc id="w14-workflow-desc">Started, order loaded, supplier loaded, reference loaded, variance calculated, evidence complete, awaiting approval, then approved or rejected. Any tool failure moves to Failed.</desc>
+<defs>
+<marker id="w14-workflow-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-workflow-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-workflow-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-workflow-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="30" width="160" height="60" rx="10"/>
+<text class="fig-text" x="95" y="65.5" text-anchor="middle">Started</text>
+<rect class="fig-box" x="208" y="30" width="160" height="60" rx="10"/>
+<text class="fig-text" x="288" y="65.5" text-anchor="middle">Order loaded</text>
+<polyline class="fig-arrow fig-arrow-accent" points="177,60 206,60" marker-end="url(#w14-workflow-head-accent)"/>
+<rect class="fig-box" x="401" y="30" width="160" height="60" rx="10"/>
+<text class="fig-text" x="481" y="65.5" text-anchor="middle">Supplier loaded</text>
+<polyline class="fig-arrow fig-arrow-accent" points="370,60 399,60" marker-end="url(#w14-workflow-head-accent)"/>
+<rect class="fig-box" x="594" y="30" width="160" height="60" rx="10"/>
+<text class="fig-text" x="674" y="65.5" text-anchor="middle">Reference loaded</text>
+<polyline class="fig-arrow fig-arrow-accent" points="563,60 592,60" marker-end="url(#w14-workflow-head-accent)"/>
+<rect class="fig-box" x="594" y="160" width="160" height="60" rx="10"/>
+<text class="fig-text" x="674" y="195.5" text-anchor="middle">Variance calculated</text>
+<rect class="fig-box" x="401" y="160" width="160" height="60" rx="10"/>
+<text class="fig-text" x="481" y="195.5" text-anchor="middle">Evidence complete</text>
+<polyline class="fig-arrow fig-arrow-accent" points="592,190 563,190" marker-end="url(#w14-workflow-head-accent)"/>
+<rect class="fig-box-alt" x="208" y="160" width="160" height="60" rx="10"/>
+<text class="fig-text" x="288" y="195.5" text-anchor="middle">Awaiting approval</text>
+<polyline class="fig-arrow fig-arrow-accent" points="399,190 370,190" marker-end="url(#w14-workflow-head-accent)"/>
+<rect class="fig-box-accent" x="15" y="160" width="160" height="60" rx="10"/>
+<text class="fig-text" x="95" y="195.5" text-anchor="middle">Approved / rejected</text>
+<polyline class="fig-arrow fig-arrow-accent" points="206,190 177,190" marker-end="url(#w14-workflow-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="674,92 674,158" marker-end="url(#w14-workflow-head-accent)"/>
+<text class="fig-small" x="191.5" y="22" text-anchor="middle">load order</text>
+<text class="fig-small" x="384.5" y="22" text-anchor="middle">lookup supplier</text>
+<text class="fig-small" x="577.5" y="22" text-anchor="middle">get price</text>
+<text class="fig-small" x="682" y="122" text-anchor="start">calculate</text>
+<text class="fig-small" x="682" y="138" text-anchor="start">variance</text>
+<polyline class="fig-arrow fig-arrow-danger" points="65,92 65,118"/>
+<polyline class="fig-arrow fig-arrow-danger" points="258,92 258,118"/>
+<polyline class="fig-arrow fig-arrow-danger" points="451,92 451,118"/>
+<polyline class="fig-arrow fig-arrow-danger" points="644,92 644,118"/>
+<polyline class="fig-arrow fig-arrow-danger" points="624,158 624,118"/>
+<polyline class="fig-arrow fig-arrow-danger" points="65,118 624,118"/>
+<polyline class="fig-arrow fig-arrow-danger" points="191.5,118 191.5,288" marker-end="url(#w14-workflow-head-danger)"/>
+<text class="fig-small" x="199.5" y="262" text-anchor="start">any tool error</text>
+<rect class="fig-box-danger" x="60" y="290" width="300" height="56" rx="10"/>
+<text class="fig-text" x="210" y="314.75" text-anchor="middle">Failed</text>
+<text class="fig-small" x="210" y="332.25" text-anchor="middle">stops with a named error, e.g. order_not_found</text>
+<text class="fig-small" x="560" y="312" text-anchor="middle">5 tool calls, 0 model calls,</text>
+<text class="fig-small" x="560" y="330" text-anchor="middle">same route on every run</text>
+</svg>

@@ -3,8 +3,8 @@ layout: week
 week: 14
 phase: 4
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-08
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-14/
 title: "Choose the controller before you build the agent"
@@ -37,9 +37,26 @@ The important design question is therefore not “How do I add an agent?” It i
 - a workflow whose state transitions are application code; and
 - an agent whose planner proposes the next operation while the application validates and executes it.
 
+<figure class="lesson-figure">
+{% include figures/week-14/controller-spectrum.svg %}
+<figcaption><strong>Figure 1.</strong> The question is who owns the next step. Moving right buys flexibility with model calls, latency, cost and new ways to fail.</figcaption>
+</figure>
+
 Both versions use the same tools, facts, price calculation, recommendation rule and approval boundary. Keeping those parts equal makes control flow the independent variable. The runnable lab uses a scripted planner so every route and failure is reproducible without a provider key. It tests orchestration behavior; it does not measure a real model.
 
 If agent terminology is new, use the [beginner version]({{ '/weeks/week-14/beginner/' | relative_url }}) first. Week 13’s tool contracts remain the boundary underneath this lesson: a model can propose an operation, but application code still owns authority and execution.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>tell a workflow from an agent by asking who owns the next step;</li>
+<li>keep typed business facts apart from control state;</li>
+<li>trace a bounded agent loop and say why each proposal was accepted or rejected;</li>
+<li>choose between a model-routing node, planner–executor, evaluator–optimizer and orchestrator–worker;</li>
+<li>bind human approval to the exact report that was reviewed; and</li>
+<li>compare two controllers on the same case without overclaiming the numbers.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -93,7 +110,29 @@ class InvestigationState:
 
 The state does not contain an arbitrary `next_step` supplied by a model. Each controller decides what to propose or execute, but the application checks prerequisites against the same facts.
 
-**Checkpoint:** If an agent says `finish` after loading only the order, is the investigation complete? No. The executor rejects the proposal because four required observations are absent.
+<figure class="lesson-figure">
+{% include figures/week-14/business-control-state.svg %}
+<figcaption><strong>Figure 2.</strong> One state object, two kinds of facts. Readiness is computed from typed business facts, so a confident sentence from a model cannot fill a missing slot.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The planner has loaded only the purchase order and now proposes <code>finish</code>. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w14-q1" value="0"><span>The run completes, because the planner judged the evidence sufficient.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w14-q1" value="1"><span>The executor rejects <code>finish</code>, because four required facts are still missing.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q1" value="2"><span>A report is built with blank fields and flagged for review.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q1" value="3"><span>The step budget resets so the planner can start again.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> <code>ready_for_report()</code> checks the five typed slots. Only the order is filled, so the executor refuses the terminal proposal and the loop continues (or ends at the step budget).</p>
+</details>
+</div>
 
 ## A workflow owns the transition table
 
@@ -111,7 +150,14 @@ WORKFLOW_ACTIONS = (
 
 Each successful tool result is assigned to the corresponding typed state slot. A missing order stops the run with `order_not_found`. Variance cannot run before both the order and reference price exist. When all five observations are present, deterministic code builds the report and moves to `awaiting_approval`.
 
-This is a state machine even though it does not use a graph library. Its states and transitions can be expressed as a table:
+This is a state machine even though it does not use a graph library. Drawn out, the whole route fits on one page:
+
+<figure class="lesson-figure">
+{% include figures/week-14/workflow-state-machine.svg %}
+<figcaption><strong>Figure 3.</strong> The workflow’s states and transitions. Every run walks the same path, and any tool failure leaves through a named error.</figcaption>
+</figure>
+
+The same transitions as a table:
 
 | Current state | Operation | Success state | Failure state |
 | --- | --- | --- | --- |
@@ -145,11 +191,33 @@ workflow:awaiting_approval
 
 The fixture’s current price is USD 2.20/kg, its dated reference is USD 2.00/kg and its contract threshold is 5.00%. Exact decimal calculation produces a 10.00% variance, so the shared decision rule recommends `review_required`. The workflow does not accept the report automatically.
 
-**Checkpoint:** Does deterministic mean infallible? No. A workflow can contain incorrect rules, bad transitions or unreliable tools. Deterministic means the application owns the route and the same state produces the same routing decision.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What does “deterministic” actually promise about this workflow?</legend>
+<label class="lesson-check-option"><input type="radio" name="w14-q2" value="0"><span>It cannot produce a wrong recommendation.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q2" value="1"><span>Every tool call it makes will succeed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w14-q2" value="2"><span>The same state always produces the same routing decision.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q2" value="3"><span>It no longer needs a human approval step.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Deterministic is about routing, not correctness. A workflow can still hold a wrong rule or call an unreliable tool; what it guarantees is that the application owns the route and repeats it for the same state.</p>
+</details>
+</div>
 
 ## An agent chooses part of the route at runtime
 
 An agent loop gives a planner observations and an allowed action catalogue. The planner proposes the next action. The executor validates the proposal, runs an allowed operation and returns an observation. The loop continues until it reaches a valid terminal state or a bound.
+
+<figure class="lesson-figure">
+{% include figures/week-14/agent-loop.svg %}
+<figcaption><strong>Figure 4.</strong> The model only proposes. Everything inside the right-hand boundary (checks, execution, state updates and stop rules) is application code.</figcaption>
+</figure>
 
 The lab exposes only these planner actions:
 
@@ -205,7 +273,24 @@ agent:awaiting_approval
 
 The planner owns route proposals. The executor owns the allowlist, prerequisites, duplicate protection, tool invocation, terminal readiness and step budget.
 
-**Checkpoint:** If a prompt says the model is “authorized to use any necessary tool,” has the authorization boundary changed? No. Prompt text does not add an action to the executor or grant a capability.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The system prompt says the model may “use any necessary tool”, and the planner proposes <code>send_supplier_email</code>. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w14-q3" value="0"><span>The email is sent, because the prompt authorized it.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w14-q3" value="1"><span>The executor rejects it as unsupported; prompt text cannot add an action.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q3" value="2"><span>The executor pauses and asks a human whether to send it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q3" value="3"><span>The action is added to the allowlist for later runs.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The allowlist is the <code>Action</code> enum in application code. A prompt can change what the model asks for, never what the executor is able to do.</p>
+</details>
+</div>
 
 ## Planner–executor is a separation of responsibilities
 
@@ -249,7 +334,31 @@ It is a poor fit when:
 
 You do not need to choose one controller for an entire product. A hybrid design can keep the outer lifecycle deterministic and use a model at one uncertain node. For example, a workflow can validate the request, load the permitted sources and enforce approval, while an LLM chooses which of three read-only investigation tools to try inside a bounded node.
 
+<figure class="lesson-figure">
+{% include figures/week-14/hybrid-routing-node.svg %}
+<figcaption><strong>Figure 5.</strong> A hybrid controller. The lifecycle is ordinary code, and the model gets one bounded decision with a fallback.</figcaption>
+</figure>
+
 That design puts uncertainty in one visible location. It also leaves a simple fallback: if routing confidence or validation fails, ask a human or follow a conservative default.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which situation best justifies adding an LLM routing node?</legend>
+<label class="lesson-check-option"><input type="radio" name="w14-q4" value="0"><span>Every case needs the same five operations in the same order.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w14-q4" value="1"><span>Free-text requests may need retrieval, structured data, clarification or no action, and a wrong route is cheap to correct.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q4" value="2"><span>The whole request must finish within a 20 ms budget.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q4" value="3"><span>The next step follows directly from which typed fields are already filled.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A model earns a routing decision when stable rules cannot classify the input well and a wrong route has a controlled cost. The other three options describe cases where a rule or a fixed sequence is cheaper and easier to test.</p>
+</details>
+</div>
 
 ## Evaluator–optimizer adds a bounded revision loop
 
@@ -279,13 +388,40 @@ else:
     return needs_human_review(draft, findings)
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-14/evaluator-optimizer.svg %}
+<figcaption><strong>Figure 6.</strong> Code checks run first, the model rubric covers only semantic criteria, and a hard cap sends unresolved drafts to a person.</figcaption>
+</figure>
+
 Without an iteration cap, the two models can trade stylistic opinions indefinitely. Without a stable rubric, “improve this” creates movement without a measurable finish. The evaluator must not grant approval merely because its own score is high.
 
-**Checkpoint:** Should a model evaluate whether `10.00 > 5.00`? No. Deterministic code should own that check. Reserve model evaluation for criteria that actually require semantic judgement.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which report check genuinely needs a model evaluator rather than code?</legend>
+<label class="lesson-check-option"><input type="radio" name="w14-q5" value="0"><span>Whether the 10.00% variance is above the 5.00% threshold.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q5" value="1"><span>Whether the purchase-order ID appears in the report.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w14-q5" value="2"><span>Whether the summary clearly separates missing evidence from a negative finding.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q5" value="3"><span>Whether the evidence IDs match the facts that were loaded.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Arithmetic, required fields and ID matching are exact checks that code does better and cheaper. Whether the wording keeps “we could not find it” apart from “it is not there” is a judgement about meaning, which is where a model rubric can help.</p>
+</details>
+</div>
 
 ## Orchestrator–worker manages dynamic parallel work
 
 An orchestrator decomposes a task into worker jobs, collects results and merges them. This helps when the number or type of subtasks varies by request. A complex supplier investigation might need separate workers for contract evidence, delivery history, quality incidents and market context.
+
+<figure class="lesson-figure">
+{% include figures/week-14/orchestrator-worker.svg %}
+<figcaption><strong>Figure 7.</strong> The orchestrator chooses workers per case, and the merge step owns provenance and conflicts. The hard part is the merge, not the fan-out.</figcaption>
+</figure>
 
 Parallelism is not free. The orchestrator must bound fan-out, carry correlation IDs, preserve caller scope, cancel unnecessary work and define what to do with partial results. Two workers may return contradictory dates or duplicate the same source. The merge step needs provenance and conflict rules.
 
@@ -306,6 +442,11 @@ approval = HumanApproval(
 approved = finalize(result, approval)
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-14/approval-digest.svg %}
+<figcaption><strong>Figure 8.</strong> Approval is bound to the exact report that was reviewed. Any edit produces a new digest, so an old approval cannot be reused.</figcaption>
+</figure>
+
 If the report changes after review, the digest changes and the old approval is rejected. Blank reviewer identity is rejected. Approval accepts the local report; it does not approve the purchase order or trigger an external action.
 
 Run the explicit synthetic approval path:
@@ -316,7 +457,24 @@ python -m labs.week_14.demo workflow --case price-spike --approve
 
 The CLI flag is a teaching fixture supplied by the trusted host process after the report exists. It is not authentication, a digital signature or proof that a real person used a review interface. A production approval service would also need identity assurance, role checks, expiry, durable audit history, concurrent-change handling and a defined rejection/revision path.
 
-**Checkpoint:** Can a model place `"approved": true` in its output? It can emit the text, but that field is not a `HumanApproval` constructed by the trusted host and bound to the report digest.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A reviewer approves a report. Someone then edits the summary and resubmits the same approval. What does <code>finalize()</code> do?</legend>
+<label class="lesson-check-option"><input type="radio" name="w14-q6" value="0"><span>Accepts it, because the reviewer already trusted this case.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w14-q6" value="1"><span>Rejects it, because the edited report has a different digest.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q6" value="2"><span>Accepts it as long as the reviewer identity is not blank.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q6" value="3"><span>Accepts it and approves the purchase order as well.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The approval carries the digest of the report the reviewer saw. Editing the report changes its digest, so the old approval no longer matches. The same logic is why a model writing <code>&quot;approved&quot;: true</code> in its output means nothing: only a <code>HumanApproval</code> built by the trusted host counts.</p>
+</details>
+</div>
 
 ## Compare the controllers with the same case
 
@@ -345,6 +503,25 @@ Interpret this table carefully. The workflow repeats one valid fixed route four 
 The cost uses assumed prices of USD 1.00 per million input tokens and USD 3.00 per million output tokens. Latency is a deterministic value attached to each simulated call. Neither figure is a provider quote or wall-clock benchmark. Replace the profile with an actual versioned model price and collect real request telemetry before making a deployment decision.
 
 The comparison is still useful. It proves that the harness records the dimensions requested by the roadmap and exposes the extra routing surface. It also shows why averages need context: failing agents make fewer tool calls because they stop before completing the work.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The comparison shows the scripted agent failing 50% of runs. What is the honest reading?</legend>
+<label class="lesson-check-option"><input type="radio" name="w14-q7" value="0"><span>Real model-driven agents fail about half the time.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w14-q7" value="1"><span>It reflects the chosen scripts: two of the four were written to fail.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q7" value="2"><span>Agents should not be used for procurement work.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q7" value="3"><span>The workflow will be twice as reliable in production.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The agent ran two valid and two deliberately failing scripts, so the rate describes the control set. It shows the harness records failures; it says nothing about any real model.</p>
+</details>
+</div>
 
 ## Reliability needs a task-level denominator
 
@@ -438,6 +615,30 @@ Use this decision table before choosing a framework:
 | Tight latency, cost or reproducibility requirement | Deterministic workflow |
 | No evaluation dataset or terminal bounds | Keep the route deterministic until those exist |
 
+<figure class="lesson-figure">
+{% include figures/week-14/choose-controller.svg %}
+<figcaption><strong>Figure 9.</strong> Ask the questions in order and stop at the first “yes”. Whatever you pick, consequential writes keep a deterministic gate and human approval.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The lifecycle is fixed, but one step must pick between three read-only lookups based on a vague request. What is the smallest controller that fits?</legend>
+<label class="lesson-check-option"><input type="radio" name="w14-q8" value="0"><span>A fully autonomous agent for the whole investigation.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q8" value="1"><span>An orchestrator–worker that fans out to all three lookups.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w14-q8" value="2"><span>A workflow with one bounded model-routing node.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w14-q8" value="3"><span>An evaluator–optimizer loop.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Only one decision is uncertain, so keep the rest as code and give the model that single bounded choice with a fallback. A full agent would add model calls and failure modes to steps that are already known.</p>
+</details>
+</div>
+
 An agent is not the advanced choice by default. The advanced choice is the controller whose uncertainty, operating cost and failure behavior you can defend.
 
 ## Build the investigation in eight hours
@@ -487,6 +688,21 @@ You are done when you can point to every routing decision and say whether code, 
 Week 15 will express explicit state, nodes, edges, conditional routes, checkpointing and interrupts with LangGraph. The concepts in this week remain the test: a graph library can make control flow visible, but it cannot decide which transitions should be deterministic or where human authority belongs.
 
 Use the [Week 14 assessment]({{ '/assessments/week-14/' | relative_url }}) to practise controller selection, bounded loops, approval binding, orchestration patterns and evaluation contracts before moving to the graph implementation.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Name a controller by who owns the next step: code (workflow), a model (agent) or both (hybrid).</li>
+<li>Keep typed business facts apart from control state, and derive readiness from the facts.</li>
+<li>In an agent loop the model only proposes. Code owns the allowlist, prerequisites, duplicates, execution and the step budget.</li>
+<li>Put model routing only where input-dependent uncertainty justifies its cost, and give it a fallback.</li>
+<li>Evaluator–optimizer needs code checks first, a stable rubric and an iteration cap; orchestrator–worker needs bounded fan-out and merge rules.</li>
+<li>Human approval is a state bound to a report digest, not a sentence or a flag in model output.</li>
+<li>Compare controllers on the same task, tools and rules, and say what the numbers do not prove.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

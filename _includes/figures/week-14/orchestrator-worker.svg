@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="w14-orch-title w14-orch-desc">
+<title id="w14-orch-title">Orchestrator–worker fan-out and merge</title>
+<desc id="w14-orch-desc">An orchestrator splits a supplier investigation into contract, delivery, quality and market workers with a fan-out limit, then a merge step reconciles results using provenance and conflict rules.</desc>
+<defs>
+<marker id="w14-orch-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-orch-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-orch-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w14-orch-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="255" y="20" width="250" height="64" rx="10"/>
+<text class="fig-text" x="380" y="48.75" text-anchor="middle">Orchestrator</text>
+<text class="fig-small" x="380" y="66.25" text-anchor="middle">decides which workers this case needs</text>
+<rect class="fig-box" x="15" y="135" width="175" height="60" rx="10"/>
+<text class="fig-text" x="102.5" y="160.5" text-anchor="middle">Contract</text>
+<text class="fig-text" x="102.5" y="180.5" text-anchor="middle">evidence</text>
+<polyline class="fig-arrow fig-arrow-alt" points="380,86 102,133" marker-end="url(#w14-orch-head-alt)"/>
+<polyline class="fig-arrow" points="102,197 250,243" marker-end="url(#w14-orch-head)"/>
+<rect class="fig-box" x="200" y="135" width="175" height="60" rx="10"/>
+<text class="fig-text" x="287.5" y="160.5" text-anchor="middle">Delivery</text>
+<text class="fig-text" x="287.5" y="180.5" text-anchor="middle">history</text>
+<polyline class="fig-arrow fig-arrow-alt" points="380,86 287,133" marker-end="url(#w14-orch-head-alt)"/>
+<polyline class="fig-arrow" points="287,197 337,243" marker-end="url(#w14-orch-head)"/>
+<rect class="fig-box" x="385" y="135" width="175" height="60" rx="10"/>
+<text class="fig-text" x="472.5" y="160.5" text-anchor="middle">Quality</text>
+<text class="fig-text" x="472.5" y="180.5" text-anchor="middle">incidents</text>
+<polyline class="fig-arrow fig-arrow-alt" points="380,86 472,133" marker-end="url(#w14-orch-head-alt)"/>
+<polyline class="fig-arrow" points="472,197 424,243" marker-end="url(#w14-orch-head)"/>
+<rect class="fig-box" x="570" y="135" width="175" height="60" rx="10"/>
+<text class="fig-text" x="657.5" y="160.5" text-anchor="middle">Market</text>
+<text class="fig-text" x="657.5" y="180.5" text-anchor="middle">context</text>
+<polyline class="fig-arrow fig-arrow-alt" points="380,86 657,133" marker-end="url(#w14-orch-head-alt)"/>
+<polyline class="fig-arrow" points="657,197 511,243" marker-end="url(#w14-orch-head)"/>
+<rect class="fig-box-accent" x="205" y="245" width="350" height="64" rx="10"/>
+<text class="fig-text" x="380" y="273.75" text-anchor="middle">Merge</text>
+<text class="fig-small" x="380" y="291.25" text-anchor="middle">provenance, conflict rules, partial results</text>
+<text class="fig-small" x="615" y="40" text-anchor="start">bounded fan-out</text>
+<text class="fig-small" x="615" y="58" text-anchor="start">correlation IDs</text>
+<text class="fig-small" x="615" y="76" text-anchor="start">cancel unneeded work</text>
+</svg>
