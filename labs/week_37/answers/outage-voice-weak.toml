@@ -1,0 +1,39 @@
+# A weak first attempt at the outage-voice case, kept to show the red flags.
+case = "outage-voice"
+target_level = "senior"
+minutes_used = 52
+
+assumptions = ["Lots of calls on storm days"]
+requirements = ["Answer outage questions by voice"]
+
+[[claims]]
+name = "peak calls"
+formula = "peak_rps"
+inputs = { daily_requests = 60000, active_hours = 6, peak_factor = 3 }
+value = 0.7
+unit = "req/s"
+
+[[components]]
+name = "speech-to-speech model"
+purpose = "Talks to the caller and decides everything"
+external = true
+weeks = [36]
+
+[[components]]
+name = "vector database"
+purpose = "Stores outage FAQs"
+
+[[trade_offs]]
+decision = "Model"
+chosen = "The largest model available"
+
+[[metrics]]
+name = "Accuracy"
+target = "High"
+gate = "offline"
+
+[[threats]]
+threat = "Caller asks about someone else's account"
+control = "System prompt tells the model not to share other accounts"
+enforced_by = "prompt"
+authorisation = true

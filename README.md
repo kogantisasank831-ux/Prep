@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 36-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 37-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1003,4 +1003,20 @@ lab builds a voice assistant over a caller's uploaded documents and runs in CI;
 python -m pytest tests/test_week36_voice.py tests/test_week36_assessment.py -q
 python -m labs.week_36.demo smoke
 python -m labs.week_36.demo eval
+
+## Week 37 published curriculum
+
+Week 37 (Phase 8) is the capstone: GenAI system design interviews. It turns
+the Week 23 answer spine into a timed 45- or 60-minute round, with an
+estimation sheet (peak traffic, Little's law, replicas, token cost, KV cache,
+batch hours, latency budgets), a trade-off catalogue mapped to the weeks that
+teach each decision, three worked designs, three outlines, follow-up ladders
+and a level-calibrated rubric. The offline kit in `labs/week_37` holds six
+original cases, recomputes the numbers in a written answer and picks
+follow-ups. See [`labs/week_37/README.md`](labs/week_37/README.md).
+
+```shell
+python -m pytest tests/test_week37_interview_lab.py tests/test_week37_assessment.py -q
+python -m labs.week_37.demo smoke
+python -m labs.week_37.demo review labs/week_37/answers/outage-voice-strong.toml
 ```

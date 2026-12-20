@@ -1,0 +1,216 @@
+# A worked answer to the outage-voice case. Gridline Power is fictional and
+# every price and latency is an assumption to replace with your own.
+case = "outage-voice"
+target_level = "senior"
+minutes_used = 44
+
+clarifying_questions = [
+  "What call volume on a normal day and on the worst storm day?",
+  "How long will a caller tolerate silence before hanging up?",
+  "Which advice could hurt someone if it is wrong?",
+  "Where do outage and restoration estimates come from, and how fresh are they?",
+  "How many human agents are available, and what is the current queue?",
+]
+assumptions = [
+  "Storm day: 60,000 calls over 6 hours with peak factor 3",
+  "Average call 180 s with 8 model turns",
+  "First audio within 800 ms of the caller finishing a sentence",
+  "Prices: USD 0.40 per million input tokens, 0.10 cached, 1.60 output",
+]
+requirements = [
+  "Report an outage and hear the restoration estimate for the caller's address",
+  "Any mention of a downed line, fire or medical equipment goes to a human within 2 minutes",
+  "Never tell a caller that a line is safe",
+]
+cost_per_unit = "About USD 0.003 model cost plus about USD 0.03 speech per storm call"
+evolution = [
+  "Year one: add outbound callbacks when power is restored, reusing the same state machine",
+  "Share the hazard classifier and replay set with the web chat team so both channels gate on the same recall",
+]
+non_goals = [
+  "No billing or payment changes by voice",
+  "No restoration promises beyond the outage system's estimate",
+]
+
+[[claims]]
+name = "storm peak call arrivals"
+formula = "peak_rps"
+inputs = { daily_requests = 60000, active_hours = 6, peak_factor = 3 }
+value = 8.3
+unit = "req/s"
+
+[[claims]]
+name = "concurrent calls at peak"
+formula = "concurrency"
+inputs = { rps = 8.33, latency_s = 180 }
+value = 1500
+unit = "requests"
+
+[[claims]]
+name = "model requests in flight"
+formula = "concurrency"
+inputs = { rps = 66.7, latency_s = 1.2 }
+value = 80
+unit = "requests"
+
+[[claims]]
+name = "voice turn budget"
+formula = "sum_ms"
+inputs = { endpointing = 200, speech_to_text_final = 80, model_first_token = 280, text_to_speech_first_audio = 120, network = 80 }
+value = 760
+unit = "ms"
+
+[[claims]]
+name = "storm day model cost"
+formula = "cost_per_day"
+inputs = { daily_requests = 480000, input_tokens = 1500, output_tokens = 60, input_price_per_mtok = 0.40, output_price_per_mtok = 1.60, cached_fraction = 0.7, cached_price_per_mtok = 0.10 }
+value = 183
+unit = "USD/day"
+
+[[components]]
+name = "telephony"
+purpose = "SIP trunk and media streaming; owns call state and transfer"
+external = true
+weeks = [36]
+
+[[components]]
+name = "streaming speech-to-text"
+purpose = "Partial and final transcripts with endpointing"
+external = true
+weeks = [36]
+
+[[components]]
+name = "safety classifier"
+purpose = "Detects downed-line, fire and medical keywords on partial transcripts and forces escalation in code"
+trust_boundary = true
+weeks = [19, 31]
+
+[[components]]
+name = "dialogue orchestrator"
+purpose = "Durable state machine for the call: identify, report, estimate, escalate"
+weeks = [14, 34]
+
+[[components]]
+name = "model gateway"
+purpose = "Routes to a small fast model, enforces budgets, falls back across providers"
+external = true
+weeks = [21, 33]
+
+[[components]]
+name = "outage map API"
+purpose = "Authoritative outage and restoration estimate per address"
+external = true
+trust_boundary = true
+weeks = [13, 20]
+
+[[components]]
+name = "text-to-speech"
+purpose = "Streams first audio while the model is still generating"
+external = true
+weeks = [36]
+
+[[trade_offs]]
+decision = "Cascade (speech-to-text, model, text-to-speech) or speech-to-speech model"
+chosen = "Cascade"
+rejected = "Native speech-to-speech model"
+reason = "Transcripts let code run the safety classifier and keep an audit trail; latency still fits 800 ms"
+revisit_when = "A speech-to-speech model exposes reliable text and tool calls under 500 ms"
+
+[[trade_offs]]
+decision = "Who decides escalation"
+chosen = "Deterministic classifier plus orchestrator rule"
+rejected = "Ask the model whether to escalate"
+reason = "A missed downed-line report can injure someone; recall must not depend on sampling"
+revisit_when = "Never for the hazard list; the model may add escalations, not remove them"
+
+[[trade_offs]]
+decision = "Restoration estimate source"
+chosen = "Read from the outage API and speak a template"
+rejected = "Let the model summarise crew notes"
+reason = "Estimates must match the outage system exactly and be auditable"
+revisit_when = "Customer research shows callers want crew-level detail"
+
+[[metrics]]
+name = "Hazard escalation recall on 400 recorded and synthetic calls"
+target = ">= 99.5% with zero misses on the 120 downed-line cases"
+gate = "offline"
+
+[[metrics]]
+name = "p95 time to first audio"
+target = "< 800 ms"
+gate = "online"
+
+[[metrics]]
+name = "Calls resolved without a human"
+target = ">= 55% on storm days, measured by sampled review"
+gate = "online"
+
+[[metrics]]
+name = "Release gate"
+target = "No release if hazard recall drops or p95 first audio rises > 10% on the replay set"
+gate = "release"
+
+[[failures]]
+dependency = "outage map API"
+failure = "Responds in 4 s during storms"
+user_effect = "Silence on the line"
+control = "Speak a holding phrase at 700 ms, serve a 60 s cached area estimate, then the live value"
+
+[[failures]]
+dependency = "model gateway"
+failure = "Primary provider times out"
+user_effect = "Caller hears nothing"
+control = "Fail over to second provider after 600 ms; scripted menu if both fail"
+
+[[failures]]
+dependency = "streaming speech-to-text"
+failure = "Accuracy drops on a noisy line"
+user_effect = "Wrong address or repeated questions"
+control = "Confirm address by reading it back; after two failures offer keypad entry or human"
+
+[[failures]]
+dependency = "telephony"
+failure = "Transfer to human fails"
+user_effect = "Hazard report lost"
+control = "Hazard reports write to the dispatch queue before transfer; dispatcher calls back"
+
+[[failures]]
+dependency = "text-to-speech"
+failure = "Voice service unavailable"
+user_effect = "No audio"
+control = "Second TTS vendor; prerecorded prompts for the scripted menu"
+
+[[threats]]
+threat = "Caller asks for another address's account details"
+control = "Account lookup only after caller verifies the phone number on file; code filters fields"
+enforced_by = "code"
+authorisation = true
+
+[[threats]]
+threat = "Prompt injection by voice to skip escalation"
+control = "Escalation decided by classifier and state machine, not the model"
+enforced_by = "code"
+
+[[threats]]
+threat = "Recordings contain personal data"
+control = "Redact transcripts before storage; 30-day retention; access logged"
+enforced_by = "policy_engine"
+
+[[rollout]]
+name = "Shadow on recorded storm calls"
+traffic_percent = 0
+rollback_when = "Any missed hazard in replay"
+
+[[rollout]]
+name = "Normal-day pilot, one region"
+traffic_percent = 5
+rollback_when = "Hazard recall below 99.5% or abandonment up 2 points"
+
+[[rollout]]
+name = "All regions, normal days"
+traffic_percent = 50
+rollback_when = "p95 first audio over 900 ms for 15 minutes"
+
+[[rollout]]
+name = "Storm days"
+traffic_percent = 100
