@@ -71,6 +71,8 @@ def load_base(
         kwargs["device_map"] = {"": 0 if cuda else "cpu"}
     else:
         kwargs["dtype"] = compute_dtype(config) if cuda else torch.float32
+        if cuda:
+            kwargs["device_map"] = {"": 0}  # otherwise the 16-bit model stays on CPU
     return AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
 
 

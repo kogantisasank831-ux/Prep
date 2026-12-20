@@ -3,8 +3,8 @@ layout: week
 week: 35
 phase: 8
 status: approved
-version: 1.0.0
-last_reviewed: 2026-12-19
+version: 1.0.1
+last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-35/
 title: "Choose and run a fine-tune: full tuning, LoRA, QLoRA, PEFT and preference alignment"
@@ -37,7 +37,8 @@ has two parts. The offline core runs in CI with the repository's normal
 dependencies: data generation, chat-template masks, NF4 quantisation, memory
 and parameter arithmetic, preference losses, config validation and the ship
 gate. `labs/week_35/gpu/qlora.py` trains, evaluates and merges a real model
-with Transformers, PEFT, TRL and bitsandbytes. The
+with Transformers, PEFT, TRL and bitsandbytes; the
+[free Colab T4 guide](https://github.com/kogantisasank831-ux/Prep/blob/main/labs/week_35/COLAB.md) runs it end to end from a notebook. The
 [Week 35 assessment]({{ '/assessments/week-35/' | relative_url }}) draws ten
 balanced questions from a bank of 100.
 
@@ -636,6 +637,11 @@ The 1.7 B model is a deliberate choice: in 16 bits its weights alone are
 3.2 GiB, and full fine-tuning would need about 27 GiB, so it is large enough
 for QLoRA's saving to be visible, yet it trains in minutes on a free 16 GB
 T4.
+
+No GPU of your own? The [Colab guide](https://github.com/kogantisasank831-ux/Prep/blob/main/labs/week_35/COLAB.md) and its
+notebook run every command below on a free T4, using
+`labs/week_35/qlora_t4.toml` (float16) and Colab's own PyTorch, with
+expected times, memory and a troubleshooting table.
 
 ~~~shell
 pip install -r requirements.txt -r labs/week_35/gpu/requirements.txt
