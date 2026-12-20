@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w05-authz-title w05-authz-desc">
+<title id="w05-authz-title">Authorize before scoring, not after sorting</title>
+<desc id="w05-authz-desc">Right: filter the corpus to authorized tenant and objects, then score, sort with stable tie-breaks and return top-k. Wrong: score every record, sort, then filter, which can leak existence, scores or timing and wastes work.</desc>
+<defs>
+<marker id="w05-authz-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-authz-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-authz-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-authz-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="110.0" y="40" width="136.2" height="64" rx="10"/>
+<text class="fig-text" x="178.1" y="67.5" text-anchor="middle">Authorized</text>
+<text class="fig-text" x="178.1" y="87.5" text-anchor="middle">candidates</text>
+<rect class="fig-box" x="276.2" y="40" width="136.2" height="64" rx="10"/>
+<text class="fig-text" x="344.3" y="67.5" text-anchor="middle">Score</text>
+<text class="fig-text" x="344.3" y="87.5" text-anchor="middle">(cosine)</text>
+<polyline class="fig-arrow fig-arrow-accent" points="248.2,72 274.2,72" marker-end="url(#w05-authz-head-accent)"/>
+<rect class="fig-box" x="442.5" y="40" width="136.2" height="64" rx="10"/>
+<text class="fig-text" x="510.6" y="67.5" text-anchor="middle">Sort, tie-break</text>
+<text class="fig-text" x="510.6" y="87.5" text-anchor="middle">by chunk_id</text>
+<polyline class="fig-arrow fig-arrow-accent" points="414.5,72 440.5,72" marker-end="url(#w05-authz-head-accent)"/>
+<rect class="fig-box-accent" x="608.8" y="40" width="136.2" height="64" rx="10"/>
+<text class="fig-text" x="676.9" y="67.5" text-anchor="middle">Return</text>
+<text class="fig-text" x="676.9" y="87.5" text-anchor="middle">top-k</text>
+<polyline class="fig-arrow fig-arrow-accent" points="580.8,72 606.8,72" marker-end="url(#w05-authz-head-accent)"/>
+<text class="fig-label" x="20" y="78" text-anchor="start">Right</text>
+<rect class="fig-box-danger" x="110.0" y="150" width="136.2" height="64" rx="10"/>
+<text class="fig-text" x="178.1" y="177.5" text-anchor="middle">Score</text>
+<text class="fig-text" x="178.1" y="197.5" text-anchor="middle">everything</text>
+<rect class="fig-box" x="276.2" y="150" width="136.2" height="64" rx="10"/>
+<text class="fig-text" x="344.3" y="187.5" text-anchor="middle">Sort</text>
+<polyline class="fig-arrow fig-arrow-danger" points="248.2,182 274.2,182" marker-end="url(#w05-authz-head-danger)"/>
+<rect class="fig-box-danger" x="442.5" y="150" width="136.2" height="64" rx="10"/>
+<text class="fig-text" x="510.6" y="177.5" text-anchor="middle">Filter</text>
+<text class="fig-text" x="510.6" y="197.5" text-anchor="middle">afterwards</text>
+<polyline class="fig-arrow fig-arrow-danger" points="414.5,182 440.5,182" marker-end="url(#w05-authz-head-danger)"/>
+<rect class="fig-box" x="608.8" y="150" width="136.2" height="64" rx="10"/>
+<text class="fig-text" x="676.9" y="177.5" text-anchor="middle">Return</text>
+<text class="fig-text" x="676.9" y="197.5" text-anchor="middle">top-k</text>
+<polyline class="fig-arrow fig-arrow-danger" points="580.8,182 606.8,182" marker-end="url(#w05-authz-head-danger)"/>
+<text class="fig-label fig-label-danger" x="20" y="188" text-anchor="start">Wrong</text>
+<text class="fig-small" x="430" y="240" text-anchor="middle">Late filtering can leak that a record exists, its score or its timing</text>
+</svg>

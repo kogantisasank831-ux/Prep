@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="w05-metrics-title w05-metrics-desc">
+<title id="w05-metrics-title">Dot product, cosine and Euclidean distance</title>
+<desc id="w05-metrics-desc">Two vectors from the origin. Cosine compares the angle between them, Euclidean distance is the straight line between their tips, and the dot product depends on both angle and lengths. For unit-length vectors, dot product equals cosine.</desc>
+<defs>
+<marker id="w05-metrics-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-metrics-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-metrics-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-metrics-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polyline class="fig-arrow fig-arrow-alt" points="90,240 350,240" marker-end="url(#w05-metrics-head-alt)"/>
+<text class="fig-small" x="360" y="245" text-anchor="start">d = [2, 0]</text>
+<polyline class="fig-arrow fig-arrow-accent" points="90,240 220,110" marker-end="url(#w05-metrics-head-accent)"/>
+<text class="fig-small" x="210" y="95" text-anchor="start">q = [1, 1]</text>
+<path class="fig-arrow" d="M150,240 A60,60 0 0,0 132.4,197.6"/>
+<text class="fig-text" x="162" y="222" text-anchor="start">θ</text>
+<polyline class="fig-arrow fig-arrow-danger" points="220,110 350,240"/>
+<text class="fig-small" x="295" y="165" text-anchor="start">Euclidean</text>
+<rect class="fig-box-accent" x="430" y="25" width="315" height="66" rx="10"/>
+<text class="fig-text" x="587.5" y="54.75" text-anchor="middle">cosine = angle only</text>
+<text class="fig-small" x="587.5" y="72.25" text-anchor="middle">≈ 0.707 here; [10, 10] would score 1.0</text>
+<rect class="fig-box-alt" x="430" y="105" width="315" height="66" rx="10"/>
+<text class="fig-text" x="587.5" y="134.75" text-anchor="middle">dot product = angle × lengths</text>
+<text class="fig-small" x="587.5" y="152.25" text-anchor="middle">longer vectors score higher</text>
+<rect class="fig-box" x="430" y="185" width="315" height="66" rx="10"/>
+<text class="fig-text" x="587.5" y="214.75" text-anchor="middle">Euclidean = straight-line gap</text>
+<text class="fig-small" x="587.5" y="232.25" text-anchor="middle">smaller is closer</text>
+<text class="fig-small" x="588" y="272" text-anchor="middle">Unit vectors: dot product equals cosine</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w06-split-title w06-split-desc">
+<title id="w06-split-title">Three ways a chunk boundary can lose P-105&#x27;s answer</title>
+<desc id="w06-split-desc">A fixed-size boundary splits Net 30 from after inspection approval. A table-only chunk shows the line item but not the payment condition. A whole-document chunk contains both but buries them in unrelated sections.</desc>
+<defs>
+<marker id="w06-split-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-split-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-split-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-split-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="20" y="25" width="230" height="150" rx="10"/>
+<text class="fig-label fig-label-danger" x="135" y="67.5" text-anchor="middle">Splits the condition</text>
+<text class="fig-text" x="135" y="87.5" text-anchor="middle">Fixed-size cut</text>
+<text class="fig-small" x="135" y="105" text-anchor="middle">… Invoice terms are Net 30</text>
+<text class="fig-small" x="135" y="122.5" text-anchor="middle">── boundary ──</text>
+<text class="fig-small" x="135" y="140" text-anchor="middle">after inspection approval …</text>
+<rect class="fig-box-danger" x="265" y="25" width="230" height="150" rx="10"/>
+<text class="fig-label fig-label-danger" x="380" y="67.5" text-anchor="middle">Hides the condition</text>
+<text class="fig-text" x="380" y="87.5" text-anchor="middle">Table row only</text>
+<text class="fig-small" x="380" y="105" text-anchor="middle">copper wire | 1,000 kg</text>
+<text class="fig-small" x="380" y="122.5" text-anchor="middle">USD 12.00</text>
+<text class="fig-small" x="380" y="140" text-anchor="middle">no payment condition</text>
+<rect class="fig-box-danger" x="510" y="25" width="230" height="150" rx="10"/>
+<text class="fig-label fig-label-danger" x="625" y="67.5" text-anchor="middle">Buries the evidence</text>
+<text class="fig-text" x="625" y="87.5" text-anchor="middle">Whole document</text>
+<text class="fig-small" x="625" y="105" text-anchor="middle">scope, delivery, table,</text>
+<text class="fig-small" x="625" y="122.5" text-anchor="middle">invoicing, and more…</text>
+<text class="fig-small" x="625" y="140" text-anchor="middle">answer buried in noise</text>
+<text class="fig-small" x="380" y="215" text-anchor="middle">The reviewer needs the table row, the invoicing clause and the cross-reference together</text>
+<text class="fig-small" x="380" y="240" text-anchor="middle">Chunking decides whether that evidence can be selected at all</text>
+</svg>

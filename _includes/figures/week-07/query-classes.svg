@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w07-queries-title w07-queries-desc">
+<title id="w07-queries-title">Which signal helps which query</title>
+<desc id="w07-queries-desc">Exact identifiers like CW-1000 favour sparse retrieval. Paraphrases like receiving-team sign-off before payment favour dense retrieval. Supplier names and commercial terms benefit from both.</desc>
+<defs>
+<marker id="w07-queries-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-queries-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-queries-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-queries-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polyline class="fig-arrow" points="40,120 720,120"/>
+<text class="fig-small" x="40" y="145" text-anchor="start">sparse (BM25) helps most</text>
+<text class="fig-small" x="720" y="145" text-anchor="end">dense helps most</text>
+<rect class="fig-box-alt" x="10" y="40" width="170" height="62" rx="10"/>
+<text class="fig-text" x="95" y="76.5" text-anchor="middle">CW-1000</text>
+<rect class="fig-box" x="200" y="40" width="170" height="62" rx="10"/>
+<text class="fig-text" x="285" y="66.5" text-anchor="middle">Atlas Metals</text>
+<text class="fig-text" x="285" y="86.5" text-anchor="middle">quote</text>
+<rect class="fig-box" x="390" y="40" width="170" height="62" rx="10"/>
+<text class="fig-text" x="475" y="66.5" text-anchor="middle">Net 30 after</text>
+<text class="fig-text" x="475" y="86.5" text-anchor="middle">inspection</text>
+<rect class="fig-box-alt" x="580" y="40" width="170" height="62" rx="10"/>
+<text class="fig-text" x="665" y="66.5" text-anchor="middle">sign-off before</text>
+<text class="fig-text" x="665" y="86.5" text-anchor="middle">payment</text>
+<text class="fig-text" x="380" y="190" text-anchor="middle">Hybrid lets both contribute; neither validates the other</text>
+</svg>

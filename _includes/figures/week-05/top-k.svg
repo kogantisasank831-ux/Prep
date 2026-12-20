@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w05-topk-title w05-topk-desc">
+<title id="w05-topk-title">What top-k trades off</title>
+<desc id="w05-topk-desc">Small k risks missing the relevant clause. Large k finds more candidates but adds noise, review burden, latency and sensitive-data exposure.</desc>
+<defs>
+<marker id="w05-topk-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-topk-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-topk-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w05-topk-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polyline class="fig-arrow" points="40,80 720,80" marker-end="url(#w05-topk-head)"/>
+<text class="fig-small" x="40" y="110" text-anchor="start">k = 1</text>
+<text class="fig-small" x="720" y="110" text-anchor="end">k = 100</text>
+<rect class="fig-box-danger" x="40" y="130" width="300" height="60" rx="10"/>
+<text class="fig-text" x="190" y="156.75" text-anchor="middle">Too small</text>
+<text class="fig-small" x="190" y="174.25" text-anchor="middle">may miss the clause (low recall)</text>
+<rect class="fig-box-danger" x="420" y="130" width="300" height="60" rx="10"/>
+<text class="fig-text" x="570" y="156.75" text-anchor="middle">Too large</text>
+<text class="fig-small" x="570" y="174.25" text-anchor="middle">noise, review load, exposure</text>
+<rect class="fig-box-accent" x="280" y="30" width="200" height="40" rx="10"/>
+<text class="fig-text" x="380" y="55.5" text-anchor="middle">fit to the workflow</text>
+</svg>

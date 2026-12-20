@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w06-fair-title w06-fair-desc">
+<title id="w06-fair-title">A fair chunking comparison</title>
+<desc id="w06-fair-desc">Hold the source snapshot, parser output, labels, access filter, embedding and index configuration, top-k and measurement fixed. Vary only the chunk policy. Report quality, cost, support completeness and failure groups.</desc>
+<defs>
+<marker id="w06-fair-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-fair-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-fair-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w06-fair-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="25" width="430" height="170" rx="10"/>
+<text class="fig-label" x="235" y="77.5" text-anchor="middle">Same for every run</text>
+<text class="fig-text" x="235" y="97.5" text-anchor="middle">Hold fixed</text>
+<text class="fig-small" x="235" y="115" text-anchor="middle">source snapshot · parser output · labels</text>
+<text class="fig-small" x="235" y="132.5" text-anchor="middle">access filter · embedding + index config</text>
+<text class="fig-small" x="235" y="150" text-anchor="middle">top-k · measurement boundary</text>
+<rect class="fig-box-alt" x="490" y="25" width="250" height="70" rx="10"/>
+<text class="fig-text" x="615" y="56.75" text-anchor="middle">Vary one thing</text>
+<text class="fig-small" x="615" y="74.25" text-anchor="middle">the chunk policy</text>
+<rect class="fig-box-accent" x="490" y="115" width="250" height="80" rx="10"/>
+<text class="fig-text" x="615" y="143" text-anchor="middle">Report</text>
+<text class="fig-small" x="615" y="160.5" text-anchor="middle">quality, cost, support</text>
+<text class="fig-small" x="615" y="178" text-anchor="middle">completeness, failures</text>
+<polyline class="fig-arrow fig-arrow-accent" points="615,97 615,113" marker-end="url(#w06-fair-head-accent)"/>
+</svg>

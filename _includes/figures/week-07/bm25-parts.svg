@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w07-bm25-title w07-bm25-desc">
+<title id="w07-bm25-title">Three parts of BM25</title>
+<desc id="w07-bm25-desc">Inverse document frequency rewards rare terms. Term-frequency saturation means repeating a term helps less and less. Length normalization stops long chunks winning by sheer size.</desc>
+<defs>
+<marker id="w07-bm25-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-bm25-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-bm25-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-bm25-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="30" width="225" height="120" rx="10"/>
+<text class="fig-text" x="132.5" y="78" text-anchor="middle">IDF</text>
+<text class="fig-small" x="132.5" y="95.5" text-anchor="middle">rare terms count more</text>
+<text class="fig-small" x="132.5" y="113" text-anchor="middle">CW-1000 beats “wire”</text>
+<rect class="fig-box-alt" x="267" y="30" width="225" height="120" rx="10"/>
+<text class="fig-text" x="379.5" y="78" text-anchor="middle">TF saturation (k1)</text>
+<text class="fig-small" x="379.5" y="95.5" text-anchor="middle">repeats help less and less</text>
+<text class="fig-small" x="379.5" y="113" text-anchor="middle">no keyword stuffing</text>
+<rect class="fig-box" x="514" y="30" width="225" height="120" rx="10"/>
+<text class="fig-text" x="626.5" y="78" text-anchor="middle">Length norm (b)</text>
+<text class="fig-small" x="626.5" y="95.5" text-anchor="middle">long chunks are discounted</text>
+<text class="fig-small" x="626.5" y="113" text-anchor="middle">size alone doesn’t win</text>
+<text class="fig-small" x="380" y="190" text-anchor="middle">All three depend on the indexed corpus, so the corpus must already be authorized</text>
+</svg>

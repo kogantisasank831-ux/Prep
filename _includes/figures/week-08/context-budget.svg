@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w08-budget-title w08-budget-desc">
+<title id="w08-budget-title">What the context budget really counts</title>
+<desc id="w08-budget-desc">Serialized context includes JSON structure, citation labels, document and version identifiers, locations, separators and escaping as well as source text. The lab admits whole chunks in order until the 1,400-character budget or three sources is reached.</desc>
+<defs>
+<marker id="w08-budget-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-budget-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-budget-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w08-budget-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="40" width="720" height="50" rx="6"/>
+<rect class="fig-box-alt" x="20" y="40" width="120" height="50" rx="6"/>
+<text class="fig-small" x="80" y="70" text-anchor="middle">headers</text>
+<rect class="fig-box-accent" x="140" y="40" width="300" height="50" rx="6"/>
+<text class="fig-small" x="290" y="70" text-anchor="middle">source text</text>
+<rect class="fig-box-alt" x="440" y="40" width="90" height="50" rx="6"/>
+<text class="fig-small" x="485" y="70" text-anchor="middle">labels</text>
+<rect class="fig-box-alt" x="530" y="40" width="130" height="50" rx="6"/>
+<text class="fig-small" x="595" y="70" text-anchor="middle">ids, locations</text>
+<rect class="fig-box-alt" x="660" y="40" width="80" height="50" rx="6"/>
+<text class="fig-small" x="700" y="70" text-anchor="middle">escaping</text>
+<text class="fig-small" x="20" y="30" text-anchor="start">measured over the actual JSON string</text>
+<text class="fig-small" x="740" y="30" text-anchor="end">1,400 chars</text>
+<text class="fig-small" x="380" y="135" text-anchor="middle">Admit whole chunks in rank order; skip one that doesn’t fit, never slice a sentence</text>
+<text class="fig-small" x="380" y="160" text-anchor="middle">With a real model, count tokens over the exact rendered input, not characters</text>
+<text class="fig-text" x="380" y="200" text-anchor="middle">Nothing fits → context_budget_exhausted, not a retrieval miss</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w07-flow-title w07-flow-desc">
+<title id="w07-flow-title">The hybrid retrieval request path</title>
+<desc id="w07-flow-desc">The principal comes from trusted authentication and its object grants; allowed metadata predicates form one shared eligible corpus. BM25 and dense scorers rank it independently, reciprocal rank fusion combines ranks while keeping contributor provenance, and source-linked candidates or an empty outcome are returned.</desc>
+<defs>
+<marker id="w07-flow-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-flow-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-flow-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w07-flow-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="90" width="140" height="70" rx="10"/>
+<text class="fig-text" x="85" y="120.5" text-anchor="middle">Principal +</text>
+<text class="fig-text" x="85" y="140.5" text-anchor="middle">object grants</text>
+<rect class="fig-box-accent" x="185" y="90" width="140" height="70" rx="10"/>
+<text class="fig-text" x="255" y="120.5" text-anchor="middle">Shared</text>
+<text class="fig-text" x="255" y="140.5" text-anchor="middle">eligible corpus</text>
+<rect class="fig-box-alt" x="360" y="30" width="150" height="60" rx="10"/>
+<text class="fig-text" x="435" y="56.75" text-anchor="middle">BM25</text>
+<text class="fig-small" x="435" y="74.25" text-anchor="middle">versioned sparse</text>
+<rect class="fig-box-alt" x="360" y="160" width="150" height="60" rx="10"/>
+<text class="fig-text" x="435" y="186.75" text-anchor="middle">Dense</text>
+<text class="fig-small" x="435" y="204.25" text-anchor="middle">versioned embeddings</text>
+<rect class="fig-box" x="545" y="90" width="90" height="70" rx="10"/>
+<text class="fig-text" x="590" y="120.5" text-anchor="middle">RRF</text>
+<text class="fig-text" x="590" y="140.5" text-anchor="middle">fusion</text>
+<rect class="fig-box-accent" x="660" y="80" width="90" height="90" rx="10"/>
+<text class="fig-text" x="705" y="110.5" text-anchor="middle">Source-</text>
+<text class="fig-text" x="705" y="130.5" text-anchor="middle">linked</text>
+<text class="fig-text" x="705" y="150.5" text-anchor="middle">results</text>
+<polyline class="fig-arrow fig-arrow-accent" points="157,125 183,125" marker-end="url(#w07-flow-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="327,115 358,60" marker-end="url(#w07-flow-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="327,135 358,190" marker-end="url(#w07-flow-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="512,60 543,110" marker-end="url(#w07-flow-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="512,190 543,140" marker-end="url(#w07-flow-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="637,125 658,125" marker-end="url(#w07-flow-head-accent)"/>
+<text class="fig-small" x="380" y="250" text-anchor="middle">Both retrievers see exactly the same authorized records; fusion keeps who ranked what</text>
+</svg>
