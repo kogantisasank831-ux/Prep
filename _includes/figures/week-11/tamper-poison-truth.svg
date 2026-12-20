@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w11-poison-title w11-poison-desc">
+<title id="w11-poison-title">Tampering, poisoning and truth are different problems</title>
+<desc id="w11-poison-desc">Tampering: the representation no longer matches the approved pin, which a hash check detects. Poisoning: an approved representation contains false content, which a hash check cannot detect. Truth needs separate evidence and review.</desc>
+<defs>
+<marker id="w11-poison-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-poison-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-poison-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w11-poison-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="25" width="230" height="160" rx="10"/>
+<text class="fig-text" x="135" y="84.25" text-anchor="middle">Tampering</text>
+<text class="fig-small" x="135" y="101.75" text-anchor="middle">text changed after approval</text>
+<text class="fig-small" x="135" y="119.25" text-anchor="middle">pin / hash mismatch</text>
+<text class="fig-small" x="135" y="136.75" text-anchor="middle">✓ detectable</text>
+<rect class="fig-box-danger" x="265" y="25" width="230" height="160" rx="10"/>
+<text class="fig-text" x="380" y="84.25" text-anchor="middle">Poisoning</text>
+<text class="fig-small" x="380" y="101.75" text-anchor="middle">false content was approved</text>
+<text class="fig-small" x="380" y="119.25" text-anchor="middle">hash still matches</text>
+<text class="fig-small" x="380" y="136.75" text-anchor="middle">✗ not detectable by pins</text>
+<rect class="fig-box-alt" x="510" y="25" width="230" height="160" rx="10"/>
+<text class="fig-text" x="625" y="84.25" text-anchor="middle">Factual truth</text>
+<text class="fig-small" x="625" y="101.75" text-anchor="middle">is the clause actually right?</text>
+<text class="fig-small" x="625" y="119.25" text-anchor="middle">needs evidence and review</text>
+<text class="fig-small" x="625" y="136.75" text-anchor="middle">outside integrity checks</text>
+<text class="fig-small" x="380" y="215" text-anchor="middle">A content hash proves consistency with what was approved, not that it was worth approving</text>
+</svg>

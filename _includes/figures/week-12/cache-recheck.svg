@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w12-cache-title w12-cache-desc">
+<title id="w12-cache-title">A cache hit still needs a permission check</title>
+<desc id="w12-cache-desc">Cache key includes tenant, principal, question digest, snapshot fingerprint and context configuration. On a hit, the service re-reads current permissions before returning. A revoked source turns the hit into a refusal.</desc>
+<defs>
+<marker id="w12-cache-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w12-cache-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w12-cache-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w12-cache-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="143.3" height="80" rx="10"/>
+<text class="fig-text" x="86.65" y="49.25" text-anchor="middle">Key</text>
+<text class="fig-small" x="86.65" y="66.75" text-anchor="middle">tenant, principal,</text>
+<text class="fig-small" x="86.65" y="84.25" text-anchor="middle">question digest,</text>
+<text class="fig-small" x="86.65" y="101.75" text-anchor="middle">snapshot, config</text>
+<rect class="fig-box-alt" x="193.3" y="30" width="143.3" height="80" rx="10"/>
+<text class="fig-text" x="264.95" y="75.5" text-anchor="middle">Cache hit</text>
+<polyline class="fig-arrow fig-arrow-accent" points="160.3,70 191.3,70" marker-end="url(#w12-cache-head-accent)"/>
+<rect class="fig-box-accent" x="371.7" y="30" width="143.3" height="80" rx="10"/>
+<text class="fig-text" x="443.35" y="65.5" text-anchor="middle">Recheck current</text>
+<text class="fig-text" x="443.35" y="85.5" text-anchor="middle">permission</text>
+<polyline class="fig-arrow fig-arrow-accent" points="338.7,70 369.7,70" marker-end="url(#w12-cache-head-accent)"/>
+<rect class="fig-box-accent" x="570" y="20" width="175" height="50" rx="10"/>
+<text class="fig-text" x="657.5" y="50.5" text-anchor="middle">Return answer</text>
+<rect class="fig-box-danger" x="570" y="100" width="175" height="50" rx="10"/>
+<text class="fig-text" x="657.5" y="130.5" text-anchor="middle">Revoked → refuse</text>
+<polyline class="fig-arrow fig-arrow-accent" points="517,60 568,45" marker-end="url(#w12-cache-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="517,80 568,125" marker-end="url(#w12-cache-head-danger)"/>
+<text class="fig-small" x="380" y="185" text-anchor="middle">A correct key scopes the entry; it does not grant permanent authorization</text>
+</svg>

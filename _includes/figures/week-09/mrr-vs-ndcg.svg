@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w09-rank-title w09-rank-desc">
+<title id="w09-rank-title">MRR versus nDCG on one ranking</title>
+<desc id="w09-rank-desc">Ranking: supplier summary at rank 1, payment clause at rank 2, quantity at rank 3. MRR only looks at the first relevant hit, giving one half. nDCG lets every relevant position contribute with a log discount, so the quantity at rank 3 also counts.</desc>
+<defs>
+<marker id="w09-rank-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-rank-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-rank-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-rank-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-text" x="40" y="55" text-anchor="middle">1</text>
+<rect class="fig-box" x="60" y="25" width="260" height="48" rx="10"/>
+<text class="fig-text" x="190" y="45.75" text-anchor="middle">supplier summary</text>
+<text class="fig-small" x="190" y="63.25" text-anchor="middle">not relevant</text>
+<text class="fig-text" x="40" y="117" text-anchor="middle">2</text>
+<rect class="fig-box-accent" x="60" y="87" width="260" height="48" rx="10"/>
+<text class="fig-text" x="190" y="107.75" text-anchor="middle">payment clause</text>
+<text class="fig-small" x="190" y="125.25" text-anchor="middle">relevant</text>
+<text class="fig-text" x="40" y="179" text-anchor="middle">3</text>
+<rect class="fig-box-accent" x="60" y="149" width="260" height="48" rx="10"/>
+<text class="fig-text" x="190" y="169.75" text-anchor="middle">quantity line</text>
+<text class="fig-small" x="190" y="187.25" text-anchor="middle">relevant</text>
+<rect class="fig-box-alt" x="390" y="25" width="355" height="90" rx="10"/>
+<text class="fig-text" x="567.5" y="58" text-anchor="middle">MRR: first hit only</text>
+<text class="fig-small" x="567.5" y="75.5" text-anchor="middle">first relevant at rank 2 → 1/2</text>
+<text class="fig-small" x="567.5" y="93" text-anchor="middle">ignores the quantity</text>
+<rect class="fig-box-alt" x="390" y="135" width="355" height="100" rx="10"/>
+<text class="fig-text" x="567.5" y="173" text-anchor="middle">nDCG: every relevant rank</text>
+<text class="fig-small" x="567.5" y="190.5" text-anchor="middle">gain / log₂(rank + 1), then</text>
+<text class="fig-small" x="567.5" y="208" text-anchor="middle">divide by the ideal order</text>
+</svg>

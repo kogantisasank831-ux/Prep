@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="w13-loop-title w13-loop-desc">
+<title id="w13-loop-title">The tool-calling loop</title>
+<desc id="w13-loop-desc">The planner proposes either one tool call or a final response. The application validates the proposal against a closed schema and authority, executes an admitted call, appends a validated result message with the call ID, and asks for the next turn. Bounds on calls and turns end the loop.</desc>
+<defs>
+<marker id="w13-loop-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-loop-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-loop-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-loop-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="20" y="100" width="170" height="80" rx="10"/>
+<text class="fig-text" x="105" y="128" text-anchor="middle">Planner</text>
+<text class="fig-small" x="105" y="145.5" text-anchor="middle">proposes one call</text>
+<text class="fig-small" x="105" y="163" text-anchor="middle">or a final answer</text>
+<rect class="fig-box-accent" x="250" y="25" width="230" height="80" rx="10"/>
+<text class="fig-text" x="365" y="53" text-anchor="middle">Validate</text>
+<text class="fig-small" x="365" y="70.5" text-anchor="middle">closed schema, authority,</text>
+<text class="fig-small" x="365" y="88" text-anchor="middle">budget remaining</text>
+<rect class="fig-box" x="530" y="25" width="210" height="80" rx="10"/>
+<text class="fig-text" x="635" y="61.75" text-anchor="middle">Execute handler</text>
+<text class="fig-small" x="635" y="79.25" text-anchor="middle">application-owned code</text>
+<rect class="fig-box" x="400" y="170" width="340" height="70" rx="10"/>
+<text class="fig-text" x="570" y="201.75" text-anchor="middle">Append tool message</text>
+<text class="fig-small" x="570" y="219.25" text-anchor="middle">call_id, status, data, error, attempts</text>
+<polyline class="fig-arrow fig-arrow-alt" points="192,120 248,70" marker-end="url(#w13-loop-head-alt)"/>
+<text class="fig-small" x="205" y="85" text-anchor="middle">proposal</text>
+<polyline class="fig-arrow fig-arrow-accent" points="482,65 528,65" marker-end="url(#w13-loop-head-accent)"/>
+<polyline class="fig-arrow" points="635,107 635,168" marker-end="url(#w13-loop-head)"/>
+<polyline class="fig-arrow" points="398,205 105,205 105,182" marker-end="url(#w13-loop-head)"/>
+<text class="fig-small" x="250" y="197" text-anchor="middle">next turn</text>
+<rect class="fig-box-danger" x="250" y="120" width="130" height="40" rx="8"/>
+<text class="fig-small" x="315" y="144.25" text-anchor="middle">reject</text>
+<polyline class="fig-arrow fig-arrow-danger" points="320,107 320,118" marker-end="url(#w13-loop-head-danger)"/>
+<text class="fig-small" x="380" y="270" text-anchor="middle">Default bounds: 6 proposed calls, 8 planner turns. Invalid calls still use the call budget.</text>
+</svg>

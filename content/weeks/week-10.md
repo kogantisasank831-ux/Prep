@@ -3,8 +3,8 @@ layout: week
 week: 10
 phase: 3
 status: approved
-version: 1.2.0
-last_reviewed: 2026-11-14
+version: 1.3.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-10/
 title: "LLM observability: follow a request and explain what changed"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-10/beginner/
 ---
 
 Test your understanding with the [Week 10 assessment]({{ '/assessments/week-10/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on trace structure, timing, usage, costs, failure handling and paired diagnosis.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>choose between logs, metrics, traces and evaluation for a given question;</li>
+<li>build a trace whose spans have explicit parents, intervals and status;</li>
+<li>read elapsed time correctly when child spans can overlap;</li>
+<li>record the versions and configuration that can change behavior;</li>
+<li>keep unknown token usage unknown, and estimate cost from an explicit rate card; and</li>
+<li>diagnose a regression by finding the first stage where two runs differ.</li>
+</ul>
+</div>
 
 ## The answer worked last week. What changed?
 
@@ -47,6 +59,12 @@ The core path is to distinguish the four signal types, build and read one trace,
 
 ## Choose the signal that answers your question
 
+<figure class="lesson-figure">
+{% include figures/week-10/four-signals.svg %}
+<figcaption><strong>Figure 1.</strong> Pick the signal by the question you are asking, not by the tool you have open.</figcaption>
+</figure>
+
+
 Imagine a customer reports a slow response at 14:03. A latency histogram can tell you whether many requests slowed down around that time. A request trace can tell you which stages occupied this execution. A correlated log can add a discrete event such as a retry decision. The Week 9 evaluator tells you whether the answer met an independently defined task criterion.
 
 | Signal | Question it helps answer | Example in this project |
@@ -58,7 +76,24 @@ Imagine a customer reports a slow response at 14:03. A latency histogram can tel
 
 The lab exports individual traces; it does not implement a metrics backend or dashboard. A useful future metric might group durations by a bounded operation and outcome. Attaching every question or request ID as a metric label creates a separate series for each value, making aggregation expensive and hard to interpret. Keep request-level correlation in traces or controlled logs.
 
-**Checkpoint:** Can `status: ok` accompany a poor answer? Run `missing-fact`: source excerpts are returned without a runtime exception, although the Week 9 unavailable-date case expects abstention. Operational success and semantic success need separate fields. Now give those operational steps a structure.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can a request finish with <code>status: ok</code> and still give a poor answer?</legend>
+<label class="lesson-check-option"><input type="radio" name="w10-q1" value="0"><span>No, ok means the answer passed evaluation.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w10-q1" value="1"><span>Yes. Operational success and semantic success are separate fields.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q1" value="2"><span>Only if the trace is incomplete.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q1" value="3"><span>No, a poor answer raises an exception.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The <code>missing-fact</code> run returns excerpts without errors, yet the case expects abstention. Status describes the run, not the answer.</p>
+</details>
+</div>
 
 ## Give each operation a parent
 
@@ -82,6 +117,12 @@ print(document["schema"])
 
 The schema is `week10-local-trace/1.0.0`. Each recorder creates a random nonzero 32-hex trace ID and distinct 16-hex span IDs. `request_id` is an application correlation label, not an authorization credential. Passing the active parent handle is explicit: this recorder supports one synchronous request, with no global “current request” variable. Cross-request, closed and fabricated parent handles are rejected.
 
+<figure class="lesson-figure">
+{% include figures/week-10/trace-timeline.svg %}
+<figcaption><strong>Figure 2.</strong> Illustrative timings for one request. The two search spans are children of retrieval, one per query variant.</figcaption>
+</figure>
+
+
 | Operation | Parent | Why it gets this boundary |
 | --- | --- | --- |
 | `request` | None | Contains the observed assistant call |
@@ -97,7 +138,24 @@ The hybrid-search tool is a local function call. Calling it a tool does not make
 
 Records are appended when spans finish, so children usually appear before parents in the JSON array. Reconstruct relationships from IDs, and sort by start offset for a timeline. Array position is not execution order.
 
-**Checkpoint:** If two tools share the retrieval parent, are they necessarily parallel? No. The lab runs them sequentially. Parentage describes relationship; intervals describe overlap.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Two tool spans share the retrieval parent. Are they necessarily parallel?</legend>
+<label class="lesson-check-option"><input type="radio" name="w10-q2" value="0"><span>Yes, siblings always run concurrently.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w10-q2" value="1"><span>No. Parentage describes relationship; intervals show overlap.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q2" value="2"><span>Yes, if they have the same start time.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q2" value="3"><span>Only in async code.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A parent says “this belongs to that”. Whether siblings overlapped is read from their start and end times.</p>
+</details>
+</div>
 
 ## Preserve the question while observing search
 
@@ -109,7 +167,24 @@ Each tool records ordered candidate IDs and aligned retrieval scores. Query fusi
 
 The snapshot fingerprint binds eligible source state; retrieval manifests bind configuration; source chunks carry version and location lineage in the controlled capture. A chunk ID is useful only while its immutable source/version mapping remains resolvable. Keeping an ID after deleting all supporting source artifacts limits what you can later reconstruct.
 
-**Checkpoint:** Should adding a document denied to this analyst change their candidate list or trace metadata? No. The test suite compares the corpus with and without the private distractor and expects identical observed results and stage attributes. Timing and random IDs are excluded from that equality.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Adding a document this analyst cannot read: should it change their candidates or trace metadata?</legend>
+<label class="lesson-check-option"><input type="radio" name="w10-q3" value="0"><span>Yes, the trace should show it was filtered.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w10-q3" value="1"><span>No. Results and stage attributes must be identical with or without it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q3" value="2"><span>Only the candidate count may change.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q3" value="3"><span>It depends on the reranker.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> If a denied document changed anything observable, the trace itself would leak its existence.</p>
+</details>
+</div>
 
 ## Measure an interval before interpreting latency
 
@@ -123,7 +198,29 @@ The lab's request interval begins inside `observe_request` and ends after respon
 
 A single local duration is a diagnostic observation. Performance comparisons need repeated controlled workloads, environment/version identity, warm/cold conditions, comparable instrumentation and an explicit distribution. Do not present this fixture's timing as model inference performance.
 
-**Checkpoint:** Can a 60 ms parent contain two 40 ms children? Yes if those children overlap. The current synchronous lab does not create that overlap, but a future service can.
+<figure class="lesson-figure">
+{% include figures/week-10/overlapping-spans.svg %}
+<figcaption><strong>Figure 3.</strong> A future concurrent service can produce this shape; the synchronous lab does not.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can a 60 ms parent span contain two 40 ms children?</legend>
+<label class="lesson-check-option"><input type="radio" name="w10-q4" value="0"><span>No, children must sum to less than the parent.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w10-q4" value="1"><span>Yes, if the children overlap in time.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q4" value="2"><span>Only if the clock is wrong.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q4" value="3"><span>No, spans cannot nest.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Durations of concurrent children can sum to more than the parent’s wall-clock interval.</p>
+</details>
+</div>
 
 ## Record the versions that can change behavior
 
@@ -135,7 +232,24 @@ The optional model span records model name, revision, fixture/provider mode and 
 
 This prompt has no real tokenizer or provider request envelope. An eventual adapter must bind the actual serialized provider request, generation settings, resolved model revision where available, response identity and usage semantics. If a provider exposes only a mutable alias, state that limitation. Traces help reproduce inputs; they do not guarantee identical stochastic generations or recreate a disappeared service.
 
-**Checkpoint:** Is a prompt version enough to compare two executions? No. Pair it with the supplied context, request configuration and model/artifact identity. That also prevents attributing a context-budget regression to a model update.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is a prompt version enough to compare two executions?</legend>
+<label class="lesson-check-option"><input type="radio" name="w10-q5" value="0"><span>Yes, the prompt is the only thing that changes behavior.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w10-q5" value="1"><span>No. Pair it with the supplied context, request configuration and model identity.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q5" value="2"><span>Yes, if the seed is fixed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q5" value="3"><span>Only for cached requests.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A context-budget change can look like a model regression unless every behavior-changing identity is recorded.</p>
+</details>
+</div>
 
 ## Keep unreported tokens unknown
 
@@ -153,7 +267,29 @@ Known zero and unknown have different meanings. A provider reporting zero cached
 
 Input and output counts must be exact nonnegative integers, with booleans rejected. Cached input tokens are a subset of total input. Do not add them to input again. A future adapter must normalize the provider's categories and document treatment of reasoning, tools, retries and cache writes before aggregating costs. Do not infer token counts from character counts.
 
-**Checkpoint:** If input is 1,000 and cached input is 200, how much input is uncached? 800. This gives us the denominator for a transparent cost example.
+<figure class="lesson-figure">
+{% include figures/week-10/token-cost.svg %}
+<figcaption><strong>Figure 4.</strong> The worked example from the next section, drawn to scale for input tokens.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Input is 1,000 tokens and cached input is 200. How many input tokens are uncached?</legend>
+<label class="lesson-check-option"><input type="radio" name="w10-q6" value="0"><span>1,200</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q6" value="1"><span>1,000</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w10-q6" value="2"><span>800</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q6" value="3"><span>200</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Cached tokens are a subset of the input, so 1,000 − 200 = 800 uncached.</p>
+</details>
+</div>
 
 ## Calculate an estimate with an explicit rate card
 
@@ -195,7 +331,24 @@ The model boundary validates response shape and provenance. It does not establis
 
 Routine traces deliberately omit exception messages and stack traces because these can contain payloads or credentials. An actual service may need protected diagnostic logging with reviewed redaction and access controls. Keep its correlation IDs consistent and its payload policy explicit.
 
-**Checkpoint:** Does `telemetry_complete: true` mean the application succeeded? No. A failure can be completely observed. That field describes recorder drops/timing validity, not semantic quality, payload completeness or successful delivery.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does <code>telemetry_complete: true</code> mean the application succeeded?</legend>
+<label class="lesson-check-option"><input type="radio" name="w10-q7" value="0"><span>Yes, every span closed with ok.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w10-q7" value="1"><span>No. It means the recorder captured the run; a failure can be completely observed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q7" value="2"><span>Yes, if no exceptions were logged.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q7" value="3"><span>Only when content capture is on.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Completeness describes the recorder, not the outcome. A fully recorded failure is still a failure.</p>
+</details>
+</div>
 
 ## Observe the recorder too
 
@@ -205,7 +358,24 @@ The recorder keeps at most 64 spans by default, configurable within a fixed boun
 
 In a service, a synchronous file sink could delay the response or fail after partial writes. A production exporter needs bounded buffering, timeouts, explicit drop counters and shutdown behavior. Decide the service's failure policy deliberately: a best-effort diagnostic stream and a mandatory regulated audit record can require different guarantees. This teaching trace is not a durable audit log.
 
-**Checkpoint:** If the model succeeded but export failed, should you rerun generation to recover the trace? That would create a second model attempt with potentially different output and cost. Diagnose delivery separately.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The model call succeeded but trace export failed. Should you rerun generation to recover the trace?</legend>
+<label class="lesson-check-option"><input type="radio" name="w10-q8" value="0"><span>Yes, it is the simplest fix.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w10-q8" value="1"><span>No. That creates a second attempt with possibly different output and cost; diagnose export separately.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q8" value="2"><span>Yes, with the same seed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w10-q8" value="3"><span>Only if the answer was cached.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Rerunning to fix telemetry changes the thing being observed. Treat delivery failure as its own problem.</p>
+</details>
+</div>
 
 ## Separate routine telemetry from content inspection
 
@@ -256,6 +426,12 @@ Run the deliberate error cases individually. Their nonzero exits are expected:
 The rewrite case fails at planning. The timeout and invalid-output cases reach the model stage. Each file retains completed failure records. The tests also check cancellation, missing usage, exact cost arithmetic, source isolation, output preservation and parity with all thirty Week 9 assistant results.
 
 ## Find the first meaningful difference
+
+<figure class="lesson-figure">
+{% include figures/week-10/first-difference.svg %}
+<figcaption><strong>Figure 5.</strong> The paired runs from the lab. Everything before context matched, so the budget is the lead to verify.</figcaption>
+</figure>
+
 
 Return to the “worked last week” report. Use controlled synthetic content capture for both `payment` and `tight` when you want to inspect source text. Compare these runs in stage order:
 
@@ -448,6 +624,20 @@ For interviews, answer with a boundary and a concrete consequence:
 Close your notebook and explain why a complete error trace differs from a successful answer, why a hash does not establish anonymity, and why the tight context case is a context failure despite successful retrieval. Reopen the trace and point to the fields supporting each statement.
 
 Your weekly deliverable is the observed assistant plus a short diagnostic note, trace artifacts, cost calculation and payload policy. It is ready for handoff when someone else can reproduce the controlled support loss, locate its stage and state what the trace cannot establish. Use the Week 10 assessment as the next independent practice step.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Logs, metrics, traces and evaluations answer different questions; use the one that fits.</li>
+<li>Spans carry parentage and intervals; overlap is read from times, not from the tree.</li>
+<li>Operational status and answer quality are separate fields.</li>
+<li>Record every identity that can change behaviour: context, configuration, prompt and model.</li>
+<li>Unknown token usage stays unknown, and cost estimates name their rate card.</li>
+<li>Diagnose regressions by walking paired runs to the first stage that differs.</li>
+</ul>
+</div>
 
 ## Sources and next reading
 

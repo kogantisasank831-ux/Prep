@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w13-select-title w13-select-desc">
+<title id="w13-select-title">Selection and arguments fail independently</title>
+<desc id="w13-select-desc">Choosing price_variance is the selection. Filling baseline, current, currency and unit are arguments. A correct selection can still have reversed prices, mixed units or invented values.</desc>
+<defs>
+<marker id="w13-select-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-select-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-select-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-select-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="40" width="220" height="120" rx="10"/>
+<text class="fig-text" x="130" y="88" text-anchor="middle">Selection</text>
+<text class="fig-small" x="130" y="105.5" text-anchor="middle">which tool?</text>
+<text class="fig-small" x="130" y="123" text-anchor="middle">price_variance ✓</text>
+<rect class="fig-box-danger" x="290" y="40" width="450" height="120" rx="10"/>
+<text class="fig-text" x="515" y="79.25" text-anchor="middle">Arguments</text>
+<text class="fig-small" x="515" y="96.75" text-anchor="middle">baseline and current reversed?</text>
+<text class="fig-small" x="515" y="114.25" text-anchor="middle">kilograms mixed with tonnes?</text>
+<text class="fig-small" x="515" y="131.75" text-anchor="middle">a price the records don’t contain?</text>
+<polyline class="fig-arrow" points="242,100 288,100" marker-end="url(#w13-select-head)"/>
+<text class="fig-small" x="380" y="200" text-anchor="middle">Evaluate both against labelled tasks, including ones needing clarification or no tool</text>
+</svg>

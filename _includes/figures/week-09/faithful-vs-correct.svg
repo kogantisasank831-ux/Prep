@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w09-quadrant-title w09-quadrant-desc">
+<title id="w09-quadrant-title">Faithful versus correct</title>
+<desc id="w09-quadrant-desc">A two by two grid. Faithful and correct is the goal. Faithful but incomplete quotes the source accurately yet misses the answer. Correct but unfaithful states the right fact without support from the supplied context. Neither is the worst case.</desc>
+<defs>
+<marker id="w09-quadrant-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-quadrant-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-quadrant-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-quadrant-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="270" y="25" text-anchor="middle">Supported by supplied context</text>
+<text class="fig-label fig-label-danger" x="570" y="25" text-anchor="middle">Not supported</text>
+<text class="fig-small" x="70" y="100" text-anchor="middle">Answers the</text>
+<text class="fig-small" x="70" y="116" text-anchor="middle">question</text>
+<text class="fig-small" x="70" y="220" text-anchor="middle">Misses the</text>
+<text class="fig-small" x="70" y="236" text-anchor="middle">answer</text>
+<rect class="fig-box-accent" x="130" y="40" width="280" height="110" rx="10"/>
+<text class="fig-text" x="270" y="91.75" text-anchor="middle">Faithful and correct</text>
+<text class="fig-small" x="270" y="109.25" text-anchor="middle">the goal</text>
+<rect class="fig-box-alt" x="430" y="40" width="280" height="110" rx="10"/>
+<text class="fig-text" x="570" y="83" text-anchor="middle">Correct but unfaithful</text>
+<text class="fig-small" x="570" y="100.5" text-anchor="middle">right date, from memory</text>
+<text class="fig-small" x="570" y="118" text-anchor="middle">not grounded</text>
+<rect class="fig-box-alt" x="130" y="165" width="280" height="110" rx="10"/>
+<text class="fig-text" x="270" y="208" text-anchor="middle">Faithful but incomplete</text>
+<text class="fig-small" x="270" y="225.5" text-anchor="middle">accurate quotes,</text>
+<text class="fig-small" x="270" y="243" text-anchor="middle">delivery date still missing</text>
+<rect class="fig-box-danger" x="430" y="165" width="280" height="110" rx="10"/>
+<text class="fig-text" x="570" y="216.75" text-anchor="middle">Neither</text>
+<text class="fig-small" x="570" y="234.25" text-anchor="middle">unsupported and wrong</text>
+</svg>

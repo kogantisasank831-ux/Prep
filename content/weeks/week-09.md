@@ -3,8 +3,8 @@ layout: week
 week: 9
 phase: 3
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-08
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-09/
 title: "RAG evaluation: find the stage that lost the answer"
@@ -18,6 +18,18 @@ alternate_url: /weeks/week-09/beginner/
 ---
 
 Test your understanding with the [Week 9 assessment]({{ '/assessments/week-09/' | relative_url }}): a random ten-question paper from 100 questions, including Python exercises on ranking metrics, source audits, context loss, answer checks and review provenance.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>split “RAG quality” into checks at each pipeline boundary;</li>
+<li>label relevance before counting, and read Precision, Recall, MRR and nDCG for what they measure;</li>
+<li>evaluate the context that actually reached the answer builder;</li>
+<li>tell faithfulness, correctness and citation validity apart;</li>
+<li>design an LLM judge around a rubric and calibrate it against human review; and</li>
+<li>run a paired ablation that changes one policy and keeps upstream work fixed.</li>
+</ul>
+</div>
 
 ## A valid citation can still leave the question unanswered
 
@@ -46,6 +58,12 @@ The eight-hour core is the stage-by-stage diagnosis, source audit, retrieval and
 
 ## Draw a boundary around each evaluation claim
 
+<figure class="lesson-figure">
+{% include figures/week-09/eval-layers.svg %}
+<figcaption><strong>Figure 1.</strong> Seven checks from the table below. They overlap but are not interchangeable.</figcaption>
+</figure>
+
+
 “RAG quality” is too broad to debug directly. Start with a question at each boundary. If that boundary fails, inspect it before guessing about later stages.
 
 | Layer | Orienting question | A useful check | A failure the check can miss |
@@ -62,7 +80,29 @@ These checks overlap without being interchangeable. Parsing can preserve `12.O0`
 
 When you say a check passed, name the contract. “All selected spans resolve to authorized stored text” is precise. “Citations are correct” is broader because it can imply that each quote supports the claim. The lab records exact validity and leaves semantic support unreviewed.
 
-**Checkpoint:** Can an answer be faithful but incomplete? Yes. Quoting the catalogue accurately does not supply its absent delivery date. Can an answer be correct but unfaithful to the supplied context? Yes. A model can happen to know the correct date from elsewhere; that does not establish grounded support for this request.
+<figure class="lesson-figure">
+{% include figures/week-09/faithful-vs-correct.svg %}
+<figcaption><strong>Figure 2.</strong> Two independent questions. A grounded answer can still be incomplete, and a correct one can still be ungrounded.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A model states the right delivery date, but the date is not in the supplied context. How should it be scored?</legend>
+<label class="lesson-check-option"><input type="radio" name="w09-q1" value="0"><span>Faithful and correct.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w09-q1" value="1"><span>Correct but unfaithful: it is right, but not grounded in this context.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q1" value="2"><span>Faithful but incomplete.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q1" value="3"><span>Wrong, because it used memory.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Correctness and faithfulness are separate. Knowing a fact from elsewhere does not make the answer supported by the evidence this request supplied.</p>
+</details>
+</div>
 
 ## Audit sources before scoring search results
 
@@ -78,7 +118,24 @@ Current parser-status matches are 9/9, declared parsed-atom recall is 1.0 and ac
 
 The chunk check is also deliberately narrow: did the declared fact survive in a chunk carrying the expected source location? That does not prove the chunk size is optimal or that neighboring exceptions are retained. Add boundary/completeness labels when testing a different chunk policy. Evaluate at a stable evidence unit rather than relabelling the gold set to match whatever a new policy happens to emit.
 
-**Checkpoint:** Why not derive expected facts from the returned chunks? If the chunker drops a payment condition, deriving the labels from its output can erase that condition from the test too. The system would then grade its own omission as success.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why not derive the expected facts from the chunks the system returned?</legend>
+<label class="lesson-check-option"><input type="radio" name="w09-q2" value="0"><span>It takes too long.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w09-q2" value="1"><span>If the chunker dropped a condition, the labels would drop it too, and the system would grade its own omission as success.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q2" value="2"><span>Chunks are not in JSON.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q2" value="3"><span>Labels must come from an LLM judge.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Labels must be independent of the system under test, or the test inherits its blind spots.</p>
+</details>
+</div>
 
 ## Decide what a relevant item means before counting it
 
@@ -113,9 +170,32 @@ print(metrics)
 
 Now separate **candidate recall** from final top-k recall. If a six-item pool contains all three required units, candidate Recall@6 is 1.0. If only two survive into the first three, Recall@3 is 2/3. The first stage has made a complete answer possible; the ranking or later selection still needs attention. If the pool itself contains only two, reordering alone cannot get beyond that ceiling.
 
-**Checkpoint:** Does low Precision@3 always mean retrieval is broken? No. A question may have one labelled sufficient unit, giving an upper limit of 1/3 under a three-slot denominator. Inspect the labels, requested k and surplus context rather than treating the number as a universal pass mark.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a low Precision@3 always mean retrieval is broken?</legend>
+<label class="lesson-check-option"><input type="radio" name="w09-q3" value="0"><span>Yes, anything below 0.5 is a failure.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w09-q3" value="1"><span>No. With one sufficient unit, 1/3 is the best possible score at k = 3.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q3" value="2"><span>Yes, unless MRR is also low.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q3" value="3"><span>No, precision never matters.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Read the metric with its denominator. Check the labels and k before treating a number as a pass mark.</p>
+</details>
+</div>
 
 ## MRR rewards the first useful hit; nDCG inspects the order
+
+<figure class="lesson-figure">
+{% include figures/week-09/mrr-vs-ndcg.svg %}
+<figcaption><strong>Figure 3.</strong> The same ranking read by two metrics. Pick the one that matches what the answer needs.</figcaption>
+</figure>
+
 
 For one question, reciprocal rank is `1/r`, where r is the first relevant rank inside the evaluated cutoff. It is zero when there is no relevant hit in that cutoff. Mean reciprocal rank, MRR, averages that value across the included questions.
 
@@ -158,7 +238,24 @@ Context source precision is also stricter than broad topical relevance: a real p
 
 The default run's relevant selected-unit precision averages 0.689394 while required-support completeness is 1.0 on the 22 answerable cases. Both can be true: the needed evidence is present, along with some unlabelled surplus material. Increasing k can preserve recall while wasting context, so inspect both.
 
-**Checkpoint:** Why compare whole-chunk and compressed context on the same run? It isolates a downstream selection change. If retrieval membership changes too, you can no longer attribute every difference to compression.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why compare whole-chunk and compressed context on the same run?</legend>
+<label class="lesson-check-option"><input type="radio" name="w09-q4" value="0"><span>To save compute.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w09-q4" value="1"><span>It isolates the downstream change; if retrieval changed too, you couldn’t attribute the difference.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q4" value="2"><span>Compression requires the same random seed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q4" value="3"><span>Because nDCG needs two runs.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Holding retrieval fixed makes compression the only variable, so differences can be explained.</p>
+</details>
+</div>
 
 ## Exact match needs a task-specific normalization policy
 
@@ -190,7 +287,24 @@ Record the metric model/revision, preprocessing, pooling or token-alignment poli
 
 The default lab does not load an embedding evaluator or calculate a semantic score. It leaves `semantic_similarity` null. Adding a model would be a separate measured extension; lexical atom coverage is never relabelled as semantic similarity.
 
-**Checkpoint:** Would a high semantic score justify ignoring a wrong product code? No. Use identifier/number/condition checks and a calibrated correctness review alongside any similarity metric.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Would a high semantic-similarity score justify ignoring a wrong product code?</legend>
+<label class="lesson-check-option"><input type="radio" name="w09-q5" value="0"><span>Yes, similarity above 0.9 is reliable.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w09-q5" value="1"><span>No. Exact identifier, number and condition checks must sit alongside any similarity metric.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q5" value="2"><span>Yes, codes are cosmetic.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q5" value="3"><span>Only for unanswerable cases.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> “CW-1000” and “CW-100” look nearly identical to a similarity model and mean different products.</p>
+</details>
+</div>
 
 ## Faithfulness, correctness and citations need different review questions
 
@@ -204,9 +318,32 @@ For citations, start with deterministic validity: stored source/version, authori
 
 The Week 8 answer policy returns source quotes with labels. Week 9 therefore measures **extractive traceability**: does the actual answer equal its quoted spans with the expected label formatting, and do those spans validate? It does not report this as a general generated-answer faithfulness score. All emitted default citations validate; broader semantic faithfulness, correctness and citation support remain null until review.
 
-**Checkpoint:** Is “all quotes are authentic” enough to mark the missing-date answer correct? No. Authenticity and task adequacy are separate. The response policy should recognize that the requested date is unavailable in this snapshot.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>All quotes in the answer are authentic. Is that enough to mark the missing-date answer correct?</legend>
+<label class="lesson-check-option"><input type="radio" name="w09-q6" value="0"><span>Yes, authentic quotes are correct.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w09-q6" value="1"><span>No. Authenticity and task adequacy are separate; the date is unavailable in this snapshot.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q6" value="2"><span>Yes, if every citation validates.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q6" value="3"><span>Only with an LLM judge’s approval.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Real quotes can still fail to answer. The right response recognizes the requested date is not available.</p>
+</details>
+</div>
 
 ## Build a judge around a rubric, not around a compliment
+
+<figure class="lesson-figure">
+{% include figures/week-09/judge-calibration.svg %}
+<figcaption><strong>Figure 4.</strong> A judge is another model. Measure its errors before using its scores.</figcaption>
+</figure>
+
 
 An LLM judge can help process more cases than a person can read immediately. It remains another model whose mistakes need evaluation. [Ragas](https://arxiv.org/abs/2309.15217) separates dimensions of RAG assessment, while [ARES](https://arxiv.org/abs/2311.09476) studies automated component judges with human-annotated calibration. They are useful research references, not libraries required by this lab or promises that a judge score is ground truth.
 
@@ -276,7 +413,24 @@ The source oracle checks whether labelled atoms exist in the declared raw input 
 
 All cases are explicitly **visible synthetic practice**. The labels were authored for this learning artifact; no independent human annotation campaign or hidden test set is claimed. Several cases reuse earlier practice patterns. Use this set for debugging, then freeze a separately reviewed held-out set for model selection. Keep paraphrases of the same question, related source versions and shared supplier facts together when deciding splits so near-duplicates do not create misleading independence.
 
-**Checkpoint:** Why should the test set contain questions with no available answer? Otherwise a system that always returns a plausible passage can look strong without ever demonstrating that it knows when evidence is insufficient.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why include questions with no available answer in the test set?</legend>
+<label class="lesson-check-option"><input type="radio" name="w09-q7" value="0"><span>To lower the average score.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w09-q7" value="1"><span>Otherwise a system that always returns a plausible passage never has to show it can abstain.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q7" value="2"><span>Because judges need them.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q7" value="3"><span>They test latency.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Unanswerable cases test the behavior that matters most when evidence is missing: saying so.</p>
+</details>
+</div>
 
 ## Run the assistant and retain the evidence
 
@@ -342,6 +496,12 @@ The low exact-match rate tells another story. Extra authentic source text and al
 
 ## Change one context policy and keep the upstream work fixed
 
+<figure class="lesson-figure">
+{% include figures/week-09/context-ablation.svg %}
+<figcaption><strong>Figure 5.</strong> Results from the lab table below. A higher exact-match number can hide damaged evidence.</figcaption>
+</figure>
+
+
 Run two paired ablations:
 
 ```bash
@@ -363,7 +523,24 @@ The tight budget improves exact match while losing required evidence on more ans
 
 The runner localizes a missing pool unit as `candidate_miss`, loss from a complete pool before context as `ranking_loss`, and loss after a complete top-k as `context_loss`. It can also flag missing answer atoms, invalid citations, unexpected abstention and extractive-format mismatch. These are practical diagnostic labels under this pipeline, not a proof that only one stage caused a real-world failure.
 
-**Checkpoint:** Which table would tell you that a token-saving change damaged evidence? The context-support comparison, not unchanged retrieval recall. Which table would stop you from celebrating the higher exact match? The same paired evidence-loss result.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which result shows that a token-saving change damaged evidence?</legend>
+<label class="lesson-check-option"><input type="radio" name="w09-q8" value="0"><span>Unchanged retrieval recall.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w09-q8" value="1"><span>The paired context-support comparison.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q8" value="2"><span>The higher exact-match score.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w09-q8" value="3"><span>Latency.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Retrieval was identical in every run. The context-support column is where the evidence loss appears, and it is also why the higher exact match is not a win.</p>
+</details>
+</div>
 
 ## Use the review template when a review has actually happened
 
@@ -415,6 +592,20 @@ For a larger evaluation, sample difficult cases deliberately, use multiple indep
 7. **Version a new practice slice.** Copy the dataset, add independently sourced question/reference/citation labels and update its version/fingerprints. Keep source/access scope explicit. Plan a separate held-out split with shared-source variants grouped, rather than treating this visible exercise as evidence of generalization.
 
 Your handoff should contain the versioned thirty-question dataset, source oracle, executed default results, one paired context comparison, unreviewed/reviewed status and a short failure backlog. Every claimed improvement should name its denominator, frozen inputs and unresolved semantic questions.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Evaluate RAG at each boundary, starting from the earliest that fails.</li>
+<li>Write labels independently of the system, and read every metric with its denominator and k.</li>
+<li>MRR rewards the first hit; nDCG rewards the whole order.</li>
+<li>Faithfulness, correctness and citation validity are three different questions.</li>
+<li>An LLM judge is another model: give it a rubric, validate it and calibrate it on human review.</li>
+<li>Include unanswerable cases, and change one policy at a time in paired runs.</li>
+</ul>
+</div>
 
 ## Primary references
 

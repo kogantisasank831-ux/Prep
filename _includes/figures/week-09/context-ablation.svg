@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w09-ablation-title w09-ablation-desc">
+<title id="w09-ablation-title">One paired ablation, three context policies</title>
+<desc id="w09-ablation-desc">Same retrieval for all three. Whole chunks at 1,400 characters: context support 22 of 22, exact match 9 of 30. Sentence spans: support 20 of 22, exact match 7 of 30. Whole chunks at 300 characters: support 18 of 22, exact match 10 of 30.</desc>
+<defs>
+<marker id="w09-ablation-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-ablation-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-ablation-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-ablation-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="100" width="150" height="70" rx="10"/>
+<text class="fig-text" x="95" y="131.75" text-anchor="middle">Same retrieval</text>
+<text class="fig-small" x="95" y="149.25" text-anchor="middle">fixed upstream</text>
+<rect class="fig-box" x="210" y="30" width="190" height="55" rx="8"/>
+<text class="fig-small" x="305" y="61.75" text-anchor="middle">Whole chunks, 1,400</text>
+<polyline class="fig-arrow" points="172,135 208,57" marker-end="url(#w09-ablation-head)"/>
+<rect class="fig-box-accent" x="420" y="40" width="154" height="34" rx="5"/>
+<text class="fig-small" x="589" y="62" text-anchor="start">support 22/22 · EM 9/30</text>
+<rect class="fig-box" x="210" y="105" width="190" height="55" rx="8"/>
+<text class="fig-small" x="305" y="136.75" text-anchor="middle">Sentence spans, 1,400</text>
+<polyline class="fig-arrow" points="172,135 208,132" marker-end="url(#w09-ablation-head)"/>
+<rect class="fig-box-alt" x="420" y="115" width="140" height="34" rx="5"/>
+<text class="fig-small" x="575" y="137" text-anchor="start">support 20/22 · EM 7/30</text>
+<rect class="fig-box" x="210" y="180" width="190" height="55" rx="8"/>
+<text class="fig-small" x="305" y="211.75" text-anchor="middle">Whole chunks, 300</text>
+<polyline class="fig-arrow" points="172,135 208,207" marker-end="url(#w09-ablation-head)"/>
+<rect class="fig-box-danger" x="420" y="190" width="126" height="34" rx="5"/>
+<text class="fig-small" x="561" y="212" text-anchor="start">support 18/22 · EM 10/30</text>
+<text class="fig-small" x="380" y="262" text-anchor="middle">The tight budget raised exact match while losing evidence: read the support column first</text>
+</svg>

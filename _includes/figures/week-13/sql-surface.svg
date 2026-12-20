@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w13-sql-title w13-sql-desc">
+<title id="w13-sql-title">A smaller SQL surface than a console</title>
+<desc id="w13-sql-desc">The model may choose only a named query and supply bound values. Free-form SQL, string concatenation and arbitrary tables are not available. Values stay out of SQL syntax even if validation changes later.</desc>
+<defs>
+<marker id="w13-sql-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-sql-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-sql-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w13-sql-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="25" width="340" height="150" rx="10"/>
+<text class="fig-text" x="190" y="79.25" text-anchor="middle">Allowed</text>
+<text class="fig-small" x="190" y="96.75" text-anchor="middle">named query: orders_for_supplier</text>
+<text class="fig-small" x="190" y="114.25" text-anchor="middle">bound value: ? = SUP-ATLAS</text>
+<text class="fig-small" x="190" y="131.75" text-anchor="middle">tenant + principal scope applied</text>
+<rect class="fig-box-danger" x="400" y="25" width="340" height="150" rx="10"/>
+<text class="fig-text" x="570" y="79.25" text-anchor="middle">Not allowed</text>
+<text class="fig-small" x="570" y="96.75" text-anchor="middle">free-form SELECT / UPDATE</text>
+<text class="fig-small" x="570" y="114.25" text-anchor="middle">values pasted into SQL text</text>
+<text class="fig-small" x="570" y="131.75" text-anchor="middle">tables outside the query list</text>
+<text class="fig-small" x="380" y="205" text-anchor="middle">Parameterization is an independent property: it still holds if upstream validation is bypassed</text>
+</svg>

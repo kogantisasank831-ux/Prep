@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w09-judge-title w09-judge-desc">
+<title id="w09-judge-title">A judge you can trust is one you calibrated</title>
+<desc id="w09-judge-desc">Write a rubric with one task per axis, run the judge, validate its output as untrusted data, compare it with an independently reviewed human subset, inspect disagreements, then adopt it with model, prompt and rubric versions recorded.</desc>
+<defs>
+<marker id="w09-judge-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-judge-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-judge-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w09-judge-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="79.2" y="71.75" text-anchor="middle">Rubric</text>
+<text class="fig-small" x="79.2" y="89.25" text-anchor="middle">one axis at a time</text>
+<rect class="fig-box-alt" x="165.4" y="30" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="229.6" y="63" text-anchor="middle">LLM judge</text>
+<text class="fig-small" x="229.6" y="80.5" text-anchor="middle">versioned model</text>
+<text class="fig-small" x="229.6" y="98" text-anchor="middle">and prompt</text>
+<polyline class="fig-arrow fig-arrow-accent" points="145.4,75 163.4,75" marker-end="url(#w09-judge-head-accent)"/>
+<rect class="fig-box" x="315.8" y="30" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="380" y="71.75" text-anchor="middle">Validate</text>
+<text class="fig-small" x="380" y="89.25" text-anchor="middle">output is untrusted</text>
+<polyline class="fig-arrow fig-arrow-accent" points="295.8,75 313.8,75" marker-end="url(#w09-judge-head-accent)"/>
+<rect class="fig-box-alt" x="466.2" y="30" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="530.4" y="71.75" text-anchor="middle">Calibrate</text>
+<text class="fig-small" x="530.4" y="89.25" text-anchor="middle">vs human subset</text>
+<polyline class="fig-arrow fig-arrow-accent" points="446.2,75 464.2,75" marker-end="url(#w09-judge-head-accent)"/>
+<rect class="fig-box-accent" x="616.6" y="30" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="680.8" y="71.75" text-anchor="middle">Adopt</text>
+<text class="fig-small" x="680.8" y="89.25" text-anchor="middle">record versions</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.6,75 614.6,75" marker-end="url(#w09-judge-head-accent)"/>
+<text class="fig-small" x="380" y="160" text-anchor="middle">Test for position, verbosity and self-preference bias</text>
+<text class="fig-small" x="380" y="185" text-anchor="middle">Instructions inside answers or sources are data, not authority over the grade</text>
+<text class="fig-text" x="380" y="225" text-anchor="middle">This lab’s runner makes templates; it does not call a judge</text>
+</svg>

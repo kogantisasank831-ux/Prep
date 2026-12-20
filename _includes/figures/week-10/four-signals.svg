@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w10-signals-title w10-signals-desc">
+<title id="w10-signals-title">Four signals, four questions</title>
+<desc id="w10-signals-desc">A log answers what event occurred. A metric answers how often or how much. A trace answers what operations made up one request. An evaluation answers whether behaviour was acceptable for a case.</desc>
+<defs>
+<marker id="w10-signals-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-signals-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-signals-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w10-signals-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="30" width="172" height="110" rx="10"/>
+<text class="fig-text" x="101" y="81.75" text-anchor="middle">Log</text>
+<text class="fig-small" x="101" y="99.25" text-anchor="middle">What event occurred?</text>
+<rect class="fig-box-alt" x="201" y="30" width="172" height="110" rx="10"/>
+<text class="fig-text" x="287" y="81.75" text-anchor="middle">Metric</text>
+<text class="fig-small" x="287" y="99.25" text-anchor="middle">How often, how much?</text>
+<rect class="fig-box-accent" x="387" y="30" width="172" height="110" rx="10"/>
+<text class="fig-text" x="473" y="73" text-anchor="middle">Trace</text>
+<text class="fig-small" x="473" y="90.5" text-anchor="middle">What made up</text>
+<text class="fig-small" x="473" y="108" text-anchor="middle">this request?</text>
+<rect class="fig-box-alt" x="573" y="30" width="172" height="110" rx="10"/>
+<text class="fig-text" x="659" y="81.75" text-anchor="middle">Evaluation</text>
+<text class="fig-small" x="659" y="99.25" text-anchor="middle">Was it acceptable?</text>
+<text class="fig-small" x="380" y="180" text-anchor="middle">status: ok is an operational fact; a good answer is an evaluation fact</text>
+<text class="fig-small" x="380" y="205" text-anchor="middle">Keep request IDs out of metric labels; put them in traces or controlled logs</text>
+</svg>
