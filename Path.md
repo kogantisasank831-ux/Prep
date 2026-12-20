@@ -1187,6 +1187,42 @@ Be ready to explain:
 * When you would choose DPO, KTO, ORPO or GRPO
 * How you prove a fine-tune is better and has not forgotten general skills
 
+## Week 37 — GenAI system design interviews: the full loop
+
+Week 37 is the capstone. It assumes Week 23 and draws on every earlier
+week, including Weeks 31 to 36.
+
+### Learn
+
+* What interviewers score, and the signals that separate mid, senior and staff answers
+* A timed 45- and 60-minute round plan and the opening five minutes
+* An estimation sheet: peak traffic, Little's law, replicas, tokens and cost, KV cache, batch hours and latency budgets
+* A trade-off catalogue: default, switch condition and evidence for twelve recurring decisions
+* Worked designs: a power-outage voice agent, insurance claim intake and a multi-tenant SaaS copilot
+* Outlines: a code-review agent, overnight catalogue enrichment and a security alert triage copilot
+* Follow-up ladders, twists, saying "I don't know" and correcting yourself out loud
+* Red flags and a rubric with level calibration
+
+### Build
+
+Run mock design rounds with a small offline kit:
+
+* Six original cases with facts revealed only when asked, and twists
+* A round planner and a deterministic interviewer that targets weak areas
+* Estimation formulas that recompute every number in a written answer
+* A structural rubric with red flags and level calibration
+* A weak and a strong written answer to compare
+
+### Interview preparation
+
+Be ready to:
+
+* Open any design prompt with the five questions that change the design
+* Estimate traffic, concurrency, cost per unit, KV cache and a latency budget on a whiteboard
+* Defend a choice with the rejected option and the evidence that would reverse it
+* Answer the third rung of a follow-up ladder in any area
+* Run a 45-minute round and finish on time
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.
