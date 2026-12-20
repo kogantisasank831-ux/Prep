@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w37-capacity-title w37-capacity-desc">
+<title id="w37-capacity-title">From daily volume to replicas</title>
+<desc id="w37-capacity-desc">450,000 questions a day over 10 active hours with a peak factor of 2.5 gives 31 requests per second. At 4 seconds each, Little&#x27;s law gives 125 in flight. With 32 slots per replica at 70% utilisation, that is 22.4 per replica and 6 replicas before zone headroom. Dividing by 86,400 seconds instead would give only 5 requests per second.</desc>
+<defs>
+<marker id="w37-capacity-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-capacity-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-capacity-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-capacity-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="25" width="161.5" height="75" rx="10"/>
+<text class="fig-text" x="95.75" y="59.25" text-anchor="middle">450,000 / day</text>
+<text class="fig-small" x="95.75" y="76.75" text-anchor="middle">10 active hours</text>
+<rect class="fig-box-alt" x="204.5" y="25" width="161.5" height="75" rx="10"/>
+<text class="fig-text" x="285.25" y="59.25" text-anchor="middle">31 req/s</text>
+<text class="fig-small" x="285.25" y="76.75" text-anchor="middle">× 2.5 peak factor</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,62.5 202.5,62.5" marker-end="url(#w37-capacity-head-accent)"/>
+<rect class="fig-box-alt" x="394.0" y="25" width="161.5" height="75" rx="10"/>
+<text class="fig-text" x="474.75" y="59.25" text-anchor="middle">125 in flight</text>
+<text class="fig-small" x="474.75" y="76.75" text-anchor="middle">× 4 s per answer</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,62.5 392,62.5" marker-end="url(#w37-capacity-head-accent)"/>
+<rect class="fig-box-accent" x="583.5" y="25" width="161.5" height="75" rx="10"/>
+<text class="fig-text" x="664.25" y="59.25" text-anchor="middle">6 replicas</text>
+<text class="fig-small" x="664.25" y="76.75" text-anchor="middle">125 / (32 × 0.7)</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,62.5 581.5,62.5" marker-end="url(#w37-capacity-head-accent)"/>
+<text class="fig-label fig-label-danger" x="380" y="140" text-anchor="middle">Dividing by 86,400 s gives 5 req/s: a sixfold under-estimate</text>
+<text class="fig-small" x="380" y="175" text-anchor="middle">Slots per replica is measured in a load test; add headroom for a zone failure</text>
+</svg>

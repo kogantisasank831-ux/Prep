@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w35-peft-title w35-peft-desc">
+<title id="w35-peft-title">Trainable parameters per method</title>
+<desc id="w35-peft-desc">On the 1.7 B shape, on a log scale: full 1.72 billion, DoRA 18.0 million, LoRA and QLoRA 17.4 million, bottleneck adapters 14.8 million, prefix 1.15 million, IA3 229 thousand, prompt tuning 41 thousand, BitFit zero because the architecture has no biases. Adapters, prefix and prompt tuning cannot be merged.</desc>
+<defs>
+<marker id="w35-peft-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-peft-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-peft-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-peft-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="108" y="47" text-anchor="end">full</text>
+<rect class="fig-box-accent" x="120" y="34" width="533.1" height="17" rx="3"/>
+<text class="fig-small" x="659.087" y="47" text-anchor="start">1.72 B</text>
+<text class="fig-small" x="108" y="71" text-anchor="end">DoRA</text>
+<rect class="fig-box-accent" x="120" y="58" width="331.5" height="17" rx="3"/>
+<text class="fig-small" x="457.461" y="71" text-anchor="start">18.0 M</text>
+<text class="fig-small" x="108" y="95" text-anchor="end">LoRA</text>
+<rect class="fig-box-accent" x="120" y="82" width="330.0" height="17" rx="3"/>
+<text class="fig-small" x="456.03" y="95" text-anchor="start">17.4 M</text>
+<text class="fig-small" x="108" y="119" text-anchor="end">QLoRA</text>
+<rect class="fig-box-accent" x="120" y="106" width="330.0" height="17" rx="3"/>
+<text class="fig-small" x="456.03" y="119" text-anchor="start">17.4 M</text>
+<text class="fig-small" x="108" y="143" text-anchor="end">adapter</text>
+<rect class="fig-box-danger" x="120" y="130" width="322.8" height="17" rx="3"/>
+<text class="fig-small" x="448.785" y="143" text-anchor="start">14.8 M</text>
+<text class="fig-small" x="108" y="167" text-anchor="end">prefix</text>
+<rect class="fig-box-danger" x="120" y="154" width="209.7" height="17" rx="3"/>
+<text class="fig-small" x="335.696" y="167" text-anchor="start">1.1 M</text>
+<text class="fig-small" x="108" y="191" text-anchor="end">IA3</text>
+<rect class="fig-box-accent" x="120" y="178" width="138.5" height="17" rx="3"/>
+<text class="fig-small" x="264.529" y="191" text-anchor="start">229 k</text>
+<text class="fig-small" x="108" y="215" text-anchor="end">prompt</text>
+<rect class="fig-box-danger" x="120" y="202" width="62.3" height="17" rx="3"/>
+<text class="fig-small" x="188.349" y="215" text-anchor="start">41 k</text>
+<text class="fig-small" x="108" y="239" text-anchor="end">BitFit</text>
+<text class="fig-small" x="124" y="239" text-anchor="start">0: this architecture has no biases</text>
+<text class="fig-small" x="120" y="270" text-anchor="middle">10k</text>
+<text class="fig-small" x="221.818" y="270" text-anchor="middle">100k</text>
+<text class="fig-small" x="323.636" y="270" text-anchor="middle">1M</text>
+<text class="fig-small" x="425.455" y="270" text-anchor="middle">10M</text>
+<text class="fig-small" x="527.273" y="270" text-anchor="middle">100M</text>
+<text class="fig-small" x="629.091" y="270" text-anchor="middle">1B</text>
+<rect class="fig-box-accent" x="200" y="280" width="14" height="14" rx="3"/>
+<text class="fig-small" x="220" y="292" text-anchor="start">mergeable</text>
+<rect class="fig-box-danger" x="340" y="280" width="14" height="14" rx="3"/>
+<text class="fig-small" x="360" y="292" text-anchor="start">stays on the inference path</text>
+</svg>

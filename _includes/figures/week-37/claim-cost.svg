@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w37-claims-title w37-claims-desc">
+<title id="w37-claims-title">Claim intake: cost per day</title>
+<desc id="w37-claims-desc">A prompted frontier vision model costs about 907 US dollars a day, 5 cents a claim. A budget of one sixth of that is about 151 dollars. Two self-hosted GPUs running a QLoRA-tuned small vision-language model cost about 96 dollars a day, if their measured throughput covers the peak.</desc>
+<defs>
+<marker id="w37-claims-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-claims-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-claims-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-claims-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="218" y="64" text-anchor="end">prompted frontier VLM</text>
+<rect class="fig-box-danger" x="230" y="40" width="435.4" height="36" rx="4"/>
+<text class="fig-small" x="671.36" y="64" text-anchor="start">USD 907/day</text>
+<text class="fig-small" x="218" y="124" text-anchor="end">QLoRA small VLM, 2 GPUs</text>
+<rect class="fig-box-accent" x="230" y="100" width="46.1" height="36" rx="4"/>
+<text class="fig-small" x="310.48" y="124" text-anchor="start">USD 96/day</text>
+<polyline class="fig-arrow fig-arrow-alt" points="302.5,25 302.5,160"/>
+<text class="fig-label fig-label-alt" x="302.48" y="180" text-anchor="middle">budget ≈ USD 151/day (a sixth)</text>
+<text class="fig-small" x="380" y="208" text-anchor="middle">Ship only if per-field accuracy beats manual keying and the prompted model’s lower bound on every slice</text>
+</svg>

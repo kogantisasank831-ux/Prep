@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="w37-plan-title w37-plan-desc">
+<title id="w37-plan-title">The 45-minute plan</title>
+<desc id="w37-plan-desc">Clarify 0 to 5 minutes, numbers 5 to 9, sketch 9 to 17, deep dive 17 to 31, quality and safety 31 to 37, failure and rollout 37 to 42, wrap-up 42 to 45. The deep dive takes 14 minutes, about 31 percent of the round.</desc>
+<defs>
+<marker id="w37-plan-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-plan-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-plan-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-plan-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="16.0" y="40" width="79.1" height="60" rx="6"/>
+<text class="fig-small" x="55.55" y="74.25" text-anchor="middle">clarify</text>
+<text class="fig-small" x="15" y="120" text-anchor="middle">0</text>
+<rect class="fig-box" x="97.1" y="40" width="62.9" height="60" rx="6"/>
+<text class="fig-small" x="128.55" y="74.25" text-anchor="middle">numbers</text>
+<text class="fig-small" x="96.1111" y="120" text-anchor="middle">5</text>
+<rect class="fig-box" x="162.0" y="40" width="127.8" height="60" rx="6"/>
+<text class="fig-small" x="225.9" y="74.25" text-anchor="middle">sketch</text>
+<text class="fig-small" x="161" y="120" text-anchor="middle">9</text>
+<rect class="fig-box-accent" x="291.8" y="40" width="225.1" height="60" rx="6"/>
+<text class="fig-small" x="404.35" y="74.25" text-anchor="middle">deep dive</text>
+<text class="fig-small" x="290.778" y="120" text-anchor="middle">17</text>
+<rect class="fig-box-alt" x="518.9" y="40" width="95.3" height="60" rx="6"/>
+<text class="fig-small" x="566.55" y="74.25" text-anchor="middle">quality</text>
+<text class="fig-small" x="517.889" y="120" text-anchor="middle">31</text>
+<rect class="fig-box-alt" x="616.2" y="40" width="79.1" height="60" rx="6"/>
+<text class="fig-small" x="655.75" y="74.25" text-anchor="middle">failure</text>
+<text class="fig-small" x="615.222" y="120" text-anchor="middle">37</text>
+<rect class="fig-box" x="697.3" y="40" width="46.7" height="60" rx="6"/>
+<text class="fig-small" x="696.333" y="120" text-anchor="middle">42</text>
+<text class="fig-small" x="720.667" y="30" text-anchor="middle">wrap</text>
+<text class="fig-small" x="745" y="120" text-anchor="end">45</text>
+<text class="fig-small" x="380" y="150" text-anchor="middle">Deep dive: 14 of 45 minutes (31%) · say each phase out loud as you enter it</text>
+</svg>

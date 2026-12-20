@@ -3,7 +3,7 @@ layout: week
 week: 38
 phase: 8
 status: approved
-version: 1.0.0
+version: 1.1.0
 last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-38/
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-38/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>separate placement (the scheduler) from traffic (Services and load balancers), and trace <code>kubectl apply</code> through the control plane;</li>
+<li>set probes, requests and limits for a model server, and bound a rolling update with surge and unavailability;</li>
+<li>explain how the scheduler filters and scores nodes, and decode a Pending message;</li>
+<li>choose between ClusterIP, NodePort, LoadBalancer, Gateway API routes and <code>externalTrafficPolicy</code> settings;</li>
+<li>compare load-balancing algorithms on LLM-shaped traffic and explain inference-aware balancing; and</li>
+<li>autoscale on the signal that saturates first, plan for cold starts, and drain nodes safely with disruption budgets.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -71,11 +83,35 @@ separate.
    balancer sits in front of it pick one of the *ready* pods that match the
    Service's label selector. They do not create or move pods.
 
+<figure class="lesson-figure">
+{% include figures/week-38/two-decisions.svg %}
+<figcaption><strong>Figure 1.</strong> Most incidents here come from mixing the two up.</figcaption>
+</figure>
+
 The two meet in two places: the **autoscaler** turns traffic into more or
 fewer pods (which the scheduler then places), and **readiness** decides
 whether a placed pod receives traffic yet. Most production incidents in
 this area come from mixing the two up: expecting a busy pod to "move", or
 expecting a new pod to take traffic before it can serve.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>One model-server pod is overloaded while another idles. Does the load balancer move the busy pod to a quieter node?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q1" value="0"><span>Yes, automatically.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q1" value="1"><span>No. Load balancers choose among ready pods; only the scheduler places pods, once, and pods never move.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q1" value="2"><span>Only with a LoadBalancer Service.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q1" value="3"><span>Only on GPU nodes.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Fix it on the traffic side (a load-aware balancer) or by adding replicas through the autoscaler.</p>
+</details>
+</div>
 
 ## The cluster: control plane and worker nodes
 
@@ -133,10 +169,34 @@ places pods against allocatable, not raw capacity.
    it ready in its Service's EndpointSlice, and kube-proxy on every node
    starts sending traffic to it.
 
+<figure class="lesson-figure">
+{% include figures/week-38/kubectl-apply.svg %}
+<figcaption><strong>Figure 2.</strong> Only the API server talks to etcd.</figcaption>
+</figure>
+
 No component calls another directly. Each watches the API and acts on what
 it sees. That is why Kubernetes heals itself (a missing pod is just another
 difference) and also why it is eventually consistent: for a few seconds the
 objects and reality disagree.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>After <code>kubectl apply</code> of a Deployment with three replicas, which component creates the three pod objects?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q2" value="0"><span>The scheduler</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q2" value="1"><span>The ReplicaSet controller</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q2" value="2"><span>The kubelet</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q2" value="3"><span>kubectl</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The Deployment controller creates the ReplicaSet; the ReplicaSet controller creates pods; the scheduler only binds them.</p>
+</details>
+</div>
 
 ## Pods
 
@@ -172,6 +232,25 @@ and optionally "queue not full", so an overloaded replica sheds new traffic
 instead of queuing it. Keep **liveness** cheap and narrow: a liveness check
 that calls the model will fail under load and restart your busiest pod.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A liveness probe sends a prompt to the model and fails under heavy load. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q3" value="0"><span>Traffic is shed gracefully.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q3" value="1"><span>Kubernetes restarts your busiest pods, making the overload worse.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q3" value="2"><span>Nothing.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q3" value="3"><span>The pod is moved to another node.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Keep liveness cheap and narrow; use readiness to shed traffic and a long startup probe for weight loading.</p>
+</details>
+</div>
+
 ### Requests, limits and quality of service
 
 Each container states **requests** (what the scheduler reserves for it) and
@@ -198,6 +277,25 @@ are overpacked and pods get OOMKilled or throttled; too high and you pay
 for idle reservations. Since Kubernetes 1.35, a running pod's CPU and
 memory can be resized in place without a restart, which makes correcting
 them less disruptive.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A container exceeds its CPU limit, another its memory limit. What happens to each?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q4" value="0"><span>Both are killed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q4" value="1"><span>CPU is throttled; memory is OOMKilled.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q4" value="2"><span>Both are throttled.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q4" value="3"><span>CPU is killed; memory is throttled.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> CPU is compressible and memory is not. Throttling shows as latency spikes with low average CPU.</p>
+</details>
+</div>
 
 ## Replicas: ReplicaSets and Deployments
 
@@ -233,6 +331,11 @@ once those are ready:
 | 2 | 1 | 4 | 2 | 5 | 3 |
 | 3 | 0 | 4 | 4 | 4 | 4 |
 
+<figure class="lesson-figure">
+{% include figures/week-38/rollout.svg %}
+<figcaption><strong>Figure 3.</strong> Surge adds at most one pod; unavailability removes at most one.</figcaption>
+</figure>
+
 For a CPU service, `maxSurge: 25%` and `maxUnavailable: 0` is a safe
 default: capacity never drops. For a **GPU** service it can deadlock: the
 surge pod needs a free GPU, and if every GPU is busy it stays Pending and
@@ -244,6 +347,25 @@ A rollout only checks readiness. It will happily roll out a model that
 loads and answers badly. Put quality checks before the rollout (an
 evaluation gate, as in Week 32) or use a canary with traffic weights (below)
 and watch quality metrics before going further.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A GPU model server uses <code>maxSurge: 25%</code>, <code>maxUnavailable: 0</code>, and every GPU is busy. What happens on rollout?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q5" value="0"><span>It completes normally.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q5" value="1"><span>The surge pod stays Pending for lack of a GPU, and the rollout never moves.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q5" value="2"><span>Old pods are deleted first.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q5" value="3"><span>The scheduler shares a GPU.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Keep a spare GPU, or use maxSurge 0 and maxUnavailable 1 and accept one replica less during the rollout.</p>
+</details>
+</div>
 
 ### The other workload controllers
 
@@ -284,6 +406,11 @@ For each unbound pod the scheduler runs two phases.
   replicas with it.
 - **Preferred** affinities and image locality add smaller nudges.
 
+<figure class="lesson-figure">
+{% include figures/week-38/scheduler.svg %}
+<figcaption><strong>Figure 4.</strong> Filters use reserved requests, not actual usage.</figcaption>
+</figure>
+
 If no node passes the filters, the pod stays **Pending** with an event
 that explains why. The lab reproduces the format:
 
@@ -304,6 +431,25 @@ high-priority pod cannot be placed, the scheduler may evict lower-priority
 pods to make room. Teams use this for "placeholder" pods that hold spare
 capacity: real pods preempt them instantly, and the placeholders go
 Pending, which makes the cluster autoscaler add a node in the background.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A node shows 5% CPU usage, but the scheduler says <code>Insufficient cpu</code>. Why?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q6" value="0"><span>The metrics are stale.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q6" value="1"><span>Scheduling counts reserved requests, not actual usage; the node’s CPU is fully requested.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q6" value="2"><span>The node is cordoned.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q6" value="3"><span>The pod has no toleration.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Requests are a promise to the scheduler. Set them from observed usage at target load.</p>
+</details>
+</div>
 
 ### GPUs
 
@@ -368,6 +514,25 @@ Two consequences matter for LLM services:
 Both are reasons to put a layer-7 proxy (a gateway or a mesh) in front of
 model servers, as the next sections explain.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>One gRPC client keeps a single HTTP/2 connection to a ClusterIP Service. Where do its requests go?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q7" value="0"><span>Spread evenly across pods.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q7" value="1"><span>All to the same pod, because kube-proxy balances per connection.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q7" value="2"><span>To the least-loaded pod.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q7" value="3"><span>To the nearest zone.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Layer-4 balancing picks once per connection, at random. Use a layer-7 proxy or client-side balancing.</p>
+</details>
+</div>
+
 ### DNS and headless Services
 
 Inside the cluster, CoreDNS resolves a Service name to its ClusterIP. A
@@ -409,6 +574,11 @@ pods on three nodes (two on `cpu-a1`):
 | Cluster | all 5 nodes | 1/4 each | 4/5 of traffic | lost |
 | Local | 3 nodes with a gateway pod | 1/6, 1/6, 1/3, 1/3 | none | kept |
 
+<figure class="lesson-figure">
+{% include figures/week-38/traffic-policy.svg %}
+<figcaption><strong>Figure 5.</strong> Shares from the lab’s <code>services</code> command; the load balancer splits by node under Local.</figcaption>
+</figure>
+
 With `Local`, spread pods evenly across nodes (topology spread or
 anti-affinity), or use a load balancer that targets pod IPs directly.
 
@@ -421,6 +591,25 @@ in the client's zone and fall back to all endpoints only when the zone has
 none. `PreferSameNode` goes further. It is a preference, not balancing: if
 one zone has one replica and most of the clients, that replica gets most of
 the load. Spread replicas with the traffic.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>You need the client’s IP address in the gateway pods’ logs. Which setting keeps it?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q8" value="0"><span><code>externalTrafficPolicy: Cluster</code></span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q8" value="1"><span><code>externalTrafficPolicy: Local</code>, with pods spread evenly across nodes</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q8" value="2"><span>A headless Service</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q8" value="3"><span><code>trafficDistribution: PreferSameZone</code></span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Local avoids the second hop and the source rewrite, but the load balancer splits by node, not by pod.</p>
+</details>
+</div>
 
 ### Ingress and the Gateway API
 
@@ -445,6 +634,25 @@ and matches `PathPrefix` by whole path segments (`/v1/search` matches
 `/v1/search/x` but not `/v1/searching`). A route is how you canary a new
 model version: start with a small weight, compare quality and latency, and
 shift the weight.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>How do you send 10% of <code>/v1/answer</code> traffic to a new model version?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q9" value="0"><span>Scale the canary Deployment to 10% of pods behind the same Service.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q9" value="1"><span>An HTTPRoute with weighted backends: 90 to stable, 10 to canary.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q9" value="2"><span>A NodePort.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q9" value="3"><span>A PodDisruptionBudget.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Layer-4 Services cannot split by percentage; the Gateway API route can, and you then shift the weight as quality holds.</p>
+</details>
+</div>
 
 ## Load balancers in depth
 
@@ -522,6 +730,11 @@ batch slots and a small prefix cache, and scores time to first token:
 | session-hash | 5.4 s | 249 s | 42 % | 98 % |
 | cache-aware | 0.06 s | 2.4 s | 27 % | 76 % |
 
+<figure class="lesson-figure">
+{% include figures/week-38/balancing.svg %}
+<figcaption><strong>Figure 6.</strong> Pinning overloads a replica whatever the cache; load-aware choices fix the tail; cache-aware keeps both.</figcaption>
+</figure>
+
 Read it in three lines. Pinning by connection or by session overloads one
 replica so badly its queue never drains, whatever the cache hit rate.
 Load-aware choices (least-request, power of two) fix the tail. Combining
@@ -535,6 +748,25 @@ an endpoint picker that a compatible gateway consults per request; it can
 use each server's queue length, KV-cache use, loaded LoRA adapters and
 prefix-cache state to choose. Serving frameworks expose these as metrics;
 the gateway does the choosing.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Sessions are pinned with <code>hash(key) % N</code>. You go from four replicas to five. About how many sessions move?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q10" value="0"><span>About 20%</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q10" value="1"><span>About 50%</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q10" value="2"><span>About 80%</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q10" value="3"><span>None</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Modulo hashing remaps most keys (the lab measures 81%). A hash ring with virtual nodes moves about a fifth.</p>
+</details>
+</div>
 
 ## Autoscaling
 
@@ -571,6 +803,25 @@ use only reaches about 24 % at full load: an HPA targeting 70 % CPU never
 fires. Scale on in-flight requests or queue length per pod, with a target
 below the point where latency breaks.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Four llm pods average 9 in-flight requests each; the HPA target is 6. What does it ask for?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q11" value="0"><span>4 replicas</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q11" value="1"><span>5 replicas</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q11" value="2"><span>6 replicas</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q11" value="3"><span>9 replicas</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> ceil(4 × 9 / 6) = 6. The 10% tolerance does not apply, because the ratio is 1.5.</p>
+</details>
+</div>
+
 ### Vertical scaling
 
 The Vertical Pod Autoscaler recommends (or applies) better requests from
@@ -589,11 +840,10 @@ adds nodes, and later removes nodes that have been underused for a while
 
 For a GPU model server, a scale-up is a chain of waits:
 
-```text
-metric rises -> HPA reacts (15 s) -> pod Pending -> new GPU node boots
-(minutes) -> image pull (large) -> weights load into GPU memory (minutes)
--> warm-up -> readiness passes -> traffic
-```
+<figure class="lesson-figure">
+{% include figures/week-38/cold-start.svg %}
+<figcaption><strong>Figure 7.</strong> A reactive HPA cannot beat a seven-minute cold start on a five-minute ramp; a scheduled floor can.</figcaption>
+</figure>
 
 The lab's `autoscale` command runs AskTutor through an exam-night spike:
 in-flight demand goes from 8 to 40 between minutes 10 and 15 and stays
@@ -620,6 +870,25 @@ and use smaller or quantised models for burst capacity.
 Scale-to-zero (KEDA, Knative) saves money for rarely used models, at the
 price of a full cold start on the first request. Use it for internal tools
 and batch, not for user-facing chat.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Exam evenings are a predictable peak. What closes the SLO gap at the lowest cost in the lab?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q12" value="0"><span>HPA on CPU.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q12" value="1"><span>A scheduled floor of replicas before the peak, with the HPA on in-flight requests on top.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q12" value="2"><span>Two warm spare nodes only.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q12" value="3"><span>Scale to zero.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The floor gives 0 minutes of breach with fewer GPU node-hours than a fixed fleet; spares skip the node boot but not the weight load.</p>
+</details>
+</div>
 
 ## Disruptions and failure
 
@@ -654,6 +923,25 @@ expected generation, or clients see cut-off answers during every rollout.
 
 Spread replicas across zones and set budgets so one zone outage or one
 node upgrade never removes most of a service.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A PodDisruptionBudget sets <code>minAvailable</code> equal to the replica count. What happens on a node upgrade?</legend>
+<label class="lesson-check-option"><input type="radio" name="w38-q13" value="0"><span>Pods are evicted one at a time.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w38-q13" value="1"><span>Every drain is blocked, because no eviction is allowed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q13" value="2"><span>The PDB creates spare capacity.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w38-q13" value="3"><span>Only GPU nodes are affected.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Allow at least one disruption, and add spare GPU capacity before draining a GPU pool: a PDB cannot create capacity.</p>
+</details>
+</div>
 
 ## Configuration and security in brief
 
@@ -805,6 +1093,20 @@ Keep these in your portfolio:
 - the `balance` comparison and the policy you would deploy, with reasons;
 - the `autoscale` comparison and a capacity plan with its cost;
 - your kind output for the per-connection test and a blocked drain.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>The scheduler places pods once from requests and rules; Services and load balancers send traffic to ready pods.</li>
+<li>Controllers reconcile spec with status through the API server; nothing calls anything directly.</li>
+<li>Give model servers a long startup probe, a meaningful readiness probe and a cheap liveness probe; set requests from measurements.</li>
+<li>Bound rollouts with surge and unavailability; GPU rollouts need a spare GPU or maxSurge 0.</li>
+<li>Balance LLM traffic per request and by load, with cache affinity as a preference; layer 4 pins connections.</li>
+<li>Autoscale on queue or in-flight requests, add a scheduled floor for known peaks, and drain with budgets and spare capacity.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

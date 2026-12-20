@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="w36-route-title w36-route-desc">
+<title id="w36-route-title">Route hard pages, then reconcile</title>
+<desc id="w36-route-desc">Every page gets OCR and layout. A router sends a page to the VLM only if it has a figure or mean OCR confidence below 0.8: two of four pages. On routed pages, a number OCR read with confidence at least 0.9 beats a disagreeing VLM reading and the conflict is logged: the water charge stays 38.20 pounds instead of 36.20. Image tokens fall from 12,544 to 6,272.</desc>
+<defs>
+<marker id="w36-route-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-route-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-route-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-route-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="100" width="105" height="60" rx="10"/>
+<text class="fig-text" x="67.5" y="135.5" text-anchor="middle">4 pages</text>
+<rect class="fig-box" x="145" y="100" width="135" height="60" rx="10"/>
+<text class="fig-text" x="212.5" y="126.75" text-anchor="middle">OCR + layout</text>
+<text class="fig-small" x="212.5" y="144.25" text-anchor="middle">every page</text>
+<rect class="fig-box-alt" x="305" y="100" width="160" height="60" rx="10"/>
+<text class="fig-text" x="385" y="126.75" text-anchor="middle">router</text>
+<text class="fig-small" x="385" y="144.25" text-anchor="middle">figure or conf &lt; 0.8</text>
+<rect class="fig-box-alt" x="490" y="20" width="135" height="55" rx="10"/>
+<text class="fig-text" x="557.5" y="44.25" text-anchor="middle">VLM</text>
+<text class="fig-small" x="557.5" y="61.75" text-anchor="middle">bill, quote</text>
+<rect class="fig-box" x="490" y="185" width="135" height="55" rx="10"/>
+<text class="fig-text" x="557.5" y="209.25" text-anchor="middle">OCR text</text>
+<text class="fig-small" x="557.5" y="226.75" text-anchor="middle">2 agreement pages</text>
+<rect class="fig-box-accent" x="650" y="100" width="95" height="60" rx="10"/>
+<text class="fig-text" x="697.5" y="126.75" text-anchor="middle">reconcile</text>
+<text class="fig-small" x="697.5" y="144.25" text-anchor="middle">cite page</text>
+<polyline class="fig-arrow" points="122,130 143,130" marker-end="url(#w36-route-head)"/>
+<polyline class="fig-arrow" points="282,130 303,130" marker-end="url(#w36-route-head)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="467,120 488,50" marker-end="url(#w36-route-head-alt)"/>
+<polyline class="fig-arrow" points="467,140 488,210" marker-end="url(#w36-route-head)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="627,50 697,98" marker-end="url(#w36-route-head-alt)"/>
+<polyline class="fig-arrow" points="627,210 697,162" marker-end="url(#w36-route-head)"/>
+<text class="fig-small" x="380" y="268" text-anchor="middle">Water charge: OCR £38.20 (conf ≥ 0.9) beats VLM £36.20; conflict logged · 6,272 image tokens, not 12,544</text>
+</svg>

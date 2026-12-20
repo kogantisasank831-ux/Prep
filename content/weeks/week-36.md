@@ -3,7 +3,7 @@ layout: week
 week: 36
 phase: 8
 status: approved
-version: 1.0.0
+version: 1.1.0
 last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-36/
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-36/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>explain how a vision-language model turns an image into tokens and estimate what a page costs;</li>
+<li>choose OCR, VLM transcription or visual retrieval per page type, and route and reconcile between them;</li>
+<li>fix reading order, chunk tables and keep provenance so every answer cites a page;</li>
+<li>measure speech-to-text with WER and entity errors, and confirm low-confidence words;</li>
+<li>write answers for the ear, and tune VAD, endpointing, barge-in and streaming against a latency budget; and</li>
+<li>gate a voice assistant on zero confidently wrong answers, not just accuracy.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -83,6 +95,25 @@ answer, how do we know, what does it cost) with three additions:
    they can check. For voice, it is also timing: silence, interruptions and
    being asked to repeat themselves.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A tenant uploads a clean, digitally generated PDF with no figures. What is the cheapest correct converter?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q1" value="0"><span>A VLM on every page.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q1" value="1"><span>Text and layout extraction with no vision model at all.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q1" value="2"><span>Visual retrieval.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q1" value="3"><span>Speech-to-text.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Send pages to a VLM only when the page needs it: figures, photos or bad scans.</p>
+</details>
+</div>
+
 ## Vision-language models
 
 ### How a VLM sees
@@ -98,6 +129,11 @@ Most open vision-language models (VLMs) have three parts:
    neighbouring patches (for example 2x2 into one) to cut the token count.
 3. **A language model** that reads the projected image tokens alongside the
    text tokens and generates text.
+
+<figure class="lesson-figure">
+{% include figures/week-36/vlm.svg %}
+<figcaption><strong>Figure 1.</strong> The common open-model recipe; API models hide it but bill for the tokens.</figcaption>
+</figure>
 
 The LLaVA family made this "encoder, projector, LLM" recipe popular. An
 older design, used by Flamingo, keeps image features outside the token
@@ -132,11 +168,35 @@ be about 125,000 image tokens before you ask a single question. Read your
 provider's formula and plug it in; do not copy the lab's numbers into a
 budget.
 
+<figure class="lesson-figure">
+{% include figures/week-36/image-tokens.svg %}
+<figcaption><strong>Figure 2.</strong> Dashed squares are 512-pixel tiles; the partial tiles at the edges still cost full price.</figcaption>
+</figure>
+
 Resolution cuts both ways. Downscaling to save tokens makes small print and
 thin table lines unreadable. Upscaling a small image adds tokens without
 adding information. For documents, the practical rule is to render pages at
 a resolution where the smallest text you need is several pixels high, and to
 crop to the region you need when you can.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>You re-render a page at twice the dpi to read small print. Roughly how do its image tokens change?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q2" value="0"><span>They stay the same.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q2" value="1"><span>About double.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q2" value="2"><span>About four times, because cost grows with area.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q2" value="3"><span>They halve.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Twice the width and twice the height is four times the area. Crop to the region you need when you can.</p>
+</details>
+</div>
 
 ### What VLMs are good and bad at
 
@@ -154,6 +214,25 @@ structured text. They are weaker at:
 
 The last point is why the lab reconciles VLM output with OCR. Treat a VLM
 transcription as a strong but fallible reader, not ground truth.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A VLM is asked to transcribe a blurred digit on a meter photo. What is the most likely behaviour?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q3" value="0"><span>It says the digit is unreadable.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q3" value="1"><span>It returns a confident digit, possibly wrong.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q3" value="2"><span>It refuses the whole image.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q3" value="3"><span>It returns a bounding box only.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> That is why the prompt must allow “not visible” and why the lab reconciles VLM numbers with confident OCR.</p>
+</details>
+</div>
 
 ### Prompting a VLM
 
@@ -195,12 +274,36 @@ each month" is glued onto the pets paragraph. "When is my rent due?" then
 fails, and "When are the bins collected?" comes back mixed with deposit
 text.
 
+<figure class="lesson-figure">
+{% include figures/week-36/reading-order.svg %}
+<figcaption><strong>Figure 3.</strong> Numbers are the order each method reads blocks; the line follows it. Naive order glues the end of the rent paragraph onto the pets paragraph.</figcaption>
+</figure>
+
 Layout-aware ordering detects columns and reads each column top to bottom
 inside a band, with full-width blocks (titles, wide paragraphs, tables)
 separating bands. Real layout models do this with learned reading-order
 heads; the lab's rule is twenty lines of Python and fixes its fixture. The
 lesson is to look at the text your pipeline actually produced before you
 blame retrieval.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>“When is my rent due?” fails, but the agreement clearly says “payable on the first day of each month”. Where do you look first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q4" value="0"><span>The embedding model.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q4" value="1"><span>The text ingestion actually produced: naive reading order may have split that sentence across paragraphs.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q4" value="2"><span>The LLM temperature.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q4" value="3"><span>The TTS voice.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Look at the extracted text before blaming retrieval.</p>
+</details>
+</div>
 
 ### Tables, forms and figures
 
@@ -228,6 +331,11 @@ without reconciliation, the assistant tells the caller the wrong water
 charge with a correct-looking citation. That is the most dangerous failure
 in the whole lab, and it only shows up because the evaluation checks the
 exact number.
+
+<figure class="lesson-figure">
+{% include figures/week-36/route-reconcile.svg %}
+<figcaption><strong>Figure 4.</strong> Without the reconcile step the assistant cites the right page and states the wrong number.</figcaption>
+</figure>
 
 ### Chunks keep their provenance
 
@@ -259,6 +367,25 @@ documents isolated (the lab's `library(owner)` never loads another tenant's
 file), and apply the controls from Weeks 11 and 31. Uploaded documents also
 carry personal data, so retention and redaction rules apply to page images,
 not just to extracted text.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Overall extraction accuracy is 97%. Why also report it by page type?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q5" value="0"><span>It looks better.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q5" value="1"><span>Clean digital pages dominate the average and hide the scans and photos that actually need a VLM.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q5" value="2"><span>Regulators require it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q5" value="3"><span>Page type changes the WER.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Measure at the level the answer depends on, split by clean, scanned and photographed pages.</p>
+</details>
+</div>
 
 ## Speech-to-text
 
@@ -319,6 +446,25 @@ teams:
 Character error rate (CER) is the same calculation over characters, and is
 preferred for languages without spaces and for OCR.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The caller said “gas bill”; the transcript says “glass bill”. One substitution in three words. What does this show?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q6" value="0"><span>WER is a perfect task metric.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q6" value="1"><span>Entity errors matter more than their WER share, so track them separately.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q6" value="2"><span>The normaliser is wrong.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q6" value="3"><span>The VAD failed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A harmless “a” for “my” has the same WER weight as a wrong entity that breaks the answer.</p>
+</details>
+</div>
+
 ### Confidence, confirmation and vocabulary
 
 Most engines return a confidence or probability per word. These are rarely
@@ -338,6 +484,25 @@ Decoder-based recognisers can produce fluent text from silence or noise
 (Whisper is known for this on long silent stretches). Run a voice activity
 detector before transcription, drop segments with no speech, and treat a
 transcript of non-speech audio as an error in your evaluation set.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A Whisper-based recogniser returns a fluent sentence for 20 seconds of near-silence. What prevents this?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q7" value="0"><span>A larger model.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q7" value="1"><span>A voice activity detector before transcription, dropping segments with no speech.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q7" value="2"><span>A higher temperature.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q7" value="3"><span>Raising the WER threshold.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Decoder-based recognisers can hallucinate on silence; count transcripts of non-speech as errors in evaluation.</p>
+</details>
+</div>
 
 ## Text-to-speech
 
@@ -391,6 +556,25 @@ callers they are talking to an automated system, and check the licence of
 both the engine and each voice model. Piper, used in the optional lab, is
 GPL-licensed; that matters if you ship it inside a product.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>How should the spoken answer read “Meter 4471”?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q8" value="0"><span>“Meter four thousand four hundred and seventy-one”</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q8" value="1"><span>“Meter four four seven one”</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q8" value="2"><span>“Meter forty-four seventy-one point”</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q8" value="3"><span>Skip the number.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Identifiers are digits, not quantities. Amounts such as £1,240 are read as quantities.</p>
+</details>
+</div>
+
 ## Real-time voice agents
 
 ### Cascaded or speech-to-speech
@@ -407,6 +591,25 @@ For an assistant that must cite documents, call tools and leave an audit
 trail, start cascaded. Speech-to-speech models are improving quickly; check
 current options and measure them against the same evaluation set rather
 than trusting a demo.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The assistant must cite documents, call tools and keep an audit trail. Which architecture do you start with?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q9" value="0"><span>Speech-to-speech, for lower latency.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q9" value="1"><span>Cascaded STT, LLM and TTS, because every stage has text you can retrieve on, filter, log and test.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q9" value="2"><span>TTS only.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q9" value="3"><span>Whichever demo sounded best.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Measure speech-to-speech options on the same evaluation set before switching.</p>
+</details>
+</div>
 
 ### Transport
 
@@ -456,6 +659,11 @@ who says "I got a bill today." and pauses before the question. Keep a way
 to recover: if the caller starts speaking again within a moment of the
 endpoint, cancel the reply and keep listening.
 
+<figure class="lesson-figure">
+{% include figures/week-36/endpoint-sweep.svg %}
+<figcaption><strong>Figure 5.</strong> Fixed timeouts trade cut-offs for waiting; a semantic check moves toward the corner you want.</figcaption>
+</figure>
+
 ### Barge-in and backchannels
 
 Callers interrupt. When they do, the agent must stop speaking quickly, and
@@ -472,6 +680,25 @@ In practice the transcript of an interruption arrives after the decision has
 to be made, so systems lower the volume or pause on speech onset and decide
 once a few hundred milliseconds of transcript arrive.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The caller interrupts after hearing “The monthly rent is one thousand two”. What goes into the conversation history?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q10" value="0"><span>The full planned reply.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q10" value="1"><span>Only the words actually played.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q10" value="2"><span>Nothing.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q10" value="3"><span>The caller’s interruption only.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Otherwise the model believes the caller heard a sentence they never heard, and later turns go wrong.</p>
+</details>
+</div>
+
 ### The latency budget
 
 Measure from the end of the caller's speech to the first audio they hear.
@@ -481,6 +708,11 @@ The lab's illustrative stages, with plus or minus 25 % jitter, give:
 | --- | --- | --- | --- |
 | Blocking: whole reply, then whole audio | 2,184 ms | 2,873 ms | no |
 | Streaming: first sentence to TTS, first packet played | 1,278 ms | 1,479 ms | yes |
+
+<figure class="lesson-figure">
+{% include figures/week-36/latency.svg %}
+<figcaption><strong>Figure 6.</strong> The lab’s illustrative stage times with ±25% jitter; measure your own.</figcaption>
+</figure>
 
 Streaming changes the first-audio clock from "the whole answer" to "the
 first sentence". That is why the TTS chunker matters: the lab splits long
@@ -500,6 +732,25 @@ apply, with one addition: **read back anything that changes state** before
 doing it ("I'll book a repair visit for Tuesday the fourth at nine. Shall I
 go ahead?"), because a misheard date is much more likely than a mistyped
 one. Read numbers back digit by digit.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The agent is about to book a repair visit from a spoken date. What should it do first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w36-q11" value="0"><span>Book it and send a confirmation email.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q11" value="1"><span>Read the date and time back and ask the caller to confirm.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q11" value="2"><span>Ask the caller to type the date.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q11" value="3"><span>Use the most likely date silently.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A misheard date is far more likely than a mistyped one, so read back anything that changes state.</p>
+</details>
+</div>
 
 ## Run the lab
 
@@ -558,6 +809,25 @@ makes it look checked.
 Read the failures, not just the scores. The unchecked VLM variant is more
 accurate than layout OCR overall and also the only one that invents a
 number. An accuracy-only gate would have shipped it.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The unreconciled VLM variant scores 0.885 accuracy, above layout-only OCR at 0.808. Why does the gate fail it?</legend>
+<label class="lesson-check-option" data-correct><input type="radio" name="w36-q12" value="0"><span>Its accuracy is below 0.95 and it gives one confidently wrong answer (£36.20); the gate allows zero.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q12" value="1"><span>It is too slow.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q12" value="2"><span>It uses too many tokens.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w36-q12" value="3"><span>It never cites pages.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>A.</strong> “I can’t find that” sends a caller to a human; a wrong number with a citation sends them away misinformed.</p>
+</details>
+</div>
 
 ## Know what this lab proves
 
@@ -630,6 +900,20 @@ Keep these in your portfolio:
   measured time to first audio;
 - a short note on what you would measure before putting this in front of
   real callers.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Every converter is lossy: measure each stage on its own and end to end.</li>
+<li>Image tokens grow with area; route only hard pages to a VLM and reconcile its numbers with confident OCR.</li>
+<li>Fix reading order, keep table headers with rows, and give every chunk a page to cite.</li>
+<li>Use corpus WER with a published normaliser, track entity errors, and confirm low-confidence content words.</li>
+<li>Write answers for the ear; tune VAD and endpointing, truncate history on barge-in, and stream to meet the p95 budget.</li>
+<li>Gate on zero confidently wrong answers as well as accuracy.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

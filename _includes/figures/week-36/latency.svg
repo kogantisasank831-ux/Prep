@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w36-latency-title w36-latency-desc">
+<title id="w36-latency-title">Blocking versus streaming first audio</title>
+<desc id="w36-latency-desc">From end of speech to first audio. Blocking: p50 2,184 ms, p95 2,873 ms, over the 1,500 ms p95 budget. Streaming the first sentence to TTS: p50 1,278 ms, p95 1,479 ms, within budget.</desc>
+<defs>
+<marker id="w36-latency-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-latency-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-latency-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-latency-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="118" y="60" text-anchor="end">blocking</text>
+<rect class="fig-box-danger" x="130" y="30" width="395.8" height="20" rx="3"/>
+<text class="fig-small" x="531.85" y="45" text-anchor="start">p50 2,184 ms</text>
+<rect class="fig-box-danger" x="130" y="56" width="520.7" height="20" rx="3"/>
+<text class="fig-small" x="656.731" y="71" text-anchor="start">p95 2,873 ms</text>
+<text class="fig-small" x="118" y="130" text-anchor="end">streaming</text>
+<rect class="fig-box-accent" x="130" y="100" width="231.6" height="20" rx="3"/>
+<text class="fig-small" x="407.875" y="115" text-anchor="start">p50 1,278 ms</text>
+<rect class="fig-box-accent" x="130" y="126" width="268.1" height="20" rx="3"/>
+<text class="fig-small" x="407.875" y="141" text-anchor="start">p95 1,479 ms</text>
+<polyline class="fig-arrow fig-arrow-danger" points="401.9,20 401.9,170"/>
+<text class="fig-label fig-label-danger" x="401.875" y="192" text-anchor="middle">1,500 ms p95 budget</text>
+</svg>

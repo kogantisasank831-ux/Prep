@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w38-apply-title w38-apply-desc">
+<title id="w38-apply-title">What happens on kubectl apply</title>
+<desc id="w38-apply-desc">kubectl sends a Deployment to the API server, which stores it in etcd. The Deployment and ReplicaSet controllers create a ReplicaSet and pod objects. The scheduler binds each pod to a node. The node&#x27;s kubelet pulls the image and starts containers. When readiness passes, the pod is marked ready in its Service&#x27;s EndpointSlice and kube-proxy sends it traffic. Each component watches the API; none calls another.</desc>
+<defs>
+<marker id="w38-apply-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-apply-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-apply-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-apply-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15.0" y="25" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="80" y="56.75" text-anchor="middle">1. API server</text>
+<text class="fig-small" x="80" y="74.25" text-anchor="middle">validate, store</text>
+<rect class="fig-box" x="165.0" y="25" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="230" y="56.75" text-anchor="middle">2. controllers</text>
+<text class="fig-small" x="230" y="74.25" text-anchor="middle">ReplicaSet, pods</text>
+<polyline class="fig-arrow fig-arrow-accent" points="147,60 163,60" marker-end="url(#w38-apply-head-accent)"/>
+<rect class="fig-box" x="315.0" y="25" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="380" y="56.75" text-anchor="middle">3. scheduler</text>
+<text class="fig-small" x="380" y="74.25" text-anchor="middle">bind to node</text>
+<polyline class="fig-arrow fig-arrow-accent" points="297,60 313,60" marker-end="url(#w38-apply-head-accent)"/>
+<rect class="fig-box" x="465.0" y="25" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="530" y="56.75" text-anchor="middle">4. kubelet</text>
+<text class="fig-small" x="530" y="74.25" text-anchor="middle">pull, start</text>
+<polyline class="fig-arrow fig-arrow-accent" points="447,60 463,60" marker-end="url(#w38-apply-head-accent)"/>
+<rect class="fig-box-alt" x="615.0" y="25" width="130.0" height="70" rx="10"/>
+<text class="fig-text" x="680" y="56.75" text-anchor="middle">5. ready</text>
+<text class="fig-small" x="680" y="74.25" text-anchor="middle">EndpointSlice</text>
+<polyline class="fig-arrow fig-arrow-accent" points="597,60 613,60" marker-end="url(#w38-apply-head-accent)"/>
+<rect class="fig-box" x="15" y="130" width="128" height="45" rx="6"/>
+<text class="fig-small" x="79" y="156.75" text-anchor="middle">etcd</text>
+<polyline class="fig-arrow" points="79,97 79,128" marker-end="url(#w38-apply-head)"/>
+<text class="fig-small" x="450" y="150" text-anchor="middle">Each component watches the API and acts on differences;</text>
+<text class="fig-small" x="450" y="172" text-anchor="middle">none calls another, so it heals itself and is eventually consistent</text>
+</svg>
