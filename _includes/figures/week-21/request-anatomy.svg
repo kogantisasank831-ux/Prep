@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w21-anatomy-title w21-anatomy-desc">
+<title id="w21-anatomy-title">Where cost and time go in one request</title>
+<desc id="w21-anatomy-desc">Cost is input tokens times input price plus output tokens times output price, with reasoning tokens billed as output. Latency is queue time plus prefill, which reads the input, plus decode, which writes output tokens one by one. extract-1 is input-heavy with 5,000 tokens in and 180 out; recommend-1 is output-heavy with 500 tokens out.</desc>
+<defs>
+<marker id="w21-anatomy-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-anatomy-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-anatomy-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-anatomy-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="30" width="120" height="60" rx="10"/>
+<text class="fig-text" x="75" y="65.5" text-anchor="middle">Queue</text>
+<rect class="fig-box-alt" x="145" y="30" width="250" height="60" rx="10"/>
+<text class="fig-text" x="270" y="56.75" text-anchor="middle">Prefill</text>
+<text class="fig-small" x="270" y="74.25" text-anchor="middle">reads all input tokens</text>
+<rect class="fig-box-accent" x="405" y="30" width="340" height="60" rx="10"/>
+<text class="fig-text" x="575" y="56.75" text-anchor="middle">Decode</text>
+<text class="fig-small" x="575" y="74.25" text-anchor="middle">writes output tokens one by one</text>
+<text class="fig-small" x="270" y="115" text-anchor="middle">input-heavy: extract-1</text>
+<text class="fig-small" x="270" y="135" text-anchor="middle">5,000 in → prune optional context</text>
+<text class="fig-small" x="575" y="115" text-anchor="middle">output-heavy: recommend-1</text>
+<text class="fig-small" x="575" y="135" text-anchor="middle">500 out → shorter output, routing</text>
+<text class="fig-small" x="380" y="180" text-anchor="middle">Output is usually priced higher per token and generated sequentially</text>
+<text class="fig-small" x="380" y="205" text-anchor="middle">Reasoning tokens are billed as output even though you never see them</text>
+</svg>

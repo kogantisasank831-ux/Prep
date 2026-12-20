@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w20-circuit-title w20-circuit-desc">
+<title id="w20-circuit-title">Circuit breaker states</title>
+<desc id="w20-circuit-desc">Closed: calls flow and successes reset failures. When failures reach the threshold the circuit opens and calls fail fast. After the recovery interval it becomes half-open and allows a limited probe. A successful probe closes it; a failed probe opens it again.</desc>
+<defs>
+<marker id="w20-circuit-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-circuit-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-circuit-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-circuit-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="30" y="70" width="180" height="80" rx="10"/>
+<text class="fig-text" x="120" y="106.75" text-anchor="middle">Closed</text>
+<text class="fig-small" x="120" y="124.25" text-anchor="middle">calls flow</text>
+<rect class="fig-box-danger" x="290" y="70" width="180" height="80" rx="10"/>
+<text class="fig-text" x="380" y="106.75" text-anchor="middle">Open</text>
+<text class="fig-small" x="380" y="124.25" text-anchor="middle">fail fast, no attempt</text>
+<rect class="fig-box-alt" x="550" y="70" width="180" height="80" rx="10"/>
+<text class="fig-text" x="640" y="106.75" text-anchor="middle">Half-open</text>
+<text class="fig-small" x="640" y="124.25" text-anchor="middle">limited probe</text>
+<polyline class="fig-arrow fig-arrow-danger" points="212,95 288,95" marker-end="url(#w20-circuit-head-danger)"/>
+<text class="fig-small" x="250" y="85" text-anchor="middle">2 failures</text>
+<polyline class="fig-arrow fig-arrow-alt" points="472,95 548,95" marker-end="url(#w20-circuit-head-alt)"/>
+<text class="fig-small" x="510" y="85" text-anchor="middle">interval</text>
+<polyline class="fig-arrow fig-arrow-accent" points="560,152 560,195 200,195 120,152" marker-end="url(#w20-circuit-head-accent)"/>
+<text class="fig-small" x="380" y="188" text-anchor="middle">probe succeeds</text>
+<polyline class="fig-arrow fig-arrow-danger" points="600,68 600,35 380,35 380,68" marker-end="url(#w20-circuit-head-danger)"/>
+<text class="fig-small" x="490" y="28" text-anchor="middle">probe fails</text>
+<text class="fig-small" x="380" y="222" text-anchor="middle">One circuit per dependency: a broken vector store must not block the catalog API</text>
+</svg>

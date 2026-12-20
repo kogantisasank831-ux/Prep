@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w20-terminal-title w20-terminal-desc">
+<title id="w20-terminal-title">Every job ends in a controlled state</title>
+<desc id="w20-terminal-desc">Each accepted job passes through classification and policy and ends as completed when the primary dependency produced a valid result, degraded when a declared fallback produced a valid but reduced result, or dead_letter when processing stopped with safe diagnostic metadata.</desc>
+<defs>
+<marker id="w20-terminal-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-terminal-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-terminal-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-terminal-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="60" width="160" height="80" rx="10"/>
+<text class="fig-text" x="95" y="105.5" text-anchor="middle">Accepted job</text>
+<rect class="fig-box-alt" x="220" y="60" width="180" height="80" rx="10"/>
+<text class="fig-text" x="310" y="96.75" text-anchor="middle">Classify + policy</text>
+<text class="fig-small" x="310" y="114.25" text-anchor="middle">retry, fall back, stop</text>
+<rect class="fig-box-accent" x="460" y="15" width="285" height="50" rx="8"/>
+<text class="fig-text" x="602.5" y="36.75" text-anchor="middle">completed</text>
+<text class="fig-small" x="602.5" y="54.25" text-anchor="middle">primary result valid</text>
+<polyline class="fig-arrow fig-arrow-accent" points="402,100 458,40" marker-end="url(#w20-terminal-head-accent)"/>
+<rect class="fig-box-alt" x="460" y="77" width="285" height="50" rx="8"/>
+<text class="fig-text" x="602.5" y="98.75" text-anchor="middle">degraded</text>
+<text class="fig-small" x="602.5" y="116.25" text-anchor="middle">declared fallback, visible</text>
+<polyline class="fig-arrow fig-arrow-accent" points="402,100 458,102" marker-end="url(#w20-terminal-head-accent)"/>
+<rect class="fig-box-danger" x="460" y="139" width="285" height="50" rx="8"/>
+<text class="fig-text" x="602.5" y="160.75" text-anchor="middle">dead_letter</text>
+<text class="fig-small" x="602.5" y="178.25" text-anchor="middle">stopped, safe metadata</text>
+<polyline class="fig-arrow fig-arrow-danger" points="402,100 458,164" marker-end="url(#w20-terminal-head-danger)"/>
+<polyline class="fig-arrow" points="177,100 218,100" marker-end="url(#w20-terminal-head)"/>
+<text class="fig-small" x="380" y="210" text-anchor="middle">Reliability is ending every unit of work in a known, observable state</text>
+</svg>

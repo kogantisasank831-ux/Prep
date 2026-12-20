@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w22-identity-title w22-identity-desc">
+<title id="w22-identity-title">Identity outside the arguments</title>
+<desc id="w22-identity-desc">A dangerous signature lets the model supply tenant_id, actor_id and scopes. The lab tool accepts only supplier_id; the Principal comes from a trusted transport boundary. A supplier owned by another tenant returns the same not_found as a nonexistent ID.</desc>
+<defs>
+<marker id="w22-identity-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-identity-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-identity-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-identity-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="15" y="25" width="340" height="95" rx="10"/>
+<text class="fig-text" x="185" y="60.5" text-anchor="middle">Dangerous</text>
+<text class="fig-small" x="185" y="78" text-anchor="middle">lookup(tenant_id, actor_id,</text>
+<text class="fig-small" x="185" y="95.5" text-anchor="middle">scopes, supplier_id)</text>
+<rect class="fig-box-accent" x="405" y="25" width="340" height="95" rx="10"/>
+<text class="fig-text" x="575" y="60.5" text-anchor="middle">Lab</text>
+<text class="fig-small" x="575" y="78" text-anchor="middle">supplier_lookup(supplier_id)</text>
+<text class="fig-small" x="575" y="95.5" text-anchor="middle">Principal from transport</text>
+<rect class="fig-box" x="15" y="145" width="340" height="50" rx="8"/>
+<text class="fig-small" x="185" y="174.25" text-anchor="middle">supplier-909 (other tenant) → not_found</text>
+<rect class="fig-box" x="405" y="145" width="340" height="50" rx="8"/>
+<text class="fig-small" x="575" y="174.25" text-anchor="middle">supplier-xyz (nonexistent) → not_found</text>
+<text class="fig-small" x="380" y="213" text-anchor="middle">Identical responses: probing IDs reveals nothing</text>
+</svg>

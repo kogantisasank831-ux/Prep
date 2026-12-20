@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w21-prefix-title w21-prefix-desc">
+<title id="w21-prefix-title">Response cache and prefix cache</title>
+<desc id="w21-prefix-desc">A response cache skips the model call when the full key matches: tenant, model, prompt version and data version. A prefix cache still makes the call but reuses the processed stable beginning of the prompt: system prompt, tool definitions, shared documents. Put stable content first and variable content such as the question and retrieved passages last; a timestamp at the top defeats the cache.</desc>
+<defs>
+<marker id="w21-prefix-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-prefix-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-prefix-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-prefix-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15" y="25" width="300" height="150" rx="10"/>
+<text class="fig-text" x="165" y="70.5" text-anchor="middle">Response cache</text>
+<text class="fig-small" x="165" y="88" text-anchor="middle">skips the call</text>
+<text class="fig-small" x="165" y="105.5" text-anchor="middle">key: tenant, model,</text>
+<text class="fig-small" x="165" y="123" text-anchor="middle">prompt version, data version</text>
+<text class="fig-small" x="165" y="140.5" text-anchor="middle">read-like tasks only</text>
+<rect class="fig-box-accent" x="360" y="25" width="385" height="45" rx="6"/>
+<text class="fig-small" x="552.5" y="51.75" text-anchor="middle">system prompt + tool definitions</text>
+<rect class="fig-box-accent" x="360" y="75" width="385" height="45" rx="6"/>
+<text class="fig-small" x="552.5" y="101.75" text-anchor="middle">long shared document</text>
+<rect class="fig-box" x="360" y="125" width="385" height="50" rx="6"/>
+<text class="fig-small" x="552.5" y="154.25" text-anchor="middle">question + retrieved passages (variable, last)</text>
+<text class="fig-small" x="552" y="195" text-anchor="middle">prefix cache reuses the stable top</text>
+<text class="fig-small" x="380" y="220" text-anchor="middle">A timestamp or request ID at the top defeats prefix caching for every request</text>
+</svg>

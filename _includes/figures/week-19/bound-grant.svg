@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-labelledby="w19-grant-title w19-grant-desc">
+<title id="w19-grant-title">A grant bound to one exact write</title>
+<desc id="w19-grant-desc">The approval grant binds tenant and principal, run and case, request ID and tool, the SHA-256 digest of canonical arguments, and the approving human. A missing grant gives approval_required, an unknown one approval_not_found and any changed field approval_mismatch. A valid grant is consumed before dispatch.</desc>
+<defs>
+<marker id="w19-grant-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-grant-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-grant-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-grant-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="25" width="300" height="160" rx="10"/>
+<text class="fig-text" x="165" y="66.75" text-anchor="middle">Grant binds</text>
+<text class="fig-small" x="165" y="84.25" text-anchor="middle">tenant + principal</text>
+<text class="fig-small" x="165" y="101.75" text-anchor="middle">run + case</text>
+<text class="fig-small" x="165" y="119.25" text-anchor="middle">request ID + tool</text>
+<text class="fig-small" x="165" y="136.75" text-anchor="middle">SHA-256 of canonical args</text>
+<text class="fig-small" x="165" y="154.25" text-anchor="middle">approving human</text>
+<rect class="fig-box" x="360" y="15" width="170" height="36" rx="6"/>
+<text class="fig-small" x="445" y="37.25" text-anchor="middle">no grant</text>
+<rect class="fig-box-danger" x="565" y="15" width="180" height="36" rx="6"/>
+<text class="fig-small" x="655" y="37.25" text-anchor="middle">approval_required</text>
+<polyline class="fig-arrow fig-arrow-danger" points="532,33 563,33" marker-end="url(#w19-grant-head-danger)"/>
+<rect class="fig-box" x="360" y="60" width="170" height="36" rx="6"/>
+<text class="fig-small" x="445" y="82.25" text-anchor="middle">unknown grant</text>
+<rect class="fig-box-danger" x="565" y="60" width="180" height="36" rx="6"/>
+<text class="fig-small" x="655" y="82.25" text-anchor="middle">approval_not_found</text>
+<polyline class="fig-arrow fig-arrow-danger" points="532,78 563,78" marker-end="url(#w19-grant-head-danger)"/>
+<rect class="fig-box" x="360" y="105" width="170" height="36" rx="6"/>
+<text class="fig-small" x="445" y="127.25" text-anchor="middle">any field changed</text>
+<rect class="fig-box-danger" x="565" y="105" width="180" height="36" rx="6"/>
+<text class="fig-small" x="655" y="127.25" text-anchor="middle">approval_mismatch</text>
+<polyline class="fig-arrow fig-arrow-danger" points="532,123 563,123" marker-end="url(#w19-grant-head-danger)"/>
+<rect class="fig-box" x="360" y="150" width="170" height="36" rx="6"/>
+<text class="fig-small" x="445" y="172.25" text-anchor="middle">exact match</text>
+<rect class="fig-box-accent" x="565" y="150" width="180" height="36" rx="6"/>
+<text class="fig-small" x="655" y="172.25" text-anchor="middle">consumed, then dispatch</text>
+<polyline class="fig-arrow fig-arrow-accent" points="532,168 563,168" marker-end="url(#w19-grant-head-accent)"/>
+<text class="fig-small" x="380" y="220" text-anchor="middle">A failed write needs a fresh human decision: the grant is not replayed</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w21-router-title w21-router-desc">
+<title id="w21-router-title">A small, inspectable router</title>
+<desc id="w21-router-desc">Routing and extraction start on the small model and recommendations on the large model. If the estimated quality is below the floor, the request escalates once to the large model. Work above the per-request cost budget is rejected explicitly. Budget and routing policy live in trusted application code.</desc>
+<defs>
+<marker id="w21-router-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-router-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-router-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-router-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="85" width="150" height="70" rx="10"/>
+<text class="fig-text" x="90" y="116.75" text-anchor="middle">Request</text>
+<text class="fig-small" x="90" y="134.25" text-anchor="middle">task class</text>
+<rect class="fig-box-alt" x="215" y="25" width="200" height="60" rx="10"/>
+<text class="fig-text" x="315" y="51.75" text-anchor="middle">Small model</text>
+<text class="fig-small" x="315" y="69.25" text-anchor="middle">routing, extraction</text>
+<rect class="fig-box-accent" x="215" y="155" width="200" height="60" rx="10"/>
+<text class="fig-text" x="315" y="181.75" text-anchor="middle">Large model</text>
+<text class="fig-small" x="315" y="199.25" text-anchor="middle">recommendation</text>
+<polyline class="fig-arrow fig-arrow-alt" points="167,110 213,55" marker-end="url(#w21-router-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="167,130 213,185" marker-end="url(#w21-router-head-accent)"/>
+<rect class="fig-box" x="470" y="25" width="130" height="60" rx="8"/>
+<text class="fig-text" x="535" y="60.5" text-anchor="middle">below floor?</text>
+<polyline class="fig-arrow" points="417,55 468,55" marker-end="url(#w21-router-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="535,87 535,185 417,185" marker-end="url(#w21-router-head-accent)"/>
+<text class="fig-small" x="600" y="145" text-anchor="middle">escalate once</text>
+<rect class="fig-box-accent" x="630" y="25" width="115" height="60" rx="8"/>
+<text class="fig-text" x="687.5" y="60.5" text-anchor="middle">accept</text>
+<polyline class="fig-arrow fig-arrow-accent" points="602,55 628,55" marker-end="url(#w21-router-head-accent)"/>
+<rect class="fig-box-danger" x="630" y="155" width="115" height="60" rx="8"/>
+<text class="fig-text" x="687.5" y="181.75" text-anchor="middle">reject</text>
+<text class="fig-small" x="687.5" y="199.25" text-anchor="middle">over budget</text>
+<polyline class="fig-arrow fig-arrow-danger" points="90,157 90,232 687,232 687,217" marker-end="url(#w21-router-head-danger)"/>
+<text class="fig-small" x="380" y="226" text-anchor="middle">cost above per-request budget</text>
+</svg>

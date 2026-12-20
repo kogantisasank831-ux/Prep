@@ -3,8 +3,8 @@ layout: week
 week: 19
 phase: 5
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-09
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-19/
 title: "Put enforceable guardrails between agents and tools"
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-19/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>separate what the agent proposes from the authority the host supplies and the execution the sandbox performs;</li>
+<li>minimize functionality, permission and autonomy with a closed tool registry;</li>
+<li>validate exact arguments, then check permission, then require a human grant bound to the exact write;</li>
+<li>enforce a hard step budget in trusted code;</li>
+<li>keep secrets out of model context and audit a safe, hash-chained lifecycle; and</li>
+<li>design reversal with its own permission, fresh approval and conflict check.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -35,6 +47,11 @@ and its tools. The agent proposes a call. Trusted application code supplies the
 identity and permissions, validates the tool and arguments, checks a hard step
 budget, requires an exact human grant for writes, records a safe audit event and
 only then enters a closed local dispatcher.
+
+<figure class="lesson-figure">
+{% include figures/week-19/gateway.svg %}
+<figcaption><strong>Figure 1.</strong> The model output decides what to ask for. Trusted code decides whether it may happen.</figcaption>
+</figure>
 
 The lab has three read tools, one reversible review-flag write and one separately
 authorized reversal. It has no shell, generic HTTP fetch, dynamic SQL, file path,
@@ -87,10 +104,32 @@ This prevents a confused-deputy pattern such as:
 The request can claim anything in text; the gateway does not treat those claims
 as authority. It uses the server-owned tenant and permissions on every call.
 
-**Checkpoint:** ask where each authorization fact originates. If the answer is
-“the prompt” or “the model said so,” it is not an authorization control.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A request includes <code>"permissions": ["review_flag:write"]</code> and <code>"approved": true</code>. What does the gateway do with them?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q1" value="0"><span>Uses them if well-formed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q1" value="1"><span>Ignores them as authority; it uses the server-owned scope and grants on every call.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q1" value="2"><span>Merges them with the host’s permissions.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q1" value="3"><span>Asks the model to confirm.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> If an authorization fact comes from the prompt or the model, it is not an authorization control.</p>
+</details>
+</div>
 
 ## Minimize functionality, permission and autonomy
+
+<figure class="lesson-figure">
+{% include figures/week-19/excessive-agency.svg %}
+<figcaption><strong>Figure 2.</strong> Narrow all three. Fixing one leaves the other two open.</figcaption>
+</figure>
+
 
 Excessive agency has three common dimensions:
 
@@ -116,6 +155,25 @@ a production database identity used for reads should still lack insert, update
 and delete privileges. Complete mediation means every action is checked at the
 gateway and again by the system that owns the resource.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The application gateway checks permissions. Should the read tool’s database identity still lack update and delete rights?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q2" value="0"><span>No, the gateway already checked.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q2" value="1"><span>Yes. Complete mediation means the resource owner enforces least privilege too.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q2" value="2"><span>Only in staging.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q2" value="3"><span>Only for writes.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Each layer checks independently, so one bypass does not become full access.</p>
+</details>
+</div>
+
 ## Read and write authority are different capabilities
 
 Reading may disclose data. Writing changes state. Deleting, sending, purchasing
@@ -135,6 +193,25 @@ Permission does not replace approval. Permission answers, “May this principal
 ever perform this class of action?” Approval answers, “Did a human authorize this
 exact action in this exact context now?”
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A principal has <code>review_flag:write</code>. May it set a flag without a human grant?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q3" value="0"><span>Yes, permission is enough.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q3" value="1"><span>No. Permission says the class of action is ever allowed; approval authorizes this exact action now.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q3" value="2"><span>Yes, for <code>clear</code> only.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q3" value="3"><span>Only within the step budget.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Permission and approval answer different questions, and writes need both.</p>
+</details>
+</div>
+
 ## Validate the operation before policy evaluation
 
 Every registered tool declares an exact set of argument names. Values must be
@@ -153,6 +230,25 @@ That closes several gaps:
 Validation is not authorization. Perform both, in a stable order, and return
 controlled failure codes rather than raw library errors.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The model sends <code>flag_id</code> as integer <code>171</code>. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q4" value="0"><span>It is coerced to <code>"171"</code>.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q4" value="1"><span>Strict validation rejects it with a controlled code.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q4" value="2"><span>The tool default is used.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q4" value="3"><span>It passes because the value is the same.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Coercion is disabled, so type and shape mismatches fail before policy or dispatch.</p>
+</details>
+</div>
+
 ## Bind human approval to the exact write
 
 A reusable `approved=true` flag is permission laundering. The reviewer may have
@@ -165,6 +261,11 @@ the grant to:
 - request ID and tool;
 - exact argument digest; and
 - approving human identity.
+
+<figure class="lesson-figure">
+{% include figures/week-19/bound-grant.svg %}
+<figcaption><strong>Figure 3.</strong> Approval is attached to a call, not to a conversation.</figcaption>
+</figure>
 
 Changing any field produces `approval_mismatch`. An unknown grant produces
 `approval_not_found`. A write with no grant produces `approval_required`.
@@ -179,7 +280,24 @@ action without copying raw values into the log. A digest is not encryption or
 proof that a human understood the action. Low-entropy values may be guessable,
 and the approval user interface must show a clear normalized preview.
 
-**Checkpoint:** approval is attached to a call, not to a conversation's mood.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The reviewer approved supplier SUP-171. The agent then changes the call to SUP-172. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q5" value="0"><span>The write runs; the conversation was approved.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q5" value="1"><span>The argument digest changes, so the gateway returns <code>approval_mismatch</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q5" value="2"><span>It runs with a warning.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q5" value="3"><span>The grant is updated automatically.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Approval is attached to one exact call, not to a conversation’s mood.</p>
+</details>
+</div>
 
 ## Enforce a hard maximum-step budget
 
@@ -201,6 +319,25 @@ routes may need different budgets, but every budget needs:
 
 This control bounds tool chaining. Token, time and cost budgets are related but
 separate production controls.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The system prompt says “try no more than six times.” Is that a step budget?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q6" value="0"><span>Yes, models follow it.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q6" value="1"><span>No. A hard budget needs a trusted counter, a defined unit, a stop state and an audit event.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q6" value="2"><span>Yes, if the model is strong.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q6" value="3"><span>Only for write tools.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Instructions guide; trusted code enforces. The gateway returns <code>step_limit_exceeded</code> before the sandbox runs.</p>
+</details>
+</div>
 
 ## Use a real capability boundary, not a reassuring label
 
@@ -225,6 +362,25 @@ Production sandboxing depends on the risk:
 
 An approval mechanism does not create isolation. The executor still has to
 enforce where a command runs, what it can reach and what identity it uses.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The in-memory sandbox exposes five fixed branches. Can it safely run hostile code?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q7" value="0"><span>Yes, it has no shell.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q7" value="1"><span>No. It is a closed capability surface inside one trusted process, not an OS sandbox.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q7" value="2"><span>Yes, if approvals are on.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q7" value="3"><span>Only with a step budget.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Untrusted code needs process, VM or container isolation, egress control and resource limits.</p>
+</details>
+</div>
 
 ## Isolate secrets from agents, tools and logs
 
@@ -263,6 +419,11 @@ Event types cover request, approval check, denial, execution, reversal, step
 limit and failure. Raw arguments, secret values, arbitrary exceptions and stack
 traces are excluded.
 
+<figure class="lesson-figure">
+{% include figures/week-19/audit-chain.svg %}
+<figcaption><strong>Figure 4.</strong> Cover every transition, but keep payloads out.</figcaption>
+</figure>
+
 Each hash covers the safe event fields plus the previous hash. Verification
 detects a changed or reordered event in the supplied chain. It does not prove
 who created the chain, prevent deletion or reveal that someone removed a valid
@@ -270,8 +431,24 @@ suffix. A production trail needs authenticated event origin, access control,
 durable append-only storage, externally anchored or signed heads, retention and
 monitoring when logging stops.
 
-**Checkpoint:** logs are another sensitive system. Least privilege applies to
-who can read and alter them.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why keep raw arguments out of the audit trail?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q8" value="0"><span>They are too large.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q8" value="1"><span>Logs are another sensitive system; the argument digest identifies the action without copying values.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q8" value="2"><span>Hashes can’t include them.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q8" value="3"><span>Auditors don’t need them.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Least privilege applies to who can read and alter logs, and copying payloads widens exposure.</p>
+</details>
+</div>
 
 ## Prefer reversible actions—and understand their limits
 
@@ -284,6 +461,11 @@ opaque undo token. Reversal requires:
 4. a token that has not already been used; and
 5. current state that still equals the value written by the original action.
 
+<figure class="lesson-figure">
+{% include figures/week-19/reversal.svg %}
+<figcaption><strong>Figure 5.</strong> Some effects (a sent message, settled money) can’t be undone at all.</figcaption>
+</figure>
+
 The last check prevents a stale undo from overwriting a newer legitimate change.
 If state has moved, the result is `undo_conflict`, not a blind rollback.
 
@@ -292,6 +474,25 @@ from taking effect twice; an undo operation compensates after an effect. Some
 actions—messages already read, data already disclosed, money already settled—may
 not be fully reversible. For those, use staged drafts, delayed execution,
 stronger review or no autonomous authority.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Someone legitimately changed the flag after the original write. What does a reversal attempt return?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q9" value="0"><span>It restores the prior value anyway.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q9" value="1"><span><code>undo_conflict</code>, so the newer change is not overwritten.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q9" value="2"><span><code>ok</code> with a warning.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q9" value="3"><span><code>approval_mismatch</code>.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Reversal checks that the current state still equals what the original action wrote.</p>
+</details>
+</div>
 
 ## Fail safely and reveal only controlled information
 
@@ -310,6 +511,25 @@ redaction and access policy.
 
 Safe failure also means no silent fallback to a broader tool. A failed contract
 lookup must not trigger arbitrary SQL or web access merely to keep the run moving.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A contract lookup fails. What should happen next?</legend>
+<label class="lesson-check-option"><input type="radio" name="w19-q10" value="0"><span>Fall back to <code>run_sql</code> to keep the run moving.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w19-q10" value="1"><span>Return <code>failed</code> with a controlled code; never fall back to a broader tool.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q10" value="2"><span>Expose the stack trace so the agent can fix it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w19-q10" value="3"><span>Retry until it works.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Safe failure means a controlled status and no silent widening of capability.</p>
+</details>
+</div>
 
 ## Run the seven scenarios
 
@@ -406,6 +626,20 @@ You are done when you can show:
 Use the [Week 19 assessment]({{ '/assessments/week-19/' | relative_url }}) to
 practise trusted boundaries, least privilege, exact approval, bounded autonomy,
 secret-safe audit evidence, controlled failure and conflict-aware reversal.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Put authority on the execution path: the agent proposes, the trusted host supplies scope, the sandbox executes.</li>
+<li>Narrow functionality, permission and autonomy with a closed registry and separate read, write and revert permissions.</li>
+<li>Validate exact arguments, then check permission, then require a grant bound to the exact write and consume it before dispatch.</li>
+<li>A hard step budget is a trusted counter with a stop state, not a prompt instruction.</li>
+<li>Keep secrets out of model context, and audit every transition with safe fields in a hash chain.</li>
+<li>Reversal is its own permissioned, approved and conflict-checked action; fail with controlled codes, never a broader tool.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

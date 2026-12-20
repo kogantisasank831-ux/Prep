@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w21-critical-title w21-critical-desc">
+<title id="w21-critical-title">Optimise the critical path</title>
+<desc id="w21-critical-desc">In the routed strategy the four requests take 8,875 ms one after another but 8,636 ms on the critical path. The 6,576 ms recommendation dominates; making extractions faster barely changes the total.</desc>
+<defs>
+<marker id="w21-critical-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-critical-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-critical-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-critical-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="30" width="591.84" height="50" rx="6"/>
+<text class="fig-text" x="310.92" y="51.75" text-anchor="middle">recommend</text>
+<text class="fig-small" x="310.92" y="69.25" text-anchor="middle">6,576 ms</text>
+<rect class="fig-box" x="15" y="95" width="230" height="40" rx="6"/>
+<text class="fig-small" x="130" y="119.25" text-anchor="middle">other independent calls</text>
+<text class="fig-small" x="380" y="170" text-anchor="middle">Serial total 8,875 ms → critical path 8,636 ms</text>
+<text class="fig-small" x="380" y="195" text-anchor="middle">Independent calls cost max(), not sum(), but bound concurrency and keep ordered writes ordered</text>
+<rect class="fig-box-alt" x="630" y="30" width="115" height="105" rx="10"/>
+<text class="fig-text" x="687.5" y="61.75" text-anchor="middle">Batch API</text>
+<text class="fig-small" x="687.5" y="79.25" text-anchor="middle">offline work,</text>
+<text class="fig-small" x="687.5" y="96.75" text-anchor="middle">discounted,</text>
+<text class="fig-small" x="687.5" y="114.25" text-anchor="middle">hours later</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w19-audit-title w19-audit-desc">
+<title id="w19-audit-title">A hash-chained audit trail</title>
+<desc id="w19-audit-desc">Each event stores safe fields such as sequence, tenant, principal, run, case, tool, decision code, argument digest and approval reference, plus the previous event&#x27;s hash and its own hash. Changing or reordering an event breaks verification. The chain alone does not prove who wrote it or detect a removed suffix.</desc>
+<defs>
+<marker id="w19-audit-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-audit-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-audit-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-audit-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15" y="25" width="220" height="110" rx="10"/>
+<text class="fig-text" x="125" y="59.25" text-anchor="middle">event 1</text>
+<text class="fig-small" x="125" y="76.75" text-anchor="middle">safe fields + arg digest</text>
+<text class="fig-small" x="125" y="94.25" text-anchor="middle">prev: h0</text>
+<text class="fig-small" x="125" y="111.75" text-anchor="middle">hash: h1</text>
+<rect class="fig-box-accent" x="270" y="25" width="220" height="110" rx="10"/>
+<text class="fig-text" x="380" y="59.25" text-anchor="middle">event 2</text>
+<text class="fig-small" x="380" y="76.75" text-anchor="middle">safe fields + arg digest</text>
+<text class="fig-small" x="380" y="94.25" text-anchor="middle">prev: h1</text>
+<text class="fig-small" x="380" y="111.75" text-anchor="middle">hash: h2</text>
+<polyline class="fig-arrow fig-arrow-alt" points="237,80 268,80" marker-end="url(#w19-audit-head-alt)"/>
+<rect class="fig-box-alt" x="525" y="25" width="220" height="110" rx="10"/>
+<text class="fig-text" x="635" y="59.25" text-anchor="middle">event 3</text>
+<text class="fig-small" x="635" y="76.75" text-anchor="middle">safe fields + arg digest</text>
+<text class="fig-small" x="635" y="94.25" text-anchor="middle">prev: h2</text>
+<text class="fig-small" x="635" y="111.75" text-anchor="middle">hash: h3</text>
+<polyline class="fig-arrow fig-arrow-alt" points="492,80 523,80" marker-end="url(#w19-audit-head-alt)"/>
+<text class="fig-small" x="380" y="165" text-anchor="middle">Detects changed or reordered events. Does not prove origin or catch a deleted tail.</text>
+<text class="fig-small" x="380" y="190" text-anchor="middle">No raw arguments, secrets, exception text or stack traces</text>
+</svg>

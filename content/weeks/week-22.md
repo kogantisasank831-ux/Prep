@@ -3,8 +3,8 @@ layout: week
 week: 22
 phase: 5
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-22/
 title: "Expose interoperable tools without handing the model your identity"
@@ -33,6 +33,18 @@ one driven by a model that has just read a malicious document.
 
 This week you build a small server, trace one call through it, and spend as much
 time on the security boundary as on the protocol.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>place host, client and server in an MCP architecture and name the two authorization boundaries;</li>
+<li>choose between a tool, a resource and a prompt by who selects it;</li>
+<li>trace one JSON-RPC tool call from discovery to an untrusted result;</li>
+<li>design closed schemas with explicit failure states and minimal output;</li>
+<li>keep identity out of model-generated arguments and prevent the confused deputy; and</li>
+<li>threat-model injection, poisoning, rug pulls, token passthrough and exfiltration across tools.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -77,23 +89,34 @@ one.
 
 Draw it for the running example:
 
-~~~text
-┌──────────── host: procurement assistant ─────────────┐
-│ user ─▶ model ─▶ host policy ─▶ MCP client ──────────┼──▶ supplier MCP server ──▶ supplier database
-│                    ▲                                 │        │ authorizes every call
-│                    └──── tool result (untrusted) ◀───┼────────┘
-└──────────────────────────────────────────────────────┘
-~~~
+<figure class="lesson-figure">
+{% include figures/week-22/mcp-architecture.svg %}
+<figcaption><strong>Figure 1.</strong> Two authorization boundaries. Neither one hands its decision to the model.</figcaption>
+</figure>
 
 Two boundaries matter. The host decides which servers and tools a model may
 use and when a human must approve. The server decides whether this caller may
 perform this action on this data. Neither can delegate its decision to the
 model.
 
-**Checkpoint:** Where does the user's identity enter? At the host, when the user
-signs in, and at the server, when the transport presents a credential the
-server validates. It never enters as a value the model types into a tool
-argument.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Where does the user’s identity enter an MCP tool call?</legend>
+<label class="lesson-check-option"><input type="radio" name="w22-q1" value="0"><span>As a <code>user_id</code> argument the model fills in.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w22-q1" value="1"><span>At the host sign-in and at the server, from a credential the transport presents and the server validates.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q1" value="2"><span>In the tool description.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q1" value="3"><span>From the prompt template.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> It never enters as a value the model types into a tool argument.</p>
+</details>
+</div>
 
 ## Distinguish tool, resource and prompt
 
@@ -102,6 +125,11 @@ The current Python SDK describes three server primitives by who selects them:
 - a **tool** is an action the model may select, subject to host policy;
 - a **resource** is read-only context the application selects; and
 - a **prompt** is a named message template the user selects.
+
+<figure class="lesson-figure">
+{% include figures/week-22/primitives.svg %}
+<figcaption><strong>Figure 2.</strong> Pick the primitive by who should decide when it is used.</figcaption>
+</figure>
 
 Week 22 exposes exactly one of each:
 
@@ -117,6 +145,25 @@ Choosing the primitive is a design decision. The supplier policy could have been
 a tool (`get_policy()`), but making it a resource means the application, not
 the model, decides when to include it—useful for context that should always or
 never be present regardless of what the model wants.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why expose the supplier policy as a resource instead of a <code>get_policy()</code> tool?</legend>
+<label class="lesson-check-option"><input type="radio" name="w22-q2" value="0"><span>Resources are faster.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w22-q2" value="1"><span>The application, not the model, then decides when the policy is in context.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q2" value="2"><span>Tools cannot return text.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q2" value="3"><span>Resources bypass authorization.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Resources suit context that should always or never be present regardless of what the model wants.</p>
+</details>
+</div>
 
 ## Trace one call end to end
 
@@ -140,6 +187,11 @@ server → client   { status: "found", supplier: { supplier_id: "supplier-101", 
 host              treats the result as untrusted data in the model's context
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-22/call-trace.svg %}
+<figcaption><strong>Figure 3.</strong> Simplified. Field details vary by protocol revision.</figcaption>
+</figure>
+
 Run the same path locally:
 
 ~~~shell
@@ -160,6 +212,25 @@ The verified output is:
   }
 }
 ~~~
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>In the trace, where does <code>tenant-a</code> come from?</legend>
+<label class="lesson-check-option"><input type="radio" name="w22-q3" value="0"><span>The model’s tool arguments.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w22-q3" value="1"><span>The validated credential presented to the server.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q3" value="2"><span>The tool description.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q3" value="3"><span>The resource URI.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The server derives the principal from the transport credential, then checks scope and filters by tenant.</p>
+</details>
+</div>
 
 ## Build a tool schema for failure, not just success
 
@@ -187,6 +258,25 @@ Two schema habits pay off:
   returns not_found for unknown or inaccessible IDs” prevents more misuse than
   “supplier tool”.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A tool is annotated read-only and idempotent. Can the server skip authorization?</legend>
+<label class="lesson-check-option"><input type="radio" name="w22-q4" value="0"><span>Yes, reads are safe.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w22-q4" value="1"><span>No. Annotations are hints for clients; a malicious client can ignore them.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q4" value="2"><span>Yes, if the client is trusted.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q4" value="3"><span>Only for idempotent tools.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The server authorizes every call whatever the hints say.</p>
+</details>
+</div>
+
 ## Keep identity out of model-generated arguments
 
 The dangerous signature is:
@@ -198,6 +288,11 @@ lookup_supplier(tenant_id, actor_id, scopes, supplier_id)
 The model can then ask for another tenant or claim a stronger scope. The lab
 instead constructs the server with a `Principal` supplied by a trusted transport
 boundary. The tool accepts only `supplier_id`.
+
+<figure class="lesson-figure">
+{% include figures/week-22/identity-binding.svg %}
+<figcaption><strong>Figure 4.</strong> If the model can type it, the model can lie about it.</figcaption>
+</figure>
 
 The catalog checks `supplier:read` and filters by the principal's tenant on every
 invocation. A supplier belonging to another tenant returns the same `not_found`
@@ -219,6 +314,25 @@ from an ID that does not exist, so an attacker probing IDs learns nothing.
 Authentication is intentionally not implemented in the lab. A production MCP
 server must validate signature, issuer, expiry and audience before creating the
 principal.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why does <code>supplier-909</code>, which exists for another tenant, return <code>not_found</code> rather than <code>forbidden</code>?</legend>
+<label class="lesson-check-option"><input type="radio" name="w22-q5" value="0"><span>It is a bug.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w22-q5" value="1"><span>So an attacker probing IDs cannot tell another tenant’s supplier from a nonexistent one.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q5" value="2"><span>Forbidden isn’t a valid state.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q5" value="3"><span>The record was deleted.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Matching the nonexistent response limits enumeration leakage.</p>
+</details>
+</div>
 
 ## Threat-model the server
 
@@ -244,11 +358,37 @@ authorized. The fix lives in the host: write tools need explicit user approval
 showing the recipient and content, and the task that only needs lookups should
 not have `send_email` available at all.
 
-**Checkpoint:** The supplier server is perfectly authorized. Can the system still
-leak data? Yes—through the composition of tools in the host. Per-tool
-authorization is necessary, not sufficient.
+<figure class="lesson-figure">
+{% include figures/week-22/composition-leak.svg %}
+<figcaption><strong>Figure 5.</strong> Every tool passed its own check. The leak is in how they were combined.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The supplier server is perfectly authorized. Can the system still leak data?</legend>
+<label class="lesson-check-option"><input type="radio" name="w22-q6" value="0"><span>No, authorization prevents leaks.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w22-q6" value="1"><span>Yes, through the composition of tools in the host.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q6" value="2"><span>Only if the server is poisoned.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q6" value="3"><span>Only over SSE.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Per-tool authorization is necessary, not sufficient; the host governs data flow between tools.</p>
+</details>
+</div>
 
 ## Prevent the confused deputy
+
+<figure class="lesson-figure">
+{% include figures/week-22/confused-deputy.svg %}
+<figcaption><strong>Figure 6.</strong> The server acts for the caller, with only the caller’s rights.</figcaption>
+</figure>
+
 
 An MCP server that calls another API has two identities:
 
@@ -279,6 +419,25 @@ Statelessness is an operational win: any replica can serve any request behind
 a load balancer, and a crashed instance loses no session. It also means every
 request must carry and re-validate its credential—no “already authenticated
 earlier in the session” shortcut.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>In the stateless core, a request lands on a new replica. Can it skip credential validation because the user authenticated earlier?</legend>
+<label class="lesson-check-option"><input type="radio" name="w22-q7" value="0"><span>Yes, the session remembers.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w22-q7" value="1"><span>No. Every request carries and re-validates its credential.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q7" value="2"><span>Yes, behind a load balancer.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w22-q7" value="3"><span>Only for read tools.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Statelessness lets any replica serve any request, and removes the “already authenticated” shortcut.</p>
+</details>
+</div>
 
 ## When not to use MCP
 
@@ -340,6 +499,20 @@ Exercises:
 > for consequential actions and control which tools are available together,
 > because injection usually succeeds through tool composition. And third-party
 > servers need the same review and version pinning as any dependency.”
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>MCP gives many clients one way to call a capability; the host and the server each keep their own authorization decision.</li>
+<li>Tools are model-selected, resources application-selected and prompts user-selected; discovery is not permission.</li>
+<li>Schemas are closed, include explicit failure states and return the minimum; annotations are only hints.</li>
+<li>Identity comes from validated credentials, never from model-generated arguments; hide cross-tenant existence.</li>
+<li>Threats span injection, poisoning, rug pulls, collisions, confused deputies, token passthrough and cross-tool exfiltration.</li>
+<li>Use MCP when several clients need a capability; for one app and one function, a typed call is simpler.</li>
+</ul>
+</div>
 
 ## Primary references
 

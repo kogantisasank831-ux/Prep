@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w21-context-title w21-context-desc">
+<title id="w21-context-title">Prune only what is optional</title>
+<desc id="w21-context-desc">Input tokens mix required instructions, required evidence, optional evidence and history. Required parts are preserved. Optional evidence may be pruned and history trimmed by policy. In the lab, extract-1 arrives with 5,000 tokens including 1,000 optional ones and is billed for 4,000 with the warning optional_context_pruned.</desc>
+<defs>
+<marker id="w21-context-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-context-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-context-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w21-context-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="40" width="156.6" height="60" rx="6"/>
+<text class="fig-text" x="93.3" y="66.75" text-anchor="middle">required instruction</text>
+<text class="fig-small" x="93.3" y="84.25" text-anchor="middle">preserve</text>
+<rect class="fig-box-accent" x="175.6" y="40" width="419.4" height="60" rx="6"/>
+<text class="fig-text" x="385.3" y="66.75" text-anchor="middle">required evidence</text>
+<text class="fig-small" x="385.3" y="84.25" text-anchor="middle">preserve</text>
+<rect class="fig-box-danger" x="599.0" y="40" width="142.0" height="60" rx="6"/>
+<text class="fig-text" x="670" y="66.75" text-anchor="middle">optional</text>
+<text class="fig-small" x="670" y="84.25" text-anchor="middle">1,000 tokens</text>
+<text class="fig-small" x="380" y="130" text-anchor="middle">extract-1: 5,000 in → 4,000 billed, warning optional_context_pruned</text>
+<text class="fig-small" x="380" y="160" text-anchor="middle">If the target is still exceeded, report it; never cut required evidence</text>
+<text class="fig-small" x="380" y="190" text-anchor="middle">The split between the two required parts is illustrative</text>
+</svg>

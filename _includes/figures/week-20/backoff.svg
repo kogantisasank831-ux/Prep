@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-labelledby="w20-backoff-title w20-backoff-desc">
+<title id="w20-backoff-title">Capped exponential backoff</title>
+<desc id="w20-backoff-desc">Delay for attempt n is the minimum of max_backoff and base_backoff times 2 to the n minus 1. Bars double from attempt to attempt until they reach the cap. With a Retry-After value, the delay is the larger of the backoff and the capped Retry-After.</desc>
+<defs>
+<marker id="w20-backoff-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-backoff-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-backoff-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-backoff-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="60" y="165" width="50" height="25" rx="4"/>
+<text class="fig-small" x="85" y="210" text-anchor="middle">n=1</text>
+<rect class="fig-box-alt" x="135" y="140" width="50" height="50" rx="4"/>
+<text class="fig-small" x="160" y="210" text-anchor="middle">n=2</text>
+<rect class="fig-box-alt" x="210" y="90" width="50" height="100" rx="4"/>
+<text class="fig-small" x="235" y="210" text-anchor="middle">n=3</text>
+<rect class="fig-box-accent" x="285" y="30" width="50" height="160" rx="4"/>
+<text class="fig-small" x="310" y="210" text-anchor="middle">n=4</text>
+<rect class="fig-box-accent" x="360" y="30" width="50" height="160" rx="4"/>
+<text class="fig-small" x="385" y="210" text-anchor="middle">n=5</text>
+<rect class="fig-box-accent" x="435" y="30" width="50" height="160" rx="4"/>
+<text class="fig-small" x="460" y="210" text-anchor="middle">n=6</text>
+<polyline class="fig-arrow fig-arrow-danger" points="45,30 535,30"/>
+<text class="fig-small" x="290" y="20" text-anchor="middle">max_backoff cap</text>
+<rect class="fig-box" x="565" y="45" width="180" height="130" rx="10"/>
+<text class="fig-text" x="655" y="89.25" text-anchor="middle">Retry-After</text>
+<text class="fig-small" x="655" y="106.75" text-anchor="middle">delay = max(backoff,</text>
+<text class="fig-small" x="655" y="124.25" text-anchor="middle">min(retry_after, cap))</text>
+<text class="fig-small" x="655" y="141.75" text-anchor="middle">never park forever</text>
+</svg>

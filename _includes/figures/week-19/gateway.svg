@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w19-gateway-title w19-gateway-desc">
+<title id="w19-gateway-title">The gateway on the execution path</title>
+<desc id="w19-gateway-desc">The agent proposes a ToolRequest with request ID, tool, arguments and optional approval reference. Trusted host code supplies TrustedScope with tenant, principal and permissions. The gateway checks the tool is registered, validates exact arguments, checks permission, checks the step budget, checks a bound human grant for writes and records an audit event. Only then does the closed sandbox dispatcher run one fixed operation.</desc>
+<defs>
+<marker id="w19-gateway-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-gateway-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-gateway-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-gateway-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15" y="20" width="200" height="80" rx="10"/>
+<text class="fig-text" x="115" y="48" text-anchor="middle">Agent proposes</text>
+<text class="fig-small" x="115" y="65.5" text-anchor="middle">ToolRequest: id, tool,</text>
+<text class="fig-small" x="115" y="83" text-anchor="middle">args, approval ref</text>
+<rect class="fig-box-accent" x="15" y="160" width="200" height="80" rx="10"/>
+<text class="fig-text" x="115" y="188" text-anchor="middle">Trusted host</text>
+<text class="fig-small" x="115" y="205.5" text-anchor="middle">TrustedScope: tenant,</text>
+<text class="fig-small" x="115" y="223" text-anchor="middle">principal, permissions</text>
+<rect class="fig-zone" x="255" y="15" width="250" height="240" rx="14"/>
+<text class="fig-label" x="269" y="35">gateway</text>
+<rect class="fig-box" x="275" y="42" width="210" height="28" rx="6"/>
+<text class="fig-small" x="380" y="60.25" text-anchor="middle">registered tool</text>
+<rect class="fig-box" x="275" y="77" width="210" height="28" rx="6"/>
+<text class="fig-small" x="380" y="95.25" text-anchor="middle">exact arguments</text>
+<rect class="fig-box" x="275" y="112" width="210" height="28" rx="6"/>
+<text class="fig-small" x="380" y="130.25" text-anchor="middle">permission</text>
+<rect class="fig-box" x="275" y="147" width="210" height="28" rx="6"/>
+<text class="fig-small" x="380" y="165.25" text-anchor="middle">step budget</text>
+<rect class="fig-box" x="275" y="182" width="210" height="28" rx="6"/>
+<text class="fig-small" x="380" y="200.25" text-anchor="middle">write: bound grant</text>
+<rect class="fig-box" x="275" y="217" width="210" height="28" rx="6"/>
+<text class="fig-small" x="380" y="235.25" text-anchor="middle">audit event</text>
+<polyline class="fig-arrow fig-arrow-alt" points="217,60 273,60" marker-end="url(#w19-gateway-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="217,200 273,200" marker-end="url(#w19-gateway-head-accent)"/>
+<rect class="fig-box-accent" x="550" y="70" width="195" height="90" rx="10"/>
+<text class="fig-text" x="647.5" y="103" text-anchor="middle">Closed sandbox</text>
+<text class="fig-small" x="647.5" y="120.5" text-anchor="middle">five fixed branches</text>
+<text class="fig-small" x="647.5" y="138" text-anchor="middle">no shell, HTTP, SQL</text>
+<polyline class="fig-arrow fig-arrow-accent" points="487,115 548,115" marker-end="url(#w19-gateway-head-accent)"/>
+<rect class="fig-box-danger" x="550" y="185" width="195" height="55" rx="10"/>
+<text class="fig-text" x="647.5" y="209.25" text-anchor="middle">blocked</text>
+<text class="fig-small" x="647.5" y="226.75" text-anchor="middle">controlled code, no dispatch</text>
+<polyline class="fig-arrow fig-arrow-danger" points="487,200 548,210" marker-end="url(#w19-gateway-head-danger)"/>
+</svg>

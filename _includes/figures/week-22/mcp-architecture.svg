@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="w22-arch-title w22-arch-desc">
+<title id="w22-arch-title">MCP host, client and server</title>
+<desc id="w22-arch-desc">Inside the host, the user talks to a model, the model&#x27;s proposals pass through host policy, and an MCP client connects to the supplier MCP server. The server authorizes every call and reads the supplier database. The tool result returns to the host as untrusted data. The host decides which tools a model may use and when a human approves; the server decides whether this caller may act on this data.</desc>
+<defs>
+<marker id="w22-arch-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-arch-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-arch-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-arch-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-zone" x="15" y="20" width="470" height="230" rx="14"/>
+<text class="fig-label" x="29" y="40">host: procurement assistant</text>
+<rect class="fig-box" x="30.0" y="60" width="93.5" height="55" rx="10"/>
+<text class="fig-text" x="76.75" y="93" text-anchor="middle">user</text>
+<rect class="fig-box-alt" x="145.5" y="60" width="93.5" height="55" rx="10"/>
+<text class="fig-text" x="192.25" y="93" text-anchor="middle">model</text>
+<polyline class="fig-arrow fig-arrow-accent" points="125.5,87.5 143.5,87.5" marker-end="url(#w22-arch-head-accent)"/>
+<rect class="fig-box-accent" x="261.0" y="60" width="93.5" height="55" rx="10"/>
+<text class="fig-text" x="307.75" y="93" text-anchor="middle">host policy</text>
+<polyline class="fig-arrow fig-arrow-accent" points="241,87.5 259,87.5" marker-end="url(#w22-arch-head-accent)"/>
+<rect class="fig-box" x="376.5" y="60" width="93.5" height="55" rx="10"/>
+<text class="fig-text" x="423.25" y="93" text-anchor="middle">MCP client</text>
+<polyline class="fig-arrow fig-arrow-accent" points="356.5,87.5 374.5,87.5" marker-end="url(#w22-arch-head-accent)"/>
+<rect class="fig-box-accent" x="530" y="50" width="215" height="80" rx="10"/>
+<text class="fig-text" x="637.5" y="86.75" text-anchor="middle">Supplier MCP server</text>
+<text class="fig-small" x="637.5" y="104.25" text-anchor="middle">authorizes every call</text>
+<rect class="fig-box" x="530" y="180" width="215" height="60" rx="10"/>
+<text class="fig-text" x="637.5" y="215.5" text-anchor="middle">Supplier database</text>
+<polyline class="fig-arrow fig-arrow-accent" points="472,87 528,87" marker-end="url(#w22-arch-head-accent)"/>
+<polyline class="fig-arrow" points="637,132 637,178" marker-end="url(#w22-arch-head)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="560,132 560,190 280,190 280,117" marker-end="url(#w22-arch-head-danger)"/>
+<text class="fig-small" x="400" y="182" text-anchor="middle">tool result (untrusted data)</text>
+<text class="fig-small" x="250" y="238" text-anchor="middle">decides which tools and when a human approves</text>
+</svg>
