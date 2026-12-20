@@ -1,0 +1,11 @@
+# Week 35 QLoRA lab on Google Colab or Kaggle. Same pins as requirements.txt
+# except torch: keep the notebook's preinstalled CUDA build, which matches the
+# machine's NVIDIA driver. Checked on CPU with torch 2.11.0 (Colab runtime
+# 2026.10) on 2026-12-20; see labs/week_35/COLAB.md.
+transformers==5.27.1
+peft==0.22.0
+trl==1.20.0
+datasets==5.2.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
+pydantic==2.13.4

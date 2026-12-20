@@ -3,8 +3,8 @@ layout: week
 week: 35
 phase: 8
 status: approved
-version: 1.0.0
-last_reviewed: 2026-12-19
+version: 1.0.1
+last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-35/beginner/
 title: "Teach a model a new habit: fine-tuning step by step"
@@ -296,11 +296,17 @@ low, and a maximum length too short for the longest example. Finding a typo
 here costs nothing; finding it after an hour of GPU time costs an hour.
 
 One setting to know: `compute_dtype`. Most modern GPUs use `bfloat16`. Older
-ones, including the free T4, do not support it, so set it to `float16` there.
+ones, including the free T4, do not support it, so the lab ships a copy,
+`labs/week_35/qlora_t4.toml`, with `float16` set.
 
 ## Step 4: train with QLoRA
 
-On a GPU machine:
+The easiest way is the [step-by-step Colab guide](https://github.com/kogantisasank831-ux/Prep/blob/main/labs/week_35/COLAB.md): open its
+notebook, pick the free T4 GPU, and run the cells in order. It covers steps 4
+and 5 below, tells you how long each part should take, and lists fixes for
+common errors.
+
+On a GPU machine of your own:
 
 ~~~shell
 pip install -r requirements.txt -r labs/week_35/gpu/requirements.txt
