@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 37-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 38-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1019,4 +1019,22 @@ follow-ups. See [`labs/week_37/README.md`](labs/week_37/README.md).
 python -m pytest tests/test_week37_interview_lab.py tests/test_week37_assessment.py -q
 python -m labs.week_37.demo smoke
 python -m labs.week_37.demo review labs/week_37/answers/outage-voice-strong.toml
+```
+
+## Week 38 published curriculum
+
+Week 38 (Phase 8) covers Kubernetes for GenAI services: the control plane and
+worker nodes, pods and probes, requests and limits, ReplicaSets and rolling
+updates, how the scheduler places pods (including GPUs), Services and
+EndpointSlices, NodePort and LoadBalancer, the Gateway API, layer-4 and
+layer-7 load balancers and their algorithms, and autoscaling with GPU cold
+starts. The offline lab in `labs/week_38` models the scheduler, controllers,
+traffic and autoscalers for a fictional tutoring assistant, renders and lints
+real manifests, and runs in CI; `labs/week_38/kind/` adds an optional real
+cluster. See [`labs/week_38/README.md`](labs/week_38/README.md).
+
+```shell
+python -m pytest tests/test_week38_kubernetes.py tests/test_week38_assessment.py -q
+python -m labs.week_38.demo smoke
+python -m labs.week_38.demo balance
 ```

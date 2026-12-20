@@ -1263,6 +1263,48 @@ Be ready to:
 * Answer the third rung of a follow-up ladder in any area
 * Run a 45-minute round and finish on time
 
+## Week 38 — Kubernetes for GenAI services: nodes, pods, scheduling, load balancers and autoscaling
+
+Week 38 can be taken any time after Week 33; it comes after the capstone
+only because it was added later. It assumes containers and CI/CD from
+Week 32 and the serving vocabulary from Weeks 30 and 33.
+
+### Learn
+
+* Control plane and worker nodes: API server, etcd, scheduler, controllers, kubelet, container runtime and kube-proxy
+* What happens between `kubectl apply` and a running, ready pod
+* Pods, probes (startup, readiness, liveness), requests, limits and QoS classes
+* Replicas: ReplicaSets, Deployments, rolling updates with maxSurge and maxUnavailable, and rollbacks
+* How the scheduler places pods: filters, scores, taints, selectors, affinity, topology spread, priority and GPUs
+* Services: selectors, EndpointSlices, ClusterIP and kube-proxy, DNS, headless, NodePort and LoadBalancer
+* externalTrafficPolicy, PreferSameZone, Ingress and the Gateway API
+* Types of load balancer (layer 4 and layer 7, external and internal, north-south and east-west) and their algorithms
+* Why LLM traffic needs load-aware and cache-aware balancing
+* Autoscaling: HPA, VPA, cluster autoscaler, GPU cold starts and scheduled floors
+* Disruptions: node failure, drains, PodDisruptionBudgets and graceful termination
+
+### Build
+
+Run AskTutor (a gateway, a retriever and a GPU model server) on a modelled cluster:
+
+* A scheduler with Pending messages, LeastAllocated versus MostAllocated and zone spreading
+* ReplicaSet reconciliation, node failure, drains under a disruption budget and rolling-update steps
+* EndpointSlices, external traffic shares for Cluster and Local, PreferSameZone and an HTTPRoute with a canary
+* Seven load-balancing policies compared on LLM-shaped traffic, plus consistent hashing
+* An HPA and cluster autoscaler through a traffic spike, with four capacity plans
+* Real manifests rendered from the same settings, a linter with twelve rules, and a kind walkthrough
+
+### Interview preparation
+
+Be ready to explain:
+
+* The difference between where a pod runs and which pod receives a request
+* How to read a Pending message and what fixes each reason
+* ClusterIP, NodePort, LoadBalancer, Ingress and Gateway, and when to use each
+* Layer-4 versus layer-7 load balancing, and which algorithm suits LLM traffic
+* How you would autoscale a GPU model server and cover its cold start
+* How you would roll out a new model version and drain a GPU node safely
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.
