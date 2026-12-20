@@ -1,0 +1,22 @@
+# Week 36 voice pipeline settings. Stage times are illustrative planning
+# numbers, not measurements of any vendor. Replace them with your own traces.
+
+[stages]
+endpoint_ms = 300          # smart endpoint wait after a complete-sounding phrase
+vad_hangover_ms = 100      # VAD keeps "speech" on this long after the last loud frame
+stt_final_ms = 120         # final transcript after the endpoint (streaming STT)
+retrieval_ms = 40
+llm_ttft_ms = 300          # time to first token
+llm_tokens_per_s = 90
+tts_first_audio_ms = 160   # streaming TTS: first audio packet for one sentence
+tts_realtime_factor = 0.12 # non-streaming TTS: synthesis time per second of audio
+network_ms = 70            # both directions, telephony or WebRTC
+jitter = 0.25              # each stage varies by up to +/- 25 %
+
+[budget]
+p95_first_audio_ms = 1500  # the lab's target from end of speech to first audio
+max_answer_words = 45      # spoken answers stay short
+
+[barge_in]
+min_speech_ms = 250        # shorter sounds (a cough, a click) never interrupt
+backchannels = ["mm-hm", "uh-huh", "yeah", "okay", "right", "mm"]

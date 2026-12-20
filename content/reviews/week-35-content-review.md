@@ -62,3 +62,16 @@ lessons, bank and lab outputs; one can be run on request.
 - The stand-in tokenizer in `template.py` counts tokens differently from a
   real tokenizer; real lengths come from the GPU script's printout.
 - Memory figures are planning estimates with a fixed 1 GiB overhead.
+
+## Revision 1.0.1 (2026-12-20): Colab T4 guide
+
+- Added `labs/week_35/COLAB.md`, the notebook `labs/week_35/colab_qlora.ipynb`,
+  `labs/week_35/qlora_t4.toml` (float16) and `gpu/requirements-colab.txt`
+  (the GPU pins without torch, so Colab keeps its own CUDA build of PyTorch;
+  PyPI's torch 2.16.0 is built for CUDA 13). Both lesson pages link the guide.
+- `gpu/qlora.py` now places a `--no-4bit` model on the GPU when CUDA is
+  available; before, the merged model was evaluated on the CPU.
+- Verified on CPU with torch 2.11.0 (Colab runtime 2026.10) and the float16
+  config: the whole pipeline against the tiny local model. Not verified: a
+  real T4 run, the model download, and the guide's time and memory
+  estimates.

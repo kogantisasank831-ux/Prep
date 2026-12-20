@@ -1,0 +1,33 @@
+# Week 35 QLoRA run for a free Colab or Kaggle T4 (no bfloat16). Same as
+# qlora.toml except compute_dtype. Validated by labs/week_35/config.py before any GPU time is spent.
+# The default model fits a free 16 GB T4 with room to spare; see the lesson's memory table.
+
+[model]
+name = "Qwen/Qwen3-1.7B"
+revision = ""                 # pin a commit hash before a run you want to reproduce
+
+[quantisation]
+quant_type = "nf4"            # nf4 or fp4
+double_quant = true
+compute_dtype = "float16"     # T4 and V100 have no bfloat16; training uses fp16 mixed precision
+
+[lora]
+rank = 16
+alpha = 32
+dropout = 0.05
+targets = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+use_rslora = false
+use_dora = false
+
+[training]
+learning_rate = 2e-4
+epochs = 2
+batch_size = 8
+gradient_accumulation = 2
+max_length = 256
+warmup_steps = 0.05        # below 1 means a fraction of total steps
+max_grad_norm = 0.3
+optimizer = "paged_adamw_8bit"
+gradient_checkpointing = true
+completion_only_loss = true
+seed = 35

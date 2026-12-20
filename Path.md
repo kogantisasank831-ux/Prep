@@ -1187,6 +1187,46 @@ Be ready to explain:
 * When you would choose DPO, KTO, ORPO or GRPO
 * How you prove a fine-tune is better and has not forgotten general skills
 
+## Week 36 — Multimodal and voice AI: vision-language models, documents and voice agents
+
+Week 36 assumes retrieval and citations from Weeks 7 and 8 and the latency
+vocabulary from Week 33.
+
+### Learn
+
+* How vision-language models see: patches, vision encoders, projectors and image tokens
+* Image-token cost, resolution and what VLMs get wrong
+* Document pipelines: OCR and layout, VLM transcription and visual retrieval (ColPali)
+* Reading order, tables, forms and figures, with provenance for citations
+* Routing hard pages to a VLM and reconciling its numbers with OCR
+* Speech-to-text: CTC, transducers and encoder-decoders, streaming partials and finals
+* Word error rate, normalisation, corpus WER and entity errors
+* Confidence, confirmation and hallucination on silence
+* Text-to-speech: text normalisation, streaming, real-time factor and time to first audio
+* Real-time voice agents: cascaded versus speech-to-speech, transport, VAD, endpointing, barge-in and latency budgets
+
+### Build
+
+Build a voice assistant that answers questions about a caller's uploaded documents:
+
+* Layout-aware ingestion with VLM routing, image-token accounting and OCR/VLM reconciliation
+* Cited retrieval scoped to the caller, with abstention on near misses
+* WER, validated transcripts and a confirmation policy for low-confidence words
+* Real WAV audio through a VAD, a silence-timeout sweep and a smart endpointer
+* Streaming versus blocking latency, barge-in handling and a release gate
+* Optional real speech-to-text and text-to-speech with faster-whisper and Piper
+
+### Interview preparation
+
+Be ready to explain:
+
+* When you would use OCR, a VLM or visual retrieval for a document
+* How you estimate and control image-token cost
+* Why WER is not task success, and how you report it
+* How endpointing trades interruptions against latency
+* Cascaded versus speech-to-speech voice agents
+* How you would gate a voice assistant before real callers use it
+
 ## Week 37 — GenAI system design interviews: the full loop
 
 Week 37 is the capstone. It assumes Week 23 and draws on every earlier

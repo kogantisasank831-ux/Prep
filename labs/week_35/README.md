@@ -23,7 +23,11 @@ not results; replace them with your own.
 ## Real QLoRA run (GPU)
 
 A free 16 GB Colab or Kaggle T4 is enough for the default `Qwen/Qwen3-1.7B`.
-T4 GPUs have no bfloat16, so set `compute_dtype = "float16"` in `qlora.toml`.
+For Colab, follow [COLAB.md](COLAB.md) and its notebook
+[colab_qlora.ipynb](colab_qlora.ipynb): it keeps Colab's PyTorch, installs
+`gpu/requirements-colab.txt`, and passes `--config labs/week_35/qlora_t4.toml`
+(the same settings with `compute_dtype = "float16"`, because T4 GPUs have no
+bfloat16). On your own GPU machine:
 
 ```shell
 python -m venv .venv-w35 && . .venv-w35/bin/activate

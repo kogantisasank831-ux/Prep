@@ -363,6 +363,61 @@ def test_fp16_gpus_and_short_max_length() -> None:
         config.check_fits(117)
 
 
+def test_t4_config_differs_from_default_only_in_compute_dtype() -> None:
+    default = load_config().model_dump(mode="json")
+    t4 = load_config(ROOT / "labs/week_35/qlora_t4.toml")
+    assert t4.quantisation.compute_dtype == "float16"
+    assert t4.library_kwargs()["sft"]["fp16"] is True
+    assert t4.library_kwargs()["sft"]["bf16"] is False
+    default["quantisation"]["compute_dtype"] = "float16"
+    assert t4.model_dump(mode="json") == default
+
+
+def _pins(path: Path) -> dict[str, str]:
+    pins: dict[str, str] = {}
+    for line in path.read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            name, version = line.split("==")
+            pins[name] = version
+    return pins
+
+
+def test_colab_requirements_match_gpu_pins_without_torch() -> None:
+    gpu = _pins(ROOT / "labs/week_35/gpu/requirements.txt")
+    colab = _pins(ROOT / "labs/week_35/gpu/requirements-colab.txt")
+    root = _pins(ROOT / "requirements.txt")
+    assert "torch" not in colab
+    assert {k: v for k, v in gpu.items() if k != "torch"} == {
+        k: v for k, v in colab.items() if k != "pydantic"
+    }
+    assert colab["pydantic"] == root["pydantic"]
+
+
+def test_colab_notebook_runs_the_lab_with_the_t4_config() -> None:
+    notebook = json.loads((ROOT / "labs/week_35/colab_qlora.ipynb").read_text())
+    assert notebook["nbformat"] == 4
+    assert notebook["metadata"]["colab"]["gpuType"] == "T4"
+    code = [
+        "".join(cell["source"])
+        for cell in notebook["cells"]
+        if cell["cell_type"] == "code"
+    ]
+    assert all(cell["outputs"] == [] for cell in notebook["cells"] if "outputs" in cell)
+    source = "\n".join(code)
+    assert 'CFG = "labs/week_35/qlora_t4.toml"' in source
+    assert "requirements-colab.txt" in source
+    assert "requirements.txt -r" not in source  # never reinstall torch on Colab
+    commands = [
+        line.strip() for line in source.splitlines() if "labs.week_35.gpu.qlora" in line
+    ]
+    assert len(commands) == 6
+    assert all("--config {CFG}" in command for command in commands)
+    for stem in ("base", "prompted", "qlora", "merged"):
+        assert f"--out {{RUNS}}/{stem}.jsonl" in source
+    assert "demo score --runs {RUNS}" in source
+
+
 # --- evaluation and gate --------------------------------------------------------
 
 

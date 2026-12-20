@@ -5,8 +5,8 @@
 Roadmap source: `Path.md`, Phase 8, Week 37 — GenAI system design
 interviews: the full loop. On 2026-12-20 the owner approved Week 36
 (multimodal and voice AI) and Week 37, a design-interview week that ties the
-whole roadmap together with mock design problems. Week 36 is built in a
-parallel branch and merges first; Week 37 is numbered after it.
+whole roadmap together with mock design problems. Week 36 was built in a
+parallel branch and merged first (PR #34); Week 37 follows it.
 
 Week 37 builds on, rather than repeats, Week 23. Week 23 teaches the
 twelve-part answer spine and a decision/evidence/trade-off/failure rubric on
@@ -55,4 +55,3 @@ Not yet run for this week. One can be run on request.
 - Level thresholds are this course's practice bar, not any company's
   hiring standard.
 - Prices, latencies and throughputs are illustrative assumptions.
-- Links to Week 36 resolve once the Week 36 branch is merged.

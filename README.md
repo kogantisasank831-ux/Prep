@@ -989,6 +989,21 @@ python -m labs.week_35.demo smoke
 python -m labs.week_35.demo gate
 ```
 
+## Week 36 published curriculum
+
+Week 36 (Phase 8) covers multimodal and voice AI: how vision-language models
+see and what image tokens cost, OCR, VLM and visual-retrieval document
+pipelines, speech-to-text and word error rate, text-to-speech for the ear, and
+real-time voice agents (endpointing, barge-in, streaming latency). The offline
+lab builds a voice assistant over a caller's uploaded documents and runs in CI;
+`labs/week_36/live/` adds optional real speech engines. See
+[`labs/week_36/README.md`](labs/week_36/README.md).
+
+```shell
+python -m pytest tests/test_week36_voice.py tests/test_week36_assessment.py -q
+python -m labs.week_36.demo smoke
+python -m labs.week_36.demo eval
+
 ## Week 37 published curriculum
 
 Week 37 (Phase 8) is the capstone: GenAI system design interviews. It turns
