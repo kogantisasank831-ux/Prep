@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w29-candidates-title w29-candidates-desc">
+<title id="w29-candidates-title">Four candidates, one matrix</title>
+<desc id="w29-candidates-desc">The unchanged base, the prompted base, the fine-tuned model with its exact template and the RAG system each produce exactly one terminal result per test example, including timeouts, refusals and invalid output, which score zero.</desc>
+<defs>
+<marker id="w29-candidates-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-candidates-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-candidates-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-candidates-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="25" width="170" height="70" rx="8"/>
+<text class="fig-text" x="100" y="56.75" text-anchor="middle">base</text>
+<text class="fig-small" x="100" y="74.25" text-anchor="middle">minimal prompt</text>
+<rect class="fig-box" x="200" y="25" width="170" height="70" rx="8"/>
+<text class="fig-text" x="285" y="56.75" text-anchor="middle">prompted base</text>
+<text class="fig-small" x="285" y="74.25" text-anchor="middle">few-shot, best fair prompt</text>
+<rect class="fig-box-accent" x="385" y="25" width="170" height="70" rx="8"/>
+<text class="fig-text" x="470" y="56.75" text-anchor="middle">fine-tuned</text>
+<text class="fig-small" x="470" y="74.25" text-anchor="middle">its exact template</text>
+<rect class="fig-box-alt" x="570" y="25" width="170" height="70" rx="8"/>
+<text class="fig-text" x="655" y="56.75" text-anchor="middle">RAG</text>
+<text class="fig-small" x="655" y="74.25" text-anchor="middle">retriever + corpus</text>
+<rect class="fig-box" x="15" y="120" width="730" height="50" rx="8"/>
+<text class="fig-small" x="380" y="149.25" text-anchor="middle">same examples · same decoding · same schema · one terminal row each; invalid output scores 0</text>
+<text class="fig-small" x="380" y="200" text-anchor="middle">A deliberately weak base prompt would inflate the fine-tune’s apparent gain</text>
+</svg>
