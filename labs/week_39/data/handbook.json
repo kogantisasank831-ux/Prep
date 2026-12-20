@@ -1,0 +1,115 @@
+{
+  "source": "Larkspur Ferries staff handbook (fictional)",
+  "passages": [
+    {
+      "id": "hb-routes",
+      "title": "Routes",
+      "text": "Larkspur Ferries runs two routes from Port Ennis. The Orla route crosses to Skerrin Island in 50 minutes. The Cove route links Port Ennis with Hallow Bay in 25 minutes."
+    },
+    {
+      "id": "hb-fares",
+      "title": "Fares",
+      "text": "Adult single fares are £9.50 on the Orla route and £6 on the Cove route. Children aged 5 to 15 pay half the adult fare, and children under 5 travel free. Island residents with a resident card pay £3 on either route."
+    },
+    {
+      "id": "hb-tidepass",
+      "title": "Tidepass season pass",
+      "text": "The Tidepass is a 30-day season pass for unlimited foot-passenger travel on one route. A Cove route Tidepass costs £52. An Orla route Tidepass costs £64. A Tidepass is personal and cannot be shared."
+    },
+    {
+      "id": "hb-pass-refunds",
+      "title": "Tidepass refunds",
+      "text": "A Tidepass can be refunded in full within 14 days of purchase if it has not been used. After that, unused whole days are refunded pro rata minus a £5 admin fee. If sailings are cancelled for three or more days in a row, pass holders get those days added to their pass."
+    },
+    {
+      "id": "hb-cancel-operator",
+      "title": "When we cancel a sailing",
+      "text": "When Larkspur Ferries cancels a sailing, passengers can choose a full refund or a free transfer to another sailing. Refunds go back to the original payment card within 7 working days."
+    },
+    {
+      "id": "hb-cancel-passenger",
+      "title": "When a passenger cancels",
+      "text": "Passengers who cancel more than 24 hours before departure get a refund minus a £3 fee. Cancellations within 24 hours of departure are not refunded, but the fare is kept as credit for 6 months."
+    },
+    {
+      "id": "hb-weather",
+      "title": "Weather cancellations",
+      "text": "Sailings may be cancelled when wind speed is forecast above 45 knots. The duty master decides by 6am on the day. The decision is posted on the departures board and sent by text message to booked passengers."
+    },
+    {
+      "id": "hb-bikes",
+      "title": "Bikes",
+      "text": "Bikes travel free on the Cove route. On the Orla route a bike ticket costs £2 and space is limited to 12 bikes per sailing, so book ahead in summer. Electric bikes are allowed but spare batteries must stay with the owner."
+    },
+    {
+      "id": "hb-pets",
+      "title": "Dogs and other pets",
+      "text": "Dogs are welcome on the outside deck and in the rear lounge if they are kept on a lead. Assistance dogs may go anywhere on board. Other pets must travel in a closed carrier."
+    },
+    {
+      "id": "hb-access",
+      "title": "Accessibility",
+      "text": "Both ferries have step-free boarding by ramp and two wheelchair spaces on the main deck. Passengers who need boarding assistance should book it at least 48 hours before travel by calling the assistance line."
+    },
+    {
+      "id": "hb-luggage",
+      "title": "Luggage",
+      "text": "Each foot passenger may bring two large bags and one small bag free of charge. Extra large items such as surfboards cost £4 each and go in the hold."
+    },
+    {
+      "id": "hb-vehicles",
+      "title": "Vehicles",
+      "text": "Cars must be booked in advance and cost £38 each way on the Orla route. Vans over 2.4 metres tall need a high-vehicle space, which must be booked by phone. The Cove route does not carry vehicles."
+    },
+    {
+      "id": "hb-minors",
+      "title": "Children travelling alone",
+      "text": "Children under 14 must travel with an adult aged 18 or over. Young people aged 14 to 17 may travel without an adult if they carry a consent form signed by a parent or guardian."
+    },
+    {
+      "id": "hb-dangerous",
+      "title": "Dangerous goods",
+      "text": "Camping gas cylinders up to 3 kg may be carried in a vehicle but never in foot-passenger luggage. Fuel cans are not allowed on board."
+    },
+    {
+      "id": "hb-lost",
+      "title": "Lost property",
+      "text": "Lost property is kept at the Port Ennis ticket office for 28 days. Items found on board are logged with the sailing time and a description."
+    },
+    {
+      "id": "hb-parking",
+      "title": "Parking",
+      "text": "The Port Ennis car park has 140 spaces and costs £7 per day. Tidepass holders park for £4 per day by showing their pass at the barrier."
+    },
+    {
+      "id": "hb-groups",
+      "title": "Group bookings",
+      "text": "Groups of 10 or more people travelling together get 15 percent off adult fares. Group bookings must be made at least 7 days ahead through the bookings team."
+    },
+    {
+      "id": "hb-cafe",
+      "title": "Food and drink",
+      "text": "The Orla route ferry has a cafe serving hot drinks, soup and sandwiches. The Cove route ferry has no cafe, only a drinks machine, because the crossing is short."
+    },
+    {
+      "id": "hb-complaints",
+      "title": "Complaints",
+      "text": "Complaints are acknowledged within 2 working days and answered in full within 15 working days. Staff should log the booking reference and sailing time with every complaint."
+    },
+    {
+      "id": "hb-timetable",
+      "title": "Timetable",
+      "text": "In summer, from April to September, the Orla route sails four times a day and the Cove route sails every hour. In winter the Orla route sails twice a day. In winter the Cove route sails every two hours."
+    },
+    {
+      "id": "hb-boarding",
+      "title": "Check-in and boarding",
+      "text": "Foot passengers should arrive 20 minutes before departure and vehicles 40 minutes before departure. Boarding closes 5 minutes before departure."
+    },
+    {
+      "id": "hb-tickets",
+      "title": "Where to buy tickets",
+      "text": "Tickets can be bought online or at the Port Ennis ticket office. On the Cove route tickets can also be bought on board. Orla route tickets must be bought before boarding."
+    }
+  ]
+}

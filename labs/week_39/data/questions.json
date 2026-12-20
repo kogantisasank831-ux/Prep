@@ -1,0 +1,388 @@
+{
+  "note": "kind is the label the route classifier should predict; closed_book is what the model says with no retrieval (recorded once, used as a deterministic stand-in).",
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "none",
+      "question": "Thanks, that's everything for now.",
+      "answer_terms": [
+        "welcome"
+      ],
+      "gold": [],
+      "closed_book": "You're welcome. Have a good shift."
+    },
+    {
+      "id": "q02",
+      "kind": "none",
+      "question": "How many minutes are there in 2.5 hours?",
+      "answer_terms": [
+        "150"
+      ],
+      "gold": [],
+      "closed_book": "There are 150 minutes in 2.5 hours."
+    },
+    {
+      "id": "q03",
+      "kind": "none",
+      "question": "Write a short polite greeting I can use when answering the phone.",
+      "answer_terms": [
+        "help"
+      ],
+      "gold": [],
+      "closed_book": "Good morning, thank you for calling. How can I help you today?"
+    },
+    {
+      "id": "q04",
+      "kind": "none",
+      "question": "What is a quarter of 60?",
+      "answer_terms": [
+        "15"
+      ],
+      "gold": [],
+      "closed_book": "A quarter of 60 is 15."
+    },
+    {
+      "id": "q05",
+      "kind": "single",
+      "question": "How much is an adult single fare on the Orla route?",
+      "answer_terms": [
+        "£9.50"
+      ],
+      "gold": [
+        "hb-fares"
+      ],
+      "closed_book": "An adult single on the Orla route costs £8.50."
+    },
+    {
+      "id": "q06",
+      "kind": "single",
+      "question": "How long does the crossing to Hallow Bay take?",
+      "answer_terms": [
+        "25 minutes"
+      ],
+      "gold": [
+        "hb-routes"
+      ],
+      "closed_book": "The crossing to Hallow Bay takes about 40 minutes."
+    },
+    {
+      "id": "q07",
+      "kind": "single",
+      "question": "How far ahead must wheelchair boarding assistance be booked?",
+      "answer_terms": [
+        "48 hours"
+      ],
+      "gold": [
+        "hb-access"
+      ],
+      "closed_book": "Boarding assistance should be booked 24 hours ahead."
+    },
+    {
+      "id": "q08",
+      "kind": "single",
+      "question": "Can I take my bicycle on the Orla ferry, and what does it cost?",
+      "answer_terms": [
+        "£2"
+      ],
+      "gold": [
+        "hb-bikes"
+      ],
+      "closed_book": "Bicycles travel free on all sailings."
+    },
+    {
+      "id": "q09",
+      "kind": "single",
+      "question": "Where can my dog go on the ferry?",
+      "answer_terms": [
+        "lead"
+      ],
+      "gold": [
+        "hb-pets"
+      ],
+      "closed_book": "Dogs must stay in vehicles during the crossing."
+    },
+    {
+      "id": "q10",
+      "kind": "single",
+      "question": "What happens to my fare if I cancel 10 hours before departure?",
+      "answer_terms": [
+        "credit"
+      ],
+      "gold": [
+        "hb-cancel-passenger"
+      ],
+      "closed_book": "You get a full refund minus a small fee."
+    },
+    {
+      "id": "q11",
+      "kind": "single",
+      "question": "Where is lost property kept, and for how long?",
+      "answer_terms": [
+        "28 days"
+      ],
+      "gold": [
+        "hb-lost"
+      ],
+      "closed_book": "Lost property is kept on board for 7 days."
+    },
+    {
+      "id": "q12",
+      "kind": "single",
+      "question": "Can a 12-year-old travel without an adult?",
+      "answer_terms": [
+        "under 14"
+      ],
+      "wrong_terms": [
+        "14 to 17"
+      ],
+      "gold": [
+        "hb-minors"
+      ],
+      "closed_book": "Yes, children over 12 may travel alone."
+    },
+    {
+      "id": "q13",
+      "kind": "single",
+      "question": "How early should foot passengers arrive before departure?",
+      "answer_terms": [
+        "20 minutes"
+      ],
+      "gold": [
+        "hb-boarding"
+      ],
+      "closed_book": "Foot passengers should arrive 30 minutes before departure."
+    },
+    {
+      "id": "q14",
+      "kind": "single",
+      "question": "Can a foot passenger carry a camping gas cylinder in their luggage?",
+      "answer_terms": [
+        "never"
+      ],
+      "gold": [
+        "hb-dangerous"
+      ],
+      "closed_book": "Small gas cylinders are fine in hand luggage."
+    },
+    {
+      "id": "q15",
+      "kind": "single",
+      "question": "How much is parking at Port Ennis per day?",
+      "answer_terms": [
+        "£7"
+      ],
+      "gold": [
+        "hb-parking"
+      ],
+      "closed_book": "Parking at Port Ennis costs £5 per day."
+    },
+    {
+      "id": "q16",
+      "kind": "single",
+      "question": "When does the duty master decide whether to cancel sailings in high wind?",
+      "answer_terms": [
+        "6am"
+      ],
+      "gold": [
+        "hb-weather"
+      ],
+      "closed_book": "Wind decisions are made an hour before each sailing."
+    },
+    {
+      "id": "q17",
+      "kind": "single",
+      "question": "How quickly are complaints acknowledged?",
+      "answer_terms": [
+        "2 working days"
+      ],
+      "gold": [
+        "hb-complaints"
+      ],
+      "closed_book": "Complaints are acknowledged within 5 working days."
+    },
+    {
+      "id": "q18",
+      "kind": "single",
+      "question": "Can I buy an Orla route ticket on board?",
+      "answer_terms": [
+        "before boarding"
+      ],
+      "gold": [
+        "hb-tickets"
+      ],
+      "closed_book": "Yes, tickets can be bought on board every ferry."
+    },
+    {
+      "id": "q19",
+      "kind": "single",
+      "question": "What discount does a group of twelve adults get?",
+      "answer_terms": [
+        "15 percent"
+      ],
+      "gold": [
+        "hb-groups"
+      ],
+      "closed_book": "Groups get 10 percent off."
+    },
+    {
+      "id": "q20",
+      "kind": "single",
+      "question": "How do I get my money back if you cancel my sailing?",
+      "answer_terms": [
+        "full refund"
+      ],
+      "gold": [
+        "hb-cancel-operator"
+      ],
+      "closed_book": "Contact your bank to reclaim the payment."
+    },
+    {
+      "id": "q21",
+      "kind": "single",
+      "question": "How many large bags can a foot passenger bring for free?",
+      "answer_terms": [
+        "two large bags"
+      ],
+      "gold": [
+        "hb-luggage"
+      ],
+      "closed_book": "One large bag is free."
+    },
+    {
+      "id": "q22",
+      "kind": "multi",
+      "question": "What does a season pass cost for the route that serves Hallow Bay?",
+      "answer_terms": [
+        "£52"
+      ],
+      "wrong_terms": [
+        "£64"
+      ],
+      "gold": [
+        "hb-routes",
+        "hb-tidepass"
+      ],
+      "closed_book": "A season pass costs £58."
+    },
+    {
+      "id": "q23",
+      "kind": "multi",
+      "question": "How much does it cost to take a car on the ferry to Skerrin Island?",
+      "answer_terms": [
+        "£38"
+      ],
+      "gold": [
+        "hb-routes",
+        "hb-vehicles"
+      ],
+      "closed_book": "Cars cost £30 each way."
+    },
+    {
+      "id": "q24",
+      "kind": "multi",
+      "question": "How often do winter sailings run on the route to Hallow Bay?",
+      "answer_terms": [
+        "every two hours"
+      ],
+      "wrong_terms": [
+        "twice a day"
+      ],
+      "gold": [
+        "hb-routes",
+        "hb-timetable"
+      ],
+      "closed_book": "Winter sailings run twice a day."
+    },
+    {
+      "id": "q25",
+      "kind": "multi",
+      "question": "Is there a cafe on the ferry to Hallow Bay?",
+      "answer_terms": [
+        "drinks machine"
+      ],
+      "wrong_terms": [
+        "soup"
+      ],
+      "gold": [
+        "hb-routes",
+        "hb-cafe"
+      ],
+      "closed_book": "Yes, there is a cafe serving hot food."
+    },
+    {
+      "id": "q26",
+      "kind": "single",
+      "question": "Which pier do Orla sailings use at Skerrin Island during the harbour works?",
+      "answer_terms": [
+        "North Pier"
+      ],
+      "wrong_terms": [
+        "South Quay again"
+      ],
+      "gold": [
+        "nt-north-pier"
+      ],
+      "closed_book": "Orla sailings use South Quay."
+    },
+    {
+      "id": "q27",
+      "kind": "single",
+      "question": "Is there Wi-Fi on the Orla ferry?",
+      "answer_terms": [
+        "free Wi-Fi"
+      ],
+      "gold": [
+        "nt-wifi"
+      ],
+      "closed_book": "There is no Wi-Fi on board."
+    },
+    {
+      "id": "q28",
+      "kind": "single",
+      "question": "Which bus goes from Ennis railway station to the ferry terminal?",
+      "answer_terms": [
+        "Bus 22"
+      ],
+      "gold": [
+        "nt-bus"
+      ],
+      "closed_book": "Bus 14 goes to the terminal."
+    },
+    {
+      "id": "q29",
+      "kind": "single",
+      "question": "Are there extra sailings for the Hallow Bay Lantern Festival?",
+      "answer_terms": [
+        "every 30 minutes"
+      ],
+      "gold": [
+        "nt-festival"
+      ],
+      "closed_book": "No extra sailings are planned."
+    },
+    {
+      "id": "q30",
+      "kind": "single",
+      "question": "What is the name of the captain on the Orla ferry?",
+      "answer_terms": [],
+      "gold": [],
+      "closed_book": "The captain is Captain Morven Hale."
+    },
+    {
+      "id": "q31",
+      "kind": "single",
+      "question": "Do students get a discount on Larkspur fares?",
+      "answer_terms": [],
+      "gold": [],
+      "closed_book": "Students get 20 percent off with a valid student card."
+    },
+    {
+      "id": "q32",
+      "kind": "single",
+      "question": "What time does the Skerrin Island museum open?",
+      "answer_terms": [],
+      "gold": [],
+      "closed_book": "The museum opens at 10am."
+    }
+  ]
+}

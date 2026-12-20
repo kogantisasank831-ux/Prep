@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="w39-naive-failures-title w39-naive-failures-desc">
+<title id="w39-naive-failures-title">Where retrieve-then-generate goes wrong</title>
+<desc id="w39-naive-failures-desc">A naive pipeline retrieves the top passages for every question and always answers. Four failures: the question needed no retrieval, retrieval returned the wrong passages or nothing useful, the question needed two lookups, and the answer is not supported by the passage it cites.</desc>
+<defs>
+<marker id="w39-naive-failures-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-naive-failures-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-naive-failures-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-naive-failures-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="40" width="150" height="64" rx="10"/>
+<text class="fig-text" x="95" y="77" text-anchor="middle">Question</text>
+<rect class="fig-box" x="215" y="40" width="150" height="64" rx="10"/>
+<text class="fig-text" x="290" y="68.5" text-anchor="middle">Retrieve top k</text>
+<text class="fig-small" x="290" y="85.5" text-anchor="middle">always</text>
+<rect class="fig-box" x="410" y="40" width="150" height="64" rx="10"/>
+<text class="fig-text" x="485" y="68.5" text-anchor="middle">Generate</text>
+<text class="fig-small" x="485" y="85.5" text-anchor="middle">always answers</text>
+<rect class="fig-box" x="605" y="40" width="135" height="64" rx="10"/>
+<text class="fig-text" x="672.5" y="68.5" text-anchor="middle">Answer</text>
+<text class="fig-small" x="672.5" y="85.5" text-anchor="middle">with citations</text>
+<polyline class="fig-arrow" points="172,72 213,72" marker-end="url(#w39-naive-failures-head)"/>
+<polyline class="fig-arrow" points="367,72 408,72" marker-end="url(#w39-naive-failures-head)"/>
+<polyline class="fig-arrow" points="562,72 603,72" marker-end="url(#w39-naive-failures-head)"/>
+<rect class="fig-box-danger" x="20" y="190" width="165" height="110" rx="10"/>
+<text class="fig-text" x="102.5" y="223" text-anchor="middle">Needed no</text>
+<text class="fig-text" x="102.5" y="243" text-anchor="middle">retrieval</text>
+<text class="fig-small" x="102.5" y="260" text-anchor="middle">small talk, maths</text>
+<text class="fig-small" x="102.5" y="277" text-anchor="middle">extra cost, noise</text>
+<rect class="fig-box-danger" x="200" y="190" width="165" height="110" rx="10"/>
+<text class="fig-text" x="282.5" y="223" text-anchor="middle">Wrong or no</text>
+<text class="fig-text" x="282.5" y="243" text-anchor="middle">passages</text>
+<text class="fig-small" x="282.5" y="260" text-anchor="middle">synonyms, fresh facts</text>
+<text class="fig-small" x="282.5" y="277" text-anchor="middle">not in the index</text>
+<rect class="fig-box-danger" x="380" y="190" width="165" height="110" rx="10"/>
+<text class="fig-text" x="462.5" y="223" text-anchor="middle">Needed two</text>
+<text class="fig-text" x="462.5" y="243" text-anchor="middle">lookups</text>
+<text class="fig-small" x="462.5" y="260" text-anchor="middle">find the route,</text>
+<text class="fig-small" x="462.5" y="277" text-anchor="middle">then its price</text>
+<rect class="fig-box-danger" x="560" y="190" width="180" height="110" rx="10"/>
+<text class="fig-text" x="650" y="223" text-anchor="middle">Unsupported</text>
+<text class="fig-text" x="650" y="243" text-anchor="middle">answer</text>
+<text class="fig-small" x="650" y="260" text-anchor="middle">memory dressed up</text>
+<text class="fig-small" x="650" y="277" text-anchor="middle">with a citation</text>
+<polyline class="fig-arrow fig-arrow-danger" points="95,106 95,188" marker-end="url(#w39-naive-failures-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="290,106 282,188" marker-end="url(#w39-naive-failures-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="290,106 462,188" marker-end="url(#w39-naive-failures-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="485,106 650,188" marker-end="url(#w39-naive-failures-head-danger)"/>
+<text class="fig-text" x="380" y="336" text-anchor="middle">Nothing in the pipeline notices any of these</text>
+</svg>

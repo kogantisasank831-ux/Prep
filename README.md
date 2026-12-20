@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 38-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 39-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1037,4 +1037,22 @@ cluster. See [`labs/week_38/README.md`](labs/week_38/README.md).
 python -m pytest tests/test_week38_kubernetes.py tests/test_week38_assessment.py -q
 python -m labs.week_38.demo smoke
 python -m labs.week_38.demo balance
+```
+
+## Week 39 published curriculum
+
+Week 39 (Phase 8) covers advanced RAG: corrective RAG (a retrieval
+evaluator, three actions, knowledge refinement and an allowlisted web
+fallback), Self-RAG (reflection tokens, the trained and prompted versions,
+and abstention) and adaptive RAG (routing by query complexity and two-hop
+bridge questions), with grader calibration, source trust and the cost of
+each check. The offline lab in `labs/week_39` answers a fictional ferry
+operator's help-desk questions with five pipelines and compares correct,
+abstained and wrong answers, model calls and latency on tuning and
+held-out questions. See [`labs/week_39/README.md`](labs/week_39/README.md).
+
+```shell
+python -m pytest tests/test_week39_advanced_rag.py tests/test_week39_assessment.py -q
+python -m labs.week_39.demo smoke
+python -m labs.week_39.demo compare --set heldout
 ```

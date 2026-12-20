@@ -1,0 +1,75 @@
+# Week 39 advanced RAG lab settings. Every pipeline, grader and the cost
+# model read this file, so a change here shows up in every comparison.
+
+[retrieval]
+k = 4                 # passages fetched from the handbook per query
+web_k = 3             # results fetched from the simulated web search
+bm25_k1 = 1.2
+bm25_b = 0.75
+# Only these sites may feed answers. Anything else found by web search is
+# dropped before grading (see Week 11 on untrusted retrieved content).
+allowed_sites = ["larkspurferries.example", "enniscouncil.example"]
+
+[crag]
+upper = 0.6           # any passage at or above this: Correct
+lower = 0.3           # every passage below this: Incorrect; otherwise Ambiguous
+strip_threshold = 0.3 # sentences ("strips") below this are dropped in refinement
+rewrite_terms = 3     # keywords kept when rewriting a query for web search
+
+[self_rag]
+relevance = 0.4       # IsRel: keep a passage at or above this
+min_usefulness = 3    # IsUse: candidates below this score are rejected
+require_full_support = true
+max_retries = 1       # query rewrites after a round with no acceptable answer
+w_relevance = 1.0
+w_support = 1.0
+w_usefulness = 1.0
+
+[generator]
+min_sentence_score = 0.3   # below this the extractive generator has nothing to say
+
+[router]
+# A keyword router standing in for a small trained classifier. A question
+# needs retrieval if any of its terms is in this domain lexicon.
+domain_terms = [
+  "larkspur", "ferry", "ferries", "sailing", "crossing", "route", "orla", "cove",
+  "skerrin", "hallow", "ennis", "port", "pier", "harbour", "ticket", "fare",
+  "pass", "tidepass", "refund", "cancel", "departure", "board", "boarding",
+  "passenger", "luggage", "bag", "dog", "pet", "bike", "bicycle", "car",
+  "vehicle", "parking", "wheelchair", "assistance", "complaint", "lost",
+  "travel", "adult", "child", "group", "discount", "student", "captain",
+  "museum", "wi-fi", "bus", "festival", "wind", "cafe",
+]
+# Bridge questions name a destination instead of a route ("the ferry to X").
+multi_hop_pattern = '\b(?:route|ferry|sailings?)\s+(?:that\s+serves|to)\s+(skerrin island|hallow bay)\b'
+route_names = ["orla route", "cove route"]
+
+[synonyms]
+# What a model grader understands but BM25 does not. Applied by graders and
+# query rewriting, never by the plain retriever.
+bicycle = "bike"
+cycle = "bike"
+money = "refund"
+boat = "ferry"
+season = "tidepass"
+twelve = "12"
+food = "cafe"
+youngster = "children"
+"year-old" = "children"
+discount = "percent"
+
+# Simulated cost of each step. Model calls in one grading batch run in
+# parallel, so a batch adds one call's latency but every call's tokens.
+[costs]
+retrieve_ms = 40
+web_search_ms = 700
+classify_ms = 15
+grade_ms = 250
+rewrite_ms = 350
+generate_ms = 1100
+critique_ms = 250
+grade_tokens = 450
+rewrite_tokens = 150
+generate_tokens = 1600
+critique_tokens = 500
+usd_per_million_tokens = 3.0
