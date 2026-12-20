@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w34-log-title w34-log-desc">
+<title id="w34-log-title">Durable event log and resume</title>
+<desc id="w34-log-desc">The run appends events: decision, tool_requested with an idempotency key, the service commits, then tool_completed. A crash after the commit but before tool_completed leaves a request with no completion. Resume re-runs it with the logged key, and the service returns the stored refund, so one refund exists. With a fresh key per execution, resume pays a second time.</desc>
+<defs>
+<marker id="w34-log-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-log-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-log-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-log-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="95.75" y="61.75" text-anchor="middle">decision</text>
+<text class="fig-small" x="95.75" y="79.25" text-anchor="middle">recorded, replayed</text>
+<rect class="fig-box-alt" x="204.5" y="30" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="285.25" y="61.75" text-anchor="middle">tool_requested</text>
+<text class="fig-small" x="285.25" y="79.25" text-anchor="middle">key run_id:step</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,65 202.5,65" marker-end="url(#w34-log-head-accent)"/>
+<rect class="fig-box-accent" x="394.0" y="30" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="474.75" y="61.75" text-anchor="middle">service commits</text>
+<text class="fig-small" x="474.75" y="79.25" text-anchor="middle">refund 640</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,65 392,65" marker-end="url(#w34-log-head-accent)"/>
+<rect class="fig-box-danger" x="583.5" y="30" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="664.25" y="61.75" text-anchor="middle">tool_completed</text>
+<text class="fig-small" x="664.25" y="79.25" text-anchor="middle">never written</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,65 581.5,65" marker-end="url(#w34-log-head-accent)"/>
+<text class="fig-label fig-label-danger" x="560" y="120" text-anchor="middle">⚡ crash</text>
+<rect class="fig-box-accent" x="15" y="140" width="350" height="55" rx="8"/>
+<text class="fig-text" x="190" y="164.25" text-anchor="middle">stable key</text>
+<text class="fig-small" x="190" y="181.75" text-anchor="middle">resume returns the stored refund: 1 refund</text>
+<rect class="fig-box-danger" x="395" y="140" width="350" height="55" rx="8"/>
+<text class="fig-text" x="570" y="164.25" text-anchor="middle">fresh key per execution</text>
+<text class="fig-small" x="570" y="181.75" text-anchor="middle">resume pays 640 again: 2 refunds</text>
+<text class="fig-small" x="380" y="220" text-anchor="middle">At-least-once execution + idempotent effects = effectively-once results</text>
+</svg>

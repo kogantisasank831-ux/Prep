@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w32-noise-title w32-noise-desc">
+<title id="w32-noise-title">Set the threshold from measured noise</title>
+<desc id="w32-noise-desc">Five champion runs score correctness 0.722, 0.722, 0.833, 0.694 and 0.778: mean 0.750, standard deviation 0.056. With k equal to 2, the regression floor is 0.750 minus 0.112, which is 0.639. A fixed 0.75 threshold would fail three of the champion&#x27;s own five runs.</desc>
+<defs>
+<marker id="w32-noise-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w32-noise-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w32-noise-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w32-noise-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polyline class="fig-arrow" points="60,150 700,150"/>
+<text class="fig-small" x="60" y="172" text-anchor="middle">0.60</text>
+<text class="fig-small" x="188" y="172" text-anchor="middle">0.65</text>
+<text class="fig-small" x="316" y="172" text-anchor="middle">0.70</text>
+<text class="fig-small" x="444" y="172" text-anchor="middle">0.75</text>
+<text class="fig-small" x="572" y="172" text-anchor="middle">0.80</text>
+<text class="fig-small" x="700" y="172" text-anchor="middle">0.85</text>
+<rect class="fig-box-alt" x="365.3" y="120" width="14" height="14" rx="7"/>
+<rect class="fig-box-alt" x="365.3" y="98" width="14" height="14" rx="7"/>
+<rect class="fig-box-alt" x="649.5" y="120" width="14" height="14" rx="7"/>
+<rect class="fig-box-alt" x="293.6" y="120" width="14" height="14" rx="7"/>
+<rect class="fig-box-alt" x="508.7" y="120" width="14" height="14" rx="7"/>
+<polyline class="fig-arrow fig-arrow-danger" points="159.8,40 159.8,150"/>
+<text class="fig-label fig-label-danger" x="159.84" y="32" text-anchor="middle">floor 0.639</text>
+<polyline class="fig-arrow fig-arrow-accent" points="444.0,60 444.0,150"/>
+<text class="fig-label" x="444" y="52" text-anchor="middle">mean 0.750</text>
+<text class="fig-small" x="380" y="205" text-anchor="middle">allowed drop = max(2 × 0.056, 0.01) · floor = mean − allowed drop</text>
+<text class="fig-small" x="380" y="230" text-anchor="middle">A fixed 0.75 threshold would fail 3 of the champion’s own 5 runs</text>
+</svg>

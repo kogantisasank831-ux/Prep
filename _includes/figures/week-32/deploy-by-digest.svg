@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w32-deploy-title w32-deploy-desc">
+<title id="w32-deploy-title">Build once, deploy by digest</title>
+<desc id="w32-deploy-desc">After the evaluation workflow succeeds on main, the deploy job authenticates with GitHub OIDC, builds and pushes the image to ECR tagged with the commit SHA, resolves the digest, and starts a CodeDeploy deployment that pulls exactly that digest, then waits for success or rollback.</desc>
+<defs>
+<marker id="w32-deploy-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w32-deploy-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w32-deploy-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w32-deploy-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15.0" y="30" width="108.3" height="75" rx="10"/>
+<text class="fig-text" x="69.15" y="64.25" text-anchor="middle">gates pass</text>
+<text class="fig-small" x="69.15" y="81.75" text-anchor="middle">on main</text>
+<rect class="fig-box" x="139.3" y="30" width="108.3" height="75" rx="10"/>
+<text class="fig-text" x="193.45" y="64.25" text-anchor="middle">OIDC</text>
+<text class="fig-small" x="193.45" y="81.75" text-anchor="middle">no stored keys</text>
+<polyline class="fig-arrow fig-arrow-accent" points="125.3,67.5 137.3,67.5" marker-end="url(#w32-deploy-head-accent)"/>
+<rect class="fig-box" x="263.7" y="30" width="108.3" height="75" rx="10"/>
+<text class="fig-text" x="317.85" y="64.25" text-anchor="middle">build + push</text>
+<text class="fig-small" x="317.85" y="81.75" text-anchor="middle">ECR, tag = SHA</text>
+<polyline class="fig-arrow fig-arrow-accent" points="249.7,67.5 261.7,67.5" marker-end="url(#w32-deploy-head-accent)"/>
+<rect class="fig-box-alt" x="388.0" y="30" width="108.3" height="75" rx="10"/>
+<text class="fig-text" x="442.15" y="64.25" text-anchor="middle">resolve digest</text>
+<text class="fig-small" x="442.15" y="81.75" text-anchor="middle">repo@sha256:…</text>
+<polyline class="fig-arrow fig-arrow-accent" points="374,67.5 386,67.5" marker-end="url(#w32-deploy-head-accent)"/>
+<rect class="fig-box" x="512.3" y="30" width="108.3" height="75" rx="10"/>
+<text class="fig-text" x="566.45" y="64.25" text-anchor="middle">CodeDeploy</text>
+<text class="fig-small" x="566.45" y="81.75" text-anchor="middle">pull digest</text>
+<polyline class="fig-arrow fig-arrow-accent" points="498.3,67.5 510.3,67.5" marker-end="url(#w32-deploy-head-accent)"/>
+<rect class="fig-box-accent" x="636.7" y="30" width="108.3" height="75" rx="10"/>
+<text class="fig-text" x="690.85" y="64.25" text-anchor="middle">succeed or</text>
+<text class="fig-small" x="690.85" y="81.75" text-anchor="middle">roll back</text>
+<polyline class="fig-arrow fig-arrow-accent" points="622.7,67.5 634.7,67.5" marker-end="url(#w32-deploy-head-accent)"/>
+<text class="fig-small" x="380" y="150" text-anchor="middle">Deploy by digest, never latest: the instance runs exactly the image that passed the gates</text>
+<text class="fig-small" x="380" y="175" text-anchor="middle">Deploy concurrency: cancel-in-progress false; optional reviewer on the production environment</text>
+</svg>

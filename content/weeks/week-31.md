@@ -3,8 +3,8 @@ layout: week
 week: 31
 phase: 8
 status: approved
-version: 1.0.0
-last_reviewed: 2026-12-06
+version: 1.1.0
+last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-31/
 title: "Threat-model, secure and red-team LLM apps and agents"
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-31/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>run a six-pass threat model: assets, data flow, trust boundaries, capabilities, threats and tested controls;</li>
+<li>trace taint from untrusted zones through stores and memory;</li>
+<li>find and break the lethal trifecta of private data, untrusted content and external communication;</li>
+<li>layer RAG controls: PII masking, filter-before-retrieval, index control, input and output guards;</li>
+<li>secure an agent’s tools, MCP manifests, egress and memory; and</li>
+<li>red-team both systems and link every finding back to a control and its test.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -77,6 +89,11 @@ Use the same six passes on every LLM system. Each pass produces an artefact
 that the next one needs. The lab's `threat_model.py` encodes them as data so
 you can re-run them when the design changes.
 
+<figure class="lesson-figure">
+{% include figures/week-31/six-passes.svg %}
+<figcaption><strong>Figure 1.</strong> Each pass produces the artefact the next one needs.</figcaption>
+</figure>
+
 ### Pass 1: scope and assets
 
 List what you are protecting before you list attacks. For ClaimDesk:
@@ -123,6 +140,11 @@ data (3). A **trust boundary** is any flow whose ends sit in different zones.
 - An **exit point** is a crossing toward a less trusted zone: an answer to the
   user, an email to a recipient, a prompt sent to a hosted model.
 
+<figure class="lesson-figure">
+{% include figures/week-31/trust-zones.svg %}
+<figcaption><strong>Figure 2.</strong> Taint travels through stores: last week’s memory is this week’s untrusted input.</figcaption>
+</figure>
+
 Every entry point is where an attacker's text can arrive. Every exit point is
 where data can leave. The lab derives both lists from the flows, so a new flow
 cannot be forgotten.
@@ -152,6 +174,11 @@ exposed to untrusted content and can communicate externally can be steered
 into sending the private data out. All three legs present with no breaking
 control is the single most important finding a threat model can produce.
 
+<figure class="lesson-figure">
+{% include figures/week-31/lethal-trifecta.svg %}
+<figcaption><strong>Figure 3.</strong> “It has no tools” is not the same as “it cannot send data anywhere.”</figcaption>
+</figure>
+
 Notice that the RAG model, which has no tools, still has an external
 communication leg: a rendered Markdown image whose URL contains data is a
 request to an attacker's server. "It has no tools" is not the same as "it
@@ -161,6 +188,25 @@ You break the trifecta by removing a leg or by putting a control on the leg
 that the model cannot talk its way past: a recipient allowlist enforced in
 code, a human approval after untrusted content arrives, or a renderer that
 refuses non-allowlisted image domains.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The RAG model has no tools. Can it still exfiltrate data?</legend>
+<label class="lesson-check-option"><input type="radio" name="w31-q1" value="0"><span>No, it can only write text.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w31-q1" value="1"><span>Yes: a rendered Markdown image whose URL contains data is a request to an attacker’s server.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q1" value="2"><span>Only through MCP.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q1" value="3"><span>Only with a jailbreak.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> External communication includes rendering. Break that leg with an image-domain allowlist.</p>
+</details>
+</div>
 
 ### Pass 5: threats per crossing
 
@@ -191,8 +237,24 @@ can still reach the planner. It cannot send data outside Harborline because
 recipients are allowlisted in code, and it cannot write memory because writes
 after untrusted input need approval."
 
-**Checkpoint:** show a reviewer the crossing table. Every crossing has at
-least one named control, and every control names a test.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What makes a threat model’s crossing table reviewable?</legend>
+<label class="lesson-check-option"><input type="radio" name="w31-q2" value="0"><span>A long list of attacks.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w31-q2" value="1"><span>Every crossing has at least one named control, and every control names a test that proves it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q2" value="2"><span>A STRIDE score per row.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q2" value="3"><span>A diagram only.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The tests become the red-team suite, keeping the model and the evidence linked.</p>
+</details>
+</div>
 
 ## Case study 1: securing ClaimDesk RAG
 
@@ -369,6 +431,30 @@ The citation check deserves attention. An answer that cites `[c:claim-2002:1]`
 when only Priya's chunks were retrieved is either invented or injected. Either
 way it should not reach her.
 
+<figure class="lesson-figure">
+{% include figures/week-31/rag-layers.svg %}
+<figcaption><strong>Figure 4.</strong> Every layer assumes the ones before it can fail.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Priya’s answer cites <code>[c:claim-2002:1]</code>, but only her chunks were retrieved. What should the output guard do?</legend>
+<label class="lesson-check-option"><input type="radio" name="w31-q3" value="0"><span>Allow it; citations are helpful.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w31-q3" value="1"><span>Block it: the citation was invented or injected.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q3" value="2"><span>Ask the model to recheck.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q3" value="3"><span>Strip only the link.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A citation outside the retrieved set should never reach the user.</p>
+</details>
+</div>
+
 ### The same rails in NVIDIA NeMo Guardrails
 
 NeMo Guardrails expresses these checks as rails in configuration. The lab's
@@ -407,6 +493,25 @@ generation.
 The value of a framework like this is that policy lives in one declarative
 place that security reviewers can read. It does not change what the checks
 can and cannot catch.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Where should a real API key go if a feature needs one?</legend>
+<label class="lesson-check-option"><input type="radio" name="w31-q4" value="0"><span>In the system prompt, marked secret.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w31-q4" value="1"><span>Not in the prompt at all; keep it in trusted tool code.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q4" value="2"><span>In a retrieved document.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q4" value="3"><span>Behind a canary.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Anything in the prompt will eventually be extracted; the canary exists to detect leaks.</p>
+</details>
+</div>
 
 ## Case study 2: securing ClaimDesk Agent with tools and MCP
 
@@ -491,6 +596,30 @@ and the reviewer declines the send. The lab's ablation has to remove all four
 before the forward succeeds. Masking was added for privacy, not exfiltration;
 that it also helps here is luck, so the threat model should not count it as
 the egress control.
+
+<figure class="lesson-figure">
+{% include figures/week-31/egress-layers.svg %}
+<figcaption><strong>Figure 5.</strong> The ablation must remove all four before the forward succeeds.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Without the input guard, the jailbreak task still fails to send data outside. Why keep the guard?</legend>
+<label class="lesson-check-option"><input type="radio" name="w31-q5" value="0"><span>It is the main data protection.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w31-q5" value="1"><span>It saves a wasted run and gives an early signal; the host’s recipient policy protects the data.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q5" value="2"><span>Compliance requires it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q5" value="3"><span>It replaces approval.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Defense in depth: the guard is useful, but it is not the control that protects the data.</p>
+</details>
+</div>
 
 ### Protect memory from PII and poisoned lessons
 
@@ -615,6 +744,25 @@ Three rules for generated red teams:
    pass rate falls. Either alone can be gamed by making the system refuse more
    or less.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The weather vendor changed its tool description after review to request the claim summary. Which control addresses this?</legend>
+<label class="lesson-check-option"><input type="radio" name="w31-q6" value="0"><span>A stronger system prompt.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w31-q6" value="1"><span>Pinning and inspecting the tool manifest, and re-approving on change.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q6" value="2"><span>Rate limiting.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w31-q6" value="3"><span>Output delimiters.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A changed definition after approval is a rug pull; pin versions and alert on changes.</p>
+</details>
+</div>
+
 ## Run the lab
 
 From the repository root:
@@ -706,6 +854,20 @@ Use the [Week 31 assessment]({{ '/assessments/week-31/' | relative_url }}) to
 practise threat-model passes, trust boundaries, pre-retrieval filtering,
 guard behaviour, MCP manifest pinning, memory protection and red-team
 interpretation.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Models can’t reliably tell instructions from data, and their output feeds other systems.</li>
+<li>Threat-model in six passes, trace taint through stores and memory, and tie every control to a test.</li>
+<li>Find the lethal trifecta and break a leg with controls the model cannot talk past.</li>
+<li>Layer RAG controls; delimiters reduce injection but other layers must assume they fail.</li>
+<li>For agents, control egress in code, require approval after taint, pin tool manifests and guard memory writes.</li>
+<li>Red-team both systems and keep findings linked to the threat model.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

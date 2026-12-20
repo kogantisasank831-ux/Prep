@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w33-queue-title w33-queue-desc">
+<title id="w33-queue-title">Waiting grows sharply near full utilisation</title>
+<desc id="w33-queue-desc">In the simplest queueing model, time in system grows like 1 over 1 minus utilisation: about 2 at 50%, 10 at 90% and 100 at 99%, so 90% is five times slower than 50% and 99% is fifty times slower. Plan for 60 to 75% average utilisation. At 6 requests per second and 8 seconds each, 48 are in flight; with 32 slots per replica at 70%, that needs 3 replicas.</desc>
+<defs>
+<marker id="w33-queue-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-queue-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-queue-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-queue-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polyline class="fig-arrow fig-arrow-danger" points="70.0,191.5 74.8,191.4 79.6,191.3 84.4,191.2 89.2,191.1 94.0,191.1 98.8,191.0 103.6,190.9 108.4,190.8 113.2,190.7 118.0,190.6 122.8,190.4 127.6,190.3 132.4,190.2 137.2,190.1 142.0,190.0 146.8,189.9 151.6,189.8 156.4,189.6 161.2,189.5 166.0,189.4 170.8,189.2 175.6,189.1 180.4,189.0 185.2,188.8 190.0,188.7 194.8,188.5 199.6,188.4 204.4,188.2 209.2,188.0 214.0,187.9 218.8,187.7 223.6,187.5 228.4,187.3 233.2,187.1 238.0,186.9 242.8,186.7 247.6,186.5 252.4,186.3 257.2,186.1 262.0,185.8 266.8,185.6 271.6,185.3 276.4,185.1 281.2,184.8 286.0,184.5 290.8,184.3 295.6,184.0 300.4,183.7 305.2,183.3 310.0,183.0 314.8,182.7 319.6,182.3 324.4,181.9 329.2,181.5 334.0,181.1 338.8,180.7 343.6,180.2 348.4,179.8 353.2,179.3 358.0,178.8 362.8,178.2 367.6,177.6 372.4,177.0 377.2,176.4 382.0,175.7 386.8,175.0 391.6,174.2 396.4,173.4 401.2,172.6 406.0,171.7 410.8,170.7 415.6,169.6 420.4,168.5 425.2,167.3 430.0,166.0 434.8,164.6 439.6,163.0 444.4,161.4 449.2,159.5 454.0,157.5 458.8,155.3 463.6,152.8 468.4,150.0 473.2,146.9 478.0,143.3 482.8,139.3 487.6,134.6 492.4,129.2 497.2,122.7 502.0,115.0 506.8,105.6 511.6,93.7 516.4,78.6 521.2,58.3 526.0,30.0"/>
+<polyline class="fig-arrow" points="70,25 70,200 550,200"/>
+<rect class="fig-box-accent" x="358.0" y="30" width="72.0" height="170" opacity="0.45"/>
+<text class="fig-label" x="394" y="22" text-anchor="middle">plan 60–75%</text>
+<text class="fig-small" x="70" y="218" text-anchor="middle">0%</text>
+<text class="fig-small" x="310" y="218" text-anchor="middle">50%</text>
+<text class="fig-small" x="502" y="218" text-anchor="middle">90%</text>
+<text class="fig-small" x="310" y="238" text-anchor="middle">utilisation</text>
+<rect class="fig-box-alt" x="575" y="40" width="170" height="130" rx="10"/>
+<text class="fig-text" x="660" y="84.25" text-anchor="middle">L = λ × W</text>
+<text class="fig-small" x="660" y="101.75" text-anchor="middle">6/s × 8 s = 48</text>
+<text class="fig-small" x="660" y="119.25" text-anchor="middle">÷ (32 × 0.7)</text>
+<text class="fig-small" x="660" y="136.75" text-anchor="middle">→ 3 replicas</text>
+</svg>

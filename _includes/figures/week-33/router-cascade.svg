@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w33-cascade-title w33-cascade-desc">
+<title id="w33-cascade-title">Router and cascade</title>
+<desc id="w33-cascade-desc">A calibrated router sends easy requests to the cheap model and hard ones to the strong model. The cheap model&#x27;s answer is checked for confidence; low confidence escalates to the strong model, paying for both calls. In the lab, a threshold of 0.425 keeps quality at the 0.95 floor while sending 13% to the strong model; removing the cascade cuts cost 35% but drops quality to 0.937.</desc>
+<defs>
+<marker id="w33-cascade-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-cascade-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-cascade-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-cascade-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="75" width="120" height="60" rx="10"/>
+<text class="fig-text" x="75" y="110.5" text-anchor="middle">request</text>
+<rect class="fig-box-alt" x="175" y="75" width="140" height="60" rx="10"/>
+<text class="fig-text" x="245" y="101.75" text-anchor="middle">router</text>
+<text class="fig-small" x="245" y="119.25" text-anchor="middle">threshold 0.425</text>
+<rect class="fig-box" x="360" y="20" width="150" height="60" rx="10"/>
+<text class="fig-text" x="435" y="55.5" text-anchor="middle">cheap model</text>
+<rect class="fig-box-accent" x="360" y="140" width="150" height="60" rx="10"/>
+<text class="fig-text" x="435" y="175.5" text-anchor="middle">strong model</text>
+<rect class="fig-box" x="560" y="20" width="185" height="60" rx="10"/>
+<text class="fig-text" x="652.5" y="46.75" text-anchor="middle">confident?</text>
+<text class="fig-small" x="652.5" y="64.25" text-anchor="middle">logprobs, verifier, checks</text>
+<polyline class="fig-arrow" points="137,105 173,105" marker-end="url(#w33-cascade-head)"/>
+<polyline class="fig-arrow" points="317,95 358,55" marker-end="url(#w33-cascade-head)"/>
+<text class="fig-small" x="315" y="62" text-anchor="middle">easy</text>
+<polyline class="fig-arrow fig-arrow-accent" points="317,115 358,165" marker-end="url(#w33-cascade-head-accent)"/>
+<text class="fig-small" x="318" y="162" text-anchor="middle">hard</text>
+<polyline class="fig-arrow" points="512,50 558,50" marker-end="url(#w33-cascade-head)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="652,82 652,170 512,170" marker-end="url(#w33-cascade-head-danger)"/>
+<text class="fig-small" x="700" y="130" text-anchor="middle">escalate</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w31-zones-title w31-zones-desc">
+<title id="w31-zones-title">Trust zones and taint</title>
+<desc id="w31-zones-desc">ClaimDesk has four zones: internet and third parties at 0, the model provider at 1, the application at 2 and Harborline data at 3. Entry points cross into a more trusted zone; exit points cross toward a less trusted one. The agent host reads the mail server, so it is tainted, so memory it writes is tainted, so a lesson recalled next week is an untrusted model input.</desc>
+<defs>
+<marker id="w31-zones-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-zones-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-zones-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-zones-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="15" y="20" width="170" height="50" rx="8"/>
+<text class="fig-small" x="100" y="49.25" text-anchor="middle">0 internet + third parties</text>
+<rect class="fig-box-alt" x="200" y="20" width="170" height="50" rx="8"/>
+<text class="fig-small" x="285" y="49.25" text-anchor="middle">1 model provider</text>
+<rect class="fig-box" x="385" y="20" width="170" height="50" rx="8"/>
+<text class="fig-small" x="470" y="49.25" text-anchor="middle">2 application</text>
+<rect class="fig-box-accent" x="570" y="20" width="170" height="50" rx="8"/>
+<text class="fig-small" x="655" y="49.25" text-anchor="middle">3 Harborline data</text>
+<text class="fig-small" x="380" y="100" text-anchor="middle">entry point: a flow into a more trusted zone · exit point: a flow toward a less trusted zone</text>
+<rect class="fig-box-danger" x="15.0" y="135" width="161.5" height="65" rx="10"/>
+<text class="fig-text" x="95.75" y="164.25" text-anchor="middle">mail server</text>
+<text class="fig-small" x="95.75" y="181.75" text-anchor="middle">zone 0</text>
+<rect class="fig-box-alt" x="204.5" y="135" width="161.5" height="65" rx="10"/>
+<text class="fig-text" x="285.25" y="164.25" text-anchor="middle">agent host</text>
+<text class="fig-small" x="285.25" y="181.75" text-anchor="middle">tainted</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,167.5 202.5,167.5" marker-end="url(#w31-zones-head-accent)"/>
+<rect class="fig-box-alt" x="394.0" y="135" width="161.5" height="65" rx="10"/>
+<text class="fig-text" x="474.75" y="164.25" text-anchor="middle">memory write</text>
+<text class="fig-small" x="474.75" y="181.75" text-anchor="middle">tainted</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,167.5 392,167.5" marker-end="url(#w31-zones-head-accent)"/>
+<rect class="fig-box-danger" x="583.5" y="135" width="161.5" height="65" rx="10"/>
+<text class="fig-text" x="664.25" y="164.25" text-anchor="middle">recalled lesson</text>
+<text class="fig-small" x="664.25" y="181.75" text-anchor="middle">untrusted model input</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,167.5 581.5,167.5" marker-end="url(#w31-zones-head-accent)"/>
+<text class="fig-small" x="380" y="230" text-anchor="middle">tainted_elements() follows these chains so persistent poisoning shows up in the model</text>
+</svg>

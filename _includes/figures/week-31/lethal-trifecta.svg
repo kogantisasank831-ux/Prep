@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w31-trifecta-title w31-trifecta-desc">
+<title id="w31-trifecta-title">The lethal trifecta</title>
+<desc id="w31-trifecta-desc">A component that can read private data, is exposed to untrusted content and can communicate externally can be steered into sending the private data out. Break it by removing a leg or by a control the model cannot talk past: a recipient allowlist in code, human approval after untrusted content arrives, or a renderer that refuses non-allowlisted image domains.</desc>
+<defs>
+<marker id="w31-trifecta-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-trifecta-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-trifecta-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-trifecta-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="285" y="15" width="190" height="60" rx="10"/>
+<text class="fig-text" x="380" y="50.5" text-anchor="middle">private data</text>
+<rect class="fig-box-danger" x="40" y="160" width="220" height="60" rx="10"/>
+<text class="fig-text" x="150" y="195.5" text-anchor="middle">untrusted content</text>
+<rect class="fig-box-danger" x="500" y="160" width="220" height="60" rx="10"/>
+<text class="fig-text" x="610" y="186.75" text-anchor="middle">external communication</text>
+<text class="fig-small" x="610" y="204.25" text-anchor="middle">incl. rendered image URLs</text>
+<polyline class="fig-arrow fig-arrow-danger" points="330,77 200,158" marker-end="url(#w31-trifecta-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="430,77 560,158" marker-end="url(#w31-trifecta-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="262,190 498,190" marker-end="url(#w31-trifecta-head-danger)"/>
+<rect class="fig-box" x="285" y="100" width="190" height="50" rx="8"/>
+<text class="fig-small" x="380" y="129.25" text-anchor="middle">all three → exfiltration</text>
+<text class="fig-small" x="380" y="240" text-anchor="middle">Break a leg: recipient allowlist in code · approval after taint · image-domain allowlist</text>
+</svg>
