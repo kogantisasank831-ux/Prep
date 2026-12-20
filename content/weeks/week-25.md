@@ -3,8 +3,8 @@ layout: week
 week: 25
 phase: 7
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-25/
 title: "Understand a causal language-model training loop"
@@ -36,6 +36,18 @@ notice period and auto-renewal flag. This week trains a tiny transformer to
 *write* such clauses, one token at a time. Week 26 builds the dataset properly,
 Weeks 27–28 fine-tune a real small model on the extraction task, Week 29
 evaluates it fairly and Week 30 serves and documents it.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>compute token cross-entropy and perplexity by hand from a shifted sequence;</li>
+<li>split by document or family before fitting a tokenizer, and know what a validation set can measure;</li>
+<li>read a decoder-only transformer’s causal mask and padding mask in code;</li>
+<li>track optimiser state, warm-up and decay per optimiser step, and token counts under accumulation;</li>
+<li>choose precision deliberately and guard against non-finite loss; and</li>
+<li>design and test a checkpoint that resumes training exactly.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -94,6 +106,11 @@ training pairs are produced by **shifting by one**:
 | 4 | `n e t ␣` | `3` | 0.25 | 1.39 |
 | 5 | `n e t ␣ 3` | `0` | 0.60 | 0.51 |
 
+<figure class="lesson-figure">
+{% include figures/week-25/label-shift.svg %}
+<figcaption><strong>Figure 1.</strong> Each position is graded on the probability it gave the token that really came next.</figcaption>
+</figure>
+
 The mean loss is (0.69 + 0.22 + 0.11 + 1.39 + 0.51) / 5 = 0.58. Notice position 4:
 after “net ” the model is unsure which payment term follows, because 15, 30, 45,
 60 and 90 are all plausible. That uncertainty is correct behavior, and it puts
@@ -109,10 +126,24 @@ it does not prove factuality, usefulness, safety or held-out generalisation.
 equally likely tokens. Perplexity is only comparable between runs with the same
 tokenizer and the same evaluation tokens (Week 29).
 
-**Checkpoint:** Why must the label at position t never be visible to the
-model when it predicts position t? Because the model would learn to copy the
-answer instead of predicting it. The causal attention mask enforces this inside
-the transformer; the label shift enforces it in the data.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why must the label at position t never be visible when the model predicts position t?</legend>
+<label class="lesson-check-option"><input type="radio" name="w25-q1" value="0"><span>It slows training.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w25-q1" value="1"><span>The model would learn to copy the answer instead of predicting it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q1" value="2"><span>It breaks the tokenizer.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q1" value="3"><span>Labels are too large.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The causal mask enforces it inside the transformer; the label shift enforces it in the data.</p>
+</details>
+</div>
 
 ## Split documents before fitting anything
 
@@ -134,6 +165,25 @@ The stretch lab makes this concrete with **two** validation sets:
 
 You will see shortly why one validation set would have told you a misleading
 story.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A model trained on six phrasing families is validated on new clauses from the same families. What does that validation measure?</legend>
+<label class="lesson-check-option"><input type="radio" name="w25-q2" value="0"><span>Generalisation to any contract.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w25-q2" value="1"><span>Generalisation only to what differs from training: here, suppliers and numbers.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q2" value="2"><span>Factuality.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q2" value="3"><span>Tokenizer quality.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> That is why the lab adds a seventh, unseen-style family.</p>
+</details>
+</div>
 
 ## Tokenisation creates the model's interface
 
@@ -163,12 +213,10 @@ model must learn to spell with bytes, which costs capacity.
 
 `tiny_gpt.py` is about 250 lines and has no hidden framework. The model is:
 
-~~~text
-token embedding (257 × 128)  +  position embedding (128 × 128)
-  → 4 × [ LayerNorm → causal self-attention (4 heads) → residual
-          LayerNorm → MLP (128 → 512 → 128)           → residual ]
-  → LayerNorm → output projection to 257 logits (tied to the token embedding)
-~~~
+<figure class="lesson-figure">
+{% include figures/week-25/tiny-transformer.svg %}
+<figcaption><strong>Figure 2.</strong> About 250 lines of code with no hidden framework.</figcaption>
+</figure>
 
 That is 842,624 parameters. Two lines carry most of the meaning.
 
@@ -188,10 +236,24 @@ labels[row, : len(seq) - 1] = torch.tensor(seq[1:])
 # labels default to -100, which cross_entropy ignores, so padding adds no loss
 ~~~
 
-**Checkpoint:** If you forgot to set padded labels to `-100` and used the pad ID
-instead, what would happen? The model would be rewarded for predicting padding
-after every clause, the loss would fall faster and look better, and the number
-would include tokens nobody asked the model to generate.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Padded label positions use the pad ID instead of <code>-100</code>. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w25-q3" value="0"><span>Nothing changes.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w25-q3" value="1"><span>The model is rewarded for predicting padding, so loss falls faster and looks better than it is.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q3" value="2"><span>Training crashes.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q3" value="3"><span>Validation loss rises.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The number then includes tokens nobody asked the model to generate.</p>
+</details>
+</div>
 
 ## Make the optimiser state explicit
 
@@ -232,6 +294,11 @@ step 150   lr ≈ 1.9e-3               (mid-cosine)
 step 299   lr = 3e-4                 (floor)
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-25/lr-schedule.svg %}
+<figcaption><strong>Figure 3.</strong> Stepping the schedule per micro-batch would decay it too fast.</figcaption>
+</figure>
+
 ### Gradient accumulation
 
 Gradient accumulation sums several micro-batch gradients before an optimiser
@@ -257,11 +324,24 @@ The lab divides each micro-batch loss by the number of accumulation steps
 before `backward()`. Without that division the accumulated gradient is a sum,
 which behaves like multiplying the learning rate by the accumulation factor.
 
-**Checkpoint:** You double accumulation from 2 to 4 and keep 300 optimiser
-steps. What changes? Each update averages twice as many tokens (less noisy
-gradients), the run processes twice as many tokens and takes about twice as
-long, and the learning-rate schedule is unchanged because it counts optimiser
-steps.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>You double gradient accumulation from 2 to 4 and keep 300 optimiser steps. What changes?</legend>
+<label class="lesson-check-option"><input type="radio" name="w25-q4" value="0"><span>The learning-rate schedule runs twice as fast.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w25-q4" value="1"><span>Each update averages twice the tokens, and the run processes twice the tokens and takes about twice as long; the schedule is unchanged.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q4" value="2"><span>Nothing at all.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q4" value="3"><span>Memory use doubles.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The schedule counts optimiser steps, so it does not change.</p>
+</details>
+</div>
 
 ## Run the tiny transformer
 
@@ -287,6 +367,11 @@ greedy sample: Supplier: Lumen Lighting. Payment: net 60. Termination notice: 30
 Your exact numbers will differ slightly by hardware and library version. The
 shape is what matters.
 
+<figure class="lesson-figure">
+{% include figures/week-25/three-curves.svg %}
+<figcaption><strong>Figure 4.</strong> Values from the verified CPU run. Two validation sets tell opposite stories.</figcaption>
+</figure>
+
 ### Read the three curves
 
 - **Train and validation fall together.** By the usual reading this is a healthy
@@ -306,9 +391,24 @@ split shares templates, authors, customers or time periods with training, it
 measures memorisation of those. Week 26 turns this into a pipeline rule, and
 Week 28 uses the same family-level split for instruction data.
 
-**Checkpoint:** Which checkpoint would you keep if the goal were writing
-clauses in new styles? Step 50 or 100, where unseen-style loss was lowest—and
-you would then conclude that this corpus is too narrow to teach the goal at all.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>If the goal were writing clauses in new styles, which checkpoint would you keep?</legend>
+<label class="lesson-check-option"><input type="radio" name="w25-q5" value="0"><span>Step 300, lowest validation loss.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w25-q5" value="1"><span>Step 50 or 100, where unseen-style loss was lowest, and conclude the corpus is too narrow for the goal.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q5" value="2"><span>Any; they are equivalent.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q5" value="3"><span>Step 200.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A validation set only measures generalisation to whatever it differs from training by.</p>
+</details>
+</div>
 
 ## Use precision deliberately
 
@@ -330,6 +430,25 @@ The loop also checks `math.isfinite(step_loss)` and stops with the step number
 if the loss becomes `nan` or infinite—a cheap guard that saves hours on long
 runs.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is FP16 riskier than BF16 for training without loss scaling?</legend>
+<label class="lesson-check-option"><input type="radio" name="w25-q6" value="0"><span>FP16 has more bits.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w25-q6" value="1"><span>FP16 has only 5 exponent bits, so small gradients underflow to zero.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q6" value="2"><span>BF16 is always faster.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q6" value="3"><span>FP16 can’t do matmuls.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> BF16 keeps FP32’s 8-bit exponent range with less precision; FP16 needs dynamic loss scaling.</p>
+</details>
+</div>
+
 ## Design checkpoints for resumption
 
 A resumable checkpoint normally needs model weights, optimiser moments,
@@ -344,6 +463,11 @@ retention policy and verify files before deleting earlier checkpoints.
 The lab's checkpoint stores weights, AdamW state, the completed step (from which
 the learning rate is recomputed), the data-sampling generator state, PyTorch and
 Python random states and the configuration. Run the exactness test:
+
+<figure class="lesson-figure">
+{% include figures/week-25/checkpoint-contents.svg %}
+<figcaption><strong>Figure 5.</strong> Each missing item has a visible signature in the resumed losses.</figcaption>
+</figure>
 
 ~~~shell
 python labs/real_training/tiny_gpt.py --data data/procurement --out runs/tiny-resume --steps 60 --verify-resume
@@ -366,6 +490,25 @@ missing item has a visible signature.
 On GPUs, exact bitwise equality may not hold because some kernels are
 non-deterministic. Then declare a tolerance and compare loss curves rather than
 demanding zero difference.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A resumed run shows a bump in loss right after restart. What is a likely cause?</legend>
+<label class="lesson-check-option"><input type="radio" name="w25-q7" value="0"><span>Normal instability.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w25-q7" value="1"><span>A weights-only checkpoint: AdamW restarted from zero and data sampling changed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q7" value="2"><span>The GPU is too fast.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w25-q7" value="3"><span>The learning rate is too low.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Test resumption against an uninterrupted control instead of guessing.</p>
+</details>
+</div>
 
 ## Run the inspectable CI lab
 
@@ -428,6 +571,20 @@ meaningless. Change one variable per run and log every configuration.
 - Explain why the unseen-style loss rose while validation loss fell.
 - Compare train and validation loss without claiming task quality.
 - Label the CI surrogate and tiny-transformer experiment honestly.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Causal LM loss is average −log p of the true next token; shift labels by one and exclude padding with <code>-100</code>.</li>
+<li>Perplexity is e^loss and only comparable with the same tokenizer and evaluation tokens.</li>
+<li>Split by document or family before fitting anything; a validation set measures only what differs from training.</li>
+<li>Schedules and token counts follow optimiser steps; divide micro-batch loss by the accumulation factor.</li>
+<li>Use BF16 or FP16 deliberately, keep master state in FP32 and stop on non-finite loss.</li>
+<li>A resumable checkpoint holds weights, optimiser state, step, data and random state and config; prove it with a resume test.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

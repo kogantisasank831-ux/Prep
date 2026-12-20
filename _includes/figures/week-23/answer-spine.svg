@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 228" role="img" aria-labelledby="w23-spine-title w23-spine-desc">
+<title id="w23-spine-title">The twelve-dimension answer spine</title>
+<desc id="w23-spine-desc">Requirements, metrics, data, architecture, retrieval and tools, model choice, evaluation, deployment, monitoring, security and privacy, capacity and cost, and failure behavior. For each, state the decision, the evidence that would test it, the trade-off and a failure control.</desc>
+<defs>
+<marker id="w23-spine-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-spine-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-spine-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-spine-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="25" width="113" height="52" rx="8"/>
+<text class="fig-small" x="71.5" y="55.25" text-anchor="middle">1. requirements</text>
+<rect class="fig-box" x="138" y="25" width="113" height="52" rx="8"/>
+<text class="fig-small" x="194.5" y="55.25" text-anchor="middle">2. metrics</text>
+<rect class="fig-box" x="261" y="25" width="113" height="52" rx="8"/>
+<text class="fig-small" x="317.5" y="55.25" text-anchor="middle">3. data</text>
+<rect class="fig-box" x="384" y="25" width="113" height="52" rx="8"/>
+<text class="fig-small" x="440.5" y="55.25" text-anchor="middle">4. architecture</text>
+<rect class="fig-box" x="507" y="25" width="113" height="52" rx="8"/>
+<text class="fig-small" x="563.5" y="55.25" text-anchor="middle">5. retrieval + tools</text>
+<rect class="fig-box-accent" x="630" y="25" width="113" height="52" rx="8"/>
+<text class="fig-small" x="686.5" y="55.25" text-anchor="middle">6. model choice</text>
+<rect class="fig-box" x="15" y="95" width="113" height="52" rx="8"/>
+<text class="fig-small" x="71.5" y="125.25" text-anchor="middle">7. evaluation</text>
+<rect class="fig-box" x="138" y="95" width="113" height="52" rx="8"/>
+<text class="fig-small" x="194.5" y="125.25" text-anchor="middle">8. deployment</text>
+<rect class="fig-box" x="261" y="95" width="113" height="52" rx="8"/>
+<text class="fig-small" x="317.5" y="125.25" text-anchor="middle">9. monitoring</text>
+<rect class="fig-box" x="384" y="95" width="113" height="52" rx="8"/>
+<text class="fig-small" x="440.5" y="125.25" text-anchor="middle">10. security</text>
+<rect class="fig-box" x="507" y="95" width="113" height="52" rx="8"/>
+<text class="fig-small" x="563.5" y="125.25" text-anchor="middle">11. capacity + cost</text>
+<rect class="fig-box" x="630" y="95" width="113" height="52" rx="8"/>
+<text class="fig-small" x="686.5" y="125.25" text-anchor="middle">12. failure</text>
+<text class="fig-small" x="380" y="185" text-anchor="middle">For every dimension: decision · evidence · trade-off · failure control</text>
+<text class="fig-small" x="380" y="210" text-anchor="middle">Model choice is sixth: it is only good or bad relative to what comes before it</text>
+</svg>

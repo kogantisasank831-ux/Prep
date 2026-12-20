@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w25-arch-title w25-arch-desc">
+<title id="w25-arch-title">The tiny decoder-only transformer</title>
+<desc id="w25-arch-desc">A token embedding of 257 by 128 plus a position embedding of 128 by 128 feeds four blocks. Each block applies LayerNorm, causal self-attention with four heads and a residual, then LayerNorm, an MLP from 128 to 512 to 128 and a residual. A final LayerNorm and an output projection tied to the token embedding produce 257 logits. 842,624 parameters.</desc>
+<defs>
+<marker id="w25-arch-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-arch-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-arch-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-arch-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="25" width="210" height="70" rx="10"/>
+<text class="fig-text" x="120" y="56.75" text-anchor="middle">token emb 257×128</text>
+<text class="fig-small" x="120" y="74.25" text-anchor="middle">+ position emb 128×128</text>
+<rect class="fig-zone" x="260" y="15" width="300" height="200" rx="14"/>
+<text class="fig-label" x="274" y="35">× 4 blocks</text>
+<rect class="fig-box-accent" x="280" y="45" width="260" height="55" rx="10"/>
+<text class="fig-text" x="410" y="69.25" text-anchor="middle">LayerNorm → attention</text>
+<text class="fig-small" x="410" y="86.75" text-anchor="middle">4 heads, is_causal=True, + residual</text>
+<rect class="fig-box-alt" x="280" y="125" width="260" height="55" rx="10"/>
+<text class="fig-text" x="410" y="149.25" text-anchor="middle">LayerNorm → MLP</text>
+<text class="fig-small" x="410" y="166.75" text-anchor="middle">128 → 512 → 128, + residual</text>
+<polyline class="fig-arrow" points="410,102 410,123" marker-end="url(#w25-arch-head)"/>
+<rect class="fig-box" x="595" y="25" width="150" height="70" rx="10"/>
+<text class="fig-text" x="670" y="56.75" text-anchor="middle">LayerNorm</text>
+<text class="fig-small" x="670" y="74.25" text-anchor="middle">→ 257 logits</text>
+<polyline class="fig-arrow" points="227,60 278,72" marker-end="url(#w25-arch-head)"/>
+<polyline class="fig-arrow" points="542,152 575,152 575,60 593,60" marker-end="url(#w25-arch-head)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="615,97 615,240 120,240 120,97" stroke-dasharray="5 4"/>
+<text class="fig-small" x="395" y="233" text-anchor="middle">output projection tied to the token embedding</text>
+<text class="fig-small" x="690" y="135" text-anchor="middle">842,624</text>
+<text class="fig-small" x="690" y="153" text-anchor="middle">parameters</text>
+</svg>

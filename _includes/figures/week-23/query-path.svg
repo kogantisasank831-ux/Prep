@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="w23-query-title w23-query-desc">
+<title id="w23-query-title">Query path and its trust boundaries</title>
+<desc id="w23-query-desc">The user&#x27;s SSO token reaches the API gateway, where identity is authenticated. The assistant service resolves groups, runs hybrid retrieval with a permission filter, re-checks each candidate against the live ACL store, builds the prompt from permitted passages only, calls the model and validates citations, then returns an answer with citations.</desc>
+<defs>
+<marker id="w23-query-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-query-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-query-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-query-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="30" width="120" height="60" rx="10"/>
+<text class="fig-text" x="75" y="56.75" text-anchor="middle">user</text>
+<text class="fig-small" x="75" y="74.25" text-anchor="middle">SSO token</text>
+<rect class="fig-box-accent" x="170" y="30" width="140" height="60" rx="10"/>
+<text class="fig-text" x="240" y="56.75" text-anchor="middle">API gateway</text>
+<text class="fig-small" x="240" y="74.25" text-anchor="middle">authenticate</text>
+<polyline class="fig-arrow fig-arrow-accent" points="137,60 168,60" marker-end="url(#w23-query-head-accent)"/>
+<rect class="fig-zone" x="345" y="15" width="400" height="260" rx="14"/>
+<text class="fig-label" x="359" y="35">assistant service</text>
+<rect class="fig-box" x="365" y="42" width="360" height="34" rx="6"/>
+<text class="fig-small" x="545" y="63.25" text-anchor="middle">1. resolve groups</text>
+<rect class="fig-box" x="365" y="86" width="360" height="34" rx="6"/>
+<text class="fig-small" x="545" y="107.25" text-anchor="middle">2. hybrid retrieval + permission filter</text>
+<rect class="fig-box-danger" x="365" y="130" width="360" height="34" rx="6"/>
+<text class="fig-small" x="545" y="151.25" text-anchor="middle">3. re-check vs live ACL store</text>
+<rect class="fig-box-accent" x="365" y="174" width="360" height="34" rx="6"/>
+<text class="fig-small" x="545" y="195.25" text-anchor="middle">4. prompt from permitted passages</text>
+<rect class="fig-box" x="365" y="218" width="360" height="34" rx="6"/>
+<text class="fig-small" x="545" y="239.25" text-anchor="middle">5. model + validate citations</text>
+<polyline class="fig-arrow fig-arrow-accent" points="312,60 363,59" marker-end="url(#w23-query-head-accent)"/>
+<rect class="fig-box-accent" x="15" y="200" width="295" height="60" rx="10"/>
+<text class="fig-text" x="162.5" y="226.75" text-anchor="middle">answer + citations</text>
+<text class="fig-small" x="162.5" y="244.25" text-anchor="middle">back to the user</text>
+<polyline class="fig-arrow fig-arrow-accent" points="363,235 312,230" marker-end="url(#w23-query-head-accent)"/>
+<text class="fig-small" x="162" y="140" text-anchor="middle">Nothing reaches the prompt</text>
+<text class="fig-small" x="162" y="160" text-anchor="middle">unless the app already</text>
+<text class="fig-small" x="162" y="180" text-anchor="middle">decided the user may read it</text>
+</svg>

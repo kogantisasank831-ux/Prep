@@ -3,8 +3,8 @@ layout: week
 week: 26
 phase: 7
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-26/
 title: "Build a reproducible and lawful training-data pipeline"
@@ -40,6 +40,18 @@ The [beginner route]({{ '/weeks/week-26/beginner/' | relative_url }}) introduces
 the pipeline in one pass. The [Week 26 assessment]({{ '/assessments/week-26/' | relative_url }})
 checks decision order and limitations.
 
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>order a data pipeline from snapshot and rights gate to grouped split, and explain why the order matters;</li>
+<li>normalise text without changing its meaning and audit quality filters by their rejections;</li>
+<li>deduplicate exactly and approximately before splitting, choosing thresholds per source;</li>
+<li>check evaluation contamination and handle personal information with placeholders and deletion lineage;</li>
+<li>declare source mixing and split by the strongest leakage group; and</li>
+<li>write a reproducible manifest and a dataset card.</li>
+</ul>
+</div>
+
 ## Before you start
 
 You should be comfortable with Python data handling, hashing and the Week 25
@@ -68,6 +80,11 @@ An auditable flow is:
 
 **snapshot → rights gate → parse → normalise → language/quality gates → deduplicate → contamination check → PII handling → source mixing → grouped split → tokenise/pack → manifest**
 
+<figure class="lesson-figure">
+{% include figures/week-26/pipeline-order.svg %}
+<figcaption><strong>Figure 1.</strong> The order is part of the design: each gate protects the ones after it.</figcaption>
+</figure>
+
 Never silently discard records. Emit reason counts and representative samples
 that reviewers can inspect without exposing sensitive content.
 
@@ -80,9 +97,24 @@ The order matters. Three examples:
 - **Contamination before the final split.** A benchmark question found in the
   corpus must be removed before it can reach either partition.
 
-**Checkpoint:** Why does the pipeline start from a *snapshot* rather than the
-live source? Because a live folder changes. A snapshot ID plus content hashes
-is what lets someone rerun the pipeline next month and get the same output.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why does the pipeline start from a snapshot rather than the live source?</legend>
+<label class="lesson-check-option"><input type="radio" name="w26-q1" value="0"><span>Snapshots are smaller.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w26-q1" value="1"><span>A live folder changes; a snapshot ID plus content hashes lets someone rerun and get the same output.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q1" value="2"><span>Live sources can’t be parsed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q1" value="3"><span>It is faster.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Reproducibility needs immutable inputs, not just a seed.</p>
+</details>
+</div>
 
 ## Clean without erasing meaning
 
@@ -120,6 +152,25 @@ Look at 20 rejected examples per rule before trusting it. A “too many digits�
 rule will happily delete price schedules—which, for a procurement model, may be
 the most valuable documents you have.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend><code>Net 30 – 2% discount if paid ≤10 days</code> becomes <code>Net 30 2 discount if paid 10 days</code>. What went wrong?</legend>
+<label class="lesson-check-option"><input type="radio" name="w26-q2" value="0"><span>Nothing; it is cleaner.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w26-q2" value="1"><span>Over-cleaning removed % and ≤, so the meaning changed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q2" value="2"><span>Unicode wasn’t normalised.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q2" value="3"><span>It should be lower-cased.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Normalisation should make equivalent text identical, not make different text equivalent.</p>
+</details>
+</div>
+
 ## Deduplicate at more than one level
 
 - Exact hashes catch identical normalised text.
@@ -146,6 +197,11 @@ the changed number, so the Jaccard similarity is 3 / (8 + 8 − 3) = 0.23. With
 3-word shingles they share 7 of 10 each, giving 7 / 13 = 0.54. The shingle size
 sets how sensitive the method is.
 
+<figure class="lesson-figure">
+{% include figures/week-26/shingles.svg %}
+<figcaption><strong>Figure 2.</strong> Smaller shingles score one-word edits as more similar.</figcaption>
+</figure>
+
 Comparing every pair is too slow for millions of documents, so pipelines use
 **MinHash** signatures plus **locality-sensitive hashing (LSH)** to find
 candidate pairs whose estimated Jaccard exceeds a threshold (often around
@@ -155,6 +211,25 @@ Here is the important judgment: are A and B duplicates? For web text, two pages
 differing by one number are probably mirrors. For contracts, “30 days” versus
 “45 days” is the entire fact. Choose thresholds per source and check what the
 deduplicator removed.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why deduplicate across train and held-out candidates before splitting rather than within each split?</legend>
+<label class="lesson-check-option"><input type="radio" name="w26-q3" value="0"><span>It is faster.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w26-q3" value="1"><span>Deduplicating each split independently leaves twins across the split boundary.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q3" value="2"><span>Splits can’t be hashed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q3" value="3"><span>It changes token counts.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> One copy in training and its twin in validation is leakage.</p>
+</details>
+</div>
 
 ## Protect evaluation from contamination
 
@@ -177,6 +252,25 @@ smoke fixture contains none, so add one and watch it disappear). In the
 real-training dataset the test split is protected structurally: test clauses use the `summary` phrasing family, which
 is never generated for training.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A training document contains an evaluation question. What do you remove, and from where?</legend>
+<label class="lesson-check-option"><input type="radio" name="w26-q4" value="0"><span>The question from the evaluation set.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w26-q4" value="1"><span>The matching content from training, recording each removal.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q4" value="2"><span>Both copies.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q4" value="3"><span>Nothing; it is rare.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Remove matches from training, not from evaluation, and note method coverage and residual risk.</p>
+</details>
+</div>
+
 ## Handle personal information deliberately
 
 Minimise collection before redaction. Detect direct identifiers and review
@@ -194,6 +288,11 @@ removed:      Contact at or .
 placeholder:  Contact [PERSON] at [EMAIL] or [PHONE].
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-26/pii-treatments.svg %}
+<figcaption><strong>Figure 3.</strong> Placeholders keep the structure the model should learn.</figcaption>
+</figure>
+
 Removal leaves broken text that teaches the model odd grammar. Placeholders
 keep the structure and teach the model that a contact appears there. The CI
 lab's regex catches the email and phone but **not the name**; contextual
@@ -204,6 +303,25 @@ Deletion is the hardest part. If a supplier asks for its data to be removed, you
 must find every derived dataset and decide what happens to models already
 trained on it. Store document IDs through every stage so the question can be
 answered.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A supplier asks for its data to be removed. What makes that answerable?</legend>
+<label class="lesson-check-option"><input type="radio" name="w26-q5" value="0"><span>A good regex.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w26-q5" value="1"><span>Document IDs carried through every stage, so derived datasets and trained models can be traced.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q5" value="2"><span>Deleting the raw folder.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q5" value="3"><span>Retraining from scratch every time.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Deletion lineage must be designed in; you can’t reconstruct it later.</p>
+</details>
+</div>
 
 ## Mix sources and split groups
 
@@ -219,6 +337,11 @@ A worked mixing example:
 | Contracts | 8 M | 16% | — | 32% |
 | Policies | 2 M | 4% | — | 8% |
 
+<figure class="lesson-figure">
+{% include figures/week-26/source-mix.svg %}
+<figcaption><strong>Figure 4.</strong> Bar width is proportional to token share.</figcaption>
+</figure>
+
 Without a cap the model mostly learns email style. The right shares depend on
 the target task; the point is that they are a **declared decision**, not an
 accident of which folder was largest.
@@ -228,10 +351,24 @@ thread, author or time boundary. Fit tokenizer/vocabulary state on training
 only. Pack short documents efficiently only after deciding whether cross-
 document attention is acceptable; preserve boundaries and masks.
 
-**Checkpoint:** Contracts from the same supplier share boilerplate. Should you
-split by document or by supplier? By supplier, if the model must work for
-suppliers it has not seen; otherwise validation rewards memorising each
-supplier's boilerplate—the Week 25 failure again.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Contracts from the same supplier share boilerplate. Split by document or by supplier?</legend>
+<label class="lesson-check-option"><input type="radio" name="w26-q6" value="0"><span>By document; it gives more variety.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w26-q6" value="1"><span>By supplier, if the model must work for unseen suppliers; otherwise validation rewards memorised boilerplate.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q6" value="2"><span>Randomly by line.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q6" value="3"><span>It doesn’t matter.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Split by the strongest leakage group: the Week 25 failure again.</p>
+</details>
+</div>
 
 ## Synthetic and model-generated data
 
@@ -252,6 +389,25 @@ requirements:
 The real-training dataset is synthetic in the simplest way—templates with random
 values—which is why it is perfectly labelled but stylistically narrow. Its
 family split makes that narrowness measurable instead of hidden.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Training data was generated by a large model. Should the test set be generated with the same model and prompts?</legend>
+<label class="lesson-check-option"><input type="radio" name="w26-q7" value="0"><span>Yes, for consistency.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w26-q7" value="1"><span>No. The test would then measure style matching, not the task.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q7" value="2"><span>Only if seeds differ.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w26-q7" value="3"><span>Yes, if labels are validated.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Keep generation provenance per example and separate evaluation generation from training generation.</p>
+</details>
+</div>
 
 ## Make the output reproducible
 
@@ -361,6 +517,20 @@ task skill.
 - Split by leakage group before fitting tokenizer state.
 - Record provenance for synthetic examples.
 - Produce a deterministic manifest with visible rejection evidence.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Rights come first; filtering cannot make an unlicensed source lawful.</li>
+<li>Order matters: snapshot, rights, parse, normalise, quality, dedup, contamination, PII, mixing, grouped split.</li>
+<li>Normalise without changing meaning, and inspect what each filter rejects.</li>
+<li>Deduplicate before splitting with per-source thresholds; remove contamination from training, not evaluation.</li>
+<li>Prefer placeholders to deletion, review redaction by sampling and keep IDs for deletion lineage.</li>
+<li>Declare source shares, split by the strongest leakage group and publish a reproducible manifest and dataset card.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

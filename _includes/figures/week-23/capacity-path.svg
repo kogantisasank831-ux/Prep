@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w23-capacity-title w23-capacity-desc">
+<title id="w23-capacity-title">Capacity path with units</title>
+<desc id="w23-capacity-desc">8,000 employees times 30% active gives 2,400 users; times 6 questions gives 14,400 a day; over 28,800 seconds that is 0.5 per second, 1.5 at a 3x peak. With 4 s service time, about 6 concurrent, 12 with headroom. 6,000 input and 400 output tokens per question at illustrative prices give about $115 a day.</desc>
+<defs>
+<marker id="w23-capacity-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-capacity-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-capacity-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-capacity-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="95.75" y="56.75" text-anchor="middle">2,400</text>
+<text class="fig-small" x="95.75" y="74.25" text-anchor="middle">active users</text>
+<rect class="fig-box" x="204.5" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="285.25" y="56.75" text-anchor="middle">14,400/day</text>
+<text class="fig-small" x="285.25" y="74.25" text-anchor="middle">× 6 questions</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,60 202.5,60" marker-end="url(#w23-capacity-head-accent)"/>
+<rect class="fig-box" x="394.0" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="474.75" y="56.75" text-anchor="middle">1.5 q/s</text>
+<text class="fig-small" x="474.75" y="74.25" text-anchor="middle">peak (3× of 0.5)</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,60 392,60" marker-end="url(#w23-capacity-head-accent)"/>
+<rect class="fig-box-accent" x="583.5" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="664.25" y="56.75" text-anchor="middle">≈ 12</text>
+<text class="fig-small" x="664.25" y="74.25" text-anchor="middle">concurrent, 2× room</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,60 581.5,60" marker-end="url(#w23-capacity-head-accent)"/>
+<rect class="fig-box-alt" x="15" y="125" width="360" height="80" rx="10"/>
+<text class="fig-text" x="195" y="153" text-anchor="middle">Tokens</text>
+<text class="fig-small" x="195" y="170.5" text-anchor="middle">6,000 in (800 + 4,800 + 400)</text>
+<text class="fig-small" x="195" y="188" text-anchor="middle">400 out</text>
+<rect class="fig-box-accent" x="395" y="125" width="350" height="80" rx="10"/>
+<text class="fig-text" x="570" y="153" text-anchor="middle">≈ $115 / day</text>
+<text class="fig-small" x="570" y="170.5" text-anchor="middle">$86.40 input + $28.80 output</text>
+<text class="fig-small" x="570" y="188" text-anchor="middle">illustrative prices</text>
+<text class="fig-small" x="380" y="235" text-anchor="middle">Little’s law: concurrency ≈ arrival rate × time in system (1.5 × 4 s)</text>
+</svg>

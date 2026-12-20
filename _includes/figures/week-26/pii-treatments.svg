@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w26-pii-title w26-pii-desc">
+<title id="w26-pii-title">Three treatments of one line</title>
+<desc id="w26-pii-desc">Raw: Contact Anna Weber at an email and a phone number. Removed: Contact at or, which teaches odd grammar. Placeholder: Contact [PERSON] at [EMAIL] or [PHONE], which keeps structure. The lab&#x27;s regex catches the email and phone but not the name.</desc>
+<defs>
+<marker id="w26-pii-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-pii-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-pii-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-pii-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="15" width="130" height="40" rx="6"/>
+<text class="fig-small" x="80" y="39.25" text-anchor="middle">raw</text>
+<rect class="fig-box-danger" x="165" y="15" width="580" height="40" rx="6"/>
+<text class="fig-small" x="455" y="39.25" text-anchor="middle">Contact Anna Weber at anna.weber@example.com or +49 30 1234567.</text>
+<rect class="fig-box" x="15" y="65" width="130" height="40" rx="6"/>
+<text class="fig-small" x="80" y="89.25" text-anchor="middle">removed</text>
+<rect class="fig-box" x="165" y="65" width="580" height="40" rx="6"/>
+<text class="fig-small" x="455" y="89.25" text-anchor="middle">Contact at or .</text>
+<rect class="fig-box" x="15" y="115" width="130" height="40" rx="6"/>
+<text class="fig-small" x="80" y="139.25" text-anchor="middle">placeholder</text>
+<rect class="fig-box-accent" x="165" y="115" width="580" height="40" rx="6"/>
+<text class="fig-small" x="455" y="139.25" text-anchor="middle">Contact [PERSON] at [EMAIL] or [PHONE].</text>
+<text class="fig-small" x="380" y="185" text-anchor="middle">Regex catches the email and phone, not the name. Add sampled human review.</text>
+</svg>

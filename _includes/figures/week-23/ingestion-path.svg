@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w23-ingest-title w23-ingest-desc">
+<title id="w23-ingest-title">Ingestion path</title>
+<desc id="w23-ingest-desc">The document system emits change events into an ingestion queue, then parser and OCR, chunker, embedder and index. Separately, ACL change events flow through permission sync into the ACL store, and the ACL version is attached in the index. Deletion propagates to the index, cache and evaluation snapshots.</desc>
+<defs>
+<marker id="w23-ingest-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-ingest-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-ingest-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w23-ingest-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="25" width="106.7" height="65" rx="10"/>
+<text class="fig-text" x="68.35" y="54.25" text-anchor="middle">document</text>
+<text class="fig-small" x="68.35" y="71.75" text-anchor="middle">system</text>
+<rect class="fig-box" x="139.7" y="25" width="106.7" height="65" rx="10"/>
+<text class="fig-text" x="193.05" y="54.25" text-anchor="middle">ingestion</text>
+<text class="fig-small" x="193.05" y="71.75" text-anchor="middle">queue</text>
+<polyline class="fig-arrow fig-arrow-accent" points="123.7,57.5 137.7,57.5" marker-end="url(#w23-ingest-head-accent)"/>
+<rect class="fig-box" x="264.3" y="25" width="106.7" height="65" rx="10"/>
+<text class="fig-text" x="317.65" y="54.25" text-anchor="middle">parser</text>
+<text class="fig-small" x="317.65" y="71.75" text-anchor="middle">+ OCR</text>
+<polyline class="fig-arrow fig-arrow-accent" points="248.3,57.5 262.3,57.5" marker-end="url(#w23-ingest-head-accent)"/>
+<rect class="fig-box" x="389.0" y="25" width="106.7" height="65" rx="10"/>
+<text class="fig-text" x="442.35" y="54.25" text-anchor="middle">chunker</text>
+<text class="fig-small" x="442.35" y="71.75" text-anchor="middle">keeps page refs</text>
+<polyline class="fig-arrow fig-arrow-accent" points="373,57.5 387,57.5" marker-end="url(#w23-ingest-head-accent)"/>
+<rect class="fig-box" x="513.7" y="25" width="106.7" height="65" rx="10"/>
+<text class="fig-text" x="567.05" y="63" text-anchor="middle">embedder</text>
+<polyline class="fig-arrow fig-arrow-accent" points="497.7,57.5 511.7,57.5" marker-end="url(#w23-ingest-head-accent)"/>
+<rect class="fig-box-accent" x="638.3" y="25" width="106.7" height="65" rx="10"/>
+<text class="fig-text" x="691.65" y="54.25" text-anchor="middle">index</text>
+<text class="fig-small" x="691.65" y="71.75" text-anchor="middle">+ ACL ref</text>
+<polyline class="fig-arrow fig-arrow-accent" points="622.3,57.5 636.3,57.5" marker-end="url(#w23-ingest-head-accent)"/>
+<text class="fig-small" x="70" y="135" text-anchor="start">ACL change events</text>
+<rect class="fig-box-alt" x="160" y="150" width="200" height="55" rx="10"/>
+<text class="fig-text" x="260" y="174.25" text-anchor="middle">permission sync</text>
+<text class="fig-small" x="260" y="191.75" text-anchor="middle">ACL change events</text>
+<rect class="fig-box-alt" x="420" y="150" width="160" height="55" rx="10"/>
+<text class="fig-text" x="500" y="174.25" text-anchor="middle">ACL store</text>
+<text class="fig-small" x="500" y="191.75" text-anchor="middle">15 min target</text>
+<polyline class="fig-arrow fig-arrow-alt" points="62,92 62,177 158,177" marker-end="url(#w23-ingest-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="362,177 418,177" marker-end="url(#w23-ingest-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="582,177 690,177 690,92" marker-end="url(#w23-ingest-head-alt)"/>
+<text class="fig-small" x="640" y="170" text-anchor="middle">ACL version</text>
+<text class="fig-small" x="380" y="240" text-anchor="middle">Deletion removes chunks from index, cache and any evaluation snapshot</text>
+</svg>

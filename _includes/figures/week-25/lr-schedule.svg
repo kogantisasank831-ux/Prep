@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w25-lr-title w25-lr-desc">
+<title id="w25-lr-title">Warm-up then cosine decay, per optimiser step</title>
+<desc id="w25-lr-desc">For a 300-step run the learning rate rises linearly from 3e-3 divided by 30 to the 3e-3 peak at step 29, then follows a cosine down to a 3e-4 floor at step 299. The schedule counts optimiser steps, not micro-batches.</desc>
+<defs>
+<marker id="w25-lr-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-lr-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-lr-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-lr-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polyline class="fig-arrow fig-arrow-accent" points="60.0,185.0 66.6,170.0 73.2,155.0 79.9,140.0 86.5,125.0 93.1,110.0 99.7,95.0 106.4,80.0 113.0,65.0 119.6,50.0 126.2,40.0 132.8,40.0 139.5,40.2 146.1,40.4 152.7,40.7 159.3,41.0 166.0,41.5 172.6,42.0 179.2,42.6 185.8,43.3 192.4,44.1 199.1,45.0 205.7,45.9 212.3,46.9 218.9,48.0 225.6,49.1 232.2,50.3 238.8,51.6 245.4,53.0 252.0,54.4 258.7,55.9 265.3,57.5 271.9,59.1 278.5,60.8 285.2,62.5 291.8,64.3 298.4,66.1 305.0,68.0 311.6,70.0 318.3,71.9 324.9,74.0 331.5,76.1 338.1,78.2 344.7,80.3 351.4,82.5 358.0,84.7 364.6,86.9 371.2,89.2 377.9,91.5 384.5,93.8 391.1,96.1 397.7,98.5 404.3,100.8 411.0,103.2 417.6,105.5 424.2,107.9 430.8,110.3 437.5,112.6 444.1,115.0 450.7,117.3 457.3,119.7 463.9,122.0 470.6,124.3 477.2,126.6 483.8,128.8 490.4,131.0 497.1,133.2 503.7,135.4 510.3,137.5 516.9,139.6 523.5,141.7 530.2,143.7 536.8,145.7 543.4,147.6 550.0,149.5 556.7,151.3 563.3,153.1 569.9,154.8 576.5,156.5 583.1,158.1 589.8,159.6 596.4,161.1 603.0,162.5 609.6,163.8 616.3,165.1 622.9,166.3 629.5,167.4 636.1,168.5 642.7,169.4 649.4,170.3 656.0,171.2 662.6,171.9 669.2,172.6 675.9,173.2 682.5,173.7 689.1,174.1 695.7,174.4 702.3,174.7 709.0,174.9 715.6,175.0"/>
+<polyline class="fig-arrow" points="60,35 60,190 720,190"/>
+<text class="fig-small" x="124.013" y="32" text-anchor="middle">peak 3e-3 at step 29</text>
+<text class="fig-small" x="715" y="167" text-anchor="end">floor 3e-4</text>
+<text class="fig-small" x="60" y="210" text-anchor="middle">0</text>
+<text class="fig-small" x="720" y="210" text-anchor="middle">299</text>
+<text class="fig-small" x="390" y="210" text-anchor="middle">optimiser step</text>
+</svg>
