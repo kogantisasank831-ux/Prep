@@ -1,0 +1,8 @@
+# Week 44 real-model script. Not installed by CI. Use a separate environment.
+# Checked together on 2026-12-22 on a four-core CPU with Python 3.13.
+torch==2.15.0
+sentence-transformers==6.3.0
+transformers==5.27.1
+datasets==5.2.0
+accelerate==1.16.0
+pydantic==2.14.4

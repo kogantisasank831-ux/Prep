@@ -1,0 +1,27 @@
+# Week 44 settings. Changing them changes the numbers in the lesson and tests.
+
+[vector]
+top_k = 4
+
+[local]
+max_hops = 4          # never walk further than this from a linked entity
+extra_hops = 1        # keep targets up to this much further than the nearest one
+text_units = 2        # source documents added next to the graph facts
+link_threshold = 0.45 # minimum similarity for linking a symptom by meaning
+
+[global]
+lines_per_field = 2   # a report keeps this many causes and components
+
+[training]
+epochs = 12
+batch_size = 16
+learning_rate = 0.4   # chosen on dev pairs, see "demo sweep"
+scale = 20.0          # multiplies cosine similarity, i.e. temperature 0.05
+hard_negatives = 1
+seed = 44
+
+[aliases]             # reviewed by a person: one stored name per real thing
+"worn seal" = "seal wear"
+"failed seal" = "seal wear"
+"fatigued bearing" = "bearing fatigue"
+"Northline" = "Northline Services"

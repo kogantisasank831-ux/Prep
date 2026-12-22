@@ -1506,6 +1506,46 @@ Be ready to explain:
 * How you would show that a cheaper model is good enough
 * What to do with too few users for a test
 
+## Week 44 — GraphRAG and fine-tuning embedding models
+
+Week 44 can be taken any time after Week 39; it comes later only because it
+was added later. It assumes RAG and its evaluation (Weeks 5 to 9).
+
+### Learn
+
+* Telling a relationship gap from a vocabulary gap, and picking the matching fix
+* Extracting typed entities and relationships, with the source sentence kept
+* Merging names: splitting evidence against inventing links
+* Local search, global search, communities and reports
+* When a table and a query beat a graph
+* What a graph index costs to build, update, delete from and secure
+* Training pairs, in-batch negatives and the multiple-negatives ranking loss
+* Hard negatives, and mined negatives that are really right answers
+* Testing taught terms, untaught terms and plain questions separately
+* Shorter vectors, and releasing a new embedding model with a rebuilt index
+
+### Build
+
+Answer engineers' questions about a fictional wind farm company from 55 documents:
+
+* With vector search, graph search, both, community reports, a table and a router
+* With three rules for merging names, two of which go wrong
+* With an embedding model before and after you teach it technicians' slang
+* With one new document, to count the reports it makes stale
+* With one restricted document, to see its content leak through the graph
+* On held-out questions, and optionally with a real embedding model tuned on a CPU
+
+### Interview preparation
+
+Be ready to explain:
+
+* Whether you would use GraphRAG or tune the embedding model, and how you would decide
+* How local and global search differ
+* Why a bad name merge is worse than a missed one
+* Why the ranking loss needs only pairs, and why batch size matters
+* How a tuned model can raise the average and still make things worse
+* What has to happen to the index when the embedding model changes
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

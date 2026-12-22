@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w44-local-global-title w44-local-global-desc">
+<title id="w44-local-global-title">Local and global search</title>
+<desc id="w44-local-global-desc">Local search links the question to entities, walks to the kind of thing asked for and gathers source sentences. Global search reads every community report, takes partial answers and combines them.</desc>
+<defs>
+<marker id="w44-local-global-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-local-global-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-local-global-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-local-global-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="95" y="24" text-anchor="middle">local search</text>
+<rect class="fig-box-accent" x="15" y="40" width="165" height="64" rx="10"/>
+<text class="fig-text" x="97.5" y="68.5" text-anchor="middle">Link the question</text>
+<text class="fig-small" x="97.5" y="85.5" text-anchor="middle">name or meaning</text>
+<rect class="fig-box" x="215" y="40" width="165" height="64" rx="10"/>
+<text class="fig-text" x="297.5" y="68.5" text-anchor="middle">Walk the links</text>
+<text class="fig-small" x="297.5" y="85.5" text-anchor="middle">to the wanted type</text>
+<rect class="fig-box" x="415" y="40" width="165" height="64" rx="10"/>
+<text class="fig-text" x="497.5" y="68.5" text-anchor="middle">Collect evidence</text>
+<text class="fig-small" x="497.5" y="85.5" text-anchor="middle">source sentences</text>
+<rect class="fig-box-strong" x="615" y="40" width="130" height="64" rx="10"/>
+<text class="fig-text" x="680" y="68.5" text-anchor="middle">Answer</text>
+<text class="fig-small" x="680" y="85.5" text-anchor="middle">about a thing</text>
+<polyline class="fig-arrow fig-arrow-accent" points="182,72 213,72" marker-end="url(#w44-local-global-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="382,72 413,72" marker-end="url(#w44-local-global-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="582,72 613,72" marker-end="url(#w44-local-global-head-accent)"/>
+<text class="fig-label fig-label-alt" x="98" y="166" text-anchor="middle">global search</text>
+<rect class="fig-box-alt" x="15" y="182" width="165" height="30" rx="6"/>
+<text class="fig-text" x="97.5" y="202" text-anchor="middle">Report 1</text>
+<rect class="fig-box" x="215" y="182" width="165" height="30" rx="6"/>
+<text class="fig-text" x="297.5" y="202" text-anchor="middle">Partial answer 1</text>
+<polyline class="fig-arrow fig-arrow-alt" points="182,197 213,197" marker-end="url(#w44-local-global-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="382,197 398,197 398,232 413,232" marker-end="url(#w44-local-global-head-alt)"/>
+<rect class="fig-box-alt" x="15" y="217" width="165" height="30" rx="6"/>
+<text class="fig-text" x="97.5" y="237" text-anchor="middle">Report 2</text>
+<rect class="fig-box" x="215" y="217" width="165" height="30" rx="6"/>
+<text class="fig-text" x="297.5" y="237" text-anchor="middle">Partial answer 2</text>
+<polyline class="fig-arrow fig-arrow-alt" points="182,232 213,232" marker-end="url(#w44-local-global-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="382,232 398,232 398,232 413,232" marker-end="url(#w44-local-global-head-alt)"/>
+<rect class="fig-box-alt" x="15" y="252" width="165" height="30" rx="6"/>
+<text class="fig-text" x="97.5" y="272" text-anchor="middle">Report 3</text>
+<rect class="fig-box" x="215" y="252" width="165" height="30" rx="6"/>
+<text class="fig-text" x="297.5" y="272" text-anchor="middle">Partial answer 3</text>
+<polyline class="fig-arrow fig-arrow-alt" points="182,267 213,267" marker-end="url(#w44-local-global-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="382,267 398,267 398,232 413,232" marker-end="url(#w44-local-global-head-alt)"/>
+<rect class="fig-box" x="415" y="200" width="165" height="64" rx="10"/>
+<text class="fig-text" x="497.5" y="228.5" text-anchor="middle">Combine</text>
+<text class="fig-small" x="497.5" y="245.5" text-anchor="middle">add up and rank</text>
+<rect class="fig-box-strong" x="615" y="200" width="130" height="64" rx="10"/>
+<text class="fig-text" x="680" y="228.5" text-anchor="middle">Answer</text>
+<text class="fig-small" x="680" y="245.5" text-anchor="middle">about everything</text>
+<polyline class="fig-arrow fig-arrow-alt" points="582,232 613,232" marker-end="url(#w44-local-global-head-alt)"/>
+<text class="fig-small" x="297" y="172" text-anchor="middle">map</text>
+<text class="fig-small" x="497" y="190" text-anchor="middle">reduce</text>
+</svg>

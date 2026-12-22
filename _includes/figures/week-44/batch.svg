@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="w44-batch-title w44-batch-desc">
+<title id="w44-batch-title">One training batch</title>
+<desc id="w44-batch-desc">A four by four table of similarities. Rows are queries and columns are passages. The diagonal cells are the right pairs and are pushed up. All other cells are treated as wrong pairs and are pushed down. A fifth column holds mined hard negatives.</desc>
+<defs>
+<marker id="w44-batch-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-batch-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-batch-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-batch-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="120" y="40" text-anchor="middle">queries</text>
+<text class="fig-label" x="410" y="18" text-anchor="middle">passages in the batch</text>
+<text class="fig-small" x="290" y="46" text-anchor="middle">oil leak</text>
+<text class="fig-small" x="375" y="46" text-anchor="middle">gearbox</text>
+<text class="fig-small" x="460" y="46" text-anchor="middle">feather</text>
+<text class="fig-small" x="545" y="46" text-anchor="middle">icing</text>
+<text class="fig-small" x="645" y="46" text-anchor="middle">hard negatives</text>
+<text class="fig-small" x="230" y="90" text-anchor="end">T05 is a weeper</text>
+<rect class="fig-box-accent" x="250" y="60" width="80" height="48" rx="6"/>
+<text class="fig-text" x="290" y="89" text-anchor="middle">up</text>
+<rect class="fig-box" x="335" y="60" width="80" height="48" rx="6"/>
+<text class="fig-text" x="375" y="89" text-anchor="middle">down</text>
+<rect class="fig-box" x="420" y="60" width="80" height="48" rx="6"/>
+<text class="fig-text" x="460" y="89" text-anchor="middle">down</text>
+<rect class="fig-box" x="505" y="60" width="80" height="48" rx="6"/>
+<text class="fig-text" x="545" y="89" text-anchor="middle">down</text>
+<rect class="fig-box-danger" x="605" y="60" width="80" height="48" rx="6"/>
+<text class="fig-text" x="645" y="89" text-anchor="middle">down</text>
+<text class="fig-small" x="230" y="146" text-anchor="end">howler on T12</text>
+<rect class="fig-box" x="250" y="116" width="80" height="48" rx="6"/>
+<text class="fig-text" x="290" y="145" text-anchor="middle">down</text>
+<rect class="fig-box-accent" x="335" y="116" width="80" height="48" rx="6"/>
+<text class="fig-text" x="375" y="145" text-anchor="middle">up</text>
+<rect class="fig-box" x="420" y="116" width="80" height="48" rx="6"/>
+<text class="fig-text" x="460" y="145" text-anchor="middle">down</text>
+<rect class="fig-box" x="505" y="116" width="80" height="48" rx="6"/>
+<text class="fig-text" x="545" y="145" text-anchor="middle">down</text>
+<rect class="fig-box-danger" x="605" y="116" width="80" height="48" rx="6"/>
+<text class="fig-text" x="645" y="145" text-anchor="middle">down</text>
+<text class="fig-small" x="230" y="202" text-anchor="end">T10 has flatlined</text>
+<rect class="fig-box" x="250" y="172" width="80" height="48" rx="6"/>
+<text class="fig-text" x="290" y="201" text-anchor="middle">down</text>
+<rect class="fig-box" x="335" y="172" width="80" height="48" rx="6"/>
+<text class="fig-text" x="375" y="201" text-anchor="middle">down</text>
+<rect class="fig-box-accent" x="420" y="172" width="80" height="48" rx="6"/>
+<text class="fig-text" x="460" y="201" text-anchor="middle">up</text>
+<rect class="fig-box" x="505" y="172" width="80" height="48" rx="6"/>
+<text class="fig-text" x="545" y="201" text-anchor="middle">down</text>
+<rect class="fig-box-danger" x="605" y="172" width="80" height="48" rx="6"/>
+<text class="fig-text" x="645" y="201" text-anchor="middle">down</text>
+<text class="fig-small" x="230" y="258" text-anchor="end">T19 is a snowcone</text>
+<rect class="fig-box" x="250" y="228" width="80" height="48" rx="6"/>
+<text class="fig-text" x="290" y="257" text-anchor="middle">down</text>
+<rect class="fig-box" x="335" y="228" width="80" height="48" rx="6"/>
+<text class="fig-text" x="375" y="257" text-anchor="middle">down</text>
+<rect class="fig-box" x="420" y="228" width="80" height="48" rx="6"/>
+<text class="fig-text" x="460" y="257" text-anchor="middle">down</text>
+<rect class="fig-box-accent" x="505" y="228" width="80" height="48" rx="6"/>
+<text class="fig-text" x="545" y="257" text-anchor="middle">up</text>
+<rect class="fig-box-danger" x="605" y="228" width="80" height="48" rx="6"/>
+<text class="fig-text" x="645" y="257" text-anchor="middle">down</text>
+<text class="fig-small" x="380" y="312" text-anchor="middle">Each row is a multiple-choice question: which passage answers this query?</text>
+<text class="fig-small" x="380" y="330" text-anchor="middle">Two rows with the same right passage would mark it right and wrong at once.</text>
+</svg>
