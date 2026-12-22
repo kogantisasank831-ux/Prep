@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w40-join-paths-title w40-join-paths-desc">
+<title id="w40-join-paths-title">Three ways from rentals to stores</title>
+<desc id="w40-join-paths-desc">Rentals reaches stores directly through out_store, the pickup store, and directly through in_store, the return store. It also reaches stores through staff, which gives the home store of the person who served the customer. All three run without error and give different numbers.</desc>
+<defs>
+<marker id="w40-join-paths-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-join-paths-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-join-paths-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-join-paths-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-strong" x="20" y="115" width="150" height="70" rx="10"/>
+<text class="fig-text" x="95" y="146.5" text-anchor="middle">rentals</text>
+<text class="fig-small" x="95" y="163.5" text-anchor="middle">600 bookings</text>
+<rect class="fig-box-strong" x="590" y="115" width="150" height="70" rx="10"/>
+<text class="fig-text" x="665" y="146.5" text-anchor="middle">stores</text>
+<text class="fig-small" x="665" y="163.5" text-anchor="middle">6 stores</text>
+<polyline class="fig-arrow fig-arrow-accent" points="172,130 230,130 230,50 530,50 530,130 588,130" marker-end="url(#w40-join-paths-head-accent)"/>
+<text class="fig-text" x="380" y="38" text-anchor="middle">out_store</text>
+<text class="fig-small" x="380" y="72" text-anchor="middle">where the bike was picked up: Harbour 174</text>
+<polyline class="fig-arrow fig-arrow-alt" points="172,150 588,150" marker-end="url(#w40-join-paths-head-alt)"/>
+<text class="fig-text" x="380" y="138" text-anchor="middle">in_store</text>
+<text class="fig-small" x="380" y="170" text-anchor="middle">where it was returned: Harbour 162</text>
+<polyline class="fig-arrow fig-arrow-danger" points="172,170 230,170 230,250 300,250" marker-end="url(#w40-join-paths-head-danger)"/>
+<rect class="fig-box-danger" x="302" y="222" width="156" height="56" rx="10"/>
+<text class="fig-text" x="380" y="255" text-anchor="middle">staff</text>
+<polyline class="fig-arrow fig-arrow-danger" points="460,250 530,250 530,170 588,170" marker-end="url(#w40-join-paths-head-danger)"/>
+<text class="fig-small" x="380" y="296" text-anchor="middle">the server&#x27;s own store: Harbour 158</text>
+</svg>

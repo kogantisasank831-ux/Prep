@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w40-guard-title w40-guard-desc">
+<title id="w40-guard-title">What stands between model-written SQL and your data</title>
+<desc id="w40-guard-desc">SQL from the model goes to a scoped copy holding only the rows and columns this user may see. An authorizer allows only SELECT, reads and a short list of functions. Step and row limits stop runaway queries. The real database is only read by a trusted job, and the model never connects to it.</desc>
+<defs>
+<marker id="w40-guard-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-guard-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-guard-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-guard-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="15" y="85" width="130" height="70" rx="10"/>
+<text class="fig-text" x="80" y="116.5" text-anchor="middle">Model SQL</text>
+<text class="fig-small" x="80" y="133.5" text-anchor="middle">untrusted</text>
+<rect class="fig-box-strong" x="190" y="85" width="165" height="70" rx="10"/>
+<text class="fig-text" x="272.5" y="116.5" text-anchor="middle">SELECT only</text>
+<text class="fig-small" x="272.5" y="133.5" text-anchor="middle">short function list</text>
+<rect class="fig-box-strong" x="385" y="85" width="150" height="70" rx="10"/>
+<text class="fig-text" x="460" y="116.5" text-anchor="middle">Limits</text>
+<text class="fig-small" x="460" y="133.5" text-anchor="middle">time, rows, length</text>
+<rect class="fig-box-accent" x="565" y="85" width="180" height="70" rx="10"/>
+<text class="fig-text" x="655" y="116.5" text-anchor="middle">Scoped data</text>
+<text class="fig-small" x="655" y="133.5" text-anchor="middle">this user&#x27;s rows</text>
+<polyline class="fig-arrow" points="147,120 188,120" marker-end="url(#w40-guard-head)"/>
+<polyline class="fig-arrow" points="357,120 383,120" marker-end="url(#w40-guard-head)"/>
+<polyline class="fig-arrow" points="537,120 563,120" marker-end="url(#w40-guard-head)"/>
+<rect class="fig-box" x="565" y="190" width="180" height="50" rx="10"/>
+<text class="fig-text" x="655" y="220" text-anchor="middle">Real database</text>
+<polyline class="fig-arrow fig-arrow-accent" points="655,188 655,157" marker-end="url(#w40-guard-head-accent)"/>
+<text class="fig-small" x="550" y="220" text-anchor="end">filled by a trusted job, using the signed-in user</text>
+<text class="fig-label" x="380" y="40" text-anchor="middle">permissions do the work, not the prompt</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="w40-fan-out-title w40-fan-out-desc">
+<title id="w40-fan-out-title">Fan-out, and the fix</title>
+<desc id="w40-fan-out-desc">One booking has two payments of 30 and 70 pounds and three bikes. Joining all three tables gives six rows, so the payments add up to 300 pounds instead of 100 and the bikes count as six instead of three. Totalling payments and bikes separately, then joining one row to one row, gives 100 pounds and three bikes.</desc>
+<defs>
+<marker id="w40-fan-out-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-fan-out-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-fan-out-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-fan-out-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-strong" x="20" y="120" width="130" height="70" rx="10"/>
+<text class="fig-text" x="85" y="160" text-anchor="middle">1 booking</text>
+<rect class="fig-box-accent" x="195" y="60" width="150" height="64" rx="10"/>
+<text class="fig-text" x="270" y="88.5" text-anchor="middle">2 payments</text>
+<text class="fig-small" x="270" y="105.5" text-anchor="middle">£30 + £70 = £100</text>
+<rect class="fig-box-alt" x="195" y="190" width="150" height="64" rx="10"/>
+<text class="fig-text" x="270" y="218.5" text-anchor="middle">3 bikes</text>
+<text class="fig-small" x="270" y="235.5" text-anchor="middle">A, B, C</text>
+<polyline class="fig-arrow" points="152,145 172,145 172,92 193,92" marker-end="url(#w40-fan-out-head)"/>
+<polyline class="fig-arrow" points="152,165 172,165 172,222 193,222" marker-end="url(#w40-fan-out-head)"/>
+<text class="fig-label fig-label-danger" x="560" y="28" text-anchor="middle">join everything, then add up</text>
+<rect class="fig-box-danger" x="420" y="42" width="300" height="92" rx="10"/>
+<text class="fig-text" x="570" y="76" text-anchor="middle">2 x 3 = 6 rows</text>
+<text class="fig-small" x="570" y="93" text-anchor="middle">payments total £300</text>
+<text class="fig-small" x="570" y="110" text-anchor="middle">bikes counted: 6</text>
+<text class="fig-label" x="560" y="190" text-anchor="middle">add up each side, then join</text>
+<rect class="fig-box-accent" x="420" y="204" width="300" height="92" rx="10"/>
+<text class="fig-text" x="570" y="238" text-anchor="middle">1 row + 1 row</text>
+<text class="fig-small" x="570" y="255" text-anchor="middle">payments total £100</text>
+<text class="fig-small" x="570" y="272" text-anchor="middle">bikes counted: 3</text>
+<polyline class="fig-arrow fig-arrow-danger" points="347,80 418,80" marker-end="url(#w40-fan-out-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="347,215 380,215 380,100 418,100" marker-end="url(#w40-fan-out-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="347,105 365,105 365,235 418,235" marker-end="url(#w40-fan-out-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="347,240 395,240 395,265 418,265" marker-end="url(#w40-fan-out-head-accent)"/>
+<text class="fig-small" x="380" y="335" text-anchor="middle">The wrong version raises no error. Only the cardinality on the ERD warns you.</text>
+</svg>

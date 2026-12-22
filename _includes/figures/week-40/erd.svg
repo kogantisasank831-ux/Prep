@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="w40-erd-title w40-erd-desc">
+<title id="w40-erd-title">The Fernhill Bikes ERD</title>
+<desc id="w40-erd-desc">Nine tables. Rentals sits in the middle. Rentals points at customers, staff and twice at stores, once for pickup and once for return. Payments and rental_bikes each point at rentals. Rental_bikes and svc_log point at bikes, bikes points at models and stores, and customers and staff point at stores. The svc_log link to bikes is inferred, not declared.</desc>
+<defs>
+<marker id="w40-erd-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-erd-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-erd-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-erd-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="40" width="210" height="96" rx="10"/>
+<text class="fig-text" x="125" y="76" text-anchor="middle">customers</text>
+<text class="fig-small" x="125" y="93" text-anchor="middle">customer_id (key)</text>
+<text class="fig-small" x="125" y="110" text-anchor="middle">tier, home_store</text>
+<rect class="fig-box-accent" x="275" y="40" width="210" height="96" rx="10"/>
+<text class="fig-text" x="380" y="76" text-anchor="middle">stores</text>
+<text class="fig-small" x="380" y="93" text-anchor="middle">store_id (key)</text>
+<text class="fig-small" x="380" y="110" text-anchor="middle">name, region</text>
+<rect class="fig-box" x="530" y="40" width="210" height="96" rx="10"/>
+<text class="fig-text" x="635" y="76" text-anchor="middle">staff</text>
+<text class="fig-small" x="635" y="93" text-anchor="middle">staff_id (key)</text>
+<text class="fig-small" x="635" y="110" text-anchor="middle">store_id</text>
+<rect class="fig-box" x="20" y="205" width="210" height="96" rx="10"/>
+<text class="fig-text" x="125" y="241" text-anchor="middle">payments</text>
+<text class="fig-small" x="125" y="258" text-anchor="middle">payment_id (key), rental_id</text>
+<text class="fig-small" x="125" y="275" text-anchor="middle">kind, amount_cents</text>
+<rect class="fig-box-strong" x="275" y="205" width="210" height="96" rx="10"/>
+<text class="fig-text" x="380" y="241" text-anchor="middle">rentals</text>
+<text class="fig-small" x="380" y="258" text-anchor="middle">rental_id (key), customer_id</text>
+<text class="fig-small" x="380" y="275" text-anchor="middle">out_store, in_store, status</text>
+<rect class="fig-box" x="530" y="205" width="210" height="96" rx="10"/>
+<text class="fig-text" x="635" y="241" text-anchor="middle">models</text>
+<text class="fig-small" x="635" y="258" text-anchor="middle">model_id (key)</text>
+<text class="fig-small" x="635" y="275" text-anchor="middle">name, category</text>
+<rect class="fig-box-danger" x="20" y="370" width="210" height="96" rx="10"/>
+<text class="fig-text" x="125" y="406" text-anchor="middle">svc_log</text>
+<text class="fig-small" x="125" y="423" text-anchor="middle">svc_id (key), asset_tag</text>
+<text class="fig-small" x="125" y="440" text-anchor="middle">reason, cost_cents</text>
+<rect class="fig-box" x="275" y="370" width="210" height="96" rx="10"/>
+<text class="fig-text" x="380" y="406" text-anchor="middle">rental_bikes</text>
+<text class="fig-small" x="380" y="423" text-anchor="middle">rental_id + bike_id (key)</text>
+<text class="fig-small" x="380" y="440" text-anchor="middle">days, day_rate_cents</text>
+<rect class="fig-box" x="530" y="370" width="210" height="96" rx="10"/>
+<text class="fig-text" x="635" y="406" text-anchor="middle">bikes</text>
+<text class="fig-small" x="635" y="423" text-anchor="middle">bike_id (key), frame_no</text>
+<text class="fig-small" x="635" y="440" text-anchor="middle">model_id, store_id</text>
+<polyline class="fig-arrow" points="230,88 275,88"/>
+<polyline class="fig-arrow" points="243,88 230,81"/>
+<polyline class="fig-arrow" points="243,88 230,88"/>
+<polyline class="fig-arrow" points="243,88 230,95"/>
+<polyline class="fig-arrow" points="267,81 267,95"/>
+<polyline class="fig-arrow" points="530,88 485,88"/>
+<polyline class="fig-arrow" points="517,88 530,81"/>
+<polyline class="fig-arrow" points="517,88 530,88"/>
+<polyline class="fig-arrow" points="517,88 530,95"/>
+<polyline class="fig-arrow" points="493,81 493,95"/>
+<polyline class="fig-arrow fig-arrow-accent" points="330,205 330,136"/>
+<polyline class="fig-arrow fig-arrow-accent" points="330,192 323,205"/>
+<polyline class="fig-arrow fig-arrow-accent" points="330,192 330,205"/>
+<polyline class="fig-arrow fig-arrow-accent" points="330,192 337,205"/>
+<polyline class="fig-arrow fig-arrow-accent" points="323,144 337,144"/>
+<polyline class="fig-arrow fig-arrow-alt" points="430,205 430,136"/>
+<polyline class="fig-arrow fig-arrow-alt" points="430,192 423,205"/>
+<polyline class="fig-arrow fig-arrow-alt" points="430,192 430,205"/>
+<polyline class="fig-arrow fig-arrow-alt" points="430,192 437,205"/>
+<polyline class="fig-arrow fig-arrow-alt" points="423,144 437,144"/>
+<text class="fig-small" x="338" y="174" text-anchor="start">out_store</text>
+<text class="fig-small" x="438" y="174" text-anchor="start">in_store</text>
+<polyline class="fig-arrow" points="275,225 252,225 252,170 125,170 125,136"/>
+<polyline class="fig-arrow" points="262,225 275,218"/>
+<polyline class="fig-arrow" points="262,225 275,225"/>
+<polyline class="fig-arrow" points="262,225 275,232"/>
+<polyline class="fig-arrow" points="118,144 132,144"/>
+<polyline class="fig-arrow" points="485,225 508,225 508,170 635,170 635,136"/>
+<polyline class="fig-arrow" points="498,225 485,218"/>
+<polyline class="fig-arrow" points="498,225 485,225"/>
+<polyline class="fig-arrow" points="498,225 485,232"/>
+<polyline class="fig-arrow" points="628,144 642,144"/>
+<polyline class="fig-arrow" points="230,265 275,265"/>
+<polyline class="fig-arrow" points="243,265 230,258"/>
+<polyline class="fig-arrow" points="243,265 230,265"/>
+<polyline class="fig-arrow" points="243,265 230,272"/>
+<polyline class="fig-arrow" points="267,258 267,272"/>
+<polyline class="fig-arrow" points="380,370 380,301"/>
+<polyline class="fig-arrow" points="380,357 373,370"/>
+<polyline class="fig-arrow" points="380,357 380,370"/>
+<polyline class="fig-arrow" points="380,357 387,370"/>
+<polyline class="fig-arrow" points="373,309 387,309"/>
+<polyline class="fig-arrow" points="485,418 530,418"/>
+<polyline class="fig-arrow" points="498,418 485,411"/>
+<polyline class="fig-arrow" points="498,418 485,418"/>
+<polyline class="fig-arrow" points="498,418 485,425"/>
+<polyline class="fig-arrow" points="522,411 522,425"/>
+<polyline class="fig-arrow" points="635,370 635,301"/>
+<polyline class="fig-arrow" points="635,357 628,370"/>
+<polyline class="fig-arrow" points="635,357 635,370"/>
+<polyline class="fig-arrow" points="635,357 642,370"/>
+<polyline class="fig-arrow" points="628,309 642,309"/>
+<polyline class="fig-arrow" points="740,418 752,418 752,18 380,18 380,40"/>
+<polyline class="fig-arrow" points="753,418 740,411"/>
+<polyline class="fig-arrow" points="753,418 740,418"/>
+<polyline class="fig-arrow" points="753,418 740,425"/>
+<polyline class="fig-arrow" points="373,32 387,32"/>
+<polyline class="fig-arrow fig-arrow-danger" points="125,466 125,494 635,494 635,466"/>
+<polyline class="fig-arrow fig-arrow-danger" points="125,479 118,466"/>
+<polyline class="fig-arrow fig-arrow-danger" points="125,479 125,466"/>
+<polyline class="fig-arrow fig-arrow-danger" points="125,479 132,466"/>
+<polyline class="fig-arrow fig-arrow-danger" points="628,474 642,474"/>
+<text class="fig-small" x="380" y="512" text-anchor="middle">asset_tag = frame_no: real, but not declared in the database</text>
+</svg>
