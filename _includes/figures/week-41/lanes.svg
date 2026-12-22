@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="w41-lanes-title w41-lanes-desc">
+<title id="w41-lanes-title">What the nightly job costs in each lane</title>
+<desc id="w41-lanes-desc">Horizontal bars. Synchronous without cache 20.40 dollars. Batch without cache 10.20. Batch with a one hour cache at 30 percent hits 13.39. Synchronous with cache 5.82. Batch with a five minute cache at 70 percent hits 5.67, and at 98 percent hits 3.09.</desc>
+<defs>
+<marker id="w41-lanes-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-lanes-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-lanes-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-lanes-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="20" y="28" text-anchor="start">2,400 reports, one shared 3,200-token rubric (Claude Sonnet 5.6 prices, 22 December 2026)</text>
+<text class="fig-small" x="205" y="65" text-anchor="end">sync, no cache</text>
+<rect class="fig-box" x="215" y="45" width="469.2" height="28" rx="4"/>
+<text class="fig-text" x="694.2" y="65" text-anchor="start">$20.40</text>
+<text class="fig-small" x="205" y="107" text-anchor="end">batch, 1h cache, 30% hits</text>
+<rect class="fig-box-danger" x="215" y="87" width="308.0" height="28" rx="4"/>
+<text class="fig-text" x="533.0" y="107" text-anchor="start">$13.39</text>
+<text class="fig-small" x="205" y="149" text-anchor="end">batch, no cache</text>
+<rect class="fig-box" x="215" y="129" width="234.6" height="28" rx="4"/>
+<text class="fig-text" x="459.6" y="149" text-anchor="start">$10.20</text>
+<text class="fig-small" x="205" y="191" text-anchor="end">sync, cached</text>
+<rect class="fig-box-accent" x="215" y="171" width="133.9" height="28" rx="4"/>
+<text class="fig-text" x="358.9" y="191" text-anchor="start">$5.82</text>
+<text class="fig-small" x="205" y="233" text-anchor="end">batch, 5m cache, 70% hits</text>
+<rect class="fig-box-accent" x="215" y="213" width="130.4" height="28" rx="4"/>
+<text class="fig-text" x="355.4" y="233" text-anchor="start">$5.67</text>
+<text class="fig-small" x="205" y="275" text-anchor="end">batch, 5m cache, 98% hits</text>
+<rect class="fig-box-accent" x="215" y="255" width="71.1" height="28" rx="4"/>
+<text class="fig-text" x="296.1" y="275" text-anchor="start">$3.09</text>
+<text class="fig-small" x="20" y="318" text-anchor="start">A batch with a long-lifetime cache and few hits costs more than the same batch with no cache.</text>
+</svg>
