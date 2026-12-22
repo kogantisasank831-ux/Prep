@@ -1,8 +1,8 @@
 ---
 layout: "week"
 status: "approved"
-version: "1.8.1"
-last_reviewed: "2026-11-13"
+version: "1.9.0"
+last_reviewed: "2026-12-22"
 header_context: "Interview preparation"
 back_label: "Interview prep"
 back_url: "/interview-prep/"
@@ -28,6 +28,10 @@ current_label: "Interview prep hub"
 Each role bank now contains 200 guided questions across Batches 1–10, with strong-answer signals, a spoken model answer, a deeper follow-up probe with its answer, and direct revision links. Batch 10 adds Foundation and hands-on Python, SQL, and statistics practice. Each role also has its own sections: engineering platforms and multimodal systems for the Agentic AI Engineer, people, roadmap, delivery, and ROI leadership for the Technical Lead, and causal, Bayesian, survival, metric-design, and optimization work for the Senior Data Scientist. All ten batches are approved. Stable IDs let you track weak areas and support later random-paper conversion.
 
 The complete 40-topic revision collection now has its own [Cheat Sheets hub]({{ '/cheat-sheets/' | relative_url }}), grouped into 10 batches from core foundations through specialized modeling and AI platform engineering.
+
+## Timed interview builds
+
+[Timed interview builds]({{ '/interview-prep/timed-builds/' | relative_url }}) are six longer coding exercises of 45 to 90 minutes, such as building a Q&A system with its own eval set or fixing an agent that loops forever. Each has a starter, hidden checks, a model solution and follow-up questions. Two are for rounds where AI is allowed.
 
 ## Batch 1 cheat sheets
 
@@ -133,6 +137,8 @@ A senior answer should normally cover:
 | Spoken practice | 45 minutes | Five role-bank questions, recorded |
 | Deep dive | 45 minutes | One system/case question with trade-offs and metrics |
 | Project evidence | 30 minutes | Add one example, number, failure, or lesson from your own work |
+
+Once a week, swap the deep dive for a [timed build]({{ '/interview-prep/timed-builds/' | relative_url }}).
 
 ## Next review step
 
