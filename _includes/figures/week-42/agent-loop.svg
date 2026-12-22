@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w42-agent-loop-title w42-agent-loop-desc">
+<title id="w42-agent-loop-title">The coding agent loop</title>
+<desc id="w42-agent-loop-desc">The model proposes an edit. The harness applies it to a private copy, runs the tests in a sandbox and returns the result. Failed results go back to the model. A patch that passes goes to a person for review.</desc>
+<defs>
+<marker id="w42-agent-loop-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-agent-loop-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-agent-loop-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-agent-loop-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="380" y="24" text-anchor="middle">the model proposes, the harness acts</text>
+<rect class="fig-zone" x="195" y="45" width="390" height="235" rx="12"/>
+<text class="fig-small" x="390" y="268" text-anchor="middle">harness: trusted code you write</text>
+<rect class="fig-box-alt" x="15" y="110" width="140" height="80" rx="10"/>
+<text class="fig-text" x="85" y="146.5" text-anchor="middle">Model</text>
+<text class="fig-small" x="85" y="163.5" text-anchor="middle">reads, decides</text>
+<rect class="fig-box-strong" x="215" y="70" width="160" height="70" rx="10"/>
+<text class="fig-text" x="295" y="101.5" text-anchor="middle">Edit tool</text>
+<text class="fig-small" x="295" y="118.5" text-anchor="middle">one exact match</text>
+<rect class="fig-box-strong" x="405" y="70" width="160" height="70" rx="10"/>
+<text class="fig-text" x="485" y="101.5" text-anchor="middle">Private copy</text>
+<text class="fig-small" x="485" y="118.5" text-anchor="middle">tests read-only</text>
+<rect class="fig-box-danger" x="405" y="175" width="160" height="70" rx="10"/>
+<text class="fig-text" x="485" y="206.5" text-anchor="middle">Sandbox</text>
+<text class="fig-small" x="485" y="223.5" text-anchor="middle">runs the tests</text>
+<rect class="fig-box-strong" x="215" y="175" width="160" height="70" rx="10"/>
+<text class="fig-text" x="295" y="206.5" text-anchor="middle">Short result</text>
+<text class="fig-small" x="295" y="223.5" text-anchor="middle">last error line</text>
+<rect class="fig-box-accent" x="620" y="110" width="125" height="80" rx="10"/>
+<text class="fig-text" x="682.5" y="146.5" text-anchor="middle">Reviewer</text>
+<text class="fig-small" x="682.5" y="163.5" text-anchor="middle">reads the patch</text>
+<polyline class="fig-arrow" points="157,130 213,110" marker-end="url(#w42-agent-loop-head)"/>
+<polyline class="fig-arrow" points="377,105 403,105" marker-end="url(#w42-agent-loop-head)"/>
+<polyline class="fig-arrow" points="485,142 485,173" marker-end="url(#w42-agent-loop-head)"/>
+<polyline class="fig-arrow" points="403,210 377,210" marker-end="url(#w42-agent-loop-head)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="213,205 157,172" marker-end="url(#w42-agent-loop-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="567,215 618,175" marker-end="url(#w42-agent-loop-head-accent)"/>
+<text class="fig-small" x="158" y="226" text-anchor="middle">try again</text>
+<text class="fig-small" x="618" y="215" text-anchor="start">passed</text>
+</svg>

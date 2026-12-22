@@ -1,0 +1,57 @@
+id = "t02"
+title = "Round child fares to 5p"
+solvable = true
+issue = '''
+A child single is half the adult single, rounded to the nearest 5p. When it is
+exactly between two prices, round up. One zone should be 95p, not 92p.
+'''
+
+# Added to the repository before the agent starts. It fails at first.
+target_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class IssueTest(unittest.TestCase):
+    def test_issue(self) -> None:
+        self.assertEqual(fares.child_fare(1), 95)
+'''
+
+# Used only for scoring. The agent never sees it.
+hidden_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class HiddenTest(unittest.TestCase):
+    def test_hidden(self) -> None:
+        self.assertEqual([fares.child_fare(z) for z in (1, 2, 3)], [95, 125, 155])
+        fares.SINGLE[4] = 405
+        self.assertEqual(fares.child_fare(4), 205)
+'''
+
+[[drafts]]
+note = "Python's round() sends halves to the even number, so 18.5 becomes 18."
+
+[[drafts.edits]]
+path = "farebox/fares.py"
+old = '''
+    return single_fare(zones) // 2
+'''
+new = '''
+    return 5 * round(single_fare(zones) / 10)
+'''
+
+[[drafts]]
+note = "A correct fix."
+
+[[drafts.edits]]
+path = "farebox/fares.py"
+old = '''
+    return single_fare(zones) // 2
+'''
+new = '''
+    return 5 * ((single_fare(zones) + 5) // 10)
+'''

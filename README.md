@@ -106,6 +106,18 @@ regression tests, so a stale deck fails the build. The external
 `deepankarkotnala/interview_prep` library is linked only as attributed further
 practice; its question text is not republished.
 
+## Timed interview builds
+
+[`interview-prep/timed-builds/`](interview-prep/timed-builds/) holds six longer
+coding exercises of 45 to 90 minutes, two of them for rounds where AI is allowed.
+The starters, checks and model solutions are in
+[`labs/timed_builds/`](labs/timed_builds/) and use only the standard library:
+
+```powershell
+python -m labs.timed_builds.demo list
+python -m labs.timed_builds.demo start looping-agent
+```
+
 ## Run locally
 
 The site loads `Path.md` with `fetch`, so it must be served over HTTP rather than
@@ -1089,6 +1101,22 @@ CI never run them. See [`labs/week_41/README.md`](labs/week_41/README.md).
 python -m pytest tests/test_week41_caching_batching.py tests/test_week41_assessment.py -q
 python -m labs.week_41.demo smoke
 python -m labs.week_41.demo lanes
+```
+
+## Week 42 published curriculum
+
+Week 42 (Phase 8) covers coding agents and computer use: the edit and test
+loop, patches that pass and are still wrong, sandboxes for model-written code,
+driving a user interface by screenshot and accessibility tree, planted
+instructions and approvals. The offline lab in `labs/week_42` runs ten issues
+through four harnesses, ten hostile programs through three sandboxes and eight
+screen tasks through four drivers. Docker, a real browser and a real model are
+optional. See [`labs/week_42/README.md`](labs/week_42/README.md).
+
+```shell
+python -m pytest tests/test_week42_coding_agents.py tests/test_week42_assessment.py -q
+python -m labs.week_42.demo smoke
+python -m labs.week_42.demo probes --backend tidy
 ```
 
 ## Week 43 published curriculum

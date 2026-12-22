@@ -236,3 +236,13 @@ html[data-theme="light"] .lesson-content .fig-text { fill: var(--text); }
   .lesson-figure { overflow-x: auto; }
   .lesson-figure svg { min-width: 560px; }
 }
+
+/* Timed builds */
+.build-timer [data-timer-controls][hidden] { display: none; }
+.build-timer ol { margin: .8rem 0; padding: 0; list-style: none; }
+.build-timer li { padding: .45rem .7rem; border-left: 3px solid var(--line); }
+.build-timer li[aria-current="step"] { border-left-color: var(--accent); background: var(--accent-soft); }
+.build-timer-status { min-height: 1.4em; margin: .6rem 0 0; font-size: .85rem; }
+.build-hint { margin: .7rem 0; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.build-hint summary { padding-top: 0; color: var(--accent-2); cursor: pointer; font-size: .9rem; font-weight: 700; }
+.build-hint p { margin: .6rem 0 0; }

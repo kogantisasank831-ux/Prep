@@ -1426,6 +1426,45 @@ Be ready to explain:
 * What happens if your process dies just after it creates a batch
 * How you would promise a result in four hours with a 24-hour API
 
+## Week 42 — Coding agents and computer use: edits, sandboxes and screens
+
+Week 42 can be taken any time after Week 31. It builds on the agent loop of
+Week 14 and the approval gateway of Week 19.
+
+### Learn
+
+* The coding agent loop: search, read, edit, run, look, and what the harness does
+* Exact edits, short tool results and repository guidance files
+* How a patch passes its tests and is still wrong, and what each check catches
+* When an agent should stop and ask
+* Subprocesses, containers, gVisor and virtual machines, and choosing between them
+* Isolating files and network together, and keeping secrets out
+* Computer use by screenshot and by accessibility tree: scaling, stale views and unnamed controls
+* Planted instructions, host allowlists, and approval for steps that cannot be undone
+* Measuring both kinds of agent by what changed, and the limits of public benchmarks
+
+### Build
+
+Run two agents for a fictional bus company, and attack the space they work in:
+
+* A coding agent that fixes ten issues under four harnesses, scored in a clean copy
+* An edit tool that refuses ambiguous edits, protected files and links that lead outside
+* Ten harmless hostile programs run against a subprocess, a tidied one and a container
+* A planted note that asks for a secret, followed on purpose in each sandbox
+* A screen agent that does eight tasks by pixels, by page structure and with guards
+* An optional real-browser version, and a way to score a real model's edits
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you would design an agent that fixes small bugs and opens pull requests
+* How you would safely run code that a model wrote
+* Why a timeout and a memory limit are not a sandbox
+* How an agent can pass every test and still be wrong
+* When you would choose screenshots, page structure or an API
+* What stops a web page from giving your agent orders
+
 ## Week 43 — A/B testing AI features: proving a change helped real users
 
 Week 43 can be taken any time after Week 32; it comes later only because it

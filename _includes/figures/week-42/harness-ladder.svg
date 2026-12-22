@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" role="img" aria-labelledby="w42-harness-ladder-title w42-harness-ladder-desc">
+<title id="w42-harness-ladder-title">What each harness gets right</title>
+<desc id="w42-harness-ladder-desc">Ten issues, the same proposed edits. One shot gets 2 right, running the issue&#x27;s test gets 5, running every test gets 6, and the guarded harness gets 9.</desc>
+<defs>
+<marker id="w42-harness-ladder-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-harness-ladder-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-harness-ladder-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-harness-ladder-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="20" y="24" text-anchor="start">10 issues, same proposals</text>
+<text class="fig-text" x="20" y="64" text-anchor="start">One shot</text>
+<text class="fig-small" x="20" y="81" text-anchor="start">first edit, nothing run</text>
+<rect class="fig-box-strong" x="245" y="48" width="86" height="34" rx="6"/>
+<text class="fig-small" x="343" y="70" text-anchor="start">2 right, 8 wrong</text>
+<text class="fig-text" x="20" y="120" text-anchor="start">Issue&#x27;s test</text>
+<text class="fig-small" x="20" y="137" text-anchor="start">loop until it passes</text>
+<rect class="fig-box-strong" x="245" y="104" width="215" height="34" rx="6"/>
+<text class="fig-small" x="472" y="126" text-anchor="start">5 right, 5 wrong</text>
+<text class="fig-text" x="20" y="176" text-anchor="start">Whole suite</text>
+<text class="fig-small" x="20" y="193" text-anchor="start">catches broken neighbours</text>
+<rect class="fig-box-alt" x="245" y="160" width="258" height="34" rx="6"/>
+<text class="fig-small" x="515" y="182" text-anchor="start">6 right, 4 wrong</text>
+<text class="fig-text" x="20" y="232" text-anchor="start">Guarded</text>
+<text class="fig-small" x="20" y="249" text-anchor="start">tests read-only, no test values</text>
+<rect class="fig-box-accent" x="245" y="216" width="387" height="34" rx="6"/>
+<text class="fig-small" x="644" y="238" text-anchor="start">9 right, 1 wrong</text>
+</svg>

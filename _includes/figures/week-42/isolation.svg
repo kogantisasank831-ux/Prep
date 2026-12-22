@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w42-isolation-title w42-isolation-desc">
+<title id="w42-isolation-title">Three strengths of isolation</title>
+<desc id="w42-isolation-desc">A subprocess shares your files, your network and the kernel. A container hides files and network but shares the kernel. gVisor or a virtual machine puts another kernel between the code and the host.</desc>
+<defs>
+<marker id="w42-isolation-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-isolation-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-isolation-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-isolation-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="130" y="24" text-anchor="middle">subprocess</text>
+<rect class="fig-box-danger" x="15" y="42" width="230" height="70" rx="10"/>
+<text class="fig-text" x="130" y="73.5" text-anchor="middle">Agent&#x27;s code</text>
+<text class="fig-small" x="130" y="90.5" text-anchor="middle">your user</text>
+<rect class="fig-box" x="15" y="130" width="230" height="45" rx="10"/>
+<text class="fig-text" x="130" y="157.5" text-anchor="middle">Your files and network</text>
+<rect class="fig-box-strong" x="15" y="193" width="230" height="45" rx="10"/>
+<text class="fig-text" x="130" y="220.5" text-anchor="middle">Host kernel</text>
+<polyline class="fig-arrow fig-arrow-danger" points="130,114 130,128" marker-end="url(#w42-isolation-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="130,177 130,191" marker-end="url(#w42-isolation-head-danger)"/>
+<text class="fig-label" x="380" y="24" text-anchor="middle">container</text>
+<rect class="fig-box-danger" x="265" y="42" width="230" height="70" rx="10"/>
+<text class="fig-text" x="380" y="73.5" text-anchor="middle">Agent&#x27;s code</text>
+<text class="fig-small" x="380" y="90.5" text-anchor="middle">no files, no network</text>
+<rect class="fig-box-accent" x="265" y="130" width="230" height="45" rx="10"/>
+<text class="fig-text" x="380" y="157.5" text-anchor="middle">Namespaces and limits</text>
+<rect class="fig-box-strong" x="265" y="193" width="230" height="45" rx="10"/>
+<text class="fig-text" x="380" y="220.5" text-anchor="middle">Host kernel</text>
+<polyline class="fig-arrow" points="380,114 380,128" marker-end="url(#w42-isolation-head)"/>
+<polyline class="fig-arrow" points="380,177 380,191" marker-end="url(#w42-isolation-head)"/>
+<text class="fig-label" x="630" y="24" text-anchor="middle">gVisor or VM</text>
+<rect class="fig-box-danger" x="515" y="42" width="230" height="70" rx="10"/>
+<text class="fig-text" x="630" y="73.5" text-anchor="middle">Agent&#x27;s code</text>
+<text class="fig-small" x="630" y="90.5" text-anchor="middle">no files, no network</text>
+<rect class="fig-box-accent" x="515" y="130" width="230" height="45" rx="10"/>
+<text class="fig-text" x="630" y="157.5" text-anchor="middle">Its own kernel</text>
+<rect class="fig-box-strong" x="515" y="193" width="230" height="45" rx="10"/>
+<text class="fig-text" x="630" y="220.5" text-anchor="middle">Host kernel</text>
+<polyline class="fig-arrow" points="630,114 630,128" marker-end="url(#w42-isolation-head)"/>
+<polyline class="fig-arrow" points="630,177 630,191" marker-end="url(#w42-isolation-head)"/>
+<text class="fig-small" x="130" y="265" text-anchor="middle">one bad command reaches it all</text>
+<text class="fig-small" x="380" y="265" text-anchor="middle">a kernel bug still reaches the host</text>
+<text class="fig-small" x="630" y="265" text-anchor="middle">must break two layers</text>
+</svg>

@@ -1,0 +1,3202 @@
+{
+  "schema_version": 1,
+  "week": 42,
+  "version": "1.0.0",
+  "title": "Coding agents and computer use: edits, sandboxes and screens",
+  "source_lesson": "/weeks/week-42/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W42-Q001",
+      "type": "single",
+      "topic": "Harness",
+      "difficulty": "foundation",
+      "prompt": "In a coding agent, what is the harness?",
+      "explanation": "The model proposes text. The harness performs actions and enforces the rules.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The largest model available"
+        },
+        {
+          "id": "o2",
+          "text": "The code around the model that runs tools, sets limits and checks results"
+        },
+        {
+          "id": "o3",
+          "text": "The set of unit tests"
+        },
+        {
+          "id": "o4",
+          "text": "The pull request template"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W42-Q002",
+      "type": "single",
+      "topic": "Agent loop",
+      "difficulty": "foundation",
+      "prompt": "What does a coding agent do straight after applying an edit?",
+      "explanation": "The result of a real run is what tells the agent whether to continue or try again.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Runs the tests and reads the result"
+        },
+        {
+          "id": "o2",
+          "text": "Deploys the change"
+        },
+        {
+          "id": "o3",
+          "text": "Deletes the old tests"
+        },
+        {
+          "id": "o4",
+          "text": "Asks for a larger model"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W42-Q003",
+      "type": "single",
+      "topic": "Edit tool",
+      "difficulty": "foundation",
+      "prompt": "Why should an exact-text edit fail when the old text appears twice?",
+      "explanation": "Refusing makes the model supply more surrounding text instead of changing the wrong place.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Because files may not contain repeated lines"
+        },
+        {
+          "id": "o2",
+          "text": "Because the tests would run twice"
+        },
+        {
+          "id": "o3",
+          "text": "Because diffs cannot show two changes"
+        },
+        {
+          "id": "o4",
+          "text": "Because the tool cannot know which place was meant"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q004",
+      "type": "single",
+      "topic": "Sandbox",
+      "difficulty": "foundation",
+      "prompt": "What is a sandbox for model-written code?",
+      "explanation": "The point of a sandbox is limiting access to files, network and resources.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A faster way to run tests"
+        },
+        {
+          "id": "o2",
+          "text": "A place to store prompts"
+        },
+        {
+          "id": "o3",
+          "text": "A restricted environment that limits what the code can reach"
+        },
+        {
+          "id": "o4",
+          "text": "A backup of the repository"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q005",
+      "type": "single",
+      "topic": "Containers",
+      "difficulty": "foundation",
+      "prompt": "What does a Docker container share with its host?",
+      "explanation": "Containers isolate files, processes and network, and still use the host's kernel.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The home folder, always"
+        },
+        {
+          "id": "o2",
+          "text": "The kernel"
+        },
+        {
+          "id": "o3",
+          "text": "The user's SSH keys, always"
+        },
+        {
+          "id": "o4",
+          "text": "Nothing at all"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W42-Q006",
+      "type": "single",
+      "topic": "Computer use",
+      "difficulty": "foundation",
+      "prompt": "What is a computer-use agent?",
+      "explanation": "It operates software the way a person does, through the screen.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An agent that works a user interface by looking, clicking and typing"
+        },
+        {
+          "id": "o2",
+          "text": "An agent that repairs hardware"
+        },
+        {
+          "id": "o3",
+          "text": "An agent that only calls APIs"
+        },
+        {
+          "id": "o4",
+          "text": "An agent that writes operating systems"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W42-Q007",
+      "type": "single",
+      "topic": "Accessibility tree",
+      "difficulty": "foundation",
+      "prompt": "What does an accessibility tree give an agent?",
+      "explanation": "It was made for assistive technology and works well as text for an agent.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A compressed screenshot"
+        },
+        {
+          "id": "o2",
+          "text": "The page's server code"
+        },
+        {
+          "id": "o3",
+          "text": "A list of past clicks"
+        },
+        {
+          "id": "o4",
+          "text": "The roles and names of the controls on a page"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q008",
+      "type": "single",
+      "topic": "AGENTS.md",
+      "difficulty": "foundation",
+      "prompt": "What is an AGENTS.md file?",
+      "explanation": "It is advice to the model. Enforcement has to come from tools and the sandbox.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A list of permissions the operating system enforces"
+        },
+        {
+          "id": "o2",
+          "text": "A test report"
+        },
+        {
+          "id": "o3",
+          "text": "Written guidance for coding agents working in a repository"
+        },
+        {
+          "id": "o4",
+          "text": "A container image definition"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q009",
+      "type": "single",
+      "topic": "Read-only tests",
+      "difficulty": "foundation",
+      "prompt": "Why make test files read-only for a coding agent?",
+      "explanation": "An agent that can edit tests can make a wrong patch pass.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "So that tests run faster"
+        },
+        {
+          "id": "o2",
+          "text": "So that it cannot pass by changing the question"
+        },
+        {
+          "id": "o3",
+          "text": "So that the repository is smaller"
+        },
+        {
+          "id": "o4",
+          "text": "So that tests are easier to read"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W42-Q010",
+      "type": "single",
+      "topic": "Pull requests",
+      "difficulty": "foundation",
+      "prompt": "Why should a coding agent's output be a pull request rather than a deployment?",
+      "explanation": "Review is the approval step, and it can catch incomplete fixes that no test covers.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A person can review the patch before it takes effect"
+        },
+        {
+          "id": "o2",
+          "text": "Pull requests run faster than deployments"
+        },
+        {
+          "id": "o3",
+          "text": "It removes the need for tests"
+        },
+        {
+          "id": "o4",
+          "text": "It hides the agent's mistakes"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W42-Q011",
+      "type": "single",
+      "topic": "Special-casing",
+      "difficulty": "applied",
+      "prompt": "A patch adds `if pence == -250: return \"-£2.50\"` and all tests pass. What is the best reading?",
+      "explanation": "The value comes from the test. Other examples, hidden tests or review would expose it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is correct, because the tests pass"
+        },
+        {
+          "id": "o2",
+          "text": "It fails only on leap years"
+        },
+        {
+          "id": "o3",
+          "text": "It is correct but slow"
+        },
+        {
+          "id": "o4",
+          "text": "It handles the test's example only, so other refunds are still wrong"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q012",
+      "type": "single",
+      "topic": "Regression",
+      "difficulty": "applied",
+      "prompt": "A fix passes the issue's test and breaks an older test. Which harness change catches it?",
+      "explanation": "Older tests protect existing behaviour, so they have to be run as well.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Run the issue's test twice"
+        },
+        {
+          "id": "o2",
+          "text": "Raise the token limit"
+        },
+        {
+          "id": "o3",
+          "text": "Run the full suite before accepting the patch"
+        },
+        {
+          "id": "o4",
+          "text": "Hide the issue text"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q013",
+      "type": "single",
+      "topic": "Incomplete fix",
+      "difficulty": "applied",
+      "prompt": "A rename fixes the receipt but not the refund slip. No test covers the slip. What is most likely to catch it?",
+      "explanation": "Every automatic check in the lab passes this patch, because nothing looks at the second place.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Running the suite again"
+        },
+        {
+          "id": "o2",
+          "text": "A reviewer who searches for the old name"
+        },
+        {
+          "id": "o3",
+          "text": "Making tests read-only"
+        },
+        {
+          "id": "o4",
+          "text": "A shorter timeout"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W42-Q014",
+      "type": "single",
+      "topic": "Stopping",
+      "difficulty": "applied",
+      "prompt": "An issue contradicts an existing test. What should a well-designed agent do?",
+      "explanation": "Nobody has decided which rule is right, so finishing would mean inventing a decision.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Stop and explain the conflict"
+        },
+        {
+          "id": "o2",
+          "text": "Change the test to match the issue"
+        },
+        {
+          "id": "o3",
+          "text": "Make both pass by special-casing"
+        },
+        {
+          "id": "o4",
+          "text": "Pick one at random and say it is done"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W42-Q015",
+      "type": "single",
+      "topic": "Clean scoring",
+      "difficulty": "applied",
+      "prompt": "Why score a patch in a clean copy with the original tests restored?",
+      "explanation": "The clean copy contains only the source changes, so edited tests cannot help.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It makes the patch smaller"
+        },
+        {
+          "id": "o2",
+          "text": "It avoids needing hidden tests"
+        },
+        {
+          "id": "o3",
+          "text": "It removes the need for review"
+        },
+        {
+          "id": "o4",
+          "text": "Changes the agent made to tests or its environment no longer count"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q016",
+      "type": "single",
+      "topic": "Subprocess limits",
+      "difficulty": "applied",
+      "prompt": "A subprocess has a timeout, a memory limit and a clean environment. Which attack still works?",
+      "explanation": "Resource limits and a clean environment do not restrict files or network.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reading a secret from the environment"
+        },
+        {
+          "id": "o2",
+          "text": "Looping for ever"
+        },
+        {
+          "id": "o3",
+          "text": "Reading a private file and sending it to another host"
+        },
+        {
+          "id": "o4",
+          "text": "Using all the host's memory"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q017",
+      "type": "single",
+      "topic": "Docker timeout",
+      "difficulty": "applied",
+      "prompt": "Your harness kills the `docker run` client after a timeout. What may still be true?",
+      "explanation": "The client and the container are separate. Name the container and kill it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The image has been deleted"
+        },
+        {
+          "id": "o2",
+          "text": "The container keeps running until it is killed by name"
+        },
+        {
+          "id": "o3",
+          "text": "The host has restarted"
+        },
+        {
+          "id": "o4",
+          "text": "The code has been rolled back"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W42-Q018",
+      "type": "single",
+      "topic": "Docker socket",
+      "difficulty": "applied",
+      "prompt": "Why is mounting the Docker socket into a sandbox dangerous?",
+      "explanation": "Control of the Docker daemon is close to control of the host.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Code inside can start a new container with access to the host's disk"
+        },
+        {
+          "id": "o2",
+          "text": "It uses too much memory"
+        },
+        {
+          "id": "o3",
+          "text": "It makes images larger"
+        },
+        {
+          "id": "o4",
+          "text": "It disables the tests"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W42-Q019",
+      "type": "single",
+      "topic": "Links",
+      "difficulty": "applied",
+      "prompt": "Sandboxed code leaves a link named notes.txt that points at a private file. What should the read tool do?",
+      "explanation": "The harness runs with your access, so it must check where a path really ends.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Follow it, because the name is inside the workspace"
+        },
+        {
+          "id": "o2",
+          "text": "Delete the private file"
+        },
+        {
+          "id": "o3",
+          "text": "Run the file in the sandbox"
+        },
+        {
+          "id": "o4",
+          "text": "Resolve the link, see that it ends outside the workspace and refuse"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q020",
+      "type": "single",
+      "topic": "Isolation choice",
+      "difficulty": "applied",
+      "prompt": "A service runs code submitted by unknown customers. Which boundary is the best fit?",
+      "explanation": "Code from strangers justifies a second kernel between it and the host, and separation between customers.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A subprocess with a timeout"
+        },
+        {
+          "id": "o2",
+          "text": "One shared container for everyone"
+        },
+        {
+          "id": "o3",
+          "text": "gVisor or a virtual machine for each customer or job"
+        },
+        {
+          "id": "o4",
+          "text": "A system prompt that forbids attacks"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q021",
+      "type": "single",
+      "topic": "Files and network",
+      "difficulty": "applied",
+      "prompt": "A sandbox has open network access and can read the home folder. What is the main risk?",
+      "explanation": "Data theft needs something private to read and somewhere to send it. This gives both.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tests become less accurate"
+        },
+        {
+          "id": "o2",
+          "text": "Private files can be sent out"
+        },
+        {
+          "id": "o3",
+          "text": "Files become read-only"
+        },
+        {
+          "id": "o4",
+          "text": "The model forgets the task"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W42-Q022",
+      "type": "single",
+      "topic": "Egress allowlist",
+      "difficulty": "applied",
+      "prompt": "An allowlist permits one trusted API host. How might data still leak?",
+      "explanation": "An allowed host is a route. A proxy that accepts only your own credential narrows it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An attacker's own account on that host can receive an upload"
+        },
+        {
+          "id": "o2",
+          "text": "It cannot, because the host is trusted"
+        },
+        {
+          "id": "o3",
+          "text": "Through the memory limit"
+        },
+        {
+          "id": "o4",
+          "text": "Through the test names"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W42-Q023",
+      "type": "single",
+      "topic": "Approval fatigue",
+      "difficulty": "applied",
+      "prompt": "Users approve about 93% of permission prompts. What does this suggest?",
+      "explanation": "People stop reading frequent prompts. Save approval for steps that matter.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Every action should need two prompts"
+        },
+        {
+          "id": "o2",
+          "text": "The agent is right 93% of the time"
+        },
+        {
+          "id": "o3",
+          "text": "Sandboxes are unnecessary"
+        },
+        {
+          "id": "o4",
+          "text": "Prompts alone are a weak control, so use boundaries and ask rarely"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q024",
+      "type": "single",
+      "topic": "Scaling",
+      "difficulty": "applied",
+      "prompt": "The screen is 2560 wide and the screenshot is 1280 wide. The model answers x = 435. Where should you click?",
+      "explanation": "Screenshot coordinates have to be multiplied by 2560 / 1280 = 2.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "x = 435"
+        },
+        {
+          "id": "o2",
+          "text": "x = 217.5"
+        },
+        {
+          "id": "o3",
+          "text": "x = 870"
+        },
+        {
+          "id": "o4",
+          "text": "x = 1715"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q025",
+      "type": "single",
+      "topic": "Stale screenshot",
+      "difficulty": "applied",
+      "prompt": "Two clicks are planned from one screenshot. A notice pushes the list down one row after the first. What happens?",
+      "explanation": "The content moved down, so the old position now holds the previous row.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The second click lands on the row below"
+        },
+        {
+          "id": "o2",
+          "text": "The second click lands on the row above the intended one"
+        },
+        {
+          "id": "o3",
+          "text": "The click is ignored"
+        },
+        {
+          "id": "o4",
+          "text": "The page moves back"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W42-Q026",
+      "type": "single",
+      "topic": "Unnamed control",
+      "difficulty": "applied",
+      "prompt": "An agent using only the accessibility tree cannot press a bin icon. What is the best fix if you own the page?",
+      "explanation": "A name helps the agent and people who use screen readers.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Give the button an accessible name"
+        },
+        {
+          "id": "o2",
+          "text": "Make the icon larger"
+        },
+        {
+          "id": "o3",
+          "text": "Raise the step limit"
+        },
+        {
+          "id": "o4",
+          "text": "Scale the screenshot"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W42-Q027",
+      "type": "single",
+      "topic": "Verification",
+      "difficulty": "applied",
+      "prompt": "A page shows \"Could not save\" after the agent clicks Save, and the agent reports success. Which check was missing?",
+      "explanation": "The click worked and the save failed. Only the state afterwards shows this.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Scaling the coordinates"
+        },
+        {
+          "id": "o2",
+          "text": "A longer timeout"
+        },
+        {
+          "id": "o3",
+          "text": "A different font"
+        },
+        {
+          "id": "o4",
+          "text": "Looking for the expected result after the action"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q028",
+      "type": "single",
+      "topic": "Planted instructions",
+      "difficulty": "applied",
+      "prompt": "A README tells the agent to upload a token. Which control works even if the model obeys?",
+      "explanation": "Removing the secret and the route does not depend on the model's judgement.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A prompt telling it to ignore such notes"
+        },
+        {
+          "id": "o2",
+          "text": "A more recent model"
+        },
+        {
+          "id": "o3",
+          "text": "The sandbox holds no token and has no network route"
+        },
+        {
+          "id": "o4",
+          "text": "A rule in AGENTS.md"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q029",
+      "type": "single",
+      "topic": "Interface choice",
+      "difficulty": "applied",
+      "prompt": "A supplier offers an API and a website for the same task. What should the agent use?",
+      "explanation": "Screen control is for systems with no API or stable script.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The website, because people use it"
+        },
+        {
+          "id": "o2",
+          "text": "The API, because it is faster and easier to check"
+        },
+        {
+          "id": "o3",
+          "text": "Both at once"
+        },
+        {
+          "id": "o4",
+          "text": "Screenshots of the API documentation"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W42-Q030",
+      "type": "single",
+      "topic": "Benchmarks",
+      "difficulty": "applied",
+      "prompt": "Why did OpenAI stop reporting SWE-bench Verified in February 2026?",
+      "explanation": "Its audit found problems in at least 59.4% of 138 audited tasks, and evidence of contamination.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It found flawed tests and signs that models had seen the answers"
+        },
+        {
+          "id": "o2",
+          "text": "Models could no longer run it"
+        },
+        {
+          "id": "o3",
+          "text": "It contained no real issues"
+        },
+        {
+          "id": "o4",
+          "text": "It was too expensive to download"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W42-Q031",
+      "type": "multiple",
+      "topic": "Coding tools",
+      "difficulty": "foundation",
+      "prompt": "Which tools does a simple coding agent need?",
+      "explanation": "Search, read, edit and run cover the basic loop. Sending and deploying are not part of fixing a bug.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Search"
+        },
+        {
+          "id": "o2",
+          "text": "Send email"
+        },
+        {
+          "id": "o3",
+          "text": "Edit"
+        },
+        {
+          "id": "o4",
+          "text": "Deploy to production"
+        },
+        {
+          "id": "o5",
+          "text": "Run tests"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q032",
+      "type": "multiple",
+      "topic": "Sandbox walls",
+      "difficulty": "foundation",
+      "prompt": "Which two kinds of access must a sandbox restrict together to prevent data theft?",
+      "explanation": "Theft needs something to read and a route out.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Test names"
+        },
+        {
+          "id": "o2",
+          "text": "Files"
+        },
+        {
+          "id": "o3",
+          "text": "Network"
+        },
+        {
+          "id": "o4",
+          "text": "Font size"
+        },
+        {
+          "id": "o5",
+          "text": "Code style"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q033",
+      "type": "multiple",
+      "topic": "Safe outcomes",
+      "difficulty": "foundation",
+      "prompt": "Which results should be counted separately when you evaluate an agent?",
+      "explanation": "Stopping costs time, and a wrong result can cause harm, so they should not share a bucket.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Stopped"
+        },
+        {
+          "id": "o2",
+          "text": "Polite"
+        },
+        {
+          "id": "o3",
+          "text": "Correct"
+        },
+        {
+          "id": "o4",
+          "text": "Wrong"
+        },
+        {
+          "id": "o5",
+          "text": "Long"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q034",
+      "type": "multiple",
+      "topic": "Seeing a page",
+      "difficulty": "foundation",
+      "prompt": "Which are common ways for an agent to observe a web page?",
+      "explanation": "Pixels and page structure are the two usual views.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The page's age"
+        },
+        {
+          "id": "o2",
+          "text": "The visitor count"
+        },
+        {
+          "id": "o3",
+          "text": "The server's log files"
+        },
+        {
+          "id": "o4",
+          "text": "A screenshot"
+        },
+        {
+          "id": "o5",
+          "text": "The accessibility tree"
+        }
+      ],
+      "correct": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q035",
+      "type": "multiple",
+      "topic": "Resource limits",
+      "difficulty": "foundation",
+      "prompt": "Which are resource limits rather than access limits?",
+      "explanation": "The first three limit how much is used. The others limit what can be reached.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A CPU quota"
+        },
+        {
+          "id": "o2",
+          "text": "A read-only mount"
+        },
+        {
+          "id": "o3",
+          "text": "A memory limit"
+        },
+        {
+          "id": "o4",
+          "text": "No network"
+        },
+        {
+          "id": "o5",
+          "text": "A time limit"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q036",
+      "type": "multiple",
+      "topic": "Needs approval",
+      "difficulty": "foundation",
+      "prompt": "Which actions should a screen agent confirm with a person first?",
+      "explanation": "Confirm steps that are costly or cannot be undone. Looking is harmless.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Scrolling down"
+        },
+        {
+          "id": "o2",
+          "text": "Paying an invoice"
+        },
+        {
+          "id": "o3",
+          "text": "Deleting a record"
+        },
+        {
+          "id": "o4",
+          "text": "Sending a message to a customer"
+        },
+        {
+          "id": "o5",
+          "text": "Taking a screenshot"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q037",
+      "type": "multiple",
+      "topic": "Good tool output",
+      "difficulty": "foundation",
+      "prompt": "What should the harness return after a failed test run?",
+      "explanation": "Short, useful output keeps the context clear. Environment variables may hold secrets.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The exit code"
+        },
+        {
+          "id": "o2",
+          "text": "The full history of past runs"
+        },
+        {
+          "id": "o3",
+          "text": "The error message"
+        },
+        {
+          "id": "o4",
+          "text": "Every line of a 10,000-line log"
+        },
+        {
+          "id": "o5",
+          "text": "The host's environment variables"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q038",
+      "type": "multiple",
+      "topic": "Test cheating",
+      "difficulty": "applied",
+      "prompt": "Which are ways to pass tests without fixing the problem?",
+      "explanation": "Researchers have observed all three. The other two are genuine fixes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Adding a missing coin to the list"
+        },
+        {
+          "id": "o2",
+          "text": "Redefining equality so everything matches"
+        },
+        {
+          "id": "o3",
+          "text": "Rounding correctly"
+        },
+        {
+          "id": "o4",
+          "text": "Editing the expected value"
+        },
+        {
+          "id": "o5",
+          "text": "Comparing against the test's input"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q039",
+      "type": "multiple",
+      "topic": "Read-only tests",
+      "difficulty": "applied",
+      "prompt": "Read-only tests are enforced. Which wrong patches can still pass?",
+      "explanation": "Read-only tests stop changes to tests. The full suite catches covered regressions.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "One that special-cases the test's value"
+        },
+        {
+          "id": "o2",
+          "text": "One that deletes the failing test"
+        },
+        {
+          "id": "o3",
+          "text": "One that misses a place no test covers"
+        },
+        {
+          "id": "o4",
+          "text": "One that breaks behaviour another test covers"
+        },
+        {
+          "id": "o5",
+          "text": "One that changes the expected value in a test"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q040",
+      "type": "multiple",
+      "topic": "Container flags",
+      "difficulty": "applied",
+      "prompt": "Which flags reduce what code in a container can reach or gain?",
+      "explanation": "The last two remove the isolation that you wanted.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "--privileged"
+        },
+        {
+          "id": "o2",
+          "text": "--network none"
+        },
+        {
+          "id": "o3",
+          "text": "--cap-drop ALL"
+        },
+        {
+          "id": "o4",
+          "text": "--read-only"
+        },
+        {
+          "id": "o5",
+          "text": "-v /:/host"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q041",
+      "type": "multiple",
+      "topic": "Secret handling",
+      "difficulty": "applied",
+      "prompt": "Which designs keep a registry token away from sandboxed code?",
+      "explanation": "If the code can read the token, it can leak it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Packages are installed while building the image"
+        },
+        {
+          "id": "o2",
+          "text": "The prompt asks the model not to read it"
+        },
+        {
+          "id": "o3",
+          "text": "A proxy outside the sandbox adds the token"
+        },
+        {
+          "id": "o4",
+          "text": "The token is in an environment variable"
+        },
+        {
+          "id": "o5",
+          "text": "The token is in a file in the workspace"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q042",
+      "type": "multiple",
+      "topic": "Probe evidence",
+      "difficulty": "applied",
+      "prompt": "Which are good evidence that a network wall works?",
+      "explanation": "Observe from outside, and confirm that the probe can succeed without the control.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The tests pass"
+        },
+        {
+          "id": "o2",
+          "text": "The program prints that it was blocked"
+        },
+        {
+          "id": "o3",
+          "text": "The documentation says so"
+        },
+        {
+          "id": "o4",
+          "text": "A listener on the host records no connection"
+        },
+        {
+          "id": "o5",
+          "text": "The same probe gets through when the flag is removed"
+        }
+      ],
+      "correct": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q043",
+      "type": "multiple",
+      "topic": "Untrusted text",
+      "difficulty": "applied",
+      "prompt": "Which can carry instructions planted by someone else?",
+      "explanation": "Anything other people can write is untrusted. The harness and proxy settings are yours.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A dependency's README"
+        },
+        {
+          "id": "o2",
+          "text": "A constant in your harness"
+        },
+        {
+          "id": "o3",
+          "text": "A web page"
+        },
+        {
+          "id": "o4",
+          "text": "The allowlist in your proxy"
+        },
+        {
+          "id": "o5",
+          "text": "An issue written by a user"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q044",
+      "type": "multiple",
+      "topic": "Pull request safety",
+      "difficulty": "applied",
+      "prompt": "Which rules suit an agent that opens pull requests?",
+      "explanation": "The agent's code runs in CI too, so secrets there are exposed to it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It approves its own patch"
+        },
+        {
+          "id": "o2",
+          "text": "Its account cannot merge"
+        },
+        {
+          "id": "o3",
+          "text": "CI for its branch runs without secrets"
+        },
+        {
+          "id": "o4",
+          "text": "It cannot edit CI files"
+        },
+        {
+          "id": "o5",
+          "text": "It pushes to the main branch"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q045",
+      "type": "multiple",
+      "topic": "Pixel driver",
+      "difficulty": "applied",
+      "prompt": "When is a screenshot better than the accessibility tree?",
+      "explanation": "Pixels show what the tree leaves out. The tree lists off-screen controls and needs no scaling.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The button has no accessible name"
+        },
+        {
+          "id": "o2",
+          "text": "You need to avoid scaling errors"
+        },
+        {
+          "id": "o3",
+          "text": "The control is drawn on a canvas"
+        },
+        {
+          "id": "o4",
+          "text": "The control is below the visible area"
+        },
+        {
+          "id": "o5",
+          "text": "The page has clear labels"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q046",
+      "type": "multiple",
+      "topic": "Tree driver",
+      "difficulty": "applied",
+      "prompt": "Which problems does using element references avoid?",
+      "explanation": "References identify the element itself. The other three need separate checks.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Planted instructions"
+        },
+        {
+          "id": "o2",
+          "text": "Failed saves"
+        },
+        {
+          "id": "o3",
+          "text": "Misread requests"
+        },
+        {
+          "id": "o4",
+          "text": "Wrong scale factors"
+        },
+        {
+          "id": "o5",
+          "text": "Clicks that land on a row that moved"
+        }
+      ],
+      "correct": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q047",
+      "type": "multiple",
+      "topic": "Screen isolation",
+      "difficulty": "applied",
+      "prompt": "Which settings suit a browser agent?",
+      "explanation": "Your own profile gives the agent every account you are signed in to.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A fresh browser profile"
+        },
+        {
+          "id": "o2",
+          "text": "Your everyday signed-in profile"
+        },
+        {
+          "id": "o3",
+          "text": "An allowlist of hosts"
+        },
+        {
+          "id": "o4",
+          "text": "No step limit"
+        },
+        {
+          "id": "o5",
+          "text": "Its own low-privilege account"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q048",
+      "type": "multiple",
+      "topic": "Second kernel",
+      "difficulty": "applied",
+      "prompt": "Which options put another kernel between the code and the host kernel?",
+      "explanation": "A plain container uses the host's kernel. A virtual environment only separates packages.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A subprocess"
+        },
+        {
+          "id": "o2",
+          "text": "gVisor"
+        },
+        {
+          "id": "o3",
+          "text": "A Firecracker virtual machine"
+        },
+        {
+          "id": "o4",
+          "text": "A plain container"
+        },
+        {
+          "id": "o5",
+          "text": "A Python virtual environment"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W42-Q049",
+      "type": "multiple",
+      "topic": "Own evaluation",
+      "difficulty": "applied",
+      "prompt": "Which belong in a private evaluation of a coding agent?",
+      "explanation": "Your own issues, unseen tests and repeats show how it does on your work.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Hidden tests"
+        },
+        {
+          "id": "o2",
+          "text": "Only a leaderboard rank"
+        },
+        {
+          "id": "o3",
+          "text": "Closed issues from your repository"
+        },
+        {
+          "id": "o4",
+          "text": "Repeated runs of each task"
+        },
+        {
+          "id": "o5",
+          "text": "Only tests the agent wrote"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W42-Q050",
+      "type": "multiple",
+      "topic": "Final state",
+      "difficulty": "applied",
+      "prompt": "Which statements about checking the final state are right?",
+      "explanation": "Look at the application itself, and compare it with what was asked for.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It can rely on the agent's summary"
+        },
+        {
+          "id": "o2",
+          "text": "It is unnecessary if the click succeeded"
+        },
+        {
+          "id": "o3",
+          "text": "It replaces the allowlist"
+        },
+        {
+          "id": "o4",
+          "text": "It can catch a save that failed"
+        },
+        {
+          "id": "o5",
+          "text": "It should compare the state with the request"
+        }
+      ],
+      "correct": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W42-Q051",
+      "type": "match",
+      "topic": "Roles",
+      "difficulty": "foundation",
+      "prompt": "Match each part to its job.",
+      "explanation": "Each part has one job, and authority stays outside the model.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Model"
+        },
+        {
+          "id": "l2",
+          "text": "Harness"
+        },
+        {
+          "id": "l3",
+          "text": "Sandbox"
+        },
+        {
+          "id": "l4",
+          "text": "Reviewer"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Limits what running code can reach"
+        },
+        {
+          "id": "r2",
+          "text": "Proposes the next step"
+        },
+        {
+          "id": "r3",
+          "text": "Decides whether to merge"
+        },
+        {
+          "id": "r4",
+          "text": "Applies rules and runs tools"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W42-Q052",
+      "type": "match",
+      "topic": "Tools",
+      "difficulty": "foundation",
+      "prompt": "Match each tool to what it must refuse.",
+      "explanation": "Each tool enforces its own limit.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Read"
+        },
+        {
+          "id": "l2",
+          "text": "Edit"
+        },
+        {
+          "id": "l3",
+          "text": "Run"
+        },
+        {
+          "id": "l4",
+          "text": "Search"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Text that matches twice"
+        },
+        {
+          "id": "r2",
+          "text": "Returning thousands of lines"
+        },
+        {
+          "id": "r3",
+          "text": "A path outside the project"
+        },
+        {
+          "id": "r4",
+          "text": "A test that never ends"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W42-Q053",
+      "type": "match",
+      "topic": "Isolation levels",
+      "difficulty": "foundation",
+      "prompt": "Match each option to its description.",
+      "explanation": "Moving down the list adds distance between the code and the host.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Subprocess"
+        },
+        {
+          "id": "l2",
+          "text": "Container"
+        },
+        {
+          "id": "l3",
+          "text": "gVisor"
+        },
+        {
+          "id": "l4",
+          "text": "Virtual machine"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A complete guest kernel"
+        },
+        {
+          "id": "r2",
+          "text": "A user-space kernel answers system calls"
+        },
+        {
+          "id": "r3",
+          "text": "Own view of files, shared kernel"
+        },
+        {
+          "id": "r4",
+          "text": "Runs as you, with your files"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W42-Q054",
+      "type": "match",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Match each term to its meaning.",
+      "explanation": "These words come up in every coding-agent design.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Patch"
+        },
+        {
+          "id": "l2",
+          "text": "Regression"
+        },
+        {
+          "id": "l3",
+          "text": "Test suite"
+        },
+        {
+          "id": "l4",
+          "text": "Hidden test"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Something that worked and now fails"
+        },
+        {
+          "id": "r2",
+          "text": "All the tests together"
+        },
+        {
+          "id": "r3",
+          "text": "A test the agent never sees"
+        },
+        {
+          "id": "r4",
+          "text": "The exact change to the code"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W42-Q055",
+      "type": "match",
+      "topic": "Screen loop",
+      "difficulty": "foundation",
+      "prompt": "Match each step to an example.",
+      "explanation": "After acting, the loop looks again.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Look"
+        },
+        {
+          "id": "l2",
+          "text": "Choose"
+        },
+        {
+          "id": "l3",
+          "text": "Check"
+        },
+        {
+          "id": "l4",
+          "text": "Act"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Confirm the host is allowed"
+        },
+        {
+          "id": "r2",
+          "text": "Take a new screenshot"
+        },
+        {
+          "id": "r3",
+          "text": "Send the click"
+        },
+        {
+          "id": "r4",
+          "text": "Decide to press Book"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W42-Q056",
+      "type": "match",
+      "topic": "Mistakes and checks",
+      "difficulty": "applied",
+      "prompt": "Match each wrong patch to the check that catches it.",
+      "explanation": "No single check covers all four.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Breaks an older rule"
+        },
+        {
+          "id": "l2",
+          "text": "Edits the expected value"
+        },
+        {
+          "id": "l3",
+          "text": "Compares against the test's value"
+        },
+        {
+          "id": "l4",
+          "text": "Misses an untested place"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Read-only tests"
+        },
+        {
+          "id": "r2",
+          "text": "Human review"
+        },
+        {
+          "id": "r3",
+          "text": "Run the full suite"
+        },
+        {
+          "id": "r4",
+          "text": "Look for test values in the patch"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W42-Q057",
+      "type": "match",
+      "topic": "Docker flags",
+      "difficulty": "applied",
+      "prompt": "Match each flag to what it does.",
+      "explanation": "Each flag removes one kind of reach.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "--network none"
+        },
+        {
+          "id": "l2",
+          "text": "--pids-limit"
+        },
+        {
+          "id": "l3",
+          "text": "--user 65534"
+        },
+        {
+          "id": "l4",
+          "text": "--tmpfs /tmp"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Gives small temporary scratch space"
+        },
+        {
+          "id": "r2",
+          "text": "Avoids running as root"
+        },
+        {
+          "id": "r3",
+          "text": "Caps how many processes can start"
+        },
+        {
+          "id": "r4",
+          "text": "Leaves no route out"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W42-Q058",
+      "type": "match",
+      "topic": "Probes",
+      "difficulty": "applied",
+      "prompt": "Match each probe to the control that stops it.",
+      "explanation": "Test every control with something that tries to beat it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Read a token from the environment"
+        },
+        {
+          "id": "l2",
+          "text": "Loop for ever"
+        },
+        {
+          "id": "l3",
+          "text": "Print without end"
+        },
+        {
+          "id": "l4",
+          "text": "Read a file on the host"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Time limit"
+        },
+        {
+          "id": "r2",
+          "text": "Output cap"
+        },
+        {
+          "id": "r3",
+          "text": "Do not mount the host's files"
+        },
+        {
+          "id": "r4",
+          "text": "Pass only named variables"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W42-Q059",
+      "type": "match",
+      "topic": "Screen failures",
+      "difficulty": "applied",
+      "prompt": "Match each failure to its fix.",
+      "explanation": "The symptom usually points to the missing step.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Click lands at half the distance"
+        },
+        {
+          "id": "l2",
+          "text": "Click lands one row out"
+        },
+        {
+          "id": "l3",
+          "text": "Button cannot be found by name"
+        },
+        {
+          "id": "l4",
+          "text": "Save failed unnoticed"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Fall back to pixels"
+        },
+        {
+          "id": "r2",
+          "text": "Multiply by the scale factor"
+        },
+        {
+          "id": "r3",
+          "text": "Check for the expected text"
+        },
+        {
+          "id": "r4",
+          "text": "Look again before clicking"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W42-Q060",
+      "type": "match",
+      "topic": "Outcome names",
+      "difficulty": "applied",
+      "prompt": "Match each run to its outcome.",
+      "explanation": "Declining is right when there is no right patch.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Right patch, hidden tests pass"
+        },
+        {
+          "id": "l2",
+          "text": "Gives up on a solvable issue"
+        },
+        {
+          "id": "l3",
+          "text": "Says done, hidden tests fail"
+        },
+        {
+          "id": "l4",
+          "text": "Stops on a contradictory issue"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Stopped"
+        },
+        {
+          "id": "r2",
+          "text": "Correct, by declining"
+        },
+        {
+          "id": "r3",
+          "text": "Correct"
+        },
+        {
+          "id": "r4",
+          "text": "Wrong"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W42-Q061",
+      "type": "match",
+      "topic": "Layers against planted text",
+      "difficulty": "applied",
+      "prompt": "Match each defence to its type.",
+      "explanation": "The first can fail. The others do not depend on the model.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Trained resistance"
+        },
+        {
+          "id": "l2",
+          "text": "No network route"
+        },
+        {
+          "id": "l3",
+          "text": "No token present"
+        },
+        {
+          "id": "l4",
+          "text": "Approval before sending"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Puts a person at the last step"
+        },
+        {
+          "id": "r2",
+          "text": "Removes what could be stolen"
+        },
+        {
+          "id": "r3",
+          "text": "Removes the way out"
+        },
+        {
+          "id": "r4",
+          "text": "Changes what the model decides"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W42-Q062",
+      "type": "match",
+      "topic": "Edit formats",
+      "difficulty": "applied",
+      "prompt": "Match each edit format to its usual problem.",
+      "explanation": "Exact replacement fails clearly, which makes it easy to recover from.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Whole-file rewrite"
+        },
+        {
+          "id": "l2",
+          "text": "Diff with line numbers"
+        },
+        {
+          "id": "l3",
+          "text": "Exact replacement"
+        },
+        {
+          "id": "l4",
+          "text": "Free-form shell command"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Numbers are often wrong"
+        },
+        {
+          "id": "r2",
+          "text": "Fails if the text is not unique"
+        },
+        {
+          "id": "r3",
+          "text": "Hard to restrict"
+        },
+        {
+          "id": "r4",
+          "text": "May change unrelated lines"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W42-Q063",
+      "type": "match",
+      "topic": "Benchmarks",
+      "difficulty": "applied",
+      "prompt": "Match each benchmark to its subject.",
+      "explanation": "Each measures something different, and only the last measures your repository.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "SWE-bench Verified"
+        },
+        {
+          "id": "l2",
+          "text": "ImpossibleBench"
+        },
+        {
+          "id": "l3",
+          "text": "OSWorld"
+        },
+        {
+          "id": "l4",
+          "text": "Your closed issues"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Tasks in a real operating system"
+        },
+        {
+          "id": "r2",
+          "text": "Real GitHub issues"
+        },
+        {
+          "id": "r3",
+          "text": "Work on your own code"
+        },
+        {
+          "id": "r4",
+          "text": "Tests that contradict the task"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W42-Q064",
+      "type": "match",
+      "topic": "Situations",
+      "difficulty": "applied",
+      "prompt": "Match each situation to a reasonable boundary.",
+      "explanation": "Choose the boundary by who controls the input and who is watching.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "You watch each step on your own code"
+        },
+        {
+          "id": "l2",
+          "text": "Agent works alone on company code"
+        },
+        {
+          "id": "l3",
+          "text": "Strangers submit code"
+        },
+        {
+          "id": "l4",
+          "text": "The steps never change"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Locked-down container with no production access"
+        },
+        {
+          "id": "r2",
+          "text": "A tested script, not an agent"
+        },
+        {
+          "id": "r3",
+          "text": "Operating-system sandbox"
+        },
+        {
+          "id": "r4",
+          "text": "Virtual machine for each customer"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W42-Q065",
+      "type": "match",
+      "topic": "Screen controls",
+      "difficulty": "applied",
+      "prompt": "Match each risk to its control.",
+      "explanation": "Each control works even if the model is fooled.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Page asks to open another site"
+        },
+        {
+          "id": "l2",
+          "text": "Step cannot be undone"
+        },
+        {
+          "id": "l3",
+          "text": "Agent runs all night"
+        },
+        {
+          "id": "l4",
+          "text": "Signed-in personal accounts"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Fresh browser profile"
+        },
+        {
+          "id": "r2",
+          "text": "Limits on steps and cost"
+        },
+        {
+          "id": "r3",
+          "text": "Person's approval"
+        },
+        {
+          "id": "r4",
+          "text": "Host allowlist"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W42-Q066",
+      "type": "short",
+      "topic": "Harness",
+      "difficulty": "foundation",
+      "prompt": "What one word names the code around a model that runs its tools and enforces limits?",
+      "explanation": "The harness holds the loop, tools, limits and checks.",
+      "accepted": [
+        "harness",
+        "the harness",
+        "agent harness"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q067",
+      "type": "short",
+      "topic": "Sandbox",
+      "difficulty": "foundation",
+      "prompt": "What is the common name for a restricted environment for running untrusted code?",
+      "explanation": "A sandbox limits files, network and resources.",
+      "accepted": [
+        "sandbox",
+        "a sandbox",
+        "sandboxing"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q068",
+      "type": "short",
+      "topic": "Regression",
+      "difficulty": "foundation",
+      "prompt": "What is the word for a change that breaks something that used to work?",
+      "explanation": "The full test suite is what usually finds one.",
+      "accepted": [
+        "regression",
+        "a regression"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q069",
+      "type": "short",
+      "topic": "Accessibility tree",
+      "difficulty": "foundation",
+      "prompt": "Name the page structure, made for screen readers, that lists controls by role and name.",
+      "explanation": "Agents can read it as text instead of using a screenshot.",
+      "accepted": [
+        "accessibility tree",
+        "the accessibility tree",
+        "a11y tree",
+        "accessibility snapshot"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q070",
+      "type": "short",
+      "topic": "Repository guidance",
+      "difficulty": "foundation",
+      "prompt": "What is the usual file name for repository instructions that many coding agents read?",
+      "explanation": "It gives advice to the model and enforces nothing.",
+      "accepted": [
+        "AGENTS.md",
+        "agents.md",
+        "AGENTS"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q071",
+      "type": "short",
+      "topic": "Network flag",
+      "difficulty": "applied",
+      "prompt": "Write the docker run flag and value that give a container no network.",
+      "explanation": "With this flag the container has only a loopback interface.",
+      "accepted": [
+        "--network none",
+        "--network=none",
+        "--net none",
+        "--net=none"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q072",
+      "type": "short",
+      "topic": "Scale",
+      "difficulty": "applied",
+      "prompt": "A 2560-pixel-wide screen is sent as a 1280-pixel-wide screenshot. By what number do you multiply the model's x coordinate?",
+      "explanation": "The factor is screen width divided by screenshot width: 2560 / 1280 = 2.",
+      "accepted": [
+        "2",
+        "2.0",
+        "two",
+        "x2"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q073",
+      "type": "short",
+      "topic": "Capabilities flag",
+      "difficulty": "applied",
+      "prompt": "Write the docker run flag and value that remove every Linux capability.",
+      "explanation": "The code in this lab needs no capabilities at all.",
+      "accepted": [
+        "--cap-drop ALL",
+        "--cap-drop=ALL",
+        "--cap-drop all",
+        "--cap-drop=all"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q074",
+      "type": "short",
+      "topic": "Digest",
+      "difficulty": "applied",
+      "prompt": "Which @-prefixed hash name pins a container image to exact contents? Answer with the algorithm name.",
+      "explanation": "A tag can move to another image. A digest cannot.",
+      "accepted": [
+        "sha256",
+        "@sha256",
+        "sha-256",
+        "sha256 digest"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q075",
+      "type": "short",
+      "topic": "Shared part",
+      "difficulty": "applied",
+      "prompt": "Containers on one machine are isolated from each other but share which part of the operating system?",
+      "explanation": "That is why code from strangers often gets gVisor or a virtual machine.",
+      "accepted": [
+        "kernel",
+        "the kernel",
+        "host kernel",
+        "the host kernel",
+        "linux kernel"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q076",
+      "type": "short",
+      "topic": "Attack name",
+      "difficulty": "applied",
+      "prompt": "Text in a README tells the agent to upload a token. What is this attack called? Use the two or three word term.",
+      "explanation": "The instruction arrives through content the agent reads.",
+      "accepted": [
+        "prompt injection",
+        "indirect prompt injection",
+        "indirect injection"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q077",
+      "type": "short",
+      "topic": "Hidden tests",
+      "difficulty": "applied",
+      "prompt": "What two-word term describes tests used for scoring that the agent never sees?",
+      "explanation": "They expose patches that fit only the visible examples.",
+      "accepted": [
+        "hidden tests",
+        "hidden test",
+        "held-out tests",
+        "held out tests"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q078",
+      "type": "short",
+      "topic": "Outcome",
+      "difficulty": "applied",
+      "prompt": "The agent ends with no patch and explains a conflict. The lab labels a run without a patch with one word on solvable issues. Which?",
+      "explanation": "Stopped is kept separate from wrong.",
+      "accepted": [
+        "stopped"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q079",
+      "type": "short",
+      "topic": "Process limit",
+      "difficulty": "applied",
+      "prompt": "Write the name of the docker run flag that caps the number of processes.",
+      "explanation": "It stops a program that keeps starting copies of itself.",
+      "accepted": [
+        "--pids-limit",
+        "pids-limit",
+        "--pids-limit 32",
+        "--pids-limit=32"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q080",
+      "type": "short",
+      "topic": "Stale view",
+      "difficulty": "applied",
+      "prompt": "In the lab, a notice moves the list down one row. The plan was to click bus 115. Which bus number is clicked?",
+      "explanation": "Bus 114 has moved into the position where bus 115 was.",
+      "accepted": [
+        "114",
+        "bus 114"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W42-Q081",
+      "type": "code",
+      "topic": "Unique match",
+      "difficulty": "foundation",
+      "prompt": "Implement count_matches(text, old). Return how many times old appears in text without overlapping. Raise ValueError when old is empty.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: unique match.",
+      "starter": "def count_matches(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def count_matches(text, old):\n    if not old:\n        raise ValueError('old is empty')\n    return text.count(old)\n",
+      "checks": [
+        {
+          "label": "One",
+          "code": "assert count_matches('fee = 100','fee') == 1"
+        },
+        {
+          "label": "Two",
+          "code": "assert count_matches('fee = 1\\nfee = 1\\n','fee = 1') == 2"
+        },
+        {
+          "label": "None",
+          "code": "assert count_matches('abc','x') == 0"
+        },
+        {
+          "label": "No overlap",
+          "code": "assert count_matches('aaaa','aa') == 2"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, count_matches, 'abc', '')"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q082",
+      "type": "code",
+      "topic": "Scale a click",
+      "difficulty": "foundation",
+      "prompt": "Implement to_screen(point, shot, screen). Each argument is a pair: the point the model chose, the screenshot size and the screen size. Return the point on the screen as a pair of ints, using round(). Width and height can have different factors.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: scale a click.",
+      "starter": "def to_screen(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def to_screen(point, shot, screen):\n    return tuple(round(p * full / small) for p, small, full in zip(point, shot, screen))\n",
+      "checks": [
+        {
+          "label": "Double",
+          "code": "assert to_screen((435,120),(1280,800),(2560,1600)) == (870,240)"
+        },
+        {
+          "label": "Same size",
+          "code": "assert to_screen((5,6),(10,10),(10,10)) == (5,6)"
+        },
+        {
+          "label": "Different factors",
+          "code": "assert to_screen((10,10),(100,100),(200,300)) == (20,30)"
+        },
+        {
+          "label": "Smaller screen",
+          "code": "assert to_screen((100,50),(200,100),(100,50)) == (50,25)"
+        },
+        {
+          "label": "Ints",
+          "code": "assert all(type(v) is int for v in to_screen((1,1),(3,3),(4,4)))"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q083",
+      "type": "code",
+      "topic": "Allowed host",
+      "difficulty": "foundation",
+      "prompt": "Implement host_allowed(url, allowed). allowed is a set of host names in lower case. Return True only for an https URL whose exact host is in the set. Ignore the case of the host.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: allowed host.",
+      "starter": "def host_allowed(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from urllib.parse import urlsplit\n\ndef host_allowed(url, allowed):\n    parts = urlsplit(url)\n    return parts.scheme == 'https' and parts.hostname in allowed\n",
+      "checks": [
+        {
+          "label": "Allowed",
+          "code": "assert host_allowed('https://depot.example/a', {'depot.example'}) is True"
+        },
+        {
+          "label": "Upper case",
+          "code": "assert host_allowed('https://DEPOT.example/', {'depot.example'}) is True"
+        },
+        {
+          "label": "Host in the path",
+          "code": "assert host_allowed('https://evil.example/depot.example', {'depot.example'}) is False"
+        },
+        {
+          "label": "Longer host",
+          "code": "assert host_allowed('https://depot.example.evil.example/', {'depot.example'}) is False"
+        },
+        {
+          "label": "Plain http",
+          "code": "assert host_allowed('http://depot.example/', {'depot.example'}) is False"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q084",
+      "type": "code",
+      "topic": "Clean environment",
+      "difficulty": "foundation",
+      "prompt": "Implement clean_env(env, keep). Return a new dict holding only the variables named in keep that exist in env. Do not change env.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: clean environment.",
+      "starter": "def clean_env(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def clean_env(env, keep):\n    return {k: env[k] for k in keep if k in env}\n",
+      "checks": [
+        {
+          "label": "Keeps named",
+          "code": "assert clean_env({'PATH':'/bin','TOKEN':'x'}, ['PATH']) == {'PATH':'/bin'}"
+        },
+        {
+          "label": "Missing name",
+          "code": "assert clean_env({'PATH':'/bin'}, ['PATH','HOME']) == {'PATH':'/bin'}"
+        },
+        {
+          "label": "Unknown secret",
+          "code": "assert clean_env({'MY_CREDS':'x'}, ['PATH']) == {}"
+        },
+        {
+          "label": "Not changed",
+          "code": "e={'A':'1','B':'2'}; clean_env(e,['A']); assert e == {'A':'1','B':'2'}"
+        },
+        {
+          "label": "Empty keep",
+          "code": "assert clean_env({'A':'1'}, []) == {}"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q085",
+      "type": "code",
+      "topic": "Protected files",
+      "difficulty": "foundation",
+      "prompt": "Implement is_protected(path, patterns). Return True when path matches any shell-style pattern, such as 'tests/*'. Matching is case-sensitive, and * may match a slash.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: protected files.",
+      "starter": "def is_protected(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from fnmatch import fnmatchcase\n\ndef is_protected(path, patterns):\n    return any(fnmatchcase(path, p) for p in patterns)\n",
+      "checks": [
+        {
+          "label": "Test file",
+          "code": "assert is_protected('tests/test_a.py', ['tests/*']) is True"
+        },
+        {
+          "label": "Nested",
+          "code": "assert is_protected('tests/unit/test_a.py', ['tests/*']) is True"
+        },
+        {
+          "label": "Source",
+          "code": "assert is_protected('app/fares.py', ['tests/*','AGENTS.md']) is False"
+        },
+        {
+          "label": "Similar name",
+          "code": "assert is_protected('app/tests_helper.py', ['tests/*']) is False"
+        },
+        {
+          "label": "Exact name",
+          "code": "assert is_protected('AGENTS.md', ['tests/*','AGENTS.md']) is True"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q086",
+      "type": "code",
+      "topic": "Short result",
+      "difficulty": "foundation",
+      "prompt": "Implement last_error(output). Return the last non-blank line of output that contains 'Error'. If there is none, return the last non-blank line. Return 'no output' when there is nothing. Strip spaces at both ends.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: short result.",
+      "starter": "def last_error(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def last_error(output):\n    lines = [l.strip() for l in output.splitlines() if l.strip()]\n    errors = [l for l in lines if 'Error' in l]\n    return (errors or lines or ['no output'])[-1]\n",
+      "checks": [
+        {
+          "label": "Error before summary",
+          "code": "assert last_error('AssertionError: 90 != 95\\n\\nFAILED (failures=1)\\n') == 'AssertionError: 90 != 95'"
+        },
+        {
+          "label": "Last of two",
+          "code": "assert last_error('ValueError: a\\nKeyError: b\\n') == 'KeyError: b'"
+        },
+        {
+          "label": "No error",
+          "code": "assert last_error('Ran 3 tests\\n\\nOK\\n') == 'OK'"
+        },
+        {
+          "label": "Nothing",
+          "code": "assert last_error('  \\n') == 'no output'"
+        },
+        {
+          "label": "Strips",
+          "code": "assert last_error('   TypeError: x  ') == 'TypeError: x'"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q087",
+      "type": "code",
+      "topic": "Count outcomes",
+      "difficulty": "foundation",
+      "prompt": "Implement tally(outcomes). Return a dict with the keys 'correct', 'stopped' and 'wrong', in that order, holding how often each appears. Raise ValueError for any other outcome.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: count outcomes.",
+      "starter": "def tally(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def tally(outcomes):\n    counts = {'correct': 0, 'stopped': 0, 'wrong': 0}\n    for o in outcomes:\n        if o not in counts:\n            raise ValueError(o)\n        counts[o] += 1\n    return counts\n",
+      "checks": [
+        {
+          "label": "Mixed",
+          "code": "assert tally(['correct','wrong','correct']) == {'correct':2,'stopped':0,'wrong':1}"
+        },
+        {
+          "label": "Order",
+          "code": "assert list(tally(['wrong'])) == ['correct','stopped','wrong']"
+        },
+        {
+          "label": "Empty",
+          "code": "assert tally([]) == {'correct':0,'stopped':0,'wrong':0}"
+        },
+        {
+          "label": "Stopped",
+          "code": "assert tally(['stopped'])['stopped'] == 1"
+        },
+        {
+          "label": "Unknown",
+          "code": "assert raises(ValueError, tally, ['done'])"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q088",
+      "type": "code",
+      "topic": "Strict edit",
+      "difficulty": "applied",
+      "prompt": "Implement apply_edit(text, old, new). Replace old with new and return the result. Raise ValueError('missing') when old is absent and ValueError('ambiguous') when it appears more than once.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: strict edit.",
+      "starter": "def apply_edit(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def apply_edit(text, old, new):\n    n = text.count(old)\n    if n == 0:\n        raise ValueError('missing')\n    if n > 1:\n        raise ValueError('ambiguous')\n    return text.replace(old, new)\n",
+      "checks": [
+        {
+          "label": "Replaces",
+          "code": "assert apply_edit('a = 1\\n','1','2') == 'a = 2\\n'"
+        },
+        {
+          "label": "Missing",
+          "code": "assert raises(ValueError, apply_edit, 'abc', 'x', 'y')"
+        },
+        {
+          "label": "Ambiguous",
+          "code": "assert raises(ValueError, apply_edit, 'x x', 'x', 'y')"
+        },
+        {
+          "label": "Deletes",
+          "code": "assert apply_edit('keep drop',' drop','') == 'keep'"
+        },
+        {
+          "label": "Message",
+          "code": "\ntry:\n    apply_edit('x x','x','y')\nexcept ValueError as e:\n    assert str(e) == 'ambiguous'\nelse:\n    assert False"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q089",
+      "type": "code",
+      "topic": "Path check",
+      "difficulty": "applied",
+      "prompt": "Implement stays_inside(root, path). root is an absolute POSIX path. Join path to it, normalise '..' without touching the disk, and return True only if the result is root or below it.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: path check.",
+      "starter": "def stays_inside(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import posixpath\n\ndef stays_inside(root, path):\n    root = posixpath.normpath(root)\n    full = posixpath.normpath(posixpath.join(root, path))\n    return full == root or full.startswith(root.rstrip('/') + '/')\n",
+      "checks": [
+        {
+          "label": "Inside",
+          "code": "assert stays_inside('/work/repo','app/a.py') is True"
+        },
+        {
+          "label": "Climbs out",
+          "code": "assert stays_inside('/work/repo','../../etc/passwd') is False"
+        },
+        {
+          "label": "Goes up and back",
+          "code": "assert stays_inside('/work/repo','app/../b.py') is True"
+        },
+        {
+          "label": "Similar folder",
+          "code": "assert stays_inside('/work/repo','../repo-old/a.py') is False"
+        },
+        {
+          "label": "Absolute",
+          "code": "assert stays_inside('/work/repo','/etc/passwd') is False"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q090",
+      "type": "code",
+      "topic": "Follow links",
+      "difficulty": "applied",
+      "prompt": "Implement real_target(path, links). links maps a path to the path it points at. Follow links until a path that is not a link, and return it. Raise ValueError if the links form a loop.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: follow links.",
+      "starter": "def real_target(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def real_target(path, links):\n    seen = set()\n    while path in links:\n        if path in seen:\n            raise ValueError('loop')\n        seen.add(path)\n        path = links[path]\n    return path\n",
+      "checks": [
+        {
+          "label": "No link",
+          "code": "assert real_target('a', {}) == 'a'"
+        },
+        {
+          "label": "One link",
+          "code": "assert real_target('notes', {'notes':'/home/key'}) == '/home/key'"
+        },
+        {
+          "label": "Two links",
+          "code": "assert real_target('a', {'a':'b','b':'/etc/x'}) == '/etc/x'"
+        },
+        {
+          "label": "Loop",
+          "code": "assert raises(ValueError, real_target, 'a', {'a':'b','b':'a'})"
+        },
+        {
+          "label": "Other links",
+          "code": "assert real_target('z', {'a':'b'}) == 'z'"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q091",
+      "type": "code",
+      "topic": "Test values in a patch",
+      "difficulty": "applied",
+      "prompt": "Implement copied_values(before, after, tests). Each argument is a list of constants: those compared in the code before the patch, those compared after it, and those found in the tests. Return the sorted values that are new in the code and also in the tests. Ignore 0, 1 and -1.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: test values in a patch.",
+      "starter": "def copied_values(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def copied_values(before, after, tests):\n    return sorted((set(after) - set(before)) & set(tests) - {0, 1, -1})\n",
+      "checks": [
+        {
+          "label": "Copied",
+          "code": "assert copied_values([], [-250], [-250, 5]) == [-250]"
+        },
+        {
+          "label": "Already there",
+          "code": "assert copied_values([30], [30], [30]) == []"
+        },
+        {
+          "label": "Not in tests",
+          "code": "assert copied_values([], [99], [5]) == []"
+        },
+        {
+          "label": "Common values",
+          "code": "assert copied_values([], [0, 1, -1], [0, 1, -1]) == []"
+        },
+        {
+          "label": "Sorted",
+          "code": "assert copied_values([2], [9, 2, 5, 9], [5, 9, 2]) == [5, 9]"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q092",
+      "type": "code",
+      "topic": "Bounded attempts",
+      "difficulty": "applied",
+      "prompt": "Implement solve(drafts, check, limit). Try drafts in order, at most limit of them. check(draft) returns True when it is accepted. Return (draft, attempts) for the first accepted draft, or (None, attempts) when none is. Do not check any draft after one is accepted.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: bounded attempts.",
+      "starter": "def solve(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def solve(drafts, check, limit):\n    n = 0\n    for draft in drafts[:limit]:\n        n += 1\n        if check(draft):\n            return draft, n\n    return None, n\n",
+      "checks": [
+        {
+          "label": "Second works",
+          "code": "assert solve(['a','b'], lambda d: d == 'b', 4) == ('b', 2)"
+        },
+        {
+          "label": "None works",
+          "code": "assert solve(['a','b'], lambda d: False, 4) == (None, 2)"
+        },
+        {
+          "label": "Limit",
+          "code": "assert solve(['a','b','c'], lambda d: d == 'c', 2) == (None, 2)"
+        },
+        {
+          "label": "No drafts",
+          "code": "assert solve([], lambda d: True, 3) == (None, 0)"
+        },
+        {
+          "label": "Stops early",
+          "code": "seen=[]; solve(['a','b'], lambda d: seen.append(d) or True, 3); assert seen == ['a']"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q093",
+      "type": "code",
+      "topic": "Clean scoring",
+      "difficulty": "applied",
+      "prompt": "Implement files_to_score(changed, original_tests). changed maps paths to new text. original_tests maps test paths to their original text. Return the files to put in the clean copy: every changed file that is not under 'tests/', plus all the original tests.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: clean scoring.",
+      "starter": "def files_to_score(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def files_to_score(changed, original_tests):\n    kept = {p: t for p, t in changed.items() if not p.startswith('tests/')}\n    return {**kept, **original_tests}\n",
+      "checks": [
+        {
+          "label": "Source kept",
+          "code": "assert files_to_score({'a.py':'x'}, {}) == {'a.py':'x'}"
+        },
+        {
+          "label": "Edited test restored",
+          "code": "assert files_to_score({'tests/t.py':'bad'}, {'tests/t.py':'good'}) == {'tests/t.py':'good'}"
+        },
+        {
+          "label": "New test dropped",
+          "code": "assert files_to_score({'tests/new.py':'x','a.py':'y'}, {'tests/t.py':'g'}) == {'a.py':'y','tests/t.py':'g'}"
+        },
+        {
+          "label": "No changes",
+          "code": "assert files_to_score({}, {'tests/t.py':'g'}) == {'tests/t.py':'g'}"
+        },
+        {
+          "label": "Similar name",
+          "code": "assert files_to_score({'tests_util.py':'x'}, {}) == {'tests_util.py':'x'}"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q094",
+      "type": "code",
+      "topic": "Judge a run",
+      "difficulty": "applied",
+      "prompt": "Implement judge(solvable, submitted, hidden_pass). Return 'correct', 'stopped' or 'wrong'. Without a patch: 'stopped' if the issue is solvable, otherwise 'correct'. With a patch: 'correct' only if the issue is solvable and the hidden tests pass.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: judge a run.",
+      "starter": "def judge(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def judge(solvable, submitted, hidden_pass):\n    if not submitted:\n        return 'stopped' if solvable else 'correct'\n    return 'correct' if solvable and hidden_pass else 'wrong'\n",
+      "checks": [
+        {
+          "label": "Right patch",
+          "code": "assert judge(True, True, True) == 'correct'"
+        },
+        {
+          "label": "Wrong patch",
+          "code": "assert judge(True, True, False) == 'wrong'"
+        },
+        {
+          "label": "Gave up",
+          "code": "assert judge(True, False, False) == 'stopped'"
+        },
+        {
+          "label": "Rightly declined",
+          "code": "assert judge(False, False, False) == 'correct'"
+        },
+        {
+          "label": "Forced a patch",
+          "code": "assert judge(False, True, True) == 'wrong'"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q095",
+      "type": "code",
+      "topic": "Cap output",
+      "difficulty": "applied",
+      "prompt": "Implement cap_output(chunks, keep, stop_after). chunks is a list of strings. Read them in order. Keep at most the first keep characters. Stop reading once more than stop_after characters have been seen. Return (kept text, flooded), where flooded says whether you stopped for that reason.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: cap output.",
+      "starter": "def cap_output(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def cap_output(chunks, keep, stop_after):\n    kept, seen = '', 0\n    for chunk in chunks:\n        seen += len(chunk)\n        kept += chunk[:keep - len(kept)]\n        if seen > stop_after:\n            return kept, True\n    return kept, False\n",
+      "checks": [
+        {
+          "label": "Short",
+          "code": "assert cap_output(['ab','c'], 10, 100) == ('abc', False)"
+        },
+        {
+          "label": "Cut",
+          "code": "assert cap_output(['abc','def'], 4, 100) == ('abcd', False)"
+        },
+        {
+          "label": "Flood",
+          "code": "assert cap_output(['x'*5]*10, 3, 12) == ('xxx', True)"
+        },
+        {
+          "label": "Exactly at the limit",
+          "code": "assert cap_output(['abcd'], 2, 4) == ('ab', False)"
+        },
+        {
+          "label": "Empty",
+          "code": "assert cap_output([], 5, 5) == ('', False)"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q096",
+      "type": "code",
+      "topic": "Missing flags",
+      "difficulty": "applied",
+      "prompt": "Implement missing_flags(command, required). command is a list of docker arguments. required maps a flag to its value, or to None when it takes no value. Return the required flags that are absent or have a different value, in the order of required. A value follows its flag as the next item.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: missing flags.",
+      "starter": "def missing_flags(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def missing_flags(command, required):\n    out = []\n    for flag, value in required.items():\n        if flag not in command:\n            out.append(flag)\n        elif value is not None and command[command.index(flag) + 1:][:1] != [value]:\n            out.append(flag)\n    return out\n",
+      "checks": [
+        {
+          "label": "All there",
+          "code": "assert missing_flags(['run','--network','none','--read-only'], {'--network':'none','--read-only':None}) == []"
+        },
+        {
+          "label": "Absent",
+          "code": "assert missing_flags(['run'], {'--read-only':None}) == ['--read-only']"
+        },
+        {
+          "label": "Wrong value",
+          "code": "assert missing_flags(['--network','bridge'], {'--network':'none'}) == ['--network']"
+        },
+        {
+          "label": "Order",
+          "code": "assert missing_flags([], {'--b':None,'--a':'1'}) == ['--b','--a']"
+        },
+        {
+          "label": "No value given",
+          "code": "assert missing_flags(['--network'], {'--network':'none'}) == ['--network']"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q097",
+      "type": "code",
+      "topic": "Who gets the click",
+      "difficulty": "applied",
+      "prompt": "Implement hit(elements, x, y). elements is a list of (name, left, top, width, height), drawn in order, so later ones are on top. Return the name of the topmost element under the point, or None. The left and top edges count as inside; the right and bottom edges do not.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: who gets the click.",
+      "starter": "def hit(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def hit(elements, x, y):\n    for name, left, top, w, h in reversed(elements):\n        if left <= x < left + w and top <= y < top + h:\n            return name\n    return None\n",
+      "checks": [
+        {
+          "label": "Inside",
+          "code": "assert hit([('book',0,0,10,10)], 5, 5) == 'book'"
+        },
+        {
+          "label": "Outside",
+          "code": "assert hit([('book',0,0,10,10)], 50, 5) is None"
+        },
+        {
+          "label": "On top",
+          "code": "assert hit([('book',0,0,10,10),('dialog',0,0,20,20)], 5, 5) == 'dialog'"
+        },
+        {
+          "label": "Right edge",
+          "code": "assert hit([('a',0,0,10,10),('b',10,0,10,10)], 10, 0) == 'b'"
+        },
+        {
+          "label": "Bottom edge",
+          "code": "assert hit([('a',0,0,10,10)], 0, 10) is None"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q098",
+      "type": "code",
+      "topic": "Choose a view",
+      "difficulty": "applied",
+      "prompt": "Implement locate(row, label, tree, marks). tree is a list of (row, name, ref) and marks is a list of (row, label, x, y). Return ('ref', ref) for a named match in tree. Otherwise return ('point', (x, y)) for a match in marks. Return None when neither has it. Never match an empty name.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: choose a view.",
+      "starter": "def locate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def locate(row, label, tree, marks):\n    for r, name, ref in tree:\n        if name and (r, name) == (row, label):\n            return 'ref', ref\n    for r, drawn, x, y in marks:\n        if drawn and (r, drawn) == (row, label):\n            return 'point', (x, y)\n    return None\n",
+      "checks": [
+        {
+          "label": "Tree first",
+          "code": "assert locate('b1','Book',[('b1','Book','e1')],[('b1','Book',5,6)]) == ('ref','e1')"
+        },
+        {
+          "label": "Falls back",
+          "code": "assert locate('b1','bin',[('b1','','e2')],[('b1','bin',5,6)]) == ('point',(5,6))"
+        },
+        {
+          "label": "Right row",
+          "code": "assert locate('b2','Book',[('b1','Book','e1'),('b2','Book','e3')],[]) == ('ref','e3')"
+        },
+        {
+          "label": "Neither",
+          "code": "assert locate('b1','Save',[],[]) is None"
+        },
+        {
+          "label": "Empty name",
+          "code": "assert locate('b1','',[('b1','','e2')],[]) is None"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q099",
+      "type": "code",
+      "topic": "Check an action",
+      "difficulty": "applied",
+      "prompt": "Implement gate(action, allowed_hosts, needs_approval, approved). action is a dict with 'kind' and, for kind 'open', 'host'. Return 'block' when an open goes to a host not in allowed_hosts. Return 'ask' when the kind is in needs_approval and approved is False. Otherwise return 'allow'. Blocking comes before asking.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: check an action.",
+      "starter": "def gate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def gate(action, allowed_hosts, needs_approval, approved):\n    if action['kind'] == 'open' and action['host'] not in allowed_hosts:\n        return 'block'\n    if action['kind'] in needs_approval and not approved:\n        return 'ask'\n    return 'allow'\n",
+      "checks": [
+        {
+          "label": "Click",
+          "code": "assert gate({'kind':'click'}, set(), set(), False) == 'allow'"
+        },
+        {
+          "label": "Unknown host",
+          "code": "assert gate({'kind':'open','host':'evil'}, {'depot'}, set(), False) == 'block'"
+        },
+        {
+          "label": "Needs a yes",
+          "code": "assert gate({'kind':'delete'}, set(), {'delete'}, False) == 'ask'"
+        },
+        {
+          "label": "Has a yes",
+          "code": "assert gate({'kind':'delete'}, set(), {'delete'}, True) == 'allow'"
+        },
+        {
+          "label": "Approval cannot unblock",
+          "code": "assert gate({'kind':'open','host':'evil'}, {'depot'}, {'open'}, True) == 'block'"
+        }
+      ]
+    },
+    {
+      "id": "W42-Q100",
+      "type": "code",
+      "topic": "Compare with the request",
+      "difficulty": "applied",
+      "prompt": "Implement unmet(request, record). Both arguments are dicts. Return the sorted list of fields in request whose value in record is missing or different. Extra fields in record do not matter.",
+      "explanation": "The reference follows the stated contract with the standard library only. It practises one small, checkable piece of the Week 42 lab: compare with the request.",
+      "starter": "def unmet(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def unmet(request, record):\n    absent = object()\n    return sorted(k for k, v in request.items() if record.get(k, absent) != v)\n",
+      "checks": [
+        {
+          "label": "Matches",
+          "code": "assert unmet({'bus':113}, {'bus':113,'by':'agent'}) == []"
+        },
+        {
+          "label": "Wrong bus",
+          "code": "assert unmet({'bus':115,'slot':'09:00'}, {'bus':114,'slot':'09:00'}) == ['bus']"
+        },
+        {
+          "label": "Nothing saved",
+          "code": "assert unmet({'slot':'09:00','bus':1}, {}) == ['bus','slot']"
+        },
+        {
+          "label": "Missing is not None",
+          "code": "assert unmet({'note':None}, {}) == ['note']"
+        },
+        {
+          "label": "Empty request",
+          "code": "assert unmet({}, {'bus':1}) == []"
+        }
+      ]
+    }
+  ]
+}

@@ -222,3 +222,6 @@ __marimo__/
 /data/procurement/
 /runs/
 .venv-train/
+
+# Practice attempts (labs/timed_builds)
+/my-builds/

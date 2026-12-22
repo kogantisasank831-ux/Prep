@@ -17,6 +17,9 @@
     {% if page.url == '/interview-room/' %}
     <script src="{{ '/interview-room.js' | relative_url }}" defer></script>
     {% endif %}
+    {% if page.url contains '/interview-prep/timed-builds/' %}
+    <script src="{{ '/build-timer.js' | relative_url }}" defer></script>
+    {% endif %}
   </head>
   <body class="app-shell-page lesson-view" id="top">
     <a class="skip-link" href="#lesson-content">Skip to lesson</a>
