@@ -1,0 +1,3 @@
+# Optional, for the two live scripts only. The lab, its tests and CI run without these.
+anthropic==2.24.0
+openai==3.74.1
