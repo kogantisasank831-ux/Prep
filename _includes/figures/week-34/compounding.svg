@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="w34-compound-title w34-compound-desc">
+<title id="w34-compound-title">Per-step errors compound</title>
+<desc id="w34-compound-desc">If each of ten independent steps is right 95% of the time, the whole run succeeds about 60% of the time: 0.95 to the power 10 is about 0.599. Real steps are not independent, but small per-step error rates become large per-task failure rates.</desc>
+<defs>
+<marker id="w34-compound-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-compound-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-compound-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-compound-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="46" y="56.75" text-anchor="middle">1</text>
+<text class="fig-small" x="46" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="46" y="108" text-anchor="middle">0.95</text>
+<rect class="fig-box" x="88" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="119" y="56.75" text-anchor="middle">2</text>
+<text class="fig-small" x="119" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="119" y="108" text-anchor="middle">0.90</text>
+<rect class="fig-box" x="161" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="192" y="56.75" text-anchor="middle">3</text>
+<text class="fig-small" x="192" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="192" y="108" text-anchor="middle">0.86</text>
+<rect class="fig-box" x="234" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="265" y="56.75" text-anchor="middle">4</text>
+<text class="fig-small" x="265" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="265" y="108" text-anchor="middle">0.81</text>
+<rect class="fig-box" x="307" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="338" y="56.75" text-anchor="middle">5</text>
+<text class="fig-small" x="338" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="338" y="108" text-anchor="middle">0.77</text>
+<rect class="fig-box" x="380" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="411" y="56.75" text-anchor="middle">6</text>
+<text class="fig-small" x="411" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="411" y="108" text-anchor="middle">0.74</text>
+<rect class="fig-box" x="453" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="484" y="56.75" text-anchor="middle">7</text>
+<text class="fig-small" x="484" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="484" y="108" text-anchor="middle">0.70</text>
+<rect class="fig-box" x="526" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="557" y="56.75" text-anchor="middle">8</text>
+<text class="fig-small" x="557" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="557" y="108" text-anchor="middle">0.66</text>
+<rect class="fig-box" x="599" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="630" y="56.75" text-anchor="middle">9</text>
+<text class="fig-small" x="630" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="630" y="108" text-anchor="middle">0.63</text>
+<rect class="fig-box" x="672" y="35" width="62" height="50" rx="6"/>
+<text class="fig-text" x="703" y="56.75" text-anchor="middle">10</text>
+<text class="fig-small" x="703" y="74.25" text-anchor="middle">0.95</text>
+<text class="fig-small" x="703" y="108" text-anchor="middle">0.60</text>
+<text class="fig-small" x="15" y="130" text-anchor="start">cumulative</text>
+<text class="fig-small" x="380" y="165" text-anchor="middle">0.95^10 ≈ 0.60: four tasks in ten fail</text>
+<text class="fig-small" x="380" y="188" text-anchor="middle">Judge success by the end state in the world, every time, not by the reply text</text>
+</svg>

@@ -3,8 +3,8 @@ layout: week
 week: 16
 phase: 4
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-08
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-16/
 title: "Engineer memory instead of saving everything"
@@ -38,6 +38,18 @@ episodic events to SQLite, then selects a bounded context for a later turn.
 If this vocabulary is new, start with the
 [beginner version]({{ '/weeks/week-16/beginner/' | relative_url }}).
 
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>separate runtime context, thread checkpoints and the long-term store by lifecycle;</li>
+<li>model semantic memory as typed current facts and episodic memory as compact events;</li>
+<li>minimise what is retained with a closed write schema;</li>
+<li>scope every read and write by a trusted tenant and case;</li>
+<li>select a bounded context instead of replaying the archive; and</li>
+<li>enforce expiry, forgetting, idempotent replay and compare-and-set updates.</li>
+</ul>
+</div>
+
 ## Before you start
 
 This route is for someone who already understands Week 15 checkpoints, typed records and basic SQLite persistence. It goes beyond “remember the chat” to governed memory scopes, data minimisation, bounded recall, retention, revisions and replay-safe updates.
@@ -69,6 +81,11 @@ The word “memory” often hides several different lifecycles.
 | Thread/checkpoint state | Where did this graph stop and what state should resume? | Week 15 node progress and interrupt | one thread |
 | Long-term store | What selected knowledge should another thread recall? | objective, supplier and approval status | cross-thread, policy-bound |
 
+<figure class="lesson-figure">
+{% include figures/week-16/three-scopes.svg %}
+<figcaption><strong>Figure 1.</strong> Decide the lifecycle before choosing the database.</figcaption>
+</figure>
+
 A checkpointer is not automatically long-term memory. It can restore an execution
 position and every intermediate state field, even when most of those fields would
 be inappropriate to retrieve in a different conversation. A long-term store is
@@ -79,10 +96,32 @@ The Week 15 `InMemorySaver` remains a teaching checkpointer. Week 16 adds a
 separate SQLite case store. That choice makes the boundary visible and proves
 cross-process recall without adding a hosted service.
 
-**Checkpoint:** Should a database connection be written into either store? No.
-It belongs in runtime context and should be injected for the current call.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Should a database connection be written into the checkpoint or the long-term store?</legend>
+<label class="lesson-check-option"><input type="radio" name="w16-q1" value="0"><span>Into the checkpoint, so resume can reuse it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q1" value="1"><span>Into the long-term store.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q1" value="2"><span>Neither. It belongs in runtime context, injected for the current call.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q1" value="3"><span>Both, for redundancy.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Handles and clocks are per-invocation resources. Persisting them mixes lifecycles and leaks secrets.</p>
+</details>
+</div>
 
 ## Give each memory type one job
+
+<figure class="lesson-figure">
+{% include figures/week-16/memory-types.svg %}
+<figcaption><strong>Figure 2.</strong> Two stored types, one assembled view. None of them is a transcript.</figcaption>
+</figure>
+
 
 ### Working memory is the selected context now
 
@@ -128,6 +167,25 @@ provenance. They do not prove that the original source was correct or that the
 caller is still allowed to see it. Before a consequential action, re-check source
 freshness, access and applicable business rules.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Memory stores <code>document:contract-1501-v1</code> with its digest. What does that prove before a purchase?</legend>
+<label class="lesson-check-option"><input type="radio" name="w16-q2" value="0"><span>That the contract is still correct and current.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q2" value="1"><span>That the caller may still see it.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q2" value="2"><span>Provenance only; re-check freshness, access and business rules before acting.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q2" value="3"><span>That the price variance is valid.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> A source reference says where a fact came from, not that it is still true or still allowed.</p>
+</details>
+</div>
+
 ## Minimise before you summarise
 
 Summarising a full conversation can reduce tokens, but it does not answer whether
@@ -140,12 +198,36 @@ the conversation should have been stored. Start with a retention allowlist:
 - omit raw evidence that remains in its governed source system; and
 - reject undeclared fields at the write boundary.
 
+<figure class="lesson-figure">
+{% include figures/week-16/minimise.svg %}
+<figcaption><strong>Figure 3.</strong> Minimisation improves privacy, context quality and incident containment at once.</figcaption>
+</figure>
+
 `CaseMemoryInput` uses a strict frozen Pydantic model with `extra="forbid"`.
 Trying to add `raw_conversation` fails validation. Evidence entries contain only
 type, source ID, digest and observation time.
 
 Data minimisation improves privacy, context quality and incident containment at
 once. It does not eliminate the need for encryption, access control or deletion.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A client sends <code>raw_conversation</code> along with the case facts. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w16-q3" value="0"><span>It is stored for later summarising.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q3" value="1"><span>It is silently dropped.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q3" value="2"><span>Validation fails because the schema forbids extra fields.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q3" value="3"><span>It is stored but hidden from recall.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Rejecting undeclared fields at the write boundary is what makes the retention allowlist enforceable.</p>
+</details>
+</div>
 
 ## Persist with a narrow key and trusted scope
 
@@ -183,6 +265,25 @@ Use a fresh path. A successful result reports revision `1`,
 `awaiting_approval`, the deterministic summary and `raw_conversation_stored:
 false`.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A request includes <code>tenant_id</code> and <code>case_id</code> fields. Can the store build the <code>AccessScope</code> from them?</legend>
+<label class="lesson-check-option"><input type="radio" name="w16-q4" value="0"><span>Yes, if both are well-formed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q4" value="1"><span>No. The host derives the scope from a verified principal and current policy.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q4" value="2"><span>Yes, for read-only access.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q4" value="3"><span>Only if the thread ID matches.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Identifiers are never credentials. The store enforces a decision it is given by trusted code.</p>
+</details>
+</div>
+
 ## Summarise deterministically
 
 The lab does not ask a model what to remember. Application code already has the
@@ -204,6 +305,25 @@ summarisation may be useful for longer unstructured material, but then it needs 
 schema, source links, evaluation, uncertainty handling and a path to correct the
 result. A generated summary must not overwrite source records.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>When is a model-written summary a poor choice for case memory?</legend>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q5" value="0"><span>When the source fields are few, known and already structured.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q5" value="1"><span>When the material is long and unstructured.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q5" value="2"><span>When there is no schema yet.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q5" value="3"><span>Never.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>A.</strong> Small known contracts can be rendered deterministically: cheap, testable and unable to drop a required field.</p>
+</details>
+</div>
+
 ## Select context; do not replay the archive
 
 Context engineering decides what the next model or function should see. More
@@ -217,6 +337,11 @@ The lab uses a transparent four-stage selection pipeline:
 3. **rank** compact episodes by word overlap with the current question, then by
    newest sequence; and
 4. **pack** only complete episodes that fit the caller’s hard character budget.
+
+<figure class="lesson-figure">
+{% include figures/week-16/context-select.svg %}
+<figcaption><strong>Figure 4.</strong> A transparent selection pipeline. Swap the ranker later, keep the stages.</figcaption>
+</figure>
 
 ~~~shell
 python -m labs.week_16.demo recall \
@@ -246,6 +371,25 @@ recency, learned embeddings, reranking or task-specific rules. Evaluate recall,
 precision, latency, privacy and failure behavior on labelled cases before adding
 complexity.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Recalled memory was originally created from untrusted content. Once it is placed in the prompt, is it trusted?</legend>
+<label class="lesson-check-option"><input type="radio" name="w16-q6" value="0"><span>Yes, it came from our own database.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q6" value="1"><span>No. It is data; the application still owns instruction hierarchy, permissions and output validation.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q6" value="2"><span>Yes, if its digest matches.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q6" value="3"><span>Only if it is the semantic anchor.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Storage does not launder trust. That is why the block is labelled as recalled data.</p>
+</details>
+</div>
+
 ## Make retention and forgetting executable
 
 A policy sentence such as “keep data only as long as necessary” is incomplete
@@ -261,6 +405,11 @@ The store also rejects a source more than five minutes in the future and a recor
 already expired at write time. Recall and episode queries hide an expired case.
 `purge_expired_case` then deletes the semantic row and cascades its episodes.
 
+<figure class="lesson-figure">
+{% include figures/week-16/retention.svg %}
+<figcaption><strong>Figure 5.</strong> Hiding and deleting are different steps with different evidence.</figcaption>
+</figure>
+
 `forget` handles explicit deletion before the deadline:
 
 ~~~shell
@@ -271,6 +420,25 @@ It is scoped and idempotent: the first call returns true, a second returns false
 In production, define whether backups, replicas, audit records or legal holds
 delay deletion and how completion is evidenced. Do not promise erasure beyond
 what the full storage system can demonstrate.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A case expired an hour ago but the purge job has not run. Which is true?</legend>
+<label class="lesson-check-option"><input type="radio" name="w16-q7" value="0"><span>Recall still returns it.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q7" value="1"><span>Recall hides it, but the bytes still exist until purge.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q7" value="2"><span>It was deleted at expiry.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q7" value="3"><span>Forget will fail.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Access enforcement is immediate; physical deletion is a separate job with its own lag.</p>
+</details>
+</div>
 
 ## Prevent incorrect memory from silently winning
 
@@ -291,6 +459,12 @@ Digests detect byte changes; they do not establish authorship, permission or
 truth.
 
 ### Make replay harmless
+
+<figure class="lesson-figure">
+{% include figures/week-16/replay-cas.svg %}
+<figcaption><strong>Figure 6.</strong> A lost response can be retried safely, and a stale writer cannot overwrite newer state.</figcaption>
+</figure>
+
 
 Re-submitting the exact snapshot returns the existing revision with
 `replayed: true`. It does not append duplicate episodes. This is important when
@@ -322,6 +496,25 @@ endpoint.
 Expiry and revision reduce risk but do not prove current truth. Before a purchase,
 re-fetch the contract and supplier status, re-authorize the reviewer and compare
 the source version. Consequence should determine verification depth.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The stored supplier turns out to be wrong. How should it be fixed?</legend>
+<label class="lesson-check-option"><input type="radio" name="w16-q8" value="0"><span>Call the approval update path with the new supplier.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q8" value="1"><span>Overwrite the row directly.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q8" value="2"><span>Through an explicit correction workflow with new provenance.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q8" value="3"><span>Let the next snapshot replace it with last-write-wins.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> The approval endpoint can change only approval status. Corrections need their own reviewed path.</p>
+</details>
+</div>
 
 ## Test memory as a lifecycle
 
@@ -392,6 +585,25 @@ SQLite gives this local lesson transactions and process-restart persistence. A
 distributed service must choose a supported store based on workload, isolation,
 backup, migration, latency and operating responsibility.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Does a matching content digest show the remembered fact is true?</legend>
+<label class="lesson-check-option"><input type="radio" name="w16-q9" value="0"><span>Yes, the hash proves correctness.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w16-q9" value="1"><span>No. It shows the bytes did not change; a false document hashes just as well.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q9" value="2"><span>Yes, if it was signed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w16-q9" value="3"><span>Only for SQL evidence.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Digests detect change. Source governance, review and freshness checks establish truth.</p>
+</details>
+</div>
+
 ## A concise interview answer
 
 > I separate transient runtime context, thread checkpoints and cross-thread
@@ -441,6 +653,20 @@ conflicting state.
 Use the [Week 16 assessment]({{ '/assessments/week-16/' | relative_url }}) to
 practise memory scopes, semantic and episodic records, data minimisation,
 provenance, bounded recall, expiry, forgetting and revision-safe updates.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Runtime context, thread checkpoints and long-term memory have different lifecycles; keep them in different places.</li>
+<li>Store a typed semantic snapshot and compact episodes, never the raw conversation, and reject undeclared fields.</li>
+<li>Every read and write uses a trusted <code>AccessScope</code>; identifiers are not credentials.</li>
+<li>Select context in four stages (filter, anchor, rank, pack) within a hard budget, and label it as recalled data.</li>
+<li>Expiry hides immediately, purge deletes later and forget is scoped and idempotent.</li>
+<li>Replay is harmless, stale revisions fail and recalled facts are re-verified before consequential use.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

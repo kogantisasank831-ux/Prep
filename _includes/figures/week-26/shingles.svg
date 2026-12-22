@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-labelledby="w26-shingles-title w26-shingles-desc">
+<title id="w26-shingles-title">Shingle size sets sensitivity</title>
+<desc id="w26-shingles-desc">Two 12-word clauses differ only in 30 versus 45 days. With 5-word shingles each has 8, they share 3, Jaccard 3 over 13 is 0.23. With 3-word shingles each has 10, they share 7, Jaccard 7 over 13 is 0.54. For contracts, that one number is the whole fact.</desc>
+<defs>
+<marker id="w26-shingles-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-shingles-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-shingles-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-shingles-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="43" y="46.25" text-anchor="middle">invoices</text>
+<rect class="fig-box" x="76" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="104" y="46.25" text-anchor="middle">shall</text>
+<rect class="fig-box" x="137" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="165" y="46.25" text-anchor="middle">be</text>
+<rect class="fig-box" x="198" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="226" y="46.25" text-anchor="middle">paid</text>
+<rect class="fig-box" x="259" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="287" y="46.25" text-anchor="middle">within</text>
+<rect class="fig-box-danger" x="320" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="348" y="46.25" text-anchor="middle">30 / 45</text>
+<rect class="fig-box" x="381" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="409" y="46.25" text-anchor="middle">days</text>
+<rect class="fig-box" x="442" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="470" y="46.25" text-anchor="middle">of</text>
+<rect class="fig-box" x="503" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="531" y="46.25" text-anchor="middle">receipt</text>
+<rect class="fig-box" x="564" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="592" y="46.25" text-anchor="middle">by</text>
+<rect class="fig-box" x="625" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="653" y="46.25" text-anchor="middle">the</text>
+<rect class="fig-box" x="686" y="25" width="56" height="34" rx="5"/>
+<text class="fig-small" x="714" y="46.25" text-anchor="middle">buyer</text>
+<rect class="fig-box-alt" x="15" y="90" width="350" height="80" rx="10"/>
+<text class="fig-text" x="190" y="118" text-anchor="middle">5-word shingles</text>
+<text class="fig-small" x="190" y="135.5" text-anchor="middle">8 each, 3 shared</text>
+<text class="fig-small" x="190" y="153" text-anchor="middle">Jaccard 3/13 = 0.23</text>
+<rect class="fig-box-alt" x="395" y="90" width="350" height="80" rx="10"/>
+<text class="fig-text" x="570" y="118" text-anchor="middle">3-word shingles</text>
+<text class="fig-small" x="570" y="135.5" text-anchor="middle">10 each, 7 shared</text>
+<text class="fig-small" x="570" y="153" text-anchor="middle">Jaccard 7/13 = 0.54</text>
+<text class="fig-small" x="380" y="200" text-anchor="middle">Web mirrors: probably duplicates. Contracts: 30 vs 45 days is the entire fact.</text>
+<text class="fig-small" x="380" y="222" text-anchor="middle">MinHash + LSH find candidate pairs at scale; choose thresholds per source</text>
+</svg>

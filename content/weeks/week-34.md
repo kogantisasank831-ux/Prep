@@ -3,8 +3,8 @@ layout: week
 week: 34
 phase: 8
 status: approved
-version: 1.0.0
-last_reviewed: 2026-12-19
+version: 1.1.0
+last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-34/
 title: "Make agents reliable: tool contracts, durable runs, approvals and repeated trials"
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-34/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>explain why per-step errors compound and classify agent failures by the control they need;</li>
+<li>measure consistency with pass^k alongside pass@k over repeated trials;</li>
+<li>design tool contracts with three validation layers and a bounded repair budget;</li>
+<li>evaluate single tool decisions with hand-written expected calls and qualify fallback models;</li>
+<li>retry inside a shared deadline and make writes effectively-once with durable idempotency keys; and</li>
+<li>run durable event logs, durable approval pauses with re-checks, budgets and named stop reasons.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -70,6 +82,11 @@ succeeds only 0.95^10 ≈ 60% of the time. Real steps are not independent, so
 the number is only a warning, but the direction is always the same: small
 per-step error rates become large per-task failure rates.
 
+<figure class="lesson-figure">
+{% include figures/week-34/compounding.svg %}
+<figcaption><strong>Figure 1.</strong> Each box is one step at 95% accuracy; the numbers below are the running success probability.</figcaption>
+</figure>
+
 Agent failures fall into five classes. Each needs a different control:
 
 | Class | Examples | Main control this week |
@@ -85,6 +102,25 @@ in the correct, safe end state, every time they ask. Two words matter.
 *End state* means you judge success by what changed in the world (a refund
 was issued once, the right message was sent), not by the reply text.
 *Every time* means you measure consistency, not a best case.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A refund was correctly described in the agent’s reply, but issued twice. Did the run succeed?</legend>
+<label class="lesson-check-option"><input type="radio" name="w34-q1" value="0"><span>Yes, the reply was right.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w34-q1" value="1"><span>No. Success is judged by the end state in the world, and a duplicate refund is wrong.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q1" value="2"><span>Partly.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q1" value="3"><span>Only if the customer agrees.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Reliability means the correct, safe end state every time the user asks.</p>
+</details>
+</div>
 
 ## Measure consistency, not one lucky run
 
@@ -111,6 +147,11 @@ def pass_hat_k(n: int, c: int, k: int) -> float:
     return comb(c, k) / comb(n, k)
 ```
 
+<figure class="lesson-figure">
+{% include figures/week-34/pass-k.svg %}
+<figcaption><strong>Figure 2.</strong> Computed with the unbiased estimators above for n = 8, c = 6.</figcaption>
+</figure>
+
 Average each over tasks. At k = 1 both equal the plain success rate. As k
 grows, pass@k rises towards 1 and pass^k falls. The gap between them is
 inconsistency. The τ-bench paper (Yao and others, 2024) introduced pass^k
@@ -136,6 +177,25 @@ candidates on the same tasks and seeds, increase n for the tasks that matter
 most (refunds, anything irreversible), and keep the noise lessons from
 [Week 32]({{ '/weeks/week-32/' | relative_url }}): a difference smaller than
 run-to-run variation is not evidence.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Every model reaches pass@8 = 1.00 on the suite. What does that tell you about a customer-facing agent?</legend>
+<label class="lesson-check-option"><input type="radio" name="w34-q2" value="0"><span>It is reliable.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w34-q2" value="1"><span>Little: each task worked at least once. pass^k shows whether it works every time.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q2" value="2"><span>It needs no more testing.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q2" value="3"><span>Its cost is low.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A customer who asks eight times experiences every run, so pass^k is the user-facing measure.</p>
+</details>
+</div>
 
 ## Design tool contracts models get right
 
@@ -170,6 +230,11 @@ refund is 20% of the value. So keep three layers:
    left unrefunded; a delivered parcel cannot be rescheduled. These fail with
    a clear, non-retryable error.
 
+<figure class="lesson-figure">
+{% include figures/week-34/validation-layers.svg %}
+<figcaption><strong>Figure 3.</strong> A strict mode guarantees shape, not meaning.</figcaption>
+</figure>
+
 The lab's validator returns messages the model can act on:
 
 ```python
@@ -184,6 +249,25 @@ The runner sends that text back as the tool result. Models usually repair
 their call on the next step. Give repair a budget: ParcelDesk allows two
 invalid calls per run, and the third stops the run with `invalid_output`
 instead of letting a confused model try forever.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A strict-mode schema accepts a well-typed refund of 3,200 pence for a late delivery whose policy refund is 640. Which layer catches it?</legend>
+<label class="lesson-check-option"><input type="radio" name="w34-q3" value="0"><span>The schema.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w34-q3" value="1"><span>Business preconditions or argument evaluation, because strict mode checks shape, not meaning.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q3" value="2"><span>The repair budget.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q3" value="3"><span>Nothing can.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Keep schema, your own validation and service preconditions as separate layers.</p>
+</details>
+</div>
 
 ## Evaluate single tool decisions
 
@@ -246,6 +330,25 @@ rate is at least 0.90 and its selection accuracy at least 0.97.
 does not qualify, so cost-based routing (Week 33's subject) cannot send
 refund tasks to it.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why write the expected tool call by hand rather than record what the model did?</legend>
+<label class="lesson-check-option"><input type="radio" name="w34-q4" value="0"><span>It is faster.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w34-q4" value="1"><span>Recording the model under test would turn its mistakes into the answer key.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q4" value="2"><span>Models can’t be recorded.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q4" value="3"><span>Matchers require it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Expected calls come from the policy. Exact matching also distinguishes 640 from "640".</p>
+</details>
+</div>
+
 ## Retries inside an agent
 
 [Week 20]({{ '/weeks/week-20/' | relative_url }}) covered retry policy for
@@ -277,6 +380,30 @@ The executor follows four rules:
    from many runs so they do not hit a recovering service together.
 3. For a rate limit, wait at least the server's retry-after.
 4. Retry a write only if it carries an idempotency key.
+
+<figure class="lesson-figure">
+{% include figures/week-34/retry-rules.svg %}
+<figcaption><strong>Figure 4.</strong> One layer owns retries; the model sees only the final outcome.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A refund call times out. What do you know?</legend>
+<label class="lesson-check-option"><input type="radio" name="w34-q5" value="0"><span>The refund failed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w34-q5" value="1"><span>Nothing certain: the response may have been lost after the service committed. Retry only with the same idempotency key.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q5" value="2"><span>The refund succeeded.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q5" value="3"><span>The service is down.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> An ambiguous failure; retrying without a key could pay the customer twice.</p>
+</details>
+</div>
 
 ## Idempotency keys that survive restarts
 
@@ -355,12 +482,36 @@ the retried call returns the stored refund. With a fresh key per execution,
 resume pays a second 640 pence. A second test crashes *before* the tool runs
 and checks that resume runs it exactly once.
 
+<figure class="lesson-figure">
+{% include figures/week-34/event-log.svg %}
+<figcaption><strong>Figure 5.</strong> The lab’s crash scenario, with and without stable keys.</figcaption>
+</figure>
+
 Frameworks give you parts of this. LangGraph saves graph state at each step
 through a checkpointer keyed by a `thread_id`; use a durable checkpointer
 (for example Postgres) in production, not the in-memory one. Know the replay
 unit of whatever you use: a LangGraph node that is interrupted runs again
 *from its start* on resume, so side effects before the interrupt inside that
 node must be idempotent, or moved after it.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>In LangGraph, a node with a side effect before <code>interrupt()</code> is resumed. What happens to the side effect?</legend>
+<label class="lesson-check-option"><input type="radio" name="w34-q6" value="0"><span>It is skipped.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w34-q6" value="1"><span>It runs again, because the node restarts from its beginning; make it idempotent or move it after the interrupt.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q6" value="2"><span>It is rolled back.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q6" value="3"><span>LangGraph deduplicates it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Know the replay unit of your framework.</p>
+</details>
+</div>
 
 ## Human approval as a durable pause
 
@@ -403,6 +554,11 @@ request that existed when the reviewer decided. If the agent later asks for a
 second approval, that request waits for its own answer. Without this rule,
 one "approve" can silently authorise a different action.
 
+<figure class="lesson-figure">
+{% include figures/week-34/approval-checks.svg %}
+<figcaption><strong>Figure 6.</strong> A reviewer approves that refund for that state, not refunds in general.</figcaption>
+</figure>
+
 **Keep human wait out of the run deadline.** ParcelDesk's 60-second deadline
 covers active work in each segment. The approval has its own expiry.
 
@@ -418,6 +574,25 @@ changes, the threshold may be too low and people will start approving
 without reading. If they edit or reject many, the policy or the model needs
 work. Approval rate, edit rate and time to decision belong on the agent's
 dashboard.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Reviewers approve 99% of requests without changes. What might that mean?</legend>
+<label class="lesson-check-option"><input type="radio" name="w34-q7" value="0"><span>The system is perfect.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w34-q7" value="1"><span>The threshold may be too low, and people may start approving without reading.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q7" value="2"><span>Reviewers are too strict.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q7" value="3"><span>Approvals should be removed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Approval rate, edit rate and time to decision belong on the agent’s dashboard.</p>
+</details>
+</div>
 
 ## Budgets and stop reasons
 
@@ -459,6 +634,25 @@ When no model can serve, degrade to a person. The runner escalates the case
 without a model and stops with `no_model_available`. A ticket is a worse
 experience than an automated refund, and a much better one than a wrong
 refund.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend><code>atlas-small</code> costs a tenth as much but fails the qualification gate. Can the router use it as a fallback for refunds?</legend>
+<label class="lesson-check-option"><input type="radio" name="w34-q8" value="0"><span>Yes, during outages.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w34-q8" value="1"><span>No. A fallback is a different agent and must qualify on the tool-call cases.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q8" value="2"><span>Only at night.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w34-q8" value="3"><span>Only for reads.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> An unqualified fallback makes wrong writes exactly when nobody is watching.</p>
+</details>
+</div>
 
 ## Trace every run
 
@@ -623,6 +817,20 @@ Keep these in your project notes:
 - the five approval outcomes (approve, edit, reject, expired, stale);
 - a trace of one run with GenAI span names and a failure table;
 - a fault-profile table and an error-budget calculation for one window.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Per-step errors compound; judge success by the end state, every time.</li>
+<li>Report pass^k alongside pass@k over repeated trials on the same tasks and seeds.</li>
+<li>Use strict schemas, your own validation and service preconditions, with a bounded repair budget.</li>
+<li>Freeze single tool decisions as cases with hand-written expectations, and qualify any fallback model.</li>
+<li>Retry transient failures in one layer within the deadline; key writes by run_id:step so they are effectively once.</li>
+<li>Log decisions and effects durably, re-check approvals on resume, and end every run with a named stop reason.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

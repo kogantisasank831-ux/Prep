@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w38-coldstart-title w38-coldstart-desc">
+<title id="w38-coldstart-title">The cold-start chain against the ramp</title>
+<desc id="w38-coldstart-desc">In the lab, the HPA reacts in about 15 seconds, a new GPU node takes 5 minutes to join, and a pod takes 2.5 minutes to pull its image, load weights and warm up before readiness passes: more than 7.5 minutes. Demand ramps from 8 to 40 in-flight requests in 5 minutes.</desc>
+<defs>
+<marker id="w38-coldstart-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-coldstart-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-coldstart-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-coldstart-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="108" y="62" text-anchor="end">new capacity</text>
+<rect class="fig-box" x="120" y="40" width="15.5" height="40" rx="4"/>
+<rect class="fig-box-alt" x="137.5" y="40" width="348.0" height="40" rx="4"/>
+<text class="fig-small" x="311.5" y="64.25" text-anchor="middle">GPU node boots</text>
+<rect class="fig-box-alt" x="487.5" y="40" width="173.0" height="40" rx="4"/>
+<text class="fig-small" x="574" y="64.25" text-anchor="middle">pull, load weights, warm up</text>
+<text class="fig-small" x="128.75" y="30" text-anchor="middle">15 s</text>
+<rect class="fig-box-accent" x="664.5" y="40" width="60" height="40" rx="4"/>
+<text class="fig-small" x="694.5" y="64.25" text-anchor="middle">ready</text>
+<text class="fig-small" x="108" y="127" text-anchor="end">demand</text>
+<rect class="fig-box-danger" x="120" y="105" width="350.0" height="40" rx="4"/>
+<text class="fig-small" x="295" y="129.25" text-anchor="middle">8 → 40 in flight in 5 min</text>
+<text class="fig-small" x="120" y="170" text-anchor="middle">0</text>
+<text class="fig-small" x="190" y="170" text-anchor="middle">1</text>
+<text class="fig-small" x="260" y="170" text-anchor="middle">2</text>
+<text class="fig-small" x="330" y="170" text-anchor="middle">3</text>
+<text class="fig-small" x="400" y="170" text-anchor="middle">4</text>
+<text class="fig-small" x="470" y="170" text-anchor="middle">5</text>
+<text class="fig-small" x="540" y="170" text-anchor="middle">6</text>
+<text class="fig-small" x="610" y="170" text-anchor="middle">7</text>
+<text class="fig-small" x="680" y="170" text-anchor="middle">8</text>
+<text class="fig-small" x="400" y="195" text-anchor="middle">minutes after the metric rises</text>
+</svg>

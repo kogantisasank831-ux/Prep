@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w38-etp-title w38-etp-desc">
+<title id="w38-etp-title">externalTrafficPolicy: Cluster versus Local</title>
+<desc id="w38-etp-desc">Four gateway pods on three of five nodes, two on cpu-a1. Cluster: the load balancer targets all five nodes, each pod gets a quarter, four fifths of traffic crosses nodes and the client IP is lost. Local: it targets only the three nodes with a gateway pod; the two pods on cpu-a1 get a sixth each, the others a third each; no second hop and the client IP is kept.</desc>
+<defs>
+<marker id="w38-etp-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-etp-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-etp-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-etp-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="15" y="65" text-anchor="start">Cluster</text>
+<rect class="fig-box" x="100" y="20" width="120" height="85" rx="8"/>
+<text class="fig-small" x="160" y="38" text-anchor="middle">cpu-a1</text>
+<rect class="fig-box-accent" x="108" y="52" width="50" height="40" rx="5"/>
+<text class="fig-small" x="133" y="76.25" text-anchor="middle">1/4</text>
+<rect class="fig-box-accent" x="162" y="52" width="50" height="40" rx="5"/>
+<text class="fig-small" x="187" y="76.25" text-anchor="middle">1/4</text>
+<rect class="fig-box" x="230" y="20" width="120" height="85" rx="8"/>
+<text class="fig-small" x="290" y="38" text-anchor="middle">cpu-b1</text>
+<rect class="fig-box-accent" x="238" y="52" width="50" height="40" rx="5"/>
+<text class="fig-small" x="263" y="76.25" text-anchor="middle">1/4</text>
+<rect class="fig-box" x="360" y="20" width="120" height="85" rx="8"/>
+<text class="fig-small" x="420" y="38" text-anchor="middle">cpu-c1</text>
+<rect class="fig-box-accent" x="368" y="52" width="50" height="40" rx="5"/>
+<text class="fig-small" x="393" y="76.25" text-anchor="middle">1/4</text>
+<rect class="fig-box" x="490" y="20" width="120" height="85" rx="8"/>
+<text class="fig-small" x="550" y="38" text-anchor="middle">gpu-a1</text>
+<text class="fig-small" x="550" y="77" text-anchor="middle">no gateway pod</text>
+<rect class="fig-box" x="620" y="20" width="120" height="85" rx="8"/>
+<text class="fig-small" x="680" y="38" text-anchor="middle">gpu-b1</text>
+<text class="fig-small" x="680" y="77" text-anchor="middle">no gateway pod</text>
+<text class="fig-small" x="420" y="128" text-anchor="middle">all 5 nodes targeted · 4/5 of traffic crosses nodes · client IP lost</text>
+<text class="fig-label" x="15" y="205" text-anchor="start">Local</text>
+<rect class="fig-box" x="100" y="160" width="120" height="85" rx="8"/>
+<text class="fig-small" x="160" y="178" text-anchor="middle">cpu-a1</text>
+<rect class="fig-box-accent" x="108" y="192" width="50" height="40" rx="5"/>
+<text class="fig-small" x="133" y="216.25" text-anchor="middle">1/6</text>
+<rect class="fig-box-accent" x="162" y="192" width="50" height="40" rx="5"/>
+<text class="fig-small" x="187" y="216.25" text-anchor="middle">1/6</text>
+<rect class="fig-box" x="230" y="160" width="120" height="85" rx="8"/>
+<text class="fig-small" x="290" y="178" text-anchor="middle">cpu-b1</text>
+<rect class="fig-box-accent" x="238" y="192" width="50" height="40" rx="5"/>
+<text class="fig-small" x="263" y="216.25" text-anchor="middle">1/3</text>
+<rect class="fig-box" x="360" y="160" width="120" height="85" rx="8"/>
+<text class="fig-small" x="420" y="178" text-anchor="middle">cpu-c1</text>
+<rect class="fig-box-accent" x="368" y="192" width="50" height="40" rx="5"/>
+<text class="fig-small" x="393" y="216.25" text-anchor="middle">1/3</text>
+<rect class="fig-box-danger" x="490" y="160" width="120" height="85" rx="8"/>
+<text class="fig-small" x="550" y="178" text-anchor="middle">gpu-a1</text>
+<text class="fig-small" x="550" y="217" text-anchor="middle">fails health check</text>
+<rect class="fig-box-danger" x="620" y="160" width="120" height="85" rx="8"/>
+<text class="fig-small" x="680" y="178" text-anchor="middle">gpu-b1</text>
+<text class="fig-small" x="680" y="217" text-anchor="middle">fails health check</text>
+<text class="fig-small" x="420" y="268" text-anchor="middle">3 nodes targeted · no second hop · client IP kept · uneven by node</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w27-gap-title w27-gap-desc">
+<title id="w27-gap-title">Adapt only for a measured gap</title>
+<desc id="w27-gap-desc">Start with a versioned baseline and held-out tasks. Format gaps go to instructions, schema-constrained decoding and few-shot examples. Changing facts go to RAG. Fine-tuning is a candidate when stable behavior, terminology, style or task mapping remains weak, or when a small model must match a large one for cost or data-boundary reasons. The few-shot score is the number to beat.</desc>
+<defs>
+<marker id="w27-gap-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w27-gap-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w27-gap-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w27-gap-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="70" width="170" height="80" rx="10"/>
+<text class="fig-text" x="100" y="98" text-anchor="middle">Baseline</text>
+<text class="fig-small" x="100" y="115.5" text-anchor="middle">minimal + few-shot</text>
+<text class="fig-small" x="100" y="133" text-anchor="middle">on held-out tasks</text>
+<rect class="fig-box" x="235" y="15" width="280" height="50" rx="8"/>
+<text class="fig-small" x="375" y="44.25" text-anchor="middle">format breaks</text>
+<rect class="fig-box" x="545" y="15" width="200" height="50" rx="8"/>
+<text class="fig-small" x="645" y="44.25" text-anchor="middle">instructions, schema, few-shot</text>
+<polyline class="fig-arrow" points="187,110 233,40" marker-end="url(#w27-gap-head)"/>
+<polyline class="fig-arrow" points="517,40 543,40" marker-end="url(#w27-gap-head)"/>
+<rect class="fig-box" x="235" y="80" width="280" height="50" rx="8"/>
+<text class="fig-small" x="375" y="109.25" text-anchor="middle">facts missing or changing</text>
+<rect class="fig-box-alt" x="545" y="80" width="200" height="50" rx="8"/>
+<text class="fig-small" x="645" y="109.25" text-anchor="middle">RAG</text>
+<polyline class="fig-arrow" points="187,110 233,105" marker-end="url(#w27-gap-head)"/>
+<polyline class="fig-arrow" points="517,105 543,105" marker-end="url(#w27-gap-head)"/>
+<rect class="fig-box" x="235" y="145" width="280" height="50" rx="8"/>
+<text class="fig-small" x="375" y="165.5" text-anchor="middle">stable mapping still weak,</text>
+<text class="fig-small" x="375" y="183" text-anchor="middle">or cost / data boundary</text>
+<rect class="fig-box-accent" x="545" y="145" width="200" height="50" rx="8"/>
+<text class="fig-small" x="645" y="174.25" text-anchor="middle">fine-tuning candidate</text>
+<polyline class="fig-arrow" points="187,110 233,170" marker-end="url(#w27-gap-head)"/>
+<polyline class="fig-arrow" points="517,170 543,170" marker-end="url(#w27-gap-head)"/>
+<text class="fig-small" x="380" y="220" text-anchor="middle">The few-shot score is the number fine-tuning must beat</text>
+</svg>

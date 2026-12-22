@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w27-memory-title w27-memory-desc">
+<title id="w27-memory-title">Training memory for an 8 B model</title>
+<desc id="w27-memory-desc">Ignoring activations, full fine-tuning needs about 16 bytes per parameter, roughly 128 GB for 8 B parameters. LoRA with a bf16 base needs about 2 bytes per parameter, roughly 16 GB. QLoRA with a 4-bit base needs about 0.5 bytes per parameter, roughly 4 GB plus quantisation constants.</desc>
+<defs>
+<marker id="w27-memory-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w27-memory-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w27-memory-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w27-memory-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="15" y="55" text-anchor="start">Full fine-tuning</text>
+<rect class="fig-box-danger" x="170" y="25" width="560.0" height="44" rx="5"/>
+<text class="fig-small" x="450" y="52" text-anchor="middle">16 B/param ≈ 128 GB</text>
+<text class="fig-small" x="15" y="117" text-anchor="start">LoRA, bf16 base</text>
+<rect class="fig-box-alt" x="170" y="87" width="70.0" height="44" rx="5"/>
+<text class="fig-small" x="248" y="114" text-anchor="start">2 B/param ≈ 16 GB</text>
+<text class="fig-small" x="15" y="179" text-anchor="start">QLoRA, 4-bit base</text>
+<rect class="fig-box-accent" x="170" y="149" width="17.5" height="44" rx="5"/>
+<text class="fig-small" x="195.5" y="176" text-anchor="start">0.5 B/param ≈ 4 GB</text>
+<text class="fig-small" x="380" y="225" text-anchor="middle">Activations add more with batch × sequence × layers. For 0.6 B, QLoRA saves under 1 GB.</text>
+<text class="fig-small" x="380" y="247" text-anchor="middle">Planning estimates: measure peak memory on the target GPU</text>
+</svg>

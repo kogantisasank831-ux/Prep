@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w29-confusion-title w29-confusion-desc">
+<title id="w29-confusion-title">Confusion matrix for auto_renews</title>
+<desc id="w29-confusion-desc">Of 75 clauses that renew, 60 are predicted renews and 15 are missed. Of 75 that do not, 10 are false alarms and 65 are correct. Precision 0.857, recall 0.800, F1 0.828, accuracy 0.833.</desc>
+<defs>
+<marker id="w29-confusion-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-confusion-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-confusion-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-confusion-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="330" y="22" text-anchor="middle">predicted renews</text>
+<text class="fig-small" x="520" y="22" text-anchor="middle">predicted does not</text>
+<rect class="fig-box-accent" x="240" y="32" width="180" height="75" rx="6"/>
+<text class="fig-text" x="330" y="66.25" text-anchor="middle">60</text>
+<text class="fig-small" x="330" y="83.75" text-anchor="middle">true positive</text>
+<rect class="fig-box-danger" x="430" y="32" width="180" height="75" rx="6"/>
+<text class="fig-text" x="520" y="66.25" text-anchor="middle">15</text>
+<text class="fig-small" x="520" y="83.75" text-anchor="middle">false negative</text>
+<rect class="fig-box-alt" x="240" y="117" width="180" height="75" rx="6"/>
+<text class="fig-text" x="330" y="151.25" text-anchor="middle">10</text>
+<text class="fig-small" x="330" y="168.75" text-anchor="middle">false positive</text>
+<rect class="fig-box" x="430" y="117" width="180" height="75" rx="6"/>
+<text class="fig-text" x="520" y="151.25" text-anchor="middle">65</text>
+<text class="fig-small" x="520" y="168.75" text-anchor="middle">true negative</text>
+<text class="fig-small" x="225" y="75" text-anchor="end">actually renews (75)</text>
+<text class="fig-small" x="225" y="160" text-anchor="end">actually does not (75)</text>
+<rect class="fig-box" x="625" y="32" width="120" height="160" rx="8"/>
+<text class="fig-text" x="685" y="91.25" text-anchor="middle">P 0.857</text>
+<text class="fig-small" x="685" y="108.75" text-anchor="middle">R 0.800</text>
+<text class="fig-small" x="685" y="126.25" text-anchor="middle">F1 0.828</text>
+<text class="fig-small" x="685" y="143.75" text-anchor="middle">acc 0.833</text>
+<text class="fig-small" x="380" y="225" text-anchor="middle">15 missed auto-renewals may cost far more than 10 false alarms</text>
+<text class="fig-small" x="380" y="248" text-anchor="middle">Business cost decides which number gates release</text>
+</svg>

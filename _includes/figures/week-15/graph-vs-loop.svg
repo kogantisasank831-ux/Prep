@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w15-vs-loop-title w15-vs-loop-desc">
+<title id="w15-vs-loop-title">Graph versus unrestricted agent loop</title>
+<desc id="w15-vs-loop-desc">A graph is more reliable when it has a finite reviewed topology, typed state, constrained routes, deterministic validation before terminal states, checkpoints and interrupts. An unrestricted agent loop lets the model choose each step. A graph with permissive state, unbounded cycles and no failure policy loses those benefits.</desc>
+<defs>
+<marker id="w15-vs-loop-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-vs-loop-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-vs-loop-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-vs-loop-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="25" width="350" height="160" rx="10"/>
+<text class="fig-text" x="190" y="66.75" text-anchor="middle">Graph with contracts</text>
+<text class="fig-small" x="190" y="84.25" text-anchor="middle">finite, reviewed topology</text>
+<text class="fig-small" x="190" y="101.75" text-anchor="middle">typed, inspectable state</text>
+<text class="fig-small" x="190" y="119.25" text-anchor="middle">closed route destinations</text>
+<text class="fig-small" x="190" y="136.75" text-anchor="middle">validation before terminal states</text>
+<text class="fig-small" x="190" y="154.25" text-anchor="middle">checkpoints and interrupts</text>
+<rect class="fig-box-danger" x="395" y="25" width="350" height="160" rx="10"/>
+<text class="fig-text" x="570" y="66.75" text-anchor="middle">Unrestricted loop</text>
+<text class="fig-small" x="570" y="84.25" text-anchor="middle">model picks every next step</text>
+<text class="fig-small" x="570" y="101.75" text-anchor="middle">state grows as text</text>
+<text class="fig-small" x="570" y="119.25" text-anchor="middle">any tool, any order</text>
+<text class="fig-small" x="570" y="136.75" text-anchor="middle">stop when the model says so</text>
+<text class="fig-small" x="570" y="154.25" text-anchor="middle">harder to test invariants</text>
+<text class="fig-small" x="380" y="215" text-anchor="middle">The reliability comes from the contracts and tests, not from the word “graph”</text>
+</svg>

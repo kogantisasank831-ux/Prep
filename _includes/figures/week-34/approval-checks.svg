@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w34-approval-title w34-approval-desc">
+<title id="w34-approval-title">Re-check an approval before acting</title>
+<desc id="w34-approval-desc">When the decision arrives, the runner loads the log and checks it before the write: an expired approval older than four hours escalates, a rejection escalates, an edit is validated and may replace the arguments, and a stale approval where the shipment changed escalates. Only a fresh, matching approval proceeds.</desc>
+<defs>
+<marker id="w34-approval-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-approval-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-approval-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-approval-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="75" width="170" height="70" rx="10"/>
+<text class="fig-text" x="100" y="106.75" text-anchor="middle">decision arrives</text>
+<text class="fig-small" x="100" y="124.25" text-anchor="middle">any worker resumes</text>
+<rect class="fig-box" x="240" y="10" width="260" height="34" rx="6"/>
+<text class="fig-small" x="370" y="31.25" text-anchor="middle">expired (&gt; 4 h)</text>
+<rect class="fig-box-danger" x="540" y="10" width="205" height="34" rx="6"/>
+<text class="fig-small" x="642.5" y="31.25" text-anchor="middle">escalate</text>
+<polyline class="fig-arrow" points="187,110 238,27" marker-end="url(#w34-approval-head)"/>
+<polyline class="fig-arrow" points="502,27 538,27" marker-end="url(#w34-approval-head)"/>
+<rect class="fig-box" x="240" y="52" width="260" height="34" rx="6"/>
+<text class="fig-small" x="370" y="73.25" text-anchor="middle">rejected</text>
+<rect class="fig-box-danger" x="540" y="52" width="205" height="34" rx="6"/>
+<text class="fig-small" x="642.5" y="73.25" text-anchor="middle">escalate</text>
+<polyline class="fig-arrow" points="187,110 238,69" marker-end="url(#w34-approval-head)"/>
+<polyline class="fig-arrow" points="502,69 538,69" marker-end="url(#w34-approval-head)"/>
+<rect class="fig-box" x="240" y="94" width="260" height="34" rx="6"/>
+<text class="fig-small" x="370" y="115.25" text-anchor="middle">edited 12,000 → 10,000</text>
+<rect class="fig-box-alt" x="540" y="94" width="205" height="34" rx="6"/>
+<text class="fig-small" x="642.5" y="115.25" text-anchor="middle">validate, use edit</text>
+<polyline class="fig-arrow" points="187,110 238,111" marker-end="url(#w34-approval-head)"/>
+<polyline class="fig-arrow" points="502,111 538,111" marker-end="url(#w34-approval-head)"/>
+<rect class="fig-box" x="240" y="136" width="260" height="34" rx="6"/>
+<text class="fig-small" x="370" y="157.25" text-anchor="middle">stale: shipment changed</text>
+<rect class="fig-box-danger" x="540" y="136" width="205" height="34" rx="6"/>
+<text class="fig-small" x="642.5" y="157.25" text-anchor="middle">escalate</text>
+<polyline class="fig-arrow" points="187,110 238,153" marker-end="url(#w34-approval-head)"/>
+<polyline class="fig-arrow" points="502,153 538,153" marker-end="url(#w34-approval-head)"/>
+<rect class="fig-box" x="240" y="178" width="260" height="34" rx="6"/>
+<text class="fig-small" x="370" y="199.25" text-anchor="middle">fresh + matching</text>
+<rect class="fig-box-accent" x="540" y="178" width="205" height="34" rx="6"/>
+<text class="fig-small" x="642.5" y="199.25" text-anchor="middle">issue refund</text>
+<polyline class="fig-arrow" points="187,110 238,195" marker-end="url(#w34-approval-head)"/>
+<polyline class="fig-arrow" points="502,195 538,195" marker-end="url(#w34-approval-head)"/>
+</svg>

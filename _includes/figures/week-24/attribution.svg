@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 232" role="img" aria-labelledby="w24-attribution-title w24-attribution-desc">
+<title id="w24-attribution-title">Match the phrasing to the evidence</title>
+<desc id="w24-attribution-desc">Personally implemented and measured: I implemented, my test showed. Shared team delivery: I owned X, our team delivered Y. Organization result: the program reported Y, my component contributed X. Estimate: we estimated Y under these assumptions.</desc>
+<defs>
+<marker id="w24-attribution-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w24-attribution-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w24-attribution-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w24-attribution-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="12" width="300" height="38" rx="6"/>
+<text class="fig-small" x="165" y="35.25" text-anchor="middle">Personally implemented + measured</text>
+<rect class="fig-box-accent" x="350" y="12" width="395" height="38" rx="6"/>
+<text class="fig-small" x="547.5" y="35.25" text-anchor="middle">“I implemented…; my test showed…”</text>
+<polyline class="fig-arrow" points="317,31 348,31" marker-end="url(#w24-attribution-head)"/>
+<rect class="fig-box" x="15" y="60" width="300" height="38" rx="6"/>
+<text class="fig-small" x="165" y="83.25" text-anchor="middle">Shared team delivery</text>
+<rect class="fig-box" x="350" y="60" width="395" height="38" rx="6"/>
+<text class="fig-small" x="547.5" y="83.25" text-anchor="middle">“I owned X; our team delivered Y…”</text>
+<polyline class="fig-arrow" points="317,79 348,79" marker-end="url(#w24-attribution-head)"/>
+<rect class="fig-box" x="15" y="108" width="300" height="38" rx="6"/>
+<text class="fig-small" x="165" y="131.25" text-anchor="middle">Organization result</text>
+<rect class="fig-box-alt" x="350" y="108" width="395" height="38" rx="6"/>
+<text class="fig-small" x="547.5" y="131.25" text-anchor="middle">“The program reported Y; my part was X…”</text>
+<polyline class="fig-arrow" points="317,127 348,127" marker-end="url(#w24-attribution-head)"/>
+<rect class="fig-box" x="15" y="156" width="300" height="38" rx="6"/>
+<text class="fig-small" x="165" y="179.25" text-anchor="middle">Estimate or model</text>
+<rect class="fig-box" x="350" y="156" width="395" height="38" rx="6"/>
+<text class="fig-small" x="547.5" y="179.25" text-anchor="middle">“We estimated Y under these assumptions…”</text>
+<polyline class="fig-arrow" points="317,175 348,175" marker-end="url(#w24-attribution-head)"/>
+<text class="fig-small" x="380" y="222" text-anchor="middle">Never turn a team outcome into “I achieved”, or correlation into causation</text>
+</svg>

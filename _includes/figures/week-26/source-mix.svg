@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w26-mix-title w26-mix-desc">
+<title id="w26-mix-title">Capping a dominant source</title>
+<desc id="w26-mix-desc">Without caps, supplier emails are 80% of accepted tokens, contracts 16% and policies 4%. Capping emails at 15 million tokens gives 60%, 32% and 8%.</desc>
+<defs>
+<marker id="w26-mix-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-mix-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-mix-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w26-mix-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="15" y="60" text-anchor="start">no cap</text>
+<rect class="fig-box-alt" x="130" y="30" width="489.0" height="48" rx="5"/>
+<text class="fig-small" x="374.5" y="58.25" text-anchor="middle">emails 80%</text>
+<rect class="fig-box-accent" x="622.0" y="30" width="95.4" height="48" rx="5"/>
+<text class="fig-small" x="669.7" y="58.25" text-anchor="middle">contracts 16%</text>
+<rect class="fig-box" x="720.4" y="30" width="21.6" height="48" rx="5"/>
+<text class="fig-small" x="15" y="130" text-anchor="start">email cap 15 M</text>
+<rect class="fig-box-alt" x="130" y="100" width="366.0" height="48" rx="5"/>
+<text class="fig-small" x="313" y="128.25" text-anchor="middle">emails 60%</text>
+<rect class="fig-box-accent" x="499.0" y="100" width="193.8" height="48" rx="5"/>
+<text class="fig-small" x="595.9" y="128.25" text-anchor="middle">contracts 32%</text>
+<rect class="fig-box" x="695.8" y="100" width="46.2" height="48" rx="5"/>
+<text class="fig-small" x="718.9" y="128.25" text-anchor="middle">8%</text>
+<text class="fig-small" x="380" y="190" text-anchor="middle">emails · contracts · policies: shares are a declared decision, not the size of a folder</text>
+</svg>

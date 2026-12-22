@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w28-mask-title w28-mask-desc">
+<title id="w28-mask-title">Which tokens carry loss</title>
+<desc id="w28-mask-desc">In the rendered example of 156 tokens, the system message and the user clause, 119 tokens, have loss weight zero. The assistant JSON and the end marker, 37 tokens, have weight one. Padding has weight zero. Without the mask, 76% of the signal would teach the model to reproduce the prompt.</desc>
+<defs>
+<marker id="w28-mask-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w28-mask-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w28-mask-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w28-mask-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="35" width="276.8" height="60" rx="6"/>
+<text class="fig-text" x="153.4" y="61.75" text-anchor="middle">system message</text>
+<text class="fig-small" x="153.4" y="79.25" text-anchor="middle">loss weight 0</text>
+<rect class="fig-box" x="295.8" y="35" width="272.1" height="60" rx="6"/>
+<text class="fig-text" x="431.85" y="61.75" text-anchor="middle">user clause</text>
+<text class="fig-small" x="431.85" y="79.25" text-anchor="middle">loss weight 0</text>
+<rect class="fig-box-accent" x="571.9" y="35" width="169.1" height="60" rx="6"/>
+<text class="fig-text" x="656.45" y="61.75" text-anchor="middle">answer</text>
+<text class="fig-small" x="656.45" y="79.25" text-anchor="middle">JSON + end, weight 1</text>
+<text class="fig-small" x="293.429" y="120" text-anchor="middle">119 tokens: context only</text>
+<text class="fig-small" x="658.429" y="120" text-anchor="middle">37 tokens: learned</text>
+<text class="fig-small" x="380" y="160" text-anchor="middle">Unmasked, 76% of the gradient would go to reproducing the prompt</text>
+<text class="fig-small" x="380" y="185" text-anchor="middle">Mask the end token out and the model never learns to stop</text>
+<text class="fig-small" x="380" y="210" text-anchor="middle">Counts from the lab’s smoke run; the system/user split is illustrative</text>
+</svg>

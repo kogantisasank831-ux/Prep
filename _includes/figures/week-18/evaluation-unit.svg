@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w18-unit-title w18-unit-desc">
+<title id="w18-unit-title">From one case to one run</title>
+<desc id="w18-unit-desc">A dataset holds versioned cases. Each case is one input plus declared success criteria. A trial is one candidate attempt at one case and produces an observation: end state, tool calls, steps, escalation, cost, latency and unsafe actions. Graders each score one aspect of the observation. A run collects all observations, scores and aggregates for one candidate version.</desc>
+<defs>
+<marker id="w18-unit-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-unit-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-unit-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-unit-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="40" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="79.2" y="73" text-anchor="middle">Case</text>
+<text class="fig-small" x="79.2" y="90.5" text-anchor="middle">input + success</text>
+<text class="fig-small" x="79.2" y="108" text-anchor="middle">criteria</text>
+<rect class="fig-box-alt" x="165.4" y="40" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="229.6" y="73" text-anchor="middle">Trial</text>
+<text class="fig-small" x="229.6" y="90.5" text-anchor="middle">one candidate</text>
+<text class="fig-small" x="229.6" y="108" text-anchor="middle">attempt</text>
+<polyline class="fig-arrow fig-arrow-accent" points="145.4,85 163.4,85" marker-end="url(#w18-unit-head-accent)"/>
+<rect class="fig-box" x="315.8" y="40" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="380" y="73" text-anchor="middle">Observation</text>
+<text class="fig-small" x="380" y="90.5" text-anchor="middle">end state, tools,</text>
+<text class="fig-small" x="380" y="108" text-anchor="middle">steps, cost, actions</text>
+<polyline class="fig-arrow fig-arrow-accent" points="295.8,85 313.8,85" marker-end="url(#w18-unit-head-accent)"/>
+<rect class="fig-box-accent" x="466.2" y="40" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="530.4" y="73" text-anchor="middle">Graders</text>
+<text class="fig-small" x="530.4" y="90.5" text-anchor="middle">one aspect</text>
+<text class="fig-small" x="530.4" y="108" text-anchor="middle">each</text>
+<polyline class="fig-arrow fig-arrow-accent" points="446.2,85 464.2,85" marker-end="url(#w18-unit-head-accent)"/>
+<rect class="fig-box-accent" x="616.6" y="40" width="128.4" height="90" rx="10"/>
+<text class="fig-text" x="680.8" y="73" text-anchor="middle">Run</text>
+<text class="fig-small" x="680.8" y="90.5" text-anchor="middle">28 scores +</text>
+<text class="fig-small" x="680.8" y="108" text-anchor="middle">aggregates</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.6,85 614.6,85" marker-end="url(#w18-unit-head-accent)"/>
+<text class="fig-small" x="380" y="175" text-anchor="middle">candidate procurement-agent-v1.0.0 · dataset week18-procurement-agent-v1 @ 1.0.0 + SHA-256</text>
+<text class="fig-small" x="380" y="205" text-anchor="middle">Model-backed agents need several trials per case; this deterministic lab needs one</text>
+</svg>

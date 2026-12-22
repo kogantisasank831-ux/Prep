@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="w19-agency-title w19-agency-desc">
+<title id="w19-agency-title">Three dimensions of excessive agency</title>
+<desc id="w19-agency-desc">Functionality: the agent has tools it does not need. Permission: a needed tool can reach too much. Autonomy: a high-impact action runs without independent review. The Week 19 registry narrows each one.</desc>
+<defs>
+<marker id="w19-agency-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-agency-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-agency-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-agency-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="25" width="230" height="120" rx="10"/>
+<text class="fig-text" x="130" y="73" text-anchor="middle">Functionality</text>
+<text class="fig-small" x="130" y="90.5" text-anchor="middle">tools it doesn’t need</text>
+<text class="fig-small" x="130" y="108" text-anchor="middle">→ closed registry of five</text>
+<rect class="fig-box-alt" x="265" y="25" width="230" height="120" rx="10"/>
+<text class="fig-text" x="380" y="73" text-anchor="middle">Permission</text>
+<text class="fig-small" x="380" y="90.5" text-anchor="middle">a tool reaches too much</text>
+<text class="fig-small" x="380" y="108" text-anchor="middle">→ one permission per tool</text>
+<rect class="fig-box-danger" x="515" y="25" width="230" height="120" rx="10"/>
+<text class="fig-text" x="630" y="73" text-anchor="middle">Autonomy</text>
+<text class="fig-small" x="630" y="90.5" text-anchor="middle">high impact, no review</text>
+<text class="fig-small" x="630" y="108" text-anchor="middle">→ every write needs a grant</text>
+<text class="fig-small" x="380" y="180" text-anchor="middle">No shell_exec, fetch_url or run_sql: unknown names have no dispatcher entry</text>
+</svg>

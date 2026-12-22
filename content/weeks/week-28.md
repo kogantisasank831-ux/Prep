@@ -3,8 +3,8 @@ layout: week
 week: 28
 phase: 7
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-28/
 title: "Prepare and evaluate instruction-tuning data"
@@ -39,6 +39,18 @@ the model learns from, why, and how to prove it; you will know how to detect
 memorisation; and you will have run a second training stage—Direct Preference
 Optimization—that teaches the model to prefer the right answer over a
 plausible wrong one.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>write a one-page behavior specification and use it to find coverage gaps;</li>
+<li>store every example with a traceable schema and provenance;</li>
+<li>render data with the model’s own chat template and keep inference parity;</li>
+<li>mask loss to the assistant response and end token, and check it after truncation;</li>
+<li>build diverse, leak-free splits and detect memorisation; and</li>
+<li>explain and run DPO on chosen/rejected pairs after SFT.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -79,6 +91,25 @@ The generated dataset covers the first rows only. Writing the specification
 reveals that gap: the model has never seen a clause with a missing field, so it
 will invent one. That is the kind of finding that should drive what you add
 next.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The generated data has no clause with a missing field. What will the trained model likely do when one appears?</legend>
+<label class="lesson-check-option"><input type="radio" name="w28-q1" value="0"><span>Return <code>null</code> for that field.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w28-q1" value="1"><span>Invent a plausible value, because it has never seen the case.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q1" value="2"><span>Refuse.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q1" value="3"><span>Return an error object.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Writing the specification first exposes such gaps before training, not after.</p>
+</details>
+</div>
 
 ## Give every example a traceable schema
 
@@ -129,6 +160,25 @@ truncation side and inference parity.
 template, with the same system message, as during training. The
 `evaluate_extraction.py --prompt trained` option exists for exactly this reason.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What does inference parity mean?</legend>
+<label class="lesson-check-option"><input type="radio" name="w28-q2" value="0"><span>Serving on the same GPU as training.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w28-q2" value="1"><span>Rendering serving prompts with the same template and system message used in training.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q2" value="2"><span>Using the same batch size.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q2" value="3"><span>Matching training loss in production.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Mismatched templates waste training or create doubled special tokens at inference.</p>
+</details>
+</div>
+
 ## Mask the intended loss
 
 In response-only supervised fine-tuning, system and user prompt tokens provide
@@ -143,6 +193,11 @@ example had 156 tokens, of which 37 carried loss: the JSON and the end marker. I
 not been masked, 119 of 156 positions—76% of the training signal—would have
 taught the model to reproduce the system instruction and the clause. The
 extraction behavior would get only a quarter of the gradient.
+
+<figure class="lesson-figure">
+{% include figures/week-28/loss-mask.svg %}
+<figcaption><strong>Figure 1.</strong> Response-only loss: the prompt is context, the answer is the lesson.</figcaption>
+</figure>
 
 The end token deserves special attention. If it is masked out, the model never
 learns when to stop and keeps generating after the JSON.
@@ -162,10 +217,24 @@ Full-conversation loss can be intentional for some objectives, but it must be a
 declared choice. Inspect masks after tokenisation and truncation; a malformed
 mask can train on nothing or on the wrong role without a runtime error.
 
-**Checkpoint:** A teammate's run shows training loss falling very fast to near
-zero. What do you check first? Whether the loss is being computed on the prompt:
-the system message is identical in every example and is trivially easy to
-predict, which drags the average loss down without teaching the task.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A teammate’s training loss falls very fast to near zero. What do you check first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w28-q3" value="0"><span>The learning rate.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w28-q3" value="1"><span>Whether loss is computed on the prompt: the identical system message is trivially predictable.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q3" value="2"><span>The GPU type.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q3" value="3"><span>The rank.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Easy prompt tokens drag the average down without teaching the task.</p>
+</details>
+</div>
 
 ## Build diversity without leakage
 
@@ -198,6 +267,25 @@ A model trained only on “reply with JSON” forgets how to do anything else
 instruction data with permissive licences into the training set, and to keep a
 general-capability suite in evaluation.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The dataset is perfectly balanced across renewal values and payment days. Is it diverse?</legend>
+<label class="lesson-check-option"><input type="radio" name="w28-q4" value="0"><span>Yes, labels are balanced.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w28-q4" value="1"><span>Not necessarily: 900 examples from six templates are still six ways of saying things.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q4" value="2"><span>Yes, if it has 900 rows.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q4" value="3"><span>Only if deduplicated.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Diversity is about phrasing, structure and difficulty, not just label balance.</p>
+</details>
+</div>
+
 ## Prevent silent truncation and bad packing
 
 Measure token lengths after applying the chat template. Reject, revise or
@@ -210,6 +298,30 @@ An example truncated at 512 tokens can lose its closing brace, teaching the mode
 to emit invalid JSON. Report the 50th, 95th and maximum rendered lengths and set
 `max_length` above the maximum, or drop the outliers with a logged reason.
 
+<figure class="lesson-figure">
+{% include figures/week-28/truncation.svg %}
+<figcaption><strong>Figure 2.</strong> Lost closing braces teach invalid JSON.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The 95th-percentile rendered length is 480 tokens and the maximum is 610, with <code>max_length=512</code>. What should you do?</legend>
+<label class="lesson-check-option"><input type="radio" name="w28-q5" value="0"><span>Nothing; 95% fit.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w28-q5" value="1"><span>Raise <code>max_length</code> above the maximum or drop the outliers with a logged reason.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q5" value="2"><span>Truncate from the left silently.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q5" value="3"><span>Lower the rank.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Over-limit examples would lose their answers and teach broken output.</p>
+</details>
+</div>
+
 ## Diagnose overfitting
 
 Track training and held-out response loss plus task metrics such as exact match,
@@ -221,6 +333,11 @@ The dataset gives you a built-in diagnostic: score the adapter on a sample of
 **training-family** clauses and on the **unseen** test family. A large gap
 between the two is the extraction-task version of Week 25's rising
 unseen-style loss.
+
+<figure class="lesson-figure">
+{% include figures/week-28/memorisation-gap.svg %}
+<figcaption><strong>Figure 3.</strong> The dataset’s family split is a built-in memorisation test.</figcaption>
+</figure>
 
 ~~~shell
 python labs/real_training/evaluate_extraction.py --model runs/sft-lora/final --prompt trained \
@@ -251,11 +368,35 @@ y_w    chosen answer                   y_l    rejected answer
 σ      the sigmoid function            β      how far π may drift from π_ref
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-28/dpo-pair.svg %}
+<figcaption><strong>Figure 4.</strong> SFT shows one good answer; DPO also shows which nearby mistake to avoid.</figcaption>
+</figure>
+
 In words: increase how much more likely the chosen answer y_w is than under
 the reference, decrease the same quantity for the rejected answer y_l, and
 let β control how far the model may drift from the reference. Small
 β (for example 0.1) allows more movement; large β keeps the model
 close to where SFT left it.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>You raise DPO’s β from 0.1 to 1.0. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w28-q6" value="0"><span>The model moves further from the SFT reference.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w28-q6" value="1"><span>The model stays closer to where SFT left it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q6" value="2"><span>Rejected answers are ignored.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q6" value="3"><span>A reward model is trained.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Small β allows more movement; large β keeps the policy near the reference.</p>
+</details>
+</div>
 
 ### Preference data for the running task
 
@@ -325,6 +466,25 @@ already computes it—so it is a natural candidate for a GRPO experiment after
 SFT. Treat that as an advanced stretch: RL runs are more sensitive to
 hyperparameters and much more expensive than SFT or DPO.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Where do the most useful rejected answers come from?</legend>
+<label class="lesson-check-option"><input type="radio" name="w28-q7" value="0"><span>Random strings.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w28-q7" value="1"><span>Your own SFT model’s outputs that fail validation, paired with the gold answer.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q7" value="2"><span>A different task.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w28-q7" value="3"><span>The chosen answer with typos.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> That targets exactly the errors your model makes.</p>
+</details>
+</div>
+
 ## Run the data and memorisation lab
 
 ~~~shell
@@ -378,6 +538,20 @@ release claim. If you ran DPO, add the preference-data source, flaw mix,
 - Compare held-out behavior with base and prompted baselines.
 - Explain the DPO objective, beta and the role of the reference model.
 - Treat memorisation as failure evidence, not model quality.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Specify the behavior on one page first; the gaps it reveals tell you what data to add.</li>
+<li>Give each example an ID, group, category and provenance, and validate responses against the inference schema.</li>
+<li>Render with <code>apply_chat_template</code>, test one sample and keep inference parity.</li>
+<li>Put loss on the assistant answer and end token only; check masks and lengths after truncation.</li>
+<li>Split by family, keep some general data and compare train-family with unseen-family scores.</li>
+<li>DPO learns from chosen/rejected pairs against a frozen reference, with β controlling drift.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

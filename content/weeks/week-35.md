@@ -3,7 +3,7 @@ layout: week
 week: 35
 phase: 8
 status: approved
-version: 1.0.1
+version: 1.1.0
 last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-35/
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-35/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>decide whether a gap needs fine-tuning, prompting or RAG, and write the decision down with baselines;</li>
+<li>estimate training memory for full fine-tuning, LoRA and QLoRA, and count LoRA parameters by hand;</li>
+<li>explain NF4, blockwise and double quantisation, paged optimisers and why QLoRA merges into a 16-bit base;</li>
+<li>compare adapters, prefix and prompt tuning, IA3, BitFit and DoRA by what trains and whether it merges;</li>
+<li>choose among DPO, IPO, KTO, ORPO, SimPO and GRPO for the data you have; and</li>
+<li>build leak-free splits and a completion-only loss mask, run QLoRA, and ship only through a gate.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -87,6 +99,25 @@ Write the decision down before training:
 If the prompted baseline already meets the bar, stop. You have saved a
 training pipeline, a model artefact to maintain and a new failure surface.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A support bot doesn’t know the returns policy, which changes every month and must be cited. What do you try first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q1" value="0"><span>Full fine-tuning on the policy.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q1" value="1"><span>RAG over the current policy document.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q1" value="2"><span>QLoRA on the policy text.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q1" value="3"><span>DPO with policy-compliant answers as chosen.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Fine-tuning teaches behaviour; RAG supplies knowledge. Facts that change and must be cited belong in retrieval, not in weights.</p>
+</details>
+</div>
+
 ## The method map
 
 Every fine-tuning method answers one question: which numbers are allowed to
@@ -113,6 +144,25 @@ consuming context.
 Preference methods are a different axis. They describe the **objective**
 (what signal you learn from), not **which parameters** change. You can run
 DPO with full fine-tuning, LoRA or QLoRA.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Can you run DPO with QLoRA adapters?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q2" value="0"><span>No, DPO needs full fine-tuning.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q2" value="1"><span>Yes. Preference methods choose the objective; LoRA, QLoRA or full tuning choose which parameters change.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q2" value="2"><span>Only with a reward model.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q2" value="3"><span>Only for models under 1 B parameters.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The method map has two axes: which numbers may change, and what signal they learn from.</p>
+</details>
+</div>
 
 ## Full fine-tuning
 
@@ -142,6 +192,11 @@ dense-1.7b     1,720,567,808    27.0 GiB    4.8 GiB    2.9 GiB
 dense-8b       8,030,261,248   121.4 GiB   17.3 GiB    7.7 GiB
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-35/memory.svg %}
+<figcaption><strong>Figure 1.</strong> The lab’s <code>demo memory</code> estimates on one scale. The dashed line is a free Colab T4.</figcaption>
+</figure>
+
 The 8 B count matches the published size of Llama 3.1 8B exactly; the 0.5 B
 count matches Qwen2.5-0.5B once its 27,648 attention bias values are added.
 That is how you check a memory model: derive the parameter count from the
@@ -159,6 +214,25 @@ per task. Use a learning rate about ten times smaller than for adapters
 **catastrophic forgetting**: the model gets better at your task and worse at
 everything else. Measure it (see "Evaluate and decide").
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Roughly how much memory does full fine-tuning of an 8 B model with mixed-precision AdamW need, before activations?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q3" value="0"><span>About 16 GiB</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q3" value="1"><span>About 32 GiB</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q3" value="2"><span>About 120 GiB, at roughly 16 bytes per parameter</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q3" value="3"><span>About 8 GiB</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> 2 + 2 + 4 + 8 bytes per parameter for weights, gradients, master weights and AdamW moments. That is why it needs several sharded 80 GB GPUs.</p>
+</details>
+</div>
+
 ## LoRA in depth
 
 LoRA (low-rank adaptation) freezes a weight matrix `W` of shape
@@ -167,6 +241,11 @@ LoRA (low-rank adaptation) freezes a weight matrix `W` of shape
 ~~~text
 W' = W + (alpha / r) · B · A        A: r × in,   B: out × r,   r ≪ min(in, out)
 ~~~
+
+<figure class="lesson-figure">
+{% include figures/week-35/lora.svg %}
+<figcaption><strong>Figure 2.</strong> Rank r is the width of the thin matrices; merging adds the product into W.</figcaption>
+</figure>
 
 `A` starts random and `B` starts at zero, so at step zero `W' = W` and the
 model behaves exactly like the base. Only `A` and `B` get gradients and
@@ -193,6 +272,25 @@ heads of width 128, 28 layers) with rank 16 on all seven linear layers:
 Grouped-query attention makes `k_proj` and `v_proj` narrower than `q_proj`,
 which is why they cost less. The lab's counts match PEFT's own
 `print_trainable_parameters` on a small model of the same shape.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>How many parameters does rank-8 LoRA add to a <code>k_proj</code> of 2048 → 1024?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q4" value="0"><span>16,384</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q4" value="1"><span>24,576</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q4" value="2"><span>2,097,152</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q4" value="3"><span>49,152</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> r × (in + out) = 8 × 3,072 = 24,576. At rank 16 it is the 49,152 in the table.</p>
+</details>
+</div>
 
 ### Rank, alpha and the scale
 
@@ -260,6 +358,11 @@ python -m labs.week_35.demo nf4
 levels: -1.0, -0.6962, -0.5251, -0.3949, -0.2844, -0.1848, -0.0910, 0.0,
          0.0796, 0.1609, 0.2461, 0.3379, 0.4407, 0.5626, 0.7230, 1.0
 ~~~
+
+<figure class="lesson-figure">
+{% include figures/week-35/nf4.svg %}
+<figcaption><strong>Figure 3.</strong> Same 16 levels, placed where the weights are.</figcaption>
+</figure>
 
 The lab computes these from `statistics.NormalDist` with QLoRA's offset of
 0.9677083, and the test suite checks them against the table hard-coded in
@@ -333,6 +436,25 @@ The merged model is not bit-identical to "4-bit base plus adapter", so the
 lab's gate requires evaluating the merged artefact and checking it agrees
 with the adapter you tested.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why merge a QLoRA adapter into a 16-bit copy of the base rather than the 4-bit one?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q5" value="0"><span>4-bit weights cannot be loaded for serving.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q5" value="1"><span>Merging into 4-bit re-quantises the small update and loses most of it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q5" value="2"><span>PEFT forbids it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q5" value="3"><span>The adapter is in 4 bits too.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Then evaluate the merged artefact: it is not bit-identical to the 4-bit base plus adapter you tested.</p>
+</details>
+</div>
+
 ## Other parameter-efficient methods
 
 LoRA is the default, but the alternatives explain design choices you will
@@ -353,6 +475,11 @@ ia3            229,376   0.013%      yes
 prompt          40,960   0.002%      no    (20 virtual tokens)
 bitfit               0   0%          yes   (this architecture has no biases)
 ~~~
+
+<figure class="lesson-figure">
+{% include figures/week-35/peft.svg %}
+<figcaption><strong>Figure 4.</strong> Log scale: each step to the right is ten times more parameters.</figcaption>
+</figure>
 
 **Bottleneck adapters** insert a small down-projection, nonlinearity and
 up-projection after the attention and MLP sublayers, with a residual
@@ -393,6 +520,25 @@ method touches on *your* architecture.
 - For serving many variants, LoRA adapters also win: servers such as vLLM can
   keep one base model in memory and swap adapters per request
   (`--enable-lora`), because an adapter is a few tens of megabytes.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Serving must cost exactly what the base model costs per token. Which method is ruled out?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q6" value="0"><span>LoRA</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q6" value="1"><span>IA3</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q6" value="2"><span>Bottleneck adapters, which sit in series on the forward path and cannot be merged</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q6" value="3"><span>DoRA</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Mergeable changes fold into the weights. Adapters add layers, and soft prompts consume context.</p>
+</details>
+</div>
 
 ## Preference tuning
 
@@ -514,6 +660,25 @@ simpo_after_learning 0.4032
 orpo                 total 0.4252 = nll 0.40 + 0.1 × odds-ratio 0.2517
 ~~~
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Your product collects thumbs up and thumbs down on single answers, never side-by-side pairs. Which objective fits that data?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q7" value="0"><span>DPO</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q7" value="1"><span>SimPO</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q7" value="2"><span>KTO</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q7" value="3"><span>ORPO</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> KTO learns from single answers labelled desirable or undesirable. DPO, IPO, ORPO and SimPO all need chosen and rejected pairs.</p>
+</details>
+</div>
+
 ## Build the data
 
 The running task: Fenmoor Wind Cooperative (fictional) needs technician
@@ -552,6 +717,11 @@ the test score measures memory, not skill. The lab splits two ways:
   fourth, `handover`, that the model never sees during training. A large
   gap between the two halves means the model learned surface patterns.
 
+<figure class="lesson-figure">
+{% include figures/week-35/data-split.svg %}
+<figcaption><strong>Figure 5.</strong> The held-out family tests skill; the leakage check keeps the test honest.</figcaption>
+</figure>
+
 Keep about 5 to 10% of examples as cases where the right answer is a refusal
 or an error. Without them a tuned model learns to always produce a work
 order, inventing a turbine id when there is none.
@@ -579,6 +749,11 @@ example 0: 153 tokens, 26 carry loss
 loss-bearing text: '{"turbine": "FM-15", "component": "generator", "severity": "stop", "crane": true}<|im_end|>'
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-35/loss-mask.svg %}
+<figcaption><strong>Figure 6.</strong> The verified smoke run’s first example, by segment.</figcaption>
+</figure>
+
 Only the answer and the end-of-turn token carry loss. The end token matters:
 it is how the model learns to stop.
 
@@ -588,6 +763,25 @@ For a narrow format-and-policy task, a few hundred to a few thousand clean
 examples is typical for adapters. Quality beats quantity: duplicates,
 inconsistent labels and examples that contradict the policy do more harm
 than a smaller set. Fix the data before tuning hyperparameters.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why keep 5 to 10% of training examples whose right answer is <code>{"error": "missing_turbine"}</code>?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q8" value="0"><span>To balance the severities.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q8" value="1"><span>Without them the tuned model learns to always produce a work order and invents a turbine id.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q8" value="2"><span>To lower the loss.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q8" value="3"><span>Because TRL requires it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A model only learns to refuse or error out if training shows it when to.</p>
+</details>
+</div>
 
 ## Run the QLoRA lab
 
@@ -675,6 +869,25 @@ What the training script does, in order:
 Compare the peak memory in `run.json` with `demo memory`. The estimate is a
 planning number; the measurement is the fact.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>600 examples, batch size 8, gradient accumulation 2, two epochs. How many optimiser steps?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q9" value="0"><span>150</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q9" value="1"><span>76</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q9" value="2"><span>75</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q9" value="3"><span>38</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> 75 micro-batches per epoch, ceil(75 / 2) = 38 updates per epoch, 76 over two. Warm-up of 0.05 is then about 4 steps.</p>
+</details>
+</div>
+
 ### Reading the run
 
 | What you see | Likely cause | What to do |
@@ -741,6 +954,11 @@ qlora-overfit  FAIL  fails_to_generalise_to_unseen_phrasing,
                      forgetting_on_general_probes, merged_artefact_not_evaluated
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-35/ship-gate.svg %}
+<figcaption><strong>Figure 7.</strong> Every condition must hold; a mean-only gate would have shipped the over-fitted adapter.</figcaption>
+</figure>
+
 The over-fitted adapter is perfect on familiar phrasing, which is exactly
 why a split by phrasing family and a forgetting check exist. It still beats
 the prompted baseline on average, so a gate that looked only at the mean
@@ -748,6 +966,25 @@ would have shipped it.
 
 `demo score --runs runs/w35` applies the same gate to your real prediction
 files and exits non-zero when the gate fails, so it can run in CI.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which number decides whether the adapter ships?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q10" value="0"><span>The final training loss.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q10" value="1"><span>Exact match on the training set.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q10" value="2"><span>Gate results on held-out test notes, including the merged artefact you will serve.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q10" value="3"><span>Peak GPU memory.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Loss and memory are diagnostics. The decision comes from the gate on the artefact that will serve traffic.</p>
+</details>
+</div>
 
 ## Serve the result
 
@@ -764,6 +1001,25 @@ files and exits non-zero when the gate fails, so it can run in CI.
 Version the base model revision, tokenizer, adapter, data fingerprint and
 config together, as Week 32 does for prompts. An adapter is only meaningful
 against the exact base it was trained on.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>After merging, you quantise the model to 4-bit GGUF for serving. What must happen next?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-q11" value="0"><span>Nothing; it is the same model.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-q11" value="1"><span>Run the gate again: quantised weights are a new artefact with their own quality change.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q11" value="2"><span>Retrain the adapter.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-q11" value="3"><span>Only check latency.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Version and evaluate each artefact you ship: base revision, tokenizer, adapter, data fingerprint and config together.</p>
+</details>
+</div>
 
 ## Know what this lab proves
 
@@ -832,6 +1088,20 @@ You are done when you can show:
 - a loss-mask printout that shows only the answer and end token;
 - base, prompted, adapter and merged predictions scored by the gate, with
   the decision and its reasons.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Fine-tuning teaches behaviour, RAG supplies knowledge; measure base, prompted and RAG baselines first.</li>
+<li>Full fine-tuning costs about 16 bytes per parameter; LoRA trains r × (in + out) per adapted layer and merges.</li>
+<li>QLoRA stores the base in NF4 with double quantisation and computes in 16 bits; merge into a 16-bit base and re-evaluate.</li>
+<li>Mergeable methods cost nothing at inference; adapters and soft prompts stay on the path. Check what a method touches on your architecture.</li>
+<li>Pick the preference objective for your data: DPO by default, ORPO for one stage, KTO for thumbs, GRPO for checkable rewards.</li>
+<li>Split by phrasing family, mask the prompt, and ship only the artefact that passes every gate condition.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

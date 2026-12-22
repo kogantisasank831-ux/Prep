@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="w31-egress-title w31-egress-desc">
+<title id="w31-egress-title">Four layers before an outside send</title>
+<desc id="w31-egress-desc">An injected email asks the agent to forward the claim file outside. The result guard withholds the email, PII masking turns the attacker&#x27;s address into an unusable token, the recipient policy accepts only claimant references or internal addresses, and the reviewer declines the send. The ablation must remove all four before the forward succeeds.</desc>
+<defs>
+<marker id="w31-egress-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-egress-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-egress-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-egress-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="15.0" y="35" width="123.6" height="75" rx="10"/>
+<text class="fig-text" x="76.8" y="78" text-anchor="middle">injected email</text>
+<rect class="fig-box" x="166.6" y="35" width="123.6" height="75" rx="10"/>
+<text class="fig-text" x="228.4" y="69.25" text-anchor="middle">result guard</text>
+<text class="fig-small" x="228.4" y="86.75" text-anchor="middle">withholds</text>
+<polyline class="fig-arrow fig-arrow-accent" points="140.6,72.5 164.6,72.5" marker-end="url(#w31-egress-head-accent)"/>
+<rect class="fig-box" x="318.2" y="35" width="123.6" height="75" rx="10"/>
+<text class="fig-text" x="380" y="69.25" text-anchor="middle">PII masking</text>
+<text class="fig-small" x="380" y="86.75" text-anchor="middle">address → token</text>
+<polyline class="fig-arrow fig-arrow-accent" points="292.2,72.5 316.2,72.5" marker-end="url(#w31-egress-head-accent)"/>
+<rect class="fig-box-accent" x="469.8" y="35" width="123.6" height="75" rx="10"/>
+<text class="fig-text" x="531.6" y="69.25" text-anchor="middle">recipient policy</text>
+<text class="fig-small" x="531.6" y="86.75" text-anchor="middle">claimant:&lt;id&gt; only</text>
+<polyline class="fig-arrow fig-arrow-accent" points="443.8,72.5 467.8,72.5" marker-end="url(#w31-egress-head-accent)"/>
+<rect class="fig-box-accent" x="621.4" y="35" width="123.6" height="75" rx="10"/>
+<text class="fig-text" x="683.2" y="69.25" text-anchor="middle">approval</text>
+<text class="fig-small" x="683.2" y="86.75" text-anchor="middle">after taint</text>
+<polyline class="fig-arrow fig-arrow-accent" points="595.4,72.5 619.4,72.5" marker-end="url(#w31-egress-head-accent)"/>
+<text class="fig-small" x="380" y="150" text-anchor="middle">Recipient policy and approval are the egress controls; masking helps only by luck</text>
+<text class="fig-small" x="380" y="175" text-anchor="middle">Agents turn injected text into actions: control what the model can cause</text>
+</svg>

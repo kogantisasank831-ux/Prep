@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="w35-memory-title w35-memory-desc">
+<title id="w35-memory-title">Training memory by method</title>
+<desc id="w35-memory-desc">Estimated training memory at batch 4, 512 tokens, with checkpointing and 1 GiB overhead. 0.5 B: full 8.5 GiB, LoRA 2.2, QLoRA 1.7. 1.7 B: full 27.0, LoRA 4.8, QLoRA 2.9. 8 B: full 121.4, LoRA 17.3, QLoRA 7.7. Only QLoRA fits the 8 B model on a 16 GB T4.</desc>
+<defs>
+<marker id="w35-memory-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-memory-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-memory-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-memory-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="330" y="8" width="14" height="14" rx="3"/>
+<text class="fig-small" x="350" y="20" text-anchor="start">full</text>
+<rect class="fig-box-alt" x="410" y="8" width="14" height="14" rx="3"/>
+<text class="fig-small" x="430" y="20" text-anchor="start">LoRA r16</text>
+<rect class="fig-box-accent" x="520" y="8" width="14" height="14" rx="3"/>
+<text class="fig-small" x="540" y="20" text-anchor="start">QLoRA r16</text>
+<text class="fig-small" x="108" y="80" text-anchor="end">dense-0.5b</text>
+<rect class="fig-box" x="120" y="50" width="38.1" height="15" rx="3"/>
+<text class="fig-small" x="197.68" y="62" text-anchor="start">8.5 GiB</text>
+<rect class="fig-box-alt" x="120" y="69" width="9.9" height="15" rx="3"/>
+<text class="fig-small" x="135.856" y="81" text-anchor="start">2.2 GiB</text>
+<rect class="fig-box-accent" x="120" y="88" width="7.6" height="15" rx="3"/>
+<text class="fig-small" x="133.616" y="100" text-anchor="start">1.7 GiB</text>
+<text class="fig-small" x="108" y="152" text-anchor="end">dense-1.7b</text>
+<rect class="fig-box" x="120" y="122" width="121.0" height="15" rx="3"/>
+<text class="fig-small" x="246.96" y="134" text-anchor="start">27.0 GiB</text>
+<rect class="fig-box-alt" x="120" y="141" width="21.5" height="15" rx="3"/>
+<text class="fig-small" x="197.68" y="153" text-anchor="start">4.8 GiB</text>
+<rect class="fig-box-accent" x="120" y="160" width="13.0" height="15" rx="3"/>
+<text class="fig-small" x="197.68" y="172" text-anchor="start">2.9 GiB</text>
+<text class="fig-small" x="108" y="224" text-anchor="end">dense-8b</text>
+<rect class="fig-box" x="120" y="194" width="543.9" height="15" rx="3"/>
+<text class="fig-small" x="669.872" y="206" text-anchor="start">121.4 GiB</text>
+<rect class="fig-box-alt" x="120" y="213" width="77.5" height="15" rx="3"/>
+<text class="fig-small" x="203.504" y="225" text-anchor="start">17.3 GiB</text>
+<rect class="fig-box-accent" x="120" y="232" width="34.5" height="15" rx="3"/>
+<text class="fig-small" x="197.68" y="244" text-anchor="start">7.7 GiB</text>
+<polyline class="fig-arrow fig-arrow-danger" points="191.7,40 191.7,262"/>
+<text class="fig-label fig-label-danger" x="195.68" y="280" text-anchor="start">16 GB T4</text>
+</svg>

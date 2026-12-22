@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w19-undo-title w19-undo-desc">
+<title id="w19-undo-title">Reversal is a new, checked action</title>
+<desc id="w19-undo-desc">review_flag_set returns a receipt with prior value, new value and an undo token. Reversal needs the review_flag:revert permission, a fresh human grant for the reversal call, the same tenant, an unused token and current state still equal to the written value. If state moved on, the result is undo_conflict rather than a blind rollback.</desc>
+<defs>
+<marker id="w19-undo-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-undo-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-undo-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w19-undo-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="40" width="190" height="110" rx="10"/>
+<text class="fig-text" x="110" y="83" text-anchor="middle">review_flag_set</text>
+<text class="fig-small" x="110" y="100.5" text-anchor="middle">receipt: prior, new,</text>
+<text class="fig-small" x="110" y="118" text-anchor="middle">undo token</text>
+<rect class="fig-box-alt" x="250" y="12" width="210" height="28" rx="6"/>
+<text class="fig-small" x="355" y="30.25" text-anchor="middle">revert permission</text>
+<rect class="fig-box-alt" x="250" y="46" width="210" height="28" rx="6"/>
+<text class="fig-small" x="355" y="64.25" text-anchor="middle">fresh grant</text>
+<rect class="fig-box-alt" x="250" y="80" width="210" height="28" rx="6"/>
+<text class="fig-small" x="355" y="98.25" text-anchor="middle">same tenant</text>
+<rect class="fig-box-alt" x="250" y="114" width="210" height="28" rx="6"/>
+<text class="fig-small" x="355" y="132.25" text-anchor="middle">token unused</text>
+<rect class="fig-box-alt" x="250" y="148" width="210" height="28" rx="6"/>
+<text class="fig-small" x="355" y="166.25" text-anchor="middle">state still = written</text>
+<polyline class="fig-arrow" points="207,95 248,95" marker-end="url(#w19-undo-head)"/>
+<rect class="fig-box-accent" x="505" y="25" width="240" height="60" rx="10"/>
+<text class="fig-text" x="625" y="51.75" text-anchor="middle">reversed</text>
+<text class="fig-small" x="625" y="69.25" text-anchor="middle">own approval + audit event</text>
+<rect class="fig-box-danger" x="505" y="105" width="240" height="60" rx="10"/>
+<text class="fig-text" x="625" y="131.75" text-anchor="middle">undo_conflict</text>
+<text class="fig-small" x="625" y="149.25" text-anchor="middle">newer change is kept</text>
+<polyline class="fig-arrow fig-arrow-accent" points="462,70 503,55" marker-end="url(#w19-undo-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="462,130 503,135" marker-end="url(#w19-undo-head-danger)"/>
+<text class="fig-small" x="380" y="205" text-anchor="middle">Reversible is not idempotent: undo compensates after an effect</text>
+</svg>

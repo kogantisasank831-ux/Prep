@@ -3,8 +3,8 @@ layout: week
 week: 27
 phase: 7
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-27/
 title: "Choose and evaluate full fine-tuning, LoRA and QLoRA"
@@ -34,6 +34,18 @@ notice periods on unusual phrasing.
 Should you fine-tune it? If so, should you update all 600 million parameters, or
 train a small adapter? This week answers those questions with arithmetic you
 can check and an experiment you can run.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>decide whether a measured gap justifies fine-tuning over prompting or RAG;</li>
+<li>compare full fine-tuning, LoRA and QLoRA by what they update and what they risk;</li>
+<li>compute LoRA parameter counts from rank, shapes and target modules, and reason about α/r;</li>
+<li>estimate training memory per parameter and see when QLoRA matters;</li>
+<li>control stability with versioned runs, held-out selection and several seeds; and</li>
+<li>gate release on domain gain without forgetting or safety regression.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -65,6 +77,11 @@ instruction gaps; RAG may solve changing factual knowledge. Fine-tuning is a
 candidate when repeatable behavior, terminology, style or task mapping remains
 weak after simpler controls.
 
+<figure class="lesson-figure">
+{% include figures/week-27/adaptation-gap.svg %}
+<figcaption><strong>Figure 1.</strong> Without a baseline, any gain is uninterpretable.</figcaption>
+</figure>
+
 A useful decision table:
 
 | Symptom | Try first | Fine-tuning helps when… |
@@ -86,6 +103,25 @@ python labs/real_training/evaluate_extraction.py --model Qwen/Qwen3-0.6B --promp
 
 The few-shot score is the number fine-tuning must beat. Without it, any gain is
 uninterpretable.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Supplier payment terms change every month. What should you try first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w27-q1" value="0"><span>Full fine-tuning.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q1" value="1"><span>LoRA.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w27-q1" value="2"><span>RAG.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q1" value="3"><span>QLoRA.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Fine-tuning is almost never the right tool for facts that change.</p>
+</details>
+</div>
 
 ## Compare the three approaches
 
@@ -116,6 +152,11 @@ and B receive gradients.
 Take one weight matrix in Qwen3-0.6B: the query projection, which maps a
 1,024-dimensional hidden state to 2,048 dimensions (16 heads × 128). Its weight
 W has shape 2,048 × 1,024, which is 2,097,152 numbers.
+
+<figure class="lesson-figure">
+{% include figures/week-27/lora-update.svg %}
+<figcaption><strong>Figure 2.</strong> Only A and B get gradients. At step 0, BA = 0, so training starts exactly at the base model.</figcaption>
+</figure>
 
 A full fine-tune learns a change ΔW of the same shape. LoRA instead
 writes ΔW = BA with:
@@ -148,6 +189,25 @@ Common practice is to set α = 2r and keep that ratio while sweeping
 rank. PEFT also offers rank-stabilised LoRA (`use_rslora=True`), which scales by
 α/√r so that larger ranks are not automatically damped.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>You double rank from 16 to 32 but keep α = 32. What else changes?</legend>
+<label class="lesson-check-option"><input type="radio" name="w27-q2" value="0"><span>Nothing.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w27-q2" value="1"><span>The scale α/r halves from 2 to 1, so the adapter’s effective learning rate changes too.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q2" value="2"><span>The base weights unfreeze.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q2" value="3"><span>Memory halves.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Keep α/r fixed (often α = 2r) when sweeping rank, or use rsLoRA’s α/√r scaling.</p>
+</details>
+</div>
+
 ### Target modules
 
 Target modules decide which projections can adapt—attention projections
@@ -179,9 +239,24 @@ output head. It is a sensible default for small models; attention-only targets
 halve the adapter and are worth comparing. Confirm module names by printing
 `model.named_modules()`—they differ between architectures.
 
-**Checkpoint:** Your adapter underfits (training loss plateaus high). Name two
-changes that add capacity. Raise rank (keeping α/r fixed), or add MLP
-projections to the targets. Before either, confirm the data is not the problem.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Your adapter underfits: training loss plateaus high. Which change adds capacity?</legend>
+<label class="lesson-check-option"><input type="radio" name="w27-q3" value="0"><span>Lower the rank.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w27-q3" value="1"><span>Raise rank with α/r fixed, or add MLP projections to the targets, after ruling out data problems.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q3" value="2"><span>Increase dropout.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q3" value="3"><span>Switch to QLoRA.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Capacity comes from rank and target coverage, but check the data first.</p>
+</details>
+</div>
 
 ## Count the memory, not just the weights
 
@@ -206,6 +281,11 @@ LoRA, bf16 base        0.6 × 2  ≈ 1.2 GB         8 × 2  ≈ 16 GB
 QLoRA, 4-bit base      0.6 × 0.5 ≈ 0.3 GB        8 × 0.5 ≈ 4 GB (+ constants)
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-27/training-memory.svg %}
+<figcaption><strong>Figure 3.</strong> Bar length is proportional to estimated memory. QLoRA matters for large models on small GPUs.</figcaption>
+</figure>
+
 Read the right-hand column: full fine-tuning an 8 B model needs a multi-GPU
 setup; LoRA fits on a single 24 GB card; QLoRA fits on much smaller cards. For
 the 0.6 B model, QLoRA saves under a gigabyte and adds kernel complexity—it is
@@ -218,6 +298,25 @@ for much less memory.
 
 These are planning estimates. Measure peak memory on the target GPU; the
 script records `peak_gpu_gib` in `run.json`.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What does gradient checkpointing trade?</legend>
+<label class="lesson-check-option"><input type="radio" name="w27-q4" value="0"><span>Accuracy for speed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w27-q4" value="1"><span>Roughly 20–30% more compute for much less activation memory.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q4" value="2"><span>Optimiser state for gradients.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q4" value="3"><span>Rank for alpha.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Activations are recomputed in the backward pass instead of being stored.</p>
+</details>
+</div>
 
 ## Distinguish QLoRA from quantised inference
 
@@ -244,6 +343,25 @@ learned to correct *that* base; merging it into a bf16 base for serving changes
 the arithmetic slightly, so evaluate the merged artefact you actually serve.
 Second, 4-bit training is slower per step than bf16 LoRA because weights are
 dequantised on the fly.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>An adapter was trained against a 4-bit base and merged into a bf16 base for serving. What should you evaluate?</legend>
+<label class="lesson-check-option"><input type="radio" name="w27-q5" value="0"><span>Only the training run.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w27-q5" value="1"><span>The merged artefact you actually serve, since the arithmetic differs slightly.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q5" value="2"><span>Nothing; merging is exact.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q5" value="3"><span>Only the 4-bit model.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Evaluate what ships, not what was trained.</p>
+</details>
+</div>
 
 ## Run the real fine-tune
 
@@ -291,6 +409,25 @@ What has been verified: the LoRA path runs end to end with the pinned library
 versions against a tiny local model on CPU. The QLoRA path, the default model
 download and GPU timings were not run in the course's environment; record your
 own observations.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The smoke run prints that only the JSON answer and end token carry loss. Why does that matter?</legend>
+<label class="lesson-check-option"><input type="radio" name="w27-q6" value="0"><span>It doesn’t.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w27-q6" value="1"><span>The model learns to produce the answer, not to reproduce the instruction and clause.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q6" value="2"><span>It speeds up tokenization.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q6" value="3"><span>It reduces rank.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Completion-only loss focuses learning on the behavior you want; Week 28 explains it further.</p>
+</details>
+</div>
 
 ## Control stability
 
@@ -343,6 +480,25 @@ LoRA has one operational advantage here: the base is untouched, so you can
 serve several task adapters over one base and remove a bad one without
 retraining. That is an operational benefit, not a safety guarantee.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>After tuning only on “reply with JSON”, the model answers ordinary questions in JSON. What is this, and a usual mitigation?</legend>
+<label class="lesson-check-option"><input type="radio" name="w27-q7" value="0"><span>Overfitting; lower the learning rate only.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w27-q7" value="1"><span>Forgetting from a narrow dataset; mix in a small share of general instruction data and gate on a general suite.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q7" value="2"><span>A tokenizer bug; retrain the tokenizer.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w27-q7" value="3"><span>Normal behavior; ship it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Keep domain, general and safety suites, and require gain without unacceptable regression.</p>
+</details>
+</div>
+
 ## Run the manual adapter experiment
 
 ~~~shell
@@ -394,6 +550,20 @@ you must measure your own.
 - Use domain, retention and safety suites.
 - Compare against prompted and RAG baselines.
 - Keep adapters, configuration and base identity reproducible.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Fine-tune for a measured, stable gap; RAG handles changing facts and prompting handles many format gaps.</li>
+<li>Full fine-tuning updates every weight; LoRA trains small A and B factors; QLoRA trains adapters over a 4-bit frozen base.</li>
+<li>LoRA parameters are r × (in + out) per target; keep α/r fixed when sweeping rank.</li>
+<li>Full fine-tuning needs about 16 bytes per parameter; QLoRA matters mainly for large models on small GPUs.</li>
+<li>Select checkpoints on held-out data, run several seeds and evaluate the artefact you serve.</li>
+<li>Gate release on domain gain with no unacceptable regression on general and safety suites.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

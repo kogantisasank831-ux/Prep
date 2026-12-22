@@ -3,8 +3,8 @@ layout: week
 week: 20
 phase: 5
 status: approved
-version: 1.1.0
-last_reviewed: 2026-11-09
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-20/
 title: "Design failure as a controlled state, not a surprise"
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-20/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>classify failures before choosing to retry, fall back or stop;</li>
+<li>set deadlines and bounded, capped retries only for safe operations;</li>
+<li>treat idempotency as a business contract and honor rate limits with a cap;</li>
+<li>scope circuit breakers to real failure domains;</li>
+<li>declare fallbacks as visible degraded states with compatible contracts; and</li>
+<li>process work through a queue that preserves partial success and owns its dead-letter workflow.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -40,6 +52,11 @@ as:
 - `degraded`: a declared fallback produced a valid but visibly reduced result;
   or
 - `dead_letter`: processing stopped and retained safe diagnostic metadata.
+
+<figure class="lesson-figure">
+{% include figures/week-20/terminal-states.svg %}
+<figcaption><strong>Figure 1.</strong> Three terminal states, one policy path for all five incidents.</figcaption>
+</figure>
 
 If retries, queues and circuit breakers are new, start with the
 [beginner version]({{ '/weeks/week-20/beginner/' | relative_url }}).
@@ -80,6 +97,25 @@ successful supplier response missing `supplier_id` and `risk` becomes
 This classification belongs in trusted adapter code. A model should not decide
 that its own failed write is safe to repeat.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A supplier API returns 200 but the body lacks <code>supplier_id</code> and <code>risk</code>. Should the worker retry?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q1" value="0"><span>Yes, three times.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q1" value="1"><span>No. It is <code>invalid_response</code>; replaying the same contract failure is unlikely to heal.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q1" value="2"><span>Yes, with jitter.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q1" value="3"><span>Only if the circuit is closed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Only unavailable, rate-limited and timeout outcomes are retried here.</p>
+</details>
+</div>
+
 ## Put a deadline on every remote call
 
 Without a deadline, slow work holds threads, tasks, sockets, connection-pool
@@ -103,6 +139,25 @@ Choose deadlines from the user journey and measured dependency latency—not fro
 a convenient round number. A downstream attempt cannot consume more time than
 the remaining upstream budget.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A database call takes 250 ms against a 100 ms deadline, then returns valid data. What does the worker use?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q2" value="0"><span>The late data, since it is valid.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q2" value="1"><span>Nothing from it; the attempt is a timeout and the late response is discarded.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q2" value="2"><span>The data, marked degraded.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q2" value="3"><span>Half of it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Late data still held resources past the budget. Classification happens at the deadline.</p>
+</details>
+</div>
+
 ## Retry less than your first instinct
 
 A retry spends more dependency capacity. It helps when a rare transient fault
@@ -125,6 +180,11 @@ The lab uses capped exponential delay:
 delay(n) = min(max_backoff, base_backoff * 2 ** (n - 1))
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-20/backoff.svg %}
+<figcaption><strong>Figure 2.</strong> Production clients add jitter so callers that failed together don’t retry together.</figcaption>
+</figure>
+
 It omits jitter so exact virtual delays can be asserted in tests. A production
 client should normally use a proven SDK that adds jitter, preventing clients
 that failed together from retrying together.
@@ -132,6 +192,25 @@ that failed together from retrying together.
 Do not add independent three-attempt loops in the SDK, repository, service,
 worker and broker. Those budgets multiply. Pick the layer that understands the
 operation and owns the remaining deadline.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The SDK, repository, service, worker and broker each retry three times. How many attempts can one failure cause?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q3" value="0"><span>3</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q3" value="1"><span>15</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q3" value="2"><span>Up to 3⁵ = 243, because the budgets multiply.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q3" value="3"><span>5</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> Choose one deliberate retry layer that owns the operation and the remaining deadline.</p>
+</details>
+</div>
 
 ## Idempotency is a business contract
 
@@ -151,6 +230,25 @@ Week 19 approvals remain one-use. If an approved write times out after dispatch,
 do not feed it into this read-like retry loop. Reconcile whether the effect
 happened and obtain a fresh decision where policy requires it.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>An approved write times out after dispatch. Should it enter the retry loop?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q4" value="0"><span>Yes, it was approved.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q4" value="1"><span>No. Reconcile whether the effect happened and get a fresh decision where policy requires.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q4" value="2"><span>Yes, with the same idempotency key in memory.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q4" value="3"><span>Only once.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Approvals are one-use and the outcome is unknown, so automatic replay could duplicate the effect.</p>
+</details>
+</div>
+
 ## Respect rate limits without parking forever
 
 A throttling response often tells the client when to try again. The lab combines
@@ -168,6 +266,25 @@ Cap the accepted value. A malformed or extreme `Retry-After` must not hold a
 worker indefinitely. In production, also consider a global retry budget, queue
 age and the caller's remaining deadline before scheduling another attempt.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The catalog API returns <code>Retry-After: 300</code> and the next primary call succeeds. What is the result?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q5" value="0"><span><code>degraded/fallback_used</code>.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q5" value="1"><span><code>completed/recovered_after_retry</code>, because no fallback ran.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q5" value="2"><span><code>dead_letter</code>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q5" value="3"><span><code>completed</code> with no record of the retry.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Degraded means a fallback ran. Here the primary dependency recovered.</p>
+</details>
+</div>
+
 ## Stop calling a dependency that is probably down
 
 A circuit breaker remembers recent failure state for one dependency. It starts
@@ -178,6 +295,11 @@ again.
 - **Closed:** calls flow; successes reset consecutive failures.
 - **Open:** calls fail fast without spending a dependency attempt.
 - **Half-open:** a limited probe tests recovery.
+
+<figure class="lesson-figure">
+{% include figures/week-20/circuit-breaker.svg %}
+<figcaption><strong>Figure 3.</strong> A circuit remembers recent failure for one dependency. It does not repair anything.</figcaption>
+</figure>
 
 The LLM provider, database and vector store each open after two failures in the
 lab. Their state is isolated: a broken vector store must not block the catalog
@@ -191,6 +313,25 @@ failure domains, and coordinate half-open probes under concurrency.
 A circuit is not an exception handler, health check or repair mechanism. Record
 state changes, alert on them and still return a controlled caller result.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why not use one global circuit for the whole database?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q6" value="0"><span>It is too slow.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q6" value="1"><span>One failed shard would block every shard; scope circuits to independent failure domains.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q6" value="2"><span>Circuits must be per request.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q6" value="3"><span>Global circuits never open.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Too wide blocks healthy work; too narrow learns nothing. Match the scope to how things actually fail.</p>
+</details>
+</div>
+
 ## Fallback is a different product state
 
 A fallback is safe only when it has a declared contract, known quality and
@@ -201,6 +342,11 @@ capacity for outage traffic. “Try another thing” is not a design.
 | primary model unavailable | secondary model | `answer` and `model` | different model selected |
 | database exceeds deadline | bounded cache | `orders`, `source`, `freshness` | data is 45 seconds old |
 | vector store unavailable | lexical search | `documents`, `retrieval` | semantic retrieval is absent |
+
+<figure class="lesson-figure">
+{% include figures/week-20/fallbacks.svg %}
+<figcaption><strong>Figure 4.</strong> A fallback has a contract, known quality and a visible label, or it is not a fallback.</figcaption>
+</figure>
 
 The worker labels all three `degraded/fallback_used` and names the selected
 dependency. That prevents stale cache data or lower-recall retrieval from being
@@ -214,6 +360,25 @@ shape, context limits, safety behavior, supported features, latency, cost and
 quality. A secondary provider that depends on the same region or quota may share
 the primary failure.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The secondary model shares the primary’s region and quota. What is the risk?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q7" value="0"><span>None; it is a different model.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q7" value="1"><span>It may fail for the same reason, so the fallback adds little.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q7" value="2"><span>It will always be slower.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q7" value="3"><span>It breaks the circuit breaker.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Check shared failure domains as well as output shape, context limits, safety and cost.</p>
+</details>
+</div>
+
 ## Queue work to isolate time and failure
 
 Queue-based processing separates accepting work from executing it. The worker
@@ -226,6 +391,11 @@ uses four explicit transitions:
 | acknowledge | persist a terminal completed/degraded result and remove the lease |
 | requeue or dead-letter | schedule another bounded delivery, or quarantine terminal work |
 
+<figure class="lesson-figure">
+{% include figures/week-20/queue.svg %}
+<figcaption><strong>Figure 5.</strong> Accepting work and executing it are separate steps with separate failures.</figcaption>
+</figure>
+
 Real brokers usually provide at-least-once delivery: a worker can finish an
 effect and crash before acknowledgement, so the message appears again. The
 consumer must expect duplicates.
@@ -235,6 +405,25 @@ messages, lease/visibility renewal, crash-safe result storage, backpressure,
 queue-age limits and a safe relationship between acknowledgement and side
 effects. An outbox/inbox or conditional domain write is often more honest than
 claiming “exactly once.”
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A worker completes an effect and crashes before acknowledging. What happens next with a typical broker?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q8" value="0"><span>The message is lost.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q8" value="1"><span>The message is delivered again, so the consumer must handle duplicates.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q8" value="2"><span>The broker marks it done.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q8" value="3"><span>It goes straight to the DLQ.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> At-least-once delivery means duplicates are normal; idempotency handles them.</p>
+</details>
+</div>
 
 ## Preserve partial success
 
@@ -258,6 +447,25 @@ succeeded.
 For dependent items, encode that dependency explicitly. Continuing after a
 prerequisite failed can be worse than stopping. The rule is “isolate independent
 work,” not “always continue.”
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Job 3 in a five-job batch dead-letters. Jobs 4 and 5 are independent. What should the batch return?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q9" value="0"><span>One failure for the whole batch.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q9" value="1"><span>Five ordered item outcomes: four useful results and one precise problem.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q9" value="2"><span>Only the successes.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q9" value="3"><span>Retry the whole batch.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Isolate independent work. For dependent items, encode the dependency and stop.</p>
+</details>
+</div>
 
 ## Treat the dead-letter queue as an operating workflow
 
@@ -284,6 +492,25 @@ A production DLQ needs ownership:
 
 Blind automatic redrive creates a loop between source and DLQ. Storing raw
 secrets or arbitrary exception text creates a second sensitive data system.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why not redrive the DLQ automatically every hour?</legend>
+<label class="lesson-check-option"><input type="radio" name="w20-q10" value="0"><span>It is too slow.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w20-q10" value="1"><span>Without a repaired cause and verified idempotency it loops between source and DLQ.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q10" value="2"><span>DLQs cannot be redriven.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w20-q10" value="3"><span>It would lose the alert.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Redrive is an authorized, rate-limited step after diagnosis and repair.</p>
+</details>
+</div>
 
 ## Make degraded behavior observable
 
@@ -361,6 +588,20 @@ availability, cancellation, broker durability, fallback quality or capacity.
 Use the [Week 20 assessment]({{ '/assessments/week-20/' | relative_url }}) to
 practise failure classification, bounded retry timing, circuit transitions,
 fallback evidence, idempotent queue handling, partial failure and dead letters.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Every accepted job ends as <code>completed</code>, <code>degraded</code> or <code>dead_letter</code>.</li>
+<li>Classify first; retry only transient outcomes for safe operations, within a deadline and a capped budget, in one layer.</li>
+<li>Idempotency is a durable business contract; ambiguous writes are reconciled, not replayed.</li>
+<li>Honor <code>Retry-After</code> with a cap, and scope circuit breakers to real failure domains.</li>
+<li>A fallback is a declared, visible, degraded state; with no fallback, stop honestly.</li>
+<li>Queues give at-least-once delivery: preserve partial success and run the DLQ as an owned workflow.</li>
+</ul>
+</div>
 
 ## Further reading
 

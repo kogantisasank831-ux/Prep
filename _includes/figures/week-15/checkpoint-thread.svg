@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w15-thread-title w15-thread-desc">
+<title id="w15-thread-title">Pause and resume one checkpointed thread</title>
+<desc id="w15-thread-desc">invoke with thread_id price-15 runs nodes and stores checkpoints after each step. At human_approval, interrupt() pauses and returns the payload under __interrupt__. Later, invoke with Command(resume=...) and the same thread_id loads the latest checkpoint and restarts the interrupted node from its beginning. A different thread_id finds a different, or no, paused state.</desc>
+<defs>
+<marker id="w15-thread-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-thread-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-thread-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-thread-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-zone" x="15" y="20" width="730" height="150" rx="14"/>
+<text class="fig-label" x="29" y="40">thread_id = price-15</text>
+<rect class="fig-box" x="22" y="55" width="72" height="40" rx="8"/>
+<text class="fig-small" x="58" y="79.25" text-anchor="middle">classify</text>
+<rect class="fig-box-alt" x="48" y="110" width="20" height="20" rx="4"/>
+<polyline class="fig-arrow fig-arrow-alt" points="58,97 58,108" marker-end="url(#w15-thread-head-alt)"/>
+<rect class="fig-box" x="110" y="55" width="72" height="40" rx="8"/>
+<text class="fig-small" x="146" y="79.25" text-anchor="middle">retrieve</text>
+<rect class="fig-box-alt" x="136" y="110" width="20" height="20" rx="4"/>
+<polyline class="fig-arrow fig-arrow-alt" points="146,97 146,108" marker-end="url(#w15-thread-head-alt)"/>
+<polyline class="fig-arrow" points="95,75 108,75" marker-end="url(#w15-thread-head)"/>
+<rect class="fig-box" x="198" y="55" width="72" height="40" rx="8"/>
+<text class="fig-small" x="234" y="79.25" text-anchor="middle">sql</text>
+<rect class="fig-box-alt" x="224" y="110" width="20" height="20" rx="4"/>
+<polyline class="fig-arrow fig-arrow-alt" points="234,97 234,108" marker-end="url(#w15-thread-head-alt)"/>
+<polyline class="fig-arrow" points="183,75 196,75" marker-end="url(#w15-thread-head)"/>
+<rect class="fig-box" x="286" y="55" width="72" height="40" rx="8"/>
+<text class="fig-small" x="322" y="79.25" text-anchor="middle">price</text>
+<rect class="fig-box-alt" x="312" y="110" width="20" height="20" rx="4"/>
+<polyline class="fig-arrow fig-arrow-alt" points="322,97 322,108" marker-end="url(#w15-thread-head-alt)"/>
+<polyline class="fig-arrow" points="271,75 284,75" marker-end="url(#w15-thread-head)"/>
+<rect class="fig-box" x="374" y="55" width="72" height="40" rx="8"/>
+<text class="fig-small" x="410" y="79.25" text-anchor="middle">advise</text>
+<rect class="fig-box-alt" x="400" y="110" width="20" height="20" rx="4"/>
+<polyline class="fig-arrow fig-arrow-alt" points="410,97 410,108" marker-end="url(#w15-thread-head-alt)"/>
+<polyline class="fig-arrow" points="359,75 372,75" marker-end="url(#w15-thread-head)"/>
+<rect class="fig-box" x="462" y="55" width="72" height="40" rx="8"/>
+<text class="fig-small" x="498" y="79.25" text-anchor="middle">validate</text>
+<rect class="fig-box-alt" x="488" y="110" width="20" height="20" rx="4"/>
+<polyline class="fig-arrow fig-arrow-alt" points="498,97 498,108" marker-end="url(#w15-thread-head-alt)"/>
+<polyline class="fig-arrow" points="447,75 460,75" marker-end="url(#w15-thread-head)"/>
+<text class="fig-small" x="285" y="155" text-anchor="middle">checkpoint after each step</text>
+<rect class="fig-box-accent" x="560" y="50" width="170" height="85" rx="10"/>
+<text class="fig-text" x="645" y="80.5" text-anchor="middle">human_approval</text>
+<text class="fig-small" x="645" y="98" text-anchor="middle">interrupt() pauses</text>
+<text class="fig-small" x="645" y="115.5" text-anchor="middle">payload → __interrupt__</text>
+<polyline class="fig-arrow fig-arrow-accent" points="536,75 558,80" marker-end="url(#w15-thread-head-accent)"/>
+<rect class="fig-box-accent" x="300" y="195" width="260" height="60" rx="10"/>
+<text class="fig-text" x="430" y="221.75" text-anchor="middle">Command(resume=…)</text>
+<text class="fig-small" x="430" y="239.25" text-anchor="middle">same thread_id, decision + digest</text>
+<polyline class="fig-arrow fig-arrow-accent" points="562,225 645,225 645,137" marker-end="url(#w15-thread-head-accent)"/>
+<text class="fig-small" x="700" y="215" text-anchor="middle">node restarts</text>
+<rect class="fig-box-danger" x="15" y="195" width="230" height="60" rx="10"/>
+<text class="fig-text" x="130" y="221.75" text-anchor="middle">different thread_id</text>
+<text class="fig-small" x="130" y="239.25" text-anchor="middle">no paused state found</text>
+</svg>

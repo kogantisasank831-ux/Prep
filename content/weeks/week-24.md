@@ -3,8 +3,8 @@ layout: week
 week: 24
 phase: 6
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-24/
 title: "Defend project impact without inventing certainty"
@@ -45,6 +45,18 @@ claim has an owner, a number with a source, and a stated limit.
 This week turns your own project into Answer B. Everything in Answer B is
 fictional; the structure is what you keep.
 
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>build one evidence record and generate every version of a project story from it;</li>
+<li>attribute each claim honestly as individual, team, organization or estimate;</li>
+<li>tell the same project at two-minute, ten-minute and deep-dive depth;</li>
+<li>defend a technical decision with six questions;</li>
+<li>prepare GenAI-specific and uncomfortable follow-ups; and</li>
+<li>tell leadership stories through observable behavior.</li>
+</ul>
+</div>
+
 ## Before you start
 
 This route is for candidates who have project experience and need to present it
@@ -80,6 +92,11 @@ claims each time it is told. Record:
 - current limitation; and
 - reflection and next step.
 
+<figure class="lesson-figure">
+{% include figures/week-24/evidence-record.svg %}
+<figcaption><strong>Figure 1.</strong> Each story is a view over one source of truth, not a fresh set of claims.</figcaption>
+</figure>
+
 Remove confidential identifiers and obtain any employer approval required for
 external discussion. Never move secrets, private data or proprietary code into
 the practice file.
@@ -106,6 +123,25 @@ Notice the attribution column hidden in the sources: the 71%→89% is a team
 result on a frozen set; the time saving is self-reported by a small pilot. Both
 are usable—if described honestly.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>In the fictional record, what kind of evidence is “review prep ~2 h → ~50 min”?</legend>
+<label class="lesson-check-option"><input type="radio" name="w24-q1" value="0"><span>A controlled individual result.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w24-q1" value="1"><span>A self-reported pilot result from 8 analysts over 4 weeks, attributable to the organization.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q1" value="2"><span>A team result on a frozen set.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q1" value="3"><span>An estimate.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Usable if described honestly: small, self-reported and not controlled, so an early signal.</p>
+</details>
+</div>
+
 ## Attribute impact honestly
 
 Use language that matches evidence:
@@ -116,6 +152,11 @@ Use language that matches evidence:
 | shared team delivery | “I owned X; our team delivered Y…” |
 | organization business result | “The program reported Y; my component contributed X…” |
 | estimate or modelled value | “We estimated Y under these assumptions…” |
+
+<figure class="lesson-figure">
+{% include figures/week-24/attribution.svg %}
+<figcaption><strong>Figure 2.</strong> Wording carries the evidence level. Interviewers listen for it.</figcaption>
+</figure>
 
 Do not turn a team outcome into “I achieved.” Do not turn correlation into
 causation. If a number cannot be sourced, qualify it or remove it.
@@ -128,10 +169,24 @@ Common upgrades that interviewers detect immediately:
 | “It saved the company millions.” | “The pilot reported about 70 minutes saved per review; I haven't seen a company-wide figure.” |
 | “I led the project.” | “I led the retrieval and evaluation workstream and ran the weekly quality review.” |
 
-**Checkpoint:** Your manager's slide says “40% efficiency gain.” You do not
-know how it was measured. What do you say? “Leadership reported a 40% gain; I
-don't know the method behind it, so I'd point to the evaluation numbers I can
-explain.”
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Your manager’s slide says “40% efficiency gain” and you don’t know how it was measured. What do you say?</legend>
+<label class="lesson-check-option"><input type="radio" name="w24-q2" value="0"><span>“I delivered a 40% efficiency gain.”</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w24-q2" value="1"><span>“Leadership reported 40%; I don’t know the method, so I’d point to the evaluation numbers I can explain.”</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q2" value="2"><span>Leave numbers out entirely.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q2" value="3"><span>“About 40%, roughly.”</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Attribute the number to its source and move to evidence you can defend.</p>
+</details>
+</div>
 
 ## Prepare three depths from the same facts
 
@@ -144,6 +199,11 @@ architecture.
 A useful time budget: 20 seconds situation and task, 15 seconds role, 45
 seconds the key action and decision, 25 seconds result with source, 15 seconds
 limitation or learning. Answer B above follows it.
+
+<figure class="lesson-figure">
+{% include figures/week-24/two-minute-budget.svg %}
+<figcaption><strong>Figure 3.</strong> Enough to earn the next question, not to recite the architecture.</figcaption>
+</figure>
 
 ### Ten minutes
 
@@ -166,7 +226,32 @@ retrieval, the model and evaluation sit (Week 23's spine). Have one
 calculation ready—tokens per question, cost per day, index size—with its
 assumptions.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What is the job of the ten-minute version’s first sentence?</legend>
+<label class="lesson-check-option"><input type="radio" name="w24-q3" value="0"><span>To list every tool used.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w24-q3" value="1"><span>To signpost the structure so the interviewer can interrupt and steer.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q3" value="2"><span>To state the headline metric.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q3" value="3"><span>To introduce the team.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> “I’ll cover the problem, two decisions, evaluation, one failure and what I’d change,” then pause after each part.</p>
+</details>
+</div>
+
 ## Defend a technical decision
+
+<figure class="lesson-figure">
+{% include figures/week-24/decision-questions.svg %}
+<figcaption><strong>Figure 4.</strong> Answer all six for at least two decisions before the interview.</figcaption>
+</figure>
+
 
 For each major choice answer:
 
@@ -192,6 +277,25 @@ Worked example for Decision 1 in the record:
 5. **Failure detection:** per-segment recall in the nightly evaluation.
 6. **Would change if:** queries were almost all natural-language paraphrases, or
    latency budget fell below 1 s.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>In the worked example, what would make you drop hybrid retrieval?</legend>
+<label class="lesson-check-option"><input type="radio" name="w24-q4" value="0"><span>A new vector database.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w24-q4" value="1"><span>Queries that are almost all paraphrases, or a latency budget under 1 s.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q4" value="2"><span>A bigger model.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q4" value="3"><span>Nothing could.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Stating the reversal condition shows the decision was evidence-driven, not habitual.</p>
+</details>
+</div>
 
 ## Prepare for GenAI-specific follow-ups
 
@@ -228,6 +332,25 @@ A lead interview should probe gaps:
 Answer “I do not know” when appropriate, then explain how you would find out.
 Confident invention is worse than a bounded gap.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>An interviewer asks a question you can’t answer about your project’s metric. What is best?</legend>
+<label class="lesson-check-option"><input type="radio" name="w24-q5" value="0"><span>Give a plausible number.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w24-q5" value="1"><span>Say you don’t know, then explain how you would find out.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q5" value="2"><span>Change the subject.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q5" value="3"><span>Quote the manager’s slide.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Confident invention is worse than a bounded gap.</p>
+</details>
+</div>
+
 ## Tell leadership stories with observable behavior
 
 Prepare separate examples for ambiguity, disagreement, mentoring, incident
@@ -252,6 +375,25 @@ A fictional disagreement story, told well:
 
 It names the disagreement, shows respect for the other person's goal, uses
 evidence, ends with a changed process, and reflects.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What made the fictional disagreement story strong?</legend>
+<label class="lesson-check-option"><input type="radio" name="w24-q6" value="0"><span>The candidate won the argument.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w24-q6" value="1"><span>It used a concrete test result, proposed a specific gate and ended with a changed process.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q6" value="2"><span>It blamed the product lead.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w24-q6" value="3"><span>It avoided mentioning the delay.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Evidence moved the discussion from opinion to a release gate others could use.</p>
+</details>
+</div>
 
 ## Run the evidence-grounded lab
 
@@ -295,6 +437,20 @@ to copy into your own record.
 - A failure story whose failure was someone else's.
 - Tool names in place of decisions.
 - Memorised scripts that break when interrupted.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Write one evidence record first; every story depth is a view over it.</li>
+<li>Phrase each claim at its evidence level: individual, team, organization or estimate.</li>
+<li>Keep two-minute, ten-minute and deep-dive versions consistent and interruptible.</li>
+<li>Defend decisions with requirement, alternatives, evidence, cost, detection and reversal condition.</li>
+<li>Prepare GenAI follow-ups and uncomfortable questions; prefer “I don’t know, here’s how I’d find out” to invention.</li>
+<li>Tell leadership stories through observable actions and changed processes.</li>
+</ul>
+</div>
 
 ## Completion checklist
 

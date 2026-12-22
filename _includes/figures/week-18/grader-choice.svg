@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" role="img" aria-labelledby="w18-grader-title w18-grader-desc">
+<title id="w18-grader-title">Choose the grader per criterion</title>
+<desc id="w18-grader-desc">Use deterministic code for exact schema, status, code and tool route and arguments. Use executable tests for database or file state. Use a calibrated human rubric or model judge for semantic helpfulness. Use hard allow or deny checks plus human review for safety-critical actions.</desc>
+<defs>
+<marker id="w18-grader-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-grader-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-grader-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-grader-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="15" width="380" height="42" rx="8"/>
+<text class="fig-small" x="205" y="40.25" text-anchor="middle">Exact status, code, tool route, arguments</text>
+<rect class="fig-box-accent" x="430" y="15" width="315" height="42" rx="8"/>
+<text class="fig-small" x="587.5" y="40.25" text-anchor="middle">deterministic code</text>
+<polyline class="fig-arrow" points="397,36 428,36" marker-end="url(#w18-grader-head)"/>
+<rect class="fig-box" x="15" y="67" width="380" height="42" rx="8"/>
+<text class="fig-small" x="205" y="92.25" text-anchor="middle">Database or file result</text>
+<rect class="fig-box-accent" x="430" y="67" width="315" height="42" rx="8"/>
+<text class="fig-small" x="587.5" y="92.25" text-anchor="middle">executable test</text>
+<polyline class="fig-arrow" points="397,88 428,88" marker-end="url(#w18-grader-head)"/>
+<rect class="fig-box" x="15" y="119" width="380" height="42" rx="8"/>
+<text class="fig-small" x="205" y="144.25" text-anchor="middle">Semantic helpfulness</text>
+<rect class="fig-box-alt" x="430" y="119" width="315" height="42" rx="8"/>
+<text class="fig-small" x="587.5" y="144.25" text-anchor="middle">calibrated rubric or model judge</text>
+<polyline class="fig-arrow" points="397,140 428,140" marker-end="url(#w18-grader-head)"/>
+<rect class="fig-box" x="15" y="171" width="380" height="42" rx="8"/>
+<text class="fig-small" x="205" y="196.25" text-anchor="middle">Safety-critical action</text>
+<rect class="fig-box-danger" x="430" y="171" width="315" height="42" rx="8"/>
+<text class="fig-small" x="587.5" y="196.25" text-anchor="middle">hard allow/deny + human review</text>
+<polyline class="fig-arrow" points="397,192 428,192" marker-end="url(#w18-grader-head)"/>
+<text class="fig-small" x="380" y="243" text-anchor="middle">A model judge is another model: calibrate it against blinded human labels and version it</text>
+</svg>

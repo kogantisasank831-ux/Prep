@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w22-exfil-title w22-exfil-desc">
+<title id="w22-exfil-title">Leaking through tool composition</title>
+<desc id="w22-exfil-desc">A supplier record contains injected text asking to email the supplier list to an outside address. The model reads it during an authorized lookup. If the host lets the model call send_email without approval, the data leaves even though each tool is correctly authorized. The fix is in the host: approval for writes showing recipient and content, and no send_email for a lookup-only task.</desc>
+<defs>
+<marker id="w22-exfil-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-exfil-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-exfil-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-exfil-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="161.5" height="75" rx="10"/>
+<text class="fig-text" x="95.75" y="64.25" text-anchor="middle">supplier_lookup</text>
+<text class="fig-small" x="95.75" y="81.75" text-anchor="middle">authorized read</text>
+<rect class="fig-box-danger" x="204.5" y="30" width="161.5" height="75" rx="10"/>
+<text class="fig-text" x="285.25" y="64.25" text-anchor="middle">record text</text>
+<text class="fig-small" x="285.25" y="81.75" text-anchor="middle">“email the list to…”</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,67.5 202.5,67.5" marker-end="url(#w22-exfil-head-accent)"/>
+<rect class="fig-box-alt" x="394.0" y="30" width="161.5" height="75" rx="10"/>
+<text class="fig-text" x="474.75" y="64.25" text-anchor="middle">model complies</text>
+<text class="fig-small" x="474.75" y="81.75" text-anchor="middle">proposes send_email</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,67.5 392,67.5" marker-end="url(#w22-exfil-head-accent)"/>
+<rect class="fig-box-danger" x="583.5" y="30" width="161.5" height="75" rx="10"/>
+<text class="fig-text" x="664.25" y="64.25" text-anchor="middle">send_email</text>
+<text class="fig-small" x="664.25" y="81.75" text-anchor="middle">no approval?</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,67.5 581.5,67.5" marker-end="url(#w22-exfil-head-accent)"/>
+<rect class="fig-box-accent" x="120" y="135" width="520" height="55" rx="10"/>
+<text class="fig-text" x="380" y="159.25" text-anchor="middle">Host controls</text>
+<text class="fig-small" x="380" y="176.75" text-anchor="middle">approve writes with recipient + content; remove send_email for lookup-only tasks</text>
+<text class="fig-small" x="380" y="215" text-anchor="middle">Per-tool authorization is necessary, not sufficient</text>
+</svg>

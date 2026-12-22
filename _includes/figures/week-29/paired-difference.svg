@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w29-paired-title w29-paired-desc">
+<title id="w29-paired-title">Paired comparison uses the disagreements</title>
+<desc id="w29-paired-desc">On 150 paired clauses the fine-tune wins 18, loses 6 and ties 126. The mean difference is 12 over 150, 0.08, with a standard error of about 0.032 and a 95% interval of about 0.02 to 0.14, which excludes zero.</desc>
+<defs>
+<marker id="w29-paired-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-paired-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-paired-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w29-paired-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="30" width="84.6" height="55" rx="5"/>
+<text class="fig-small" x="57.3" y="61.75" text-anchor="middle">wins 18</text>
+<rect class="fig-box-danger" x="102.6" y="30" width="26.2" height="55" rx="5"/>
+<text class="fig-small" x="115.7" y="61.75" text-anchor="middle">6</text>
+<rect class="fig-box" x="131.8" y="30" width="610.2" height="55" rx="5"/>
+<text class="fig-small" x="436.9" y="61.75" text-anchor="middle">ties 126 (no information about the difference)</text>
+<text class="fig-small" x="116" y="105" text-anchor="middle">losses 6</text>
+<text class="fig-small" x="380" y="140" text-anchor="middle">mean difference = (18 − 6) / 150 = 0.08 · SE ≈ 0.032 · 95% CI ≈ [0.02, 0.14]</text>
+<text class="fig-small" x="380" y="165" text-anchor="middle">With 30 clauses at the same win rate the interval is about twice as wide and may include 0</text>
+<text class="fig-small" x="380" y="190" text-anchor="middle">Illustrative numbers from the lesson text</text>
+</svg>

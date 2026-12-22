@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w34-layers-title w34-layers-desc">
+<title id="w34-layers-title">Three validation layers</title>
+<desc id="w34-layers-desc">The provider&#x27;s strict schema guarantees shape. Your own validation runs before execution because providers differ and schemas drift. Business preconditions in the service enforce meaning, such as refund limits, and fail with a clear non-retryable error. Validation errors go back to the model as tool results, with a budget of two invalid calls.</desc>
+<defs>
+<marker id="w34-layers-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-layers-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-layers-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w34-layers-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="224.7" height="80" rx="10"/>
+<text class="fig-text" x="127.35" y="66.75" text-anchor="middle">1. Strict schema</text>
+<text class="fig-small" x="127.35" y="84.25" text-anchor="middle">shape, by provider</text>
+<rect class="fig-box-alt" x="267.7" y="30" width="224.7" height="80" rx="10"/>
+<text class="fig-text" x="380.05" y="66.75" text-anchor="middle">2. Your validator</text>
+<text class="fig-small" x="380.05" y="84.25" text-anchor="middle">before execution</text>
+<polyline class="fig-arrow fig-arrow-accent" points="241.7,70 265.7,70" marker-end="url(#w34-layers-head-accent)"/>
+<rect class="fig-box-accent" x="520.3" y="30" width="224.7" height="80" rx="10"/>
+<text class="fig-text" x="632.65" y="66.75" text-anchor="middle">3. Preconditions</text>
+<text class="fig-small" x="632.65" y="84.25" text-anchor="middle">meaning, in the service</text>
+<polyline class="fig-arrow fig-arrow-accent" points="494.3,70 518.3,70" marker-end="url(#w34-layers-head-accent)"/>
+<text class="fig-small" x="380" y="145" text-anchor="middle">“amount_pence must be an integer, got ‘£6.40’” goes back as the tool result</text>
+<text class="fig-small" x="380" y="170" text-anchor="middle">Two invalid calls allowed per run; the third stops with invalid_output</text>
+</svg>

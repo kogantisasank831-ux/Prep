@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="w36-vlm-title w36-vlm-desc">
+<title id="w36-vlm-title">Encoder, projector, language model</title>
+<desc id="w36-vlm-desc">An image is cut into square patches. A vision encoder, usually a ViT, outputs one vector per patch. A projector merges neighbouring patches and maps them into the language model&#x27;s embedding space. The language model reads these image tokens with the text tokens and generates text. Flamingo-style models instead attend to image features through inserted cross-attention layers.</desc>
+<defs>
+<marker id="w36-vlm-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-vlm-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-vlm-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-vlm-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="25" width="161.5" height="80" rx="10"/>
+<text class="fig-text" x="95.75" y="61.75" text-anchor="middle">image</text>
+<text class="fig-small" x="95.75" y="79.25" text-anchor="middle">cut into 14–16 px patches</text>
+<rect class="fig-box-alt" x="204.5" y="25" width="161.5" height="80" rx="10"/>
+<text class="fig-text" x="285.25" y="61.75" text-anchor="middle">vision encoder</text>
+<text class="fig-small" x="285.25" y="79.25" text-anchor="middle">ViT: a vector per patch</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,65 202.5,65" marker-end="url(#w36-vlm-head-accent)"/>
+<rect class="fig-box-alt" x="394.0" y="25" width="161.5" height="80" rx="10"/>
+<text class="fig-text" x="474.75" y="61.75" text-anchor="middle">projector</text>
+<text class="fig-small" x="474.75" y="79.25" text-anchor="middle">merge 2×2, map to LLM</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,65 392,65" marker-end="url(#w36-vlm-head-accent)"/>
+<rect class="fig-box-accent" x="583.5" y="25" width="161.5" height="80" rx="10"/>
+<text class="fig-text" x="664.25" y="61.75" text-anchor="middle">language model</text>
+<text class="fig-small" x="664.25" y="79.25" text-anchor="middle">reads image + text tokens</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,65 581.5,65" marker-end="url(#w36-vlm-head-accent)"/>
+<text class="fig-small" x="380" y="150" text-anchor="middle">Alternative (Flamingo): image features stay outside the sequence; the LLM reads them through cross-attention</text>
+</svg>

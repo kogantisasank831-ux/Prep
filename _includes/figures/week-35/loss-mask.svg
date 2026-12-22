@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-labelledby="w35-mask-title w35-mask-desc">
+<title id="w35-mask-title">Completion-only loss mask</title>
+<desc id="w35-mask-desc">One training example of 153 tokens: the system prompt and the technician note have label minus 100 and carry no loss. The answer JSON and the end-of-turn token, 26 tokens, carry the loss. The end token teaches the model to stop.</desc>
+<defs>
+<marker id="w35-mask-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-mask-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-mask-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-mask-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="30" width="174" height="50" rx="6"/>
+<text class="fig-small" x="102" y="59.25" text-anchor="middle">system prompt</text>
+<text class="fig-small" x="102" y="102" text-anchor="middle">label -100</text>
+<rect class="fig-box" x="195" y="30" width="204" height="50" rx="6"/>
+<text class="fig-small" x="297" y="59.25" text-anchor="middle">technician note</text>
+<text class="fig-small" x="297" y="102" text-anchor="middle">label -100</text>
+<rect class="fig-box-accent" x="405" y="30" width="184" height="50" rx="6"/>
+<text class="fig-small" x="497" y="59.25" text-anchor="middle">answer JSON</text>
+<text class="fig-label" x="497" y="102" text-anchor="middle">loss</text>
+<rect class="fig-box-accent" x="595" y="30" width="124" height="50" rx="6"/>
+<text class="fig-small" x="657" y="59.25" text-anchor="middle">&lt;|im_end|&gt;</text>
+<text class="fig-label" x="657" y="102" text-anchor="middle">loss: learn to stop</text>
+<text class="fig-small" x="380" y="145" text-anchor="middle">153 tokens, 26 carry loss · same chat template in training and at inference</text>
+</svg>

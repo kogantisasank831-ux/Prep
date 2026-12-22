@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w30-budget-title w30-budget-desc">
+<title id="w30-budget-title">A 24 GB GPU, bf16 versus 4-bit weights</title>
+<desc id="w30-budget-desc">Of 22.35 GiB, bf16 weights take 14.90, runtime 2.00 and headroom 2.24, leaving 3.22 GiB for KV, which fits 2 full-context requests at 1.125 GiB each. With 4-bit weights of 4.19 GiB, the KV budget is 13.93 GiB, fitting 12 requests.</desc>
+<defs>
+<marker id="w30-budget-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w30-budget-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w30-budget-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w30-budget-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="15" y="55" text-anchor="start">bf16</text>
+<rect class="fig-box-alt" x="90" y="25" width="423.7" height="48" rx="5"/>
+<text class="fig-small" x="301.85" y="53.25" text-anchor="middle">weights</text>
+<rect class="fig-box" x="516.7" y="25" width="54.3" height="48" rx="5"/>
+<rect class="fig-box" x="573.9" y="25" width="61.1" height="48" rx="5"/>
+<rect class="fig-box-accent" x="638.1" y="25" width="89.2" height="48" rx="5"/>
+<text class="fig-small" x="682.7" y="53.25" text-anchor="middle">KV</text>
+<text class="fig-small" x="90" y="93" text-anchor="start">weights 14.90 · runtime 2.00 · headroom 2.24 · KV 3.22 GiB → 2 full-context requests</text>
+<text class="fig-small" x="15" y="145" text-anchor="start">4-bit</text>
+<rect class="fig-box-alt" x="90" y="115" width="117.0" height="48" rx="5"/>
+<text class="fig-small" x="148.5" y="143.25" text-anchor="middle">weights</text>
+<rect class="fig-box" x="210.0" y="115" width="54.3" height="48" rx="5"/>
+<rect class="fig-box" x="267.3" y="115" width="61.1" height="48" rx="5"/>
+<rect class="fig-box-accent" x="331.4" y="115" width="395.9" height="48" rx="5"/>
+<text class="fig-small" x="529.35" y="143.25" text-anchor="middle">KV</text>
+<text class="fig-small" x="90" y="183" text-anchor="start">weights 4.19 · runtime 2.00 · headroom 2.24 · KV 13.93 GiB → 12 full-context requests</text>
+<text class="fig-small" x="380" y="225" text-anchor="middle">8 B model, 8,192-token context, 1.125 GiB KV per request. Runtime 2 GiB is assumed.</text>
+<text class="fig-small" x="380" y="250" text-anchor="middle">Quantising the weights multiplied full-context concurrency by six</text>
+</svg>

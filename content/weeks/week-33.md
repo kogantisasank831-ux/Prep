@@ -3,8 +3,8 @@ layout: week
 week: 33
 phase: 8
 status: approved
-version: 1.0.0
-last_reviewed: 2026-12-19
+version: 1.1.0
+last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-33/
 title: "Serve LLMs at scale: caching, routing and cost-latency gates"
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-33/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>name SLOs (TTFT, inter-token, end-to-end, queue, goodput) and read percentiles correctly;</li>
+<li>use Little’s law and utilisation to size replicas with headroom;</li>
+<li>explain prefill, decode, continuous batching, paged KV, chunked prefill, prefix caching and speculative decoding;</li>
+<li>decide between self-hosting and per-token APIs with blended prices and utilisation;</li>
+<li>lay out prompts for prefix caching and build exact and semantic caches that stay correct; and</li>
+<li>route and cascade by calibrated thresholds, stream with cancellation, and gate cost and latency in CI.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -75,15 +87,10 @@ problems appear that a single request never shows:
 
 The common answer is a **gateway** between the application and the models:
 
-```text
-client ──► gateway ─────────────────────────────────────────► model tier
-           1. size check          (reject oversized requests)      strong: hosted API or vLLM
-           2. exact cache         (same scope + same text)         cheap:  small or quantised model
-           3. semantic cache      (same scope + close meaning)
-           4. tenant budget       (token bucket, 429 when empty)
-           5. router              (cheap or strong; cascade on low confidence)
-           6. stream back, cache complete answers, record metrics
-```
+<figure class="lesson-figure">
+{% include figures/week-33/gateway.svg %}
+<figcaption><strong>Figure 1.</strong> Products package these steps; the decisions and measurements stay yours.</figcaption>
+</figure>
 
 Products such as LiteLLM, Portkey, Kong or a cloud provider's gateway package
 these pieces. Whatever you use, the decisions and the measurements are yours,
@@ -125,6 +132,25 @@ Two traps catch teams every week:
    enough traffic that the percentile you gate on has at least a few dozen
    requests beyond it.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>With 600 requests, which request is p95 under the nearest-rank method?</legend>
+<label class="lesson-check-option"><input type="radio" name="w33-q1" value="0"><span>The 595th</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w33-q1" value="1"><span>The 570th; only 30 are slower</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q1" value="2"><span>The 600th</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q1" value="3"><span>The 540th</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> ceil(0.95 × 600) = 570. And once a cache serves a third of traffic, report miss latency separately.</p>
+</details>
+</div>
+
 ## Queueing explains the tail
 
 **Little's law** links three averages for any stable system:
@@ -147,6 +173,11 @@ replicas = ceil(λ × W / (slots per replica × target utilisation))
          = ceil(6 × 8 / (32 × 0.7)) = ceil(2.14) = 3
 ```
 
+<figure class="lesson-figure">
+{% include figures/week-33/queueing.svg %}
+<figcaption><strong>Figure 2.</strong> Curve capped at 20× for display. Cutting W or λ reduces replicas as much as buying GPUs.</figcaption>
+</figure>
+
 `python -m labs.week_33.demo capacity` prints this and the same calculation at
 40 requests per second (15 replicas). Notice what the formula rewards: cutting
 `W` (shorter answers, faster decode) or cutting `λ` that reaches the model
@@ -158,6 +189,25 @@ every request to the strong tier with 32 slots. Its p95 is about 14 seconds
 while its p50 is about 5.5 seconds: the extra time is mostly waiting for a
 slot during bursts. The gateway sends about 85% fewer requests to the strong
 tier (15% of requests reach it, escalations included), and its time to first token at p95 falls from 3.8 to 1.6 seconds.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What reduces the number of replicas needed, besides buying GPUs?</legend>
+<label class="lesson-check-option"><input type="radio" name="w33-q2" value="0"><span>Higher utilisation targets only.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w33-q2" value="1"><span>Cutting time per request (shorter answers, faster decode) or the arrival rate reaching the model (caching, deflection).</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q2" value="2"><span>Nothing.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q2" value="3"><span>More logging.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Little’s law rewards lower W and lower λ equally.</p>
+</details>
+</div>
 
 ## How a serving engine batches
 
@@ -190,6 +240,11 @@ batching** (also called in-flight or iteration-level batching) admits and
 retires sequences at every decode step, so a finished sequence's slot is
 reused immediately. It is the main reason modern engines serve many times more
 requests than a naive loop on the same GPU.
+
+<figure class="lesson-figure">
+{% include figures/week-33/batching.svg %}
+<figcaption><strong>Figure 3.</strong> Each row is a slot over decode steps. Dashed red is wasted capacity.</figcaption>
+</figure>
 
 ### PagedAttention and preemption
 
@@ -250,10 +305,24 @@ per-token latency at the cost of inter-GPU communication. Several fine-tuned
 variants of one base can share a server with **multi-LoRA** serving
 (`--enable-lora`), which Week 30 introduced.
 
-**Checkpoint:** a team raises `--max-num-seqs` from 32 to 128 and sees
-throughput rise by 40% while p95 inter-token latency doubles. Is that a win?
-Only if the inter-token SLO still holds. Throughput is not the goal; the
-highest load at which every SLO holds is.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Raising <code>--max-num-seqs</code> from 32 to 128 lifts throughput 40% but doubles p95 inter-token latency. Is it a win?</legend>
+<label class="lesson-check-option"><input type="radio" name="w33-q3" value="0"><span>Yes, throughput rose.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w33-q3" value="1"><span>Only if the inter-token SLO still holds; the goal is the highest load at which every SLO holds.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q3" value="2"><span>No, never raise it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q3" value="3"><span>Yes, if cost fell.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Throughput is not the goal; goodput within SLOs is.</p>
+</details>
+</div>
 
 ## Quantised builds for serving
 
@@ -331,6 +400,25 @@ A common answer is both: a hosted strong model for hard requests and a
 self-hosted or cheap hosted model for the high-volume easy ones, behind the
 same gateway.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>One GPU produces about 3,680 M tokens a month at 40% utilisation, but break-even against the cheap tier needs about 5,160 M. What follows?</legend>
+<label class="lesson-check-option"><input type="radio" name="w33-q4" value="0"><span>Self-hosting pays off.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w33-q4" value="1"><span>That deployment never pays for itself on price; it needs other reasons such as residency or latency control.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q4" value="2"><span>Raise the API price.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q4" value="3"><span>Use a bigger GPU.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Compare equal quality tiers and account for real utilisation.</p>
+</details>
+</div>
+
 ## Lay out prompts so prefixes can be reused
 
 Prefix caching only helps if the prefix is byte-for-byte identical. Week 21
@@ -359,6 +447,25 @@ this lesson: it cannot change an answer.
 
 Verify the hit rate from the provider's usage fields per route. A deploy that
 quietly adds a variable line to the system prompt shows up there first.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is the prefix-first layout the safest optimisation in this lesson?</legend>
+<label class="lesson-check-option"><input type="radio" name="w33-q5" value="0"><span>It is free to build.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w33-q5" value="1"><span>It changes only the layout, so it cannot change an answer, yet cut cost per request in half in the lab.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q5" value="2"><span>It removes the cache.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q5" value="3"><span>Providers require it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> 75.6% of input tokens became cached and TTFT p95 fell from 3.8 to 2.3 s.</p>
+</details>
+</div>
 
 ## Response caching: exact first
 
@@ -409,6 +516,11 @@ nearly identical in wording and need opposite answers:
 | "Is a receipt needed for expenses over 25 euros?" / "Do expense claims over 25 euros need a receipt?" | 0.30 | yes |
 | "How fast are small-business suppliers paid?" / "What are the payment terms for small-business supplier invoices?" | 0.47 | yes |
 
+<figure class="lesson-figure">
+{% include figures/week-33/semantic-near-miss.svg %}
+<figcaption><strong>Figure 4.</strong> Embeddings measure topic, not meaning.</figcaption>
+</figure>
+
 The near-misses are *closer* than the true paraphrases. No threshold separates
 them. Real embedding models are much better than the lab's hashing embedder,
 but the same failure appears with them, especially for numbers, negations and
@@ -441,6 +553,25 @@ For a shared cache across gateway replicas, `labs/week_33/redis_cache.py` keeps
 the same rules on RedisVL's `SemanticCache`: scope fields are tag filters on
 the vector query, and the entity guard runs on the returned candidates.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The loose semantic cache cut cost 60% and p95 by two thirds. Why not ship it?</legend>
+<label class="lesson-check-option"><input type="radio" name="w33-q6" value="0"><span>It needs Redis.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w33-q6" value="1"><span>Quality fell from 0.975 to 0.82 and 15.6% of requests got an answer to a different question.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q6" value="2"><span>Cache hits are slow.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q6" value="3"><span>It breaks streaming.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Set the threshold for the false-hit rate you can accept, from labelled pairs.</p>
+</details>
+</div>
+
 ## Route easy work to a cheaper model
 
 Most traffic is easy. A router sends each request to the cheapest model
@@ -467,6 +598,11 @@ escalates to the strong model when the answer looks unsure. The confidence
 signal can be token log-probabilities, a verifier model, a self-check, or a
 failed schema or citation check.
 
+<figure class="lesson-figure">
+{% include figures/week-33/router-cascade.svg %}
+<figcaption><strong>Figure 5.</strong> Escalations pay for both calls and land in the latency tail, but protect quality.</figcaption>
+</figure>
+
 Cascades have a price. An escalated request pays for both calls and the user
 waits for both, so escalations land in the latency tail. In the lab, about 19%
 of model-served gateway requests escalate. That sounds wasteful until you
@@ -478,6 +614,25 @@ and misses some wrong ones), but real signals can be worse. Measure yours.
 Monitor a router after launch like any model: the strong-model share, the
 escalation rate and quality by route. A product change that brings longer
 questions can shift traffic to the strong tier overnight.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>How should the router’s cut-off be chosen?</legend>
+<label class="lesson-check-option"><input type="radio" name="w33-q7" value="0"><span>By feel.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w33-q7" value="1"><span>From a labelled development set: the highest threshold whose expected quality still meets the floor.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q7" value="2"><span>Always 0.5.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q7" value="3"><span>By the cheapest option.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Higher thresholds send less to the strong model; calibrate on data.</p>
+</details>
+</div>
 
 ## Stream, and stop when nobody is listening
 
@@ -512,6 +667,25 @@ curl -N localhost:8033/v1/chat/completions -H 'content-type: application/json' \
 
 The response headers `x-cache` and `x-routed-model` show which path served the
 request.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The last stream chunk has <code>finish_reason = length</code>. What is it?</legend>
+<label class="lesson-check-option"><input type="radio" name="w33-q8" value="0"><span>A normal short answer.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w33-q8" value="1"><span>A truncated answer: treat it as a failure and never cache it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q8" value="2"><span>A cache hit.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w33-q8" value="3"><span>A cancelled request.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Also cancel generation when the client disconnects; unread tokens still cost money.</p>
+</details>
+</div>
 
 ## Budgets and admission control
 
@@ -723,6 +897,20 @@ You are done when you can show:
   return 429 with `Retry-After`;
 - one before-and-after table on the same traffic over several seeds;
 - a CI gate that blocks a regression and passes a real improvement.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Name SLOs first; report p50/p95/p99 with enough samples and separate cache misses from hits.</li>
+<li>Queueing drives the tail: size replicas with Little’s law and 60–75% utilisation.</li>
+<li>Continuous batching, paged KV, chunked prefill, prefix caching and speculative decoding shape engine latency and cost.</li>
+<li>Self-hosting pays only at real utilisation and equal quality; often a mix wins.</li>
+<li>Put stable content first; exact caches need full scope keys, semantic caches need scope filters, entity guards and measured false hits.</li>
+<li>Calibrate routers and cascades, stream with truncation checks and cancellation, and gate cost and latency in CI.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

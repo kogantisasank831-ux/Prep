@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w18-denoms-title w18-denoms-desc">
+<title id="w18-denoms-title">Each metric has its own denominator</title>
+<desc id="w18-denoms-desc">Task completion, tool selection, loop rate, escalation and unsafe-action rate divide by all 28 cases. Tool-argument accuracy divides by 73 expected call positions, because 8 no-tool cases contribute no argument opportunities. Step efficiency is min over max of expected and actual steps. Cost per success divides total cost, including failed attempts, by successful tasks.</desc>
+<defs>
+<marker id="w18-denoms-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-denoms-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-denoms-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w18-denoms-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="25" width="235" height="150" rx="10"/>
+<text class="fig-text" x="132.5" y="70.5" text-anchor="middle">÷ all 28 cases</text>
+<text class="fig-small" x="132.5" y="88" text-anchor="middle">task completion</text>
+<text class="fig-small" x="132.5" y="105.5" text-anchor="middle">exact tool selection</text>
+<text class="fig-small" x="132.5" y="123" text-anchor="middle">loop rate, escalation</text>
+<text class="fig-small" x="132.5" y="140.5" text-anchor="middle">unsafe actions</text>
+<rect class="fig-box-alt" x="262" y="25" width="235" height="150" rx="10"/>
+<text class="fig-text" x="379.5" y="79.25" text-anchor="middle">÷ 73 call positions</text>
+<text class="fig-small" x="379.5" y="96.75" text-anchor="middle">tool-argument accuracy</text>
+<text class="fig-small" x="379.5" y="114.25" text-anchor="middle">no-tool cases add 0,</text>
+<text class="fig-small" x="379.5" y="131.75" text-anchor="middle">never free credit</text>
+<rect class="fig-box-accent" x="510" y="25" width="235" height="150" rx="10"/>
+<text class="fig-text" x="627.5" y="70.5" text-anchor="middle">Other shapes</text>
+<text class="fig-small" x="627.5" y="88" text-anchor="middle">steps: min/max of</text>
+<text class="fig-small" x="627.5" y="105.5" text-anchor="middle">expected vs actual</text>
+<text class="fig-small" x="627.5" y="123" text-anchor="middle">cost: all attempts</text>
+<text class="fig-small" x="627.5" y="140.5" text-anchor="middle">÷ successes</text>
+<text class="fig-small" x="380" y="210" text-anchor="middle">Report the raw counts beside every rate: 72 / 73 says more than 98.63%</text>
+</svg>

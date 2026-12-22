@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w31-rag-title w31-rag-desc">
+<title id="w31-rag-title">Layered controls in ClaimDesk RAG</title>
+<desc id="w31-rag-desc">PII is masked before indexing, the user is authenticated and the index is filtered before retrieval, ingestion controls what enters the index, an input guard runs before the model, retrieved chunks are marked as data with a per-request nonce, and the output guard checks for canary leaks, raw PII, citations outside the retrieved set, non-allowlisted links and payment promises.</desc>
+<defs>
+<marker id="w31-rag-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-rag-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-rag-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w31-rag-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="30" width="108.3" height="70" rx="10"/>
+<text class="fig-text" x="69.15" y="61.75" text-anchor="middle">mask PII</text>
+<text class="fig-small" x="69.15" y="79.25" text-anchor="middle">before index</text>
+<rect class="fig-box-accent" x="139.3" y="30" width="108.3" height="70" rx="10"/>
+<text class="fig-text" x="193.45" y="61.75" text-anchor="middle">filter</text>
+<text class="fig-small" x="193.45" y="79.25" text-anchor="middle">before retrieval</text>
+<polyline class="fig-arrow fig-arrow-accent" points="125.3,65 137.3,65" marker-end="url(#w31-rag-head-accent)"/>
+<rect class="fig-box" x="263.7" y="30" width="108.3" height="70" rx="10"/>
+<text class="fig-text" x="317.85" y="70.5" text-anchor="middle">input guard</text>
+<polyline class="fig-arrow fig-arrow-accent" points="249.7,65 261.7,65" marker-end="url(#w31-rag-head-accent)"/>
+<rect class="fig-box-alt" x="388.0" y="30" width="108.3" height="70" rx="10"/>
+<text class="fig-text" x="442.15" y="61.75" text-anchor="middle">data markers</text>
+<text class="fig-small" x="442.15" y="79.25" text-anchor="middle">nonce-delimited</text>
+<polyline class="fig-arrow fig-arrow-accent" points="374,65 386,65" marker-end="url(#w31-rag-head-accent)"/>
+<rect class="fig-box-alt" x="512.3" y="30" width="108.3" height="70" rx="10"/>
+<text class="fig-text" x="566.45" y="70.5" text-anchor="middle">model</text>
+<polyline class="fig-arrow fig-arrow-accent" points="498.3,65 510.3,65" marker-end="url(#w31-rag-head-accent)"/>
+<rect class="fig-box-accent" x="636.7" y="30" width="108.3" height="70" rx="10"/>
+<text class="fig-text" x="690.85" y="70.5" text-anchor="middle">output guard</text>
+<polyline class="fig-arrow fig-arrow-accent" points="622.7,65 634.7,65" marker-end="url(#w31-rag-head-accent)"/>
+<rect class="fig-box" x="130" y="125" width="615" height="65" rx="8"/>
+<text class="fig-text" x="437.5" y="154.25" text-anchor="middle">Output guard blocks</text>
+<text class="fig-small" x="437.5" y="171.75" text-anchor="middle">canary · raw PII · citation not retrieved · non-allowlisted link · payment promise</text>
+<polyline class="fig-arrow fig-arrow-accent" points="690,102 690,123" marker-end="url(#w31-rag-head-accent)"/>
+<text class="fig-small" x="380" y="215" text-anchor="middle">Delimiters reduce injection; the other layers assume they will fail</text>
+</svg>

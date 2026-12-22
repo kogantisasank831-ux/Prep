@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w15-reducers-title w15-reducers-desc">
+<title id="w15-reducers-title">Append and replace channels</title>
+<desc id="w15-reducers-desc">Two nodes return partial updates. On append channels such as evidence and trace, the reducer keeps both entries in order. On replace channels such as recommendation, the latest update overwrites the previous value. Returning an empty list to an append channel leaves prior items in place.</desc>
+<defs>
+<marker id="w15-reducers-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-reducers-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-reducers-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w15-reducers-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="25" width="230" height="60" rx="10"/>
+<text class="fig-text" x="130" y="51.75" text-anchor="middle">retrieve_documents</text>
+<text class="fig-small" x="130" y="69.25" text-anchor="middle">evidence: [document:…]</text>
+<rect class="fig-box" x="15" y="105" width="230" height="60" rx="10"/>
+<text class="fig-text" x="130" y="131.75" text-anchor="middle">analyze_sql</text>
+<text class="fig-small" x="130" y="149.25" text-anchor="middle">evidence: [sql:…]</text>
+<rect class="fig-box-alt" x="300" y="25" width="210" height="140" rx="10"/>
+<text class="fig-text" x="405" y="65.5" text-anchor="middle">Reducer</text>
+<text class="fig-small" x="405" y="83" text-anchor="middle">evidence, trace: add</text>
+<text class="fig-small" x="405" y="100.5" text-anchor="middle">recommendation,</text>
+<text class="fig-small" x="405" y="118" text-anchor="middle">validation_errors,</text>
+<text class="fig-small" x="405" y="135.5" text-anchor="middle">report_digest: replace</text>
+<polyline class="fig-arrow" points="247,55 298,80" marker-end="url(#w15-reducers-head)"/>
+<polyline class="fig-arrow" points="247,135 298,110" marker-end="url(#w15-reducers-head)"/>
+<rect class="fig-box-accent" x="560" y="25" width="185" height="60" rx="10"/>
+<text class="fig-text" x="652.5" y="51.75" text-anchor="middle">evidence</text>
+<text class="fig-small" x="652.5" y="69.25" text-anchor="middle">[document:…, sql:…]</text>
+<rect class="fig-box-accent" x="560" y="105" width="185" height="60" rx="10"/>
+<text class="fig-text" x="652.5" y="131.75" text-anchor="middle">recommendation</text>
+<text class="fig-small" x="652.5" y="149.25" text-anchor="middle">one current value</text>
+<polyline class="fig-arrow fig-arrow-accent" points="512,70 558,55" marker-end="url(#w15-reducers-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="512,120 558,135" marker-end="url(#w15-reducers-head-accent)"/>
+<text class="fig-small" x="380" y="205" text-anchor="middle">A reducer says how updates combine. It does not check that the evidence is valid.</text>
+<text class="fig-small" x="380" y="228" text-anchor="middle">Appending [] adds nothing, so it cannot clear a list.</text>
+</svg>

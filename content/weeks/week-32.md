@@ -3,8 +3,8 @@ layout: week
 week: 32
 phase: 8
 status: approved
-version: 1.0.0
-last_reviewed: 2026-12-06
+version: 1.1.0
+last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-32/
 title: "Operate an LLM application: versions, evals, gates and monitoring"
@@ -16,6 +16,18 @@ current_label: Production version
 alternate_label: Beginner version
 alternate_url: /weeks/week-32/beginner/
 ---
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>list what can change an LLM application’s behaviour, including changes outside the repository;</li>
+<li>keep one validated configuration and treat prompts as immutable versions with movable labels;</li>
+<li>build a defensible golden dataset and score retriever and generator separately;</li>
+<li>track runs as experiments and set regression thresholds from measured noise;</li>
+<li>separate regression from promotion gates and run both in CI; and</li>
+<li>package once, deploy by digest, and close the loop with monitoring and online evaluation.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -88,6 +100,11 @@ evaluate each candidate on a reviewed dataset, record the run, compare it to
 the current production version with thresholds based on measured noise,
 release only what passes, and watch production to find the next failures.
 
+<figure class="lesson-figure">
+{% include figures/week-32/ops-loop.svg %}
+<figcaption><strong>Figure 1.</strong> Version, evaluate, record, gate, release, watch, and feed what you find back in.</figcaption>
+</figure>
+
 ## Keep one configuration, validated once
 
 Before tooling, decide where the knobs live. The lab keeps every experiment in
@@ -113,6 +130,25 @@ loudly instead of silently running with the default. YAML works the same way
 (`yaml.safe_load` then `model_validate`); TOML is used here because Python
 reads it natively. Secrets never go in this file. They come from environment
 variables or a secret manager at run time.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Someone writes <code>topk = 3</code> instead of <code>top_k = 3</code> in the experiment file. What should happen?</legend>
+<label class="lesson-check-option"><input type="radio" name="w32-q1" value="0"><span>The default top k is used.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w32-q1" value="1"><span>Validation fails loudly because unknown keys are forbidden.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q1" value="2"><span>A warning is logged.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q1" value="3"><span>Both keys are accepted.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Strict config models stop typos from silently running a different experiment.</p>
+</details>
+</div>
 
 ## Treat prompts as versioned artefacts
 
@@ -159,6 +195,11 @@ Four rules make either design safe:
    bundled copy and logs that it did. Decide in advance whether a stale prompt
    is acceptable for your product.
 
+<figure class="lesson-figure">
+{% include figures/week-32/prompt-labels.svg %}
+<figcaption><strong>Figure 2.</strong> Never edit a version in place, or past runs stop being reproducible.</figcaption>
+</figure>
+
 The lab's `compile_prompt` refuses missing or unexpected variables. A template
 that silently renders `{{context}}` as an empty string is one of the most
 common causes of a sudden quality drop.
@@ -168,6 +209,25 @@ generation span, so you can filter production traces by prompt version and
 compare their scores. [Week 10]({{ '/weeks/week-10/' | relative_url }}) used
 LangSmith for the same job. The concepts carry over: one trace per request,
 nested spans per step, and version metadata on every span.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A template silently renders <code>{{context}}</code> as an empty string. Why is that dangerous?</legend>
+<label class="lesson-check-option"><input type="radio" name="w32-q2" value="0"><span>It isn’t; the model still answers.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w32-q2" value="1"><span>It is a common cause of a sudden quality drop with no error; compilation should refuse missing variables.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q2" value="2"><span>It increases cost.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q2" value="3"><span>It breaks tracing.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The lab’s compile_prompt refuses missing or unexpected variables for this reason.</p>
+</details>
+</div>
 
 ## Build a golden dataset you can defend
 
@@ -296,6 +356,11 @@ retrieval_miss:    hum-7, hum-8
 incomplete_answer: syn-returns-0, hum-3
 ```
 
+<figure class="lesson-figure">
+{% include figures/week-32/first-loss.svg %}
+<figcaption><strong>Figure 3.</strong> Champion run from the lab: the classification says what to fix.</figcaption>
+</figure>
+
 That is actionable. `hum-7` and `hum-8` need retrieval work (more candidates,
 hybrid search from [Week 7]({{ '/weeks/week-07/' | relative_url }}), or
 synonyms). `hum-3` retrieved the right chunk but the model picked the wrong
@@ -319,6 +384,25 @@ With a judge model, a rubric-based metric such as DeepEval's `GEval` does the
 same for criteria that code cannot check, such as tone or whether a refusal
 explains what the user can do next. Test any judge against a small
 human-labelled set before trusting it.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend><code>hum-3</code> retrieved the right chunk but the answer picked the wrong sentence. What kind of fix does it need?</legend>
+<label class="lesson-check-option"><input type="radio" name="w32-q3" value="0"><span>Retrieval work.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w32-q3" value="1"><span>Prompt or model work.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q3" value="2"><span>More data in the index.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q3" value="3"><span>A new guard.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> It is an incomplete_answer, not a retrieval_miss.</p>
+</details>
+</div>
 
 ## Track every run as an experiment
 
@@ -384,6 +468,11 @@ rule such as "fail if correctness drops below 0.75" would fail three of the
 champion's own five runs. A rule such as "fail if correctness drops by more than
 0.2" would let most real regressions through.
 
+<figure class="lesson-figure">
+{% include figures/week-32/noise-threshold.svg %}
+<figcaption><strong>Figure 4.</strong> Five runs of the same champion, changing only the seed.</figcaption>
+</figure>
+
 Measure the spread, then set the tolerance from it. In the lab:
 
 ```text
@@ -400,6 +489,25 @@ How many repeats? Enough that the standard deviation itself is stable. Five is
 a minimum for a teaching set. Larger datasets reduce the noise per run, which
 is often cheaper than more repeats. If the judge is a model, its variance is
 part of the noise, so repeat the judging too.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>With 18 cases, why does one answer flipping matter so much?</legend>
+<label class="lesson-check-option"><input type="radio" name="w32-q4" value="0"><span>It doesn’t.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w32-q4" value="1"><span>It moves correctness by about 0.056, the same size as the measured noise.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q4" value="2"><span>It changes the prompt.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q4" value="3"><span>It resets the seed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Larger datasets reduce per-run noise, often more cheaply than more repeats.</p>
+</details>
+</div>
 
 ## Regression and promotion are different gates
 
@@ -423,6 +531,11 @@ plus guard metrics (faithfulness and hit rate must not regress) and a
 **paired comparison**: on the same cases, count cases the challenger newly
 passes (wins) and newly fails (losses). A challenger that fixes three cases
 but breaks two others may raise the mean while hurting real users.
+
+<figure class="lesson-figure">
+{% include figures/week-32/two-gates.svg %}
+<figcaption><strong>Figure 5.</strong> Refactors need “no worse”; replacements need “clearly better”.</figcaption>
+</figure>
 
 The lab runs two challengers against the same champion.
 
@@ -453,6 +566,25 @@ noise rather than assuming zero.
 These are written as functions, so they run in pytest and in CI. That is the
 champion and challenger pattern as code: the decision rule is reviewed once
 and applied the same way every time.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A challenger fixes three cases and breaks two others, raising the mean. What does the paired comparison add?</legend>
+<label class="lesson-check-option"><input type="radio" name="w32-q5" value="0"><span>Nothing beyond the mean.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w32-q5" value="1"><span>It shows the two new failures, which may hurt real users even as the mean rises.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q5" value="2"><span>It raises the threshold.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q5" value="3"><span>It removes noise.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Wins and losses on the same cases reveal trade-offs the mean hides.</p>
+</details>
+</div>
 
 ## Run the gates in CI
 
@@ -590,6 +722,25 @@ bad ones. For prompt injection, guard models and red-teaming, see
 [Week 31]({{ '/weeks/week-31/' | relative_url }}); for tool-call guardrails
 in agents, see [Week 19]({{ '/weeks/week-19/' | relative_url }}).
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The output guard’s block rate doubles after a release. What does that signal?</legend>
+<label class="lesson-check-option"><input type="radio" name="w32-q6" value="0"><span>Nothing; guards are working.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w32-q6" value="1"><span>Either abuse or a bad release; it is an operational signal to investigate.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q6" value="2"><span>Users like the new version.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w32-q6" value="3"><span>The cache is cold.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Count guard outcomes and also measure false refusals on normal questions.</p>
+</details>
+</div>
+
 ## Package once, deploy the same artefact everywhere
 
 The Dockerfile in `labs/week_32/deploy/` follows the rules from Week 12:
@@ -618,6 +769,11 @@ template `deploy/github/deploy-aws.yml` does this for AWS:
    file containing the digest), upload it to S3 and start a **CodeDeploy**
    deployment to the EC2 deployment group.
 6. Wait for the deployment to succeed or roll back.
+
+<figure class="lesson-figure">
+{% include figures/week-32/deploy-by-digest.svg %}
+<figcaption><strong>Figure 6.</strong> The template workflow in the lab follows these steps.</figcaption>
+</figure>
 
 Two more workflow settings protect releases. The deployment job's concurrency
 group sets `cancel-in-progress: false`, because cancelling a deployment half
@@ -848,6 +1004,20 @@ You are done when you can show:
 - a container image deployed by digest with a health-checked rollout plan;
 - a dashboard and alert rules covering both application and host;
 - one production-style failure added back into the golden set.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Version everything that can change a result, including prompts and models changed outside git.</li>
+<li>Validate one configuration strictly; prompts are immutable versions with movable labels and recorded fingerprints.</li>
+<li>Score retriever and generator separately and classify each case by the first stage that lost the answer.</li>
+<li>Measure noise before setting thresholds; regression and promotion are different gates.</li>
+<li>Run the gates in CI and deploy the exact image digest that passed them.</li>
+<li>Monitor the application and host, and turn production failures into new dataset cases.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

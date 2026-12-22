@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-labelledby="w35-lora-title w35-lora-desc">
+<title id="w35-lora-title">A LoRA update beside a frozen weight</title>
+<desc id="w35-lora-desc">The frozen weight W has shape out by in. LoRA adds alpha over r times B times A, where B is out by r and A is r by in, with r much smaller than in and out. B starts at zero so the model starts identical to the base. Only A and B train, adding r times in plus out parameters per layer.</desc>
+<defs>
+<marker id="w35-lora-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-lora-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-lora-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-lora-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="30" width="170" height="170" rx="10"/>
+<text class="fig-text" x="105" y="103" text-anchor="middle">W</text>
+<text class="fig-small" x="105" y="120.5" text-anchor="middle">frozen</text>
+<text class="fig-small" x="105" y="138" text-anchor="middle">out × in</text>
+<text class="fig-text" x="215" y="122" text-anchor="middle">+</text>
+<text class="fig-small" x="262" y="120" text-anchor="middle">α / r ·</text>
+<rect class="fig-box-accent" x="300" y="30" width="32" height="170" rx="6"/>
+<text class="fig-small" x="316" y="220" text-anchor="middle">B: out × r</text>
+<text class="fig-text" x="355" y="122" text-anchor="middle">·</text>
+<rect class="fig-box-accent" x="375" y="99" width="170" height="32" rx="6"/>
+<text class="fig-small" x="460" y="119.25" text-anchor="middle">A: r × in</text>
+<text class="fig-small" x="570" y="60" text-anchor="start">B starts at zero, A random</text>
+<text class="fig-small" x="570" y="82" text-anchor="start">so W′ = W at step 0</text>
+<text class="fig-small" x="570" y="122" text-anchor="start">Only A and B get gradients</text>
+<text class="fig-small" x="570" y="144" text-anchor="start">and optimiser state</text>
+<text class="fig-label" x="570" y="184" text-anchor="start">per layer: r × (in + out)</text>
+</svg>

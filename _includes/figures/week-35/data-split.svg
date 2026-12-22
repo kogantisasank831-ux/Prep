@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w35-split-title w35-split-desc">
+<title id="w35-split-title">Split by example and by phrasing family</title>
+<desc id="w35-split-desc">Training and validation use three phrasing families: terse, narrative and checklist. The test set has 100 notes from those families and 100 from a fourth family, handover, never seen in training. No note text appears in two splits and no test note shares 90% or more of its word 3-grams with a training note.</desc>
+<defs>
+<marker id="w35-split-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-split-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-split-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-split-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-zone" x="15" y="10" width="400" height="140" rx="14"/>
+<text class="fig-label" x="29" y="30">train 600 · validation 100</text>
+<rect class="fig-box" x="30" y="50" width="116" height="80" rx="10"/>
+<text class="fig-text" x="88" y="95.5" text-anchor="middle">terse</text>
+<rect class="fig-box" x="158" y="50" width="116" height="80" rx="10"/>
+<text class="fig-text" x="216" y="95.5" text-anchor="middle">narrative</text>
+<rect class="fig-box" x="286" y="50" width="116" height="80" rx="10"/>
+<text class="fig-text" x="344" y="95.5" text-anchor="middle">checklist</text>
+<rect class="fig-zone" x="440" y="10" width="305" height="140" rx="14"/>
+<text class="fig-label" x="454" y="30">test 200</text>
+<rect class="fig-box" x="455" y="50" width="130" height="80" rx="10"/>
+<text class="fig-text" x="520" y="86.75" text-anchor="middle">seen</text>
+<text class="fig-small" x="520" y="104.25" text-anchor="middle">100 notes</text>
+<rect class="fig-box-alt" x="600" y="50" width="130" height="80" rx="10"/>
+<text class="fig-text" x="665" y="86.75" text-anchor="middle">handover</text>
+<text class="fig-small" x="665" y="104.25" text-anchor="middle">100, never trained</text>
+<text class="fig-small" x="380" y="180" text-anchor="middle">No note text in two splits; no test note shares ≥ 90% of word 3-grams with a training note</text>
+<text class="fig-small" x="380" y="205" text-anchor="middle">A large seen-versus-handover gap means the model learned surface patterns</text>
+</svg>

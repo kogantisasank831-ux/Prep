@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w33-semantic-title w33-semantic-desc">
+<title id="w33-semantic-title">Near-misses are closer than paraphrases</title>
+<desc id="w33-semantic-desc">In the lab, the pair about suppliers versus small-business suppliers is at cosine distance 0.14 and needs a different answer, as does under versus over 25 euros at 0.18. True paraphrases sit at 0.30 and 0.47. No threshold separates them; scope filters, an entity guard and allow-listed intents are needed.</desc>
+<defs>
+<marker id="w33-semantic-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-semantic-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-semantic-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w33-semantic-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<polyline class="fig-arrow" points="60,150 700,150"/>
+<text class="fig-small" x="60" y="172" text-anchor="middle">0.0</text>
+<text class="fig-small" x="188" y="172" text-anchor="middle">0.1</text>
+<text class="fig-small" x="316" y="172" text-anchor="middle">0.2</text>
+<text class="fig-small" x="444" y="172" text-anchor="middle">0.3</text>
+<text class="fig-small" x="572" y="172" text-anchor="middle">0.4</text>
+<text class="fig-small" x="700" y="172" text-anchor="middle">0.5</text>
+<rect class="fig-box-danger" x="231.2" y="128" width="16" height="16" rx="8"/>
+<text class="fig-small" x="233.2" y="95" text-anchor="end">small-business?</text>
+<text class="fig-label fig-label-danger" x="233.2" y="111" text-anchor="end">different answer</text>
+<rect class="fig-box-danger" x="282.4" y="128" width="16" height="16" rx="8"/>
+<text class="fig-small" x="296.4" y="95" text-anchor="start">under vs over 25</text>
+<text class="fig-label fig-label-danger" x="296.4" y="111" text-anchor="start">different answer</text>
+<rect class="fig-box-accent" x="436.0" y="128" width="16" height="16" rx="8"/>
+<text class="fig-small" x="444" y="50" text-anchor="middle">receipt paraphrase</text>
+<text class="fig-label" x="444" y="66" text-anchor="middle">same answer</text>
+<rect class="fig-box-accent" x="653.6" y="128" width="16" height="16" rx="8"/>
+<text class="fig-small" x="661.6" y="50" text-anchor="middle">payment terms paraphrase</text>
+<text class="fig-label" x="661.6" y="66" text-anchor="middle">same answer</text>
+<text class="fig-small" x="380" y="195" text-anchor="middle">cosine distance in the lab</text>
+<text class="fig-small" x="380" y="230" text-anchor="middle">Loose threshold 0.45: hits 16% → 69%, quality 0.975 → 0.82, 15.6% wrong-question answers</text>
+</svg>

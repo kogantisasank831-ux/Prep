@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w22-deputy-title w22-deputy-desc">
+<title id="w22-deputy-title">Two identities, two credentials</title>
+<desc id="w22-deputy-desc">The inbound client token is validated as issued for this MCP server. The server then obtains a separate, audience-bound, scoped credential for the downstream API. Forwarding the inbound token downstream is token passthrough and is never allowed.</desc>
+<defs>
+<marker id="w22-deputy-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-deputy-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-deputy-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w22-deputy-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="50" width="150" height="80" rx="10"/>
+<text class="fig-text" x="90" y="86.75" text-anchor="middle">MCP client</text>
+<text class="fig-small" x="90" y="104.25" text-anchor="middle">inbound token</text>
+<rect class="fig-box-accent" x="305" y="50" width="150" height="80" rx="10"/>
+<text class="fig-text" x="380" y="86.75" text-anchor="middle">MCP server</text>
+<text class="fig-small" x="380" y="104.25" text-anchor="middle">validate audience</text>
+<rect class="fig-box" x="595" y="50" width="150" height="80" rx="10"/>
+<text class="fig-text" x="670" y="86.75" text-anchor="middle">Downstream API</text>
+<text class="fig-small" x="670" y="104.25" text-anchor="middle">own scoped credential</text>
+<polyline class="fig-arrow" points="167,90 303,90" marker-end="url(#w22-deputy-head)"/>
+<text class="fig-small" x="235" y="80" text-anchor="middle">token for this server</text>
+<polyline class="fig-arrow fig-arrow-accent" points="457,90 593,90" marker-end="url(#w22-deputy-head-accent)"/>
+<text class="fig-small" x="525" y="80" text-anchor="middle">new, audience-bound</text>
+<text class="fig-small" x="380" y="165" text-anchor="middle">Never forward the inbound token downstream (token passthrough)</text>
+<text class="fig-small" x="380" y="190" text-anchor="middle">Bind actions to the authenticated user and tenant; log correlation, not tokens</text>
+</svg>

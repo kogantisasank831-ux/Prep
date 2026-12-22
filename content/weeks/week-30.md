@@ -3,8 +3,8 @@ layout: week
 week: 30
 phase: 7
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-30/
 title: "Package, benchmark and document the training experiment"
@@ -33,6 +33,18 @@ GPU, measure what it actually does under load, package the artefact so it can
 be verified and rolled back, and write the report that lets another engineer
 reproduce—or reject—your conclusion.
 
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>tell a saved artefact from a deployable package and from serving readiness;</li>
+<li>estimate weight memory under quantisation and treat each format as an evaluated candidate;</li>
+<li>compute KV cache per token and per request, and turn a GPU budget into full-context concurrency;</li>
+<li>benchmark the real serving stack and define the serving envelope by SLOs;</li>
+<li>apply admission control and verify a checksummed package with a rollback drill; and</li>
+<li>write a reproducible final experiment report, including failures and cost.</li>
+</ul>
+</div>
+
 ## Before you start
 
 You need the Week 27–29 outputs, or you can follow the arithmetic with the CI
@@ -52,6 +64,12 @@ checks formulas, measurement boundaries and report completeness.
 | 8 | Write the experiment report | All ten sections plus serving evidence |
 
 ## Separate packaging from serving readiness
+
+<figure class="lesson-figure">
+{% include figures/week-30/package-layers.svg %}
+<figcaption><strong>Figure 1.</strong> A file on disk is the start of deployment, not the end.</figcaption>
+</figure>
+
 
 A saved model or adapter is an artefact. A deployable package also binds model
 revision, tokenizer, chat template, adapter, quantisation format, generation
@@ -93,6 +111,25 @@ the quantised artefact: the gate applies to what you serve.
 Do not conflate training-time QLoRA storage, a merged adapter and a production
 quantised inference artefact.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>You quantise the fine-tuned 0.6 B extractor to 4-bit. What must happen before serving it?</legend>
+<label class="lesson-check-option"><input type="radio" name="w30-q1" value="0"><span>Nothing; 4-bit is lossless.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w30-q1" value="1"><span>Re-run the Week 29 evaluation on the quantised artefact, because the gate applies to what you serve.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q1" value="2"><span>Retrain the adapter.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q1" value="3"><span>Only a load test.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Quantisation can change quality on exactly the fields you tuned.</p>
+</details>
+</div>
+
 ## Estimate KV cache and concurrency explicitly
 
 During generation, each layer stores a key and a value vector for every token
@@ -114,6 +151,11 @@ dimension 128) with a bf16 cache:
 2 × 28 × 8 × 128 × 2 = 114,688 bytes ≈ 112 KiB per token
 4,096-token context  → 114,688 × 4,096 = 448 MiB per request
 ~~~
+
+<figure class="lesson-figure">
+{% include figures/week-30/kv-per-token.svg %}
+<figcaption><strong>Figure 2.</strong> For long contexts the KV cache can exceed the weights.</figcaption>
+</figure>
 
 Grouped-query attention is why this is affordable: the model has 16 query heads
 but only 8 key/value heads, which halves the cache compared with giving every
@@ -148,6 +190,11 @@ device memory                22.35 GiB       22.35 GiB
 ÷ 1.125 GiB per request      2 requests      12 requests
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-30/gpu-budget.svg %}
+<figcaption><strong>Figure 3.</strong> Bar width is proportional to GiB. The worst case tells you what to cap.</figcaption>
+</figure>
+
 Quantising the weights did not just save memory; it multiplied full-context
 concurrency by six. That is often the real argument for quantisation in serving.
 
@@ -157,9 +204,24 @@ vLLM) allocates cache blocks as tokens arrive, so it can run many more of those
 short requests than the full-context worst case suggests. The worst case tells
 you what to cap; the load test tells you what actually happens.
 
-**Checkpoint:** A product team wants 32 k context “just in case.” What happens to
-full-context concurrency in the bf16 column? KV per request quadruples to 4.5
-GiB and the 3.22 GiB budget fits none. Cap context to what the task needs.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A product team wants 32 k context “just in case.” What happens to full-context concurrency in the bf16 plan?</legend>
+<label class="lesson-check-option"><input type="radio" name="w30-q2" value="0"><span>It halves.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w30-q2" value="1"><span>KV per request quadruples to 4.5 GiB, so the 3.22 GiB budget fits no requests.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q2" value="2"><span>It doubles.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q2" value="3"><span>Nothing; paged KV handles it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Cap context to what the task needs; worst-case KV is set by the maximum.</p>
+</details>
+</div>
 
 ## Benchmark the actual serving stack
 
@@ -234,6 +296,30 @@ then flattens while TTFT p95 climbs steeply as requests queue. The **serving
 envelope** is the highest rate at which every SLO still holds—not the peak
 throughput number.
 
+<figure class="lesson-figure">
+{% include figures/week-30/serving-envelope.svg %}
+<figcaption><strong>Figure 4.</strong> Peak throughput sits past the point where users already wait too long.</figcaption>
+</figure>
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The served score is lower than the offline score for the same artefact. What do you do first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w30-q3" value="0"><span>Start the load test.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w30-q3" value="1"><span>Find the difference in chat template, generation defaults or merge before measuring speed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q3" value="2"><span>Retrain.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q3" value="3"><span>Ignore small gaps.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Speed numbers for a server that answers differently are meaningless.</p>
+</details>
+</div>
+
 ## Apply admission control and headroom
 
 Reject, queue or reshape requests before memory exhaustion. Bound context and
@@ -244,6 +330,25 @@ single replica that admits infeasible requests.
 
 Test it: send a burst well above the envelope and confirm the system returns
 fast, clear errors or bounded queueing, and recovers when the burst ends.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A burst far above the envelope arrives. What is the desired behavior?</legend>
+<label class="lesson-check-option"><input type="radio" name="w30-q4" value="0"><span>The process crashes and restarts.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w30-q4" value="1"><span>Fast, clear 429s or bounded queueing, then recovery when the burst ends.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q4" value="2"><span>Admit everything and let autoscaling fix it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q4" value="3"><span>Silently drop requests.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Admission control must refuse infeasible work before memory runs out.</p>
+</details>
+</div>
 
 ## Bind and verify the package
 
@@ -270,6 +375,25 @@ an unpinned `latest` model or runtime tag.
 
 A rollback drill: deploy package N+1, then switch back to package N and confirm
 the golden suite passes within the time your on-call runbook promises.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why never deploy an unpinned <code>latest</code> model or runtime tag?</legend>
+<label class="lesson-check-option"><input type="radio" name="w30-q5" value="0"><span>It is slower.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w30-q5" value="1"><span>The package must bind exact revisions so it can be reproduced, verified by checksum and rolled back.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q5" value="2"><span>Registries forbid it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q5" value="3"><span>Latest tags lack tokenizers.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Rollback only works if the previous package is exactly defined and tested.</p>
+</details>
+</div>
 
 ## Write the final experiment report
 
@@ -298,6 +422,25 @@ A skeleton for the running example:
 | 9. Comparison with RAG | Factual-question result and why each approach wins its task type |
 | 10. Lessons learned | What you would change; what the synthetic data could not show |
 | Serving appendix | Capacity calculation, load table, admission limits, package manifest, rollback drill |
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Training cost no external money because it ran on an owned GPU. How do you report cost?</legend>
+<label class="lesson-check-option"><input type="radio" name="w30-q6" value="0"><span>As zero.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w30-q6" value="1"><span>Zero external spend, plus GPU-hours and engineering time, without implying zero resource cost.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q6" value="2"><span>Leave it out.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w30-q6" value="3"><span>Estimate a cloud price as actual spend.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Honest cost reporting includes consumed compute and failed or stopped runs.</p>
+</details>
+</div>
 
 ## Run the capacity and report lab
 
@@ -353,6 +496,20 @@ step. “Do not deploy this adapter” is a valid evidence-based conclusion.
 - Verify clean-load smoke, checksums and rollback.
 - Complete every report section, including failures, cost and RAG comparison.
 - State a bounded recommendation without overstating the experiment.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Artefact, package and serving readiness are different levels of evidence.</li>
+<li>Quantisation is a candidate: estimate weight GiB, then re-evaluate the quantised artefact you serve.</li>
+<li>KV bytes per token = 2 × layers × KV heads × head dim × bytes; worst-case concurrency follows from the budget.</li>
+<li>Benchmark the real stack at several rates; the envelope is where every SLO still holds.</li>
+<li>Bound context, output and concurrency, refuse infeasible requests and drill rollback with a checksummed package.</li>
+<li>Report everything another engineer needs, including failures, stopped runs and honest cost.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

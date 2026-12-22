@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="w36-order-title w36-order-desc">
+<title id="w36-order-title">Naive and layout-aware reading order</title>
+<desc id="w36-order-desc">On a two-column page, sorting blocks by top edge then left edge alternates between the columns line by line. Layout-aware ordering reads the title, then the whole left column, then the whole right column, then the full-width table.</desc>
+<defs>
+<marker id="w36-order-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-order-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-order-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w36-order-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label fig-label-danger" x="195" y="22" text-anchor="middle">naive: top, then left</text>
+<rect class="fig-box" x="30" y="35" width="330" height="30" rx="4"/>
+<text class="fig-label" x="44" y="55" text-anchor="start">1</text>
+<rect class="fig-box" x="30" y="75" width="160" height="37" rx="4"/>
+<text class="fig-label" x="44" y="98.5" text-anchor="start">2</text>
+<rect class="fig-box" x="30" y="120" width="160" height="37" rx="4"/>
+<text class="fig-label" x="44" y="143.5" text-anchor="start">4</text>
+<rect class="fig-box" x="30" y="165" width="160" height="37" rx="4"/>
+<text class="fig-label" x="44" y="188.5" text-anchor="start">6</text>
+<rect class="fig-box" x="200" y="75" width="160" height="37" rx="4"/>
+<text class="fig-label" x="214" y="98.5" text-anchor="start">3</text>
+<rect class="fig-box" x="200" y="120" width="160" height="37" rx="4"/>
+<text class="fig-label" x="214" y="143.5" text-anchor="start">5</text>
+<rect class="fig-box" x="200" y="165" width="160" height="37" rx="4"/>
+<text class="fig-label" x="214" y="188.5" text-anchor="start">7</text>
+<rect class="fig-box" x="30" y="215" width="330" height="32" rx="4"/>
+<text class="fig-label" x="44" y="236" text-anchor="start">8</text>
+<polyline class="fig-arrow fig-arrow-danger" points="261,57 142,104 312,104 142,149 312,149 142,194 312,194 261,239"/>
+<text class="fig-label" x="565" y="22" text-anchor="middle">layout-aware</text>
+<rect class="fig-box" x="400" y="35" width="330" height="30" rx="4"/>
+<text class="fig-label" x="414" y="55" text-anchor="start">1</text>
+<rect class="fig-box" x="400" y="75" width="160" height="37" rx="4"/>
+<text class="fig-label" x="414" y="98.5" text-anchor="start">2</text>
+<rect class="fig-box" x="400" y="120" width="160" height="37" rx="4"/>
+<text class="fig-label" x="414" y="143.5" text-anchor="start">3</text>
+<rect class="fig-box" x="400" y="165" width="160" height="37" rx="4"/>
+<text class="fig-label" x="414" y="188.5" text-anchor="start">4</text>
+<rect class="fig-box" x="570" y="75" width="160" height="37" rx="4"/>
+<text class="fig-label" x="584" y="98.5" text-anchor="start">5</text>
+<rect class="fig-box" x="570" y="120" width="160" height="37" rx="4"/>
+<text class="fig-label" x="584" y="143.5" text-anchor="start">6</text>
+<rect class="fig-box" x="570" y="165" width="160" height="37" rx="4"/>
+<text class="fig-label" x="584" y="188.5" text-anchor="start">7</text>
+<rect class="fig-box" x="400" y="215" width="330" height="32" rx="4"/>
+<text class="fig-label" x="414" y="236" text-anchor="start">8</text>
+<polyline class="fig-arrow fig-arrow-accent" points="631,57 512,104 512,149 512,194 682,104 682,149 682,194 631,239"/>
+</svg>

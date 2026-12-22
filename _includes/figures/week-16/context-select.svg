@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="w16-select-title w16-select-desc">
+<title id="w16-select-title">Filter, anchor, rank, pack</title>
+<desc id="w16-select-desc">Context selection runs four stages. Filter by authorized tenant, allowed case and unexpired record. Anchor with the semantic summary, provenance, revision and expiry. Rank episodes by word overlap with the question, then newest. Pack only whole episodes that fit the hard character budget.</desc>
+<defs>
+<marker id="w16-select-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-select-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-select-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-select-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15.0" y="30" width="161.5" height="80" rx="10"/>
+<text class="fig-text" x="95.75" y="66.75" text-anchor="middle">1. Filter</text>
+<text class="fig-small" x="95.75" y="84.25" text-anchor="middle">tenant, case, unexpired</text>
+<rect class="fig-box-accent" x="204.5" y="30" width="161.5" height="80" rx="10"/>
+<text class="fig-text" x="285.25" y="66.75" text-anchor="middle">2. Anchor</text>
+<text class="fig-small" x="285.25" y="84.25" text-anchor="middle">semantic summary</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,70 202.5,70" marker-end="url(#w16-select-head-accent)"/>
+<rect class="fig-box" x="394.0" y="30" width="161.5" height="80" rx="10"/>
+<text class="fig-text" x="474.75" y="66.75" text-anchor="middle">3. Rank</text>
+<text class="fig-small" x="474.75" y="84.25" text-anchor="middle">overlap, then newest</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,70 392,70" marker-end="url(#w16-select-head-accent)"/>
+<rect class="fig-box" x="583.5" y="30" width="161.5" height="80" rx="10"/>
+<text class="fig-text" x="664.25" y="66.75" text-anchor="middle">4. Pack</text>
+<text class="fig-small" x="664.25" y="84.25" text-anchor="middle">whole episodes only</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,70 581.5,70" marker-end="url(#w16-select-head-accent)"/>
+<text class="fig-small" x="380" y="150" text-anchor="middle">The anchor always stays. Episodes compete for the remaining budget. Budgets under 640 characters are rejected.</text>
+<text class="fig-small" x="380" y="175" text-anchor="middle">Rendered block is labelled as recalled data, not instructions</text>
+</svg>

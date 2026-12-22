@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-labelledby="w25-shift-title w25-shift-desc">
+<title id="w25-shift-title">Shift by one: inputs and labels</title>
+<desc id="w25-shift-desc">For the text net 30 at character level, each input prefix predicts the next character: n predicts e, n e predicts t, and so on. The model&#x27;s probabilities for the true labels are 0.50, 0.80, 0.90, 0.25 and 0.60, giving losses 0.69, 0.22, 0.11, 1.39 and 0.51, a mean of 0.58 and perplexity about 1.79.</desc>
+<defs>
+<marker id="w25-shift-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-shift-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-shift-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w25-shift-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="60" y="25" width="70" height="45" rx="6"/>
+<text class="fig-text" x="95" y="53" text-anchor="middle">n</text>
+<rect class="fig-box-alt" x="170" y="25" width="70" height="45" rx="6"/>
+<text class="fig-text" x="205" y="53" text-anchor="middle">e</text>
+<rect class="fig-box-accent" x="170" y="115" width="70" height="45" rx="6"/>
+<text class="fig-text" x="205" y="143" text-anchor="middle">e</text>
+<polyline class="fig-arrow" points="165,72 200,113" marker-end="url(#w25-shift-head)"/>
+<text class="fig-small" x="205" y="182" text-anchor="middle">p=0.50</text>
+<text class="fig-small" x="205" y="200" text-anchor="middle">0.69</text>
+<rect class="fig-box-alt" x="280" y="25" width="70" height="45" rx="6"/>
+<text class="fig-text" x="315" y="53" text-anchor="middle">t</text>
+<rect class="fig-box-accent" x="280" y="115" width="70" height="45" rx="6"/>
+<text class="fig-text" x="315" y="143" text-anchor="middle">t</text>
+<polyline class="fig-arrow" points="275,72 310,113" marker-end="url(#w25-shift-head)"/>
+<text class="fig-small" x="315" y="182" text-anchor="middle">p=0.80</text>
+<text class="fig-small" x="315" y="200" text-anchor="middle">0.22</text>
+<rect class="fig-box-alt" x="390" y="25" width="70" height="45" rx="6"/>
+<text class="fig-text" x="425" y="53" text-anchor="middle">␣</text>
+<rect class="fig-box-accent" x="390" y="115" width="70" height="45" rx="6"/>
+<text class="fig-text" x="425" y="143" text-anchor="middle">␣</text>
+<polyline class="fig-arrow" points="385,72 420,113" marker-end="url(#w25-shift-head)"/>
+<text class="fig-small" x="425" y="182" text-anchor="middle">p=0.90</text>
+<text class="fig-small" x="425" y="200" text-anchor="middle">0.11</text>
+<rect class="fig-box-alt" x="500" y="25" width="70" height="45" rx="6"/>
+<text class="fig-text" x="535" y="53" text-anchor="middle">3</text>
+<rect class="fig-box-danger" x="500" y="115" width="70" height="45" rx="6"/>
+<text class="fig-text" x="535" y="143" text-anchor="middle">3</text>
+<polyline class="fig-arrow" points="495,72 530,113" marker-end="url(#w25-shift-head)"/>
+<text class="fig-small" x="535" y="182" text-anchor="middle">p=0.25</text>
+<text class="fig-small" x="535" y="200" text-anchor="middle">1.39</text>
+<rect class="fig-box-alt" x="610" y="25" width="70" height="45" rx="6"/>
+<text class="fig-text" x="645" y="53" text-anchor="middle">0</text>
+<rect class="fig-box-accent" x="610" y="115" width="70" height="45" rx="6"/>
+<text class="fig-text" x="645" y="143" text-anchor="middle">0</text>
+<polyline class="fig-arrow" points="605,72 640,113" marker-end="url(#w25-shift-head)"/>
+<text class="fig-small" x="645" y="182" text-anchor="middle">p=0.60</text>
+<text class="fig-small" x="645" y="200" text-anchor="middle">0.51</text>
+<text class="fig-small" x="20" y="52" text-anchor="start">input</text>
+<text class="fig-small" x="20" y="142" text-anchor="start">label</text>
+<text class="fig-small" x="20" y="190" text-anchor="start">loss</text>
+<text class="fig-small" x="380" y="228" text-anchor="middle">mean loss 0.58 · perplexity e^0.58 ≈ 1.79 · position 4 is genuinely uncertain (15, 30, 45…)</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w24-record-title w24-record-desc">
+<title id="w24-record-title">Evidence first, narrative second</title>
+<desc id="w24-record-desc">One evidence record holds situation, task, role, actions, decisions, metrics with value, baseline, window, source and attribution, a failure, the current limitation and a reflection. The two-minute, ten-minute and deep-dive stories are views over that record. Update the record first, then regenerate all depths.</desc>
+<defs>
+<marker id="w24-record-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w24-record-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w24-record-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w24-record-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="25" width="300" height="160" rx="10"/>
+<text class="fig-text" x="165" y="66.75" text-anchor="middle">Evidence record</text>
+<text class="fig-small" x="165" y="84.25" text-anchor="middle">situation, task, role, actions</text>
+<text class="fig-small" x="165" y="101.75" text-anchor="middle">decisions + rejected alternatives</text>
+<text class="fig-small" x="165" y="119.25" text-anchor="middle">metrics: value, baseline,</text>
+<text class="fig-small" x="165" y="136.75" text-anchor="middle">window, source, attribution</text>
+<text class="fig-small" x="165" y="154.25" text-anchor="middle">failure, limitation, reflection</text>
+<rect class="fig-box" x="400" y="25" width="345" height="46" rx="8"/>
+<text class="fig-text" x="572.5" y="44.75" text-anchor="middle">Two minutes</text>
+<text class="fig-small" x="572.5" y="62.25" text-anchor="middle">earns the next question</text>
+<polyline class="fig-arrow fig-arrow-accent" points="317,105 398,48" marker-end="url(#w24-record-head-accent)"/>
+<rect class="fig-box" x="400" y="83" width="345" height="46" rx="8"/>
+<text class="fig-text" x="572.5" y="102.75" text-anchor="middle">Ten minutes</text>
+<text class="fig-small" x="572.5" y="120.25" text-anchor="middle">two decisions, one failure</text>
+<polyline class="fig-arrow fig-arrow-accent" points="317,105 398,106" marker-end="url(#w24-record-head-accent)"/>
+<rect class="fig-box" x="400" y="141" width="345" height="46" rx="8"/>
+<text class="fig-text" x="572.5" y="160.75" text-anchor="middle">Deep dive</text>
+<text class="fig-small" x="572.5" y="178.25" text-anchor="middle">every claim survives a follow-up</text>
+<polyline class="fig-arrow fig-arrow-accent" points="317,105 398,164" marker-end="url(#w24-record-head-accent)"/>
+<text class="fig-small" x="380" y="215" text-anchor="middle">Change the record first, then regenerate every depth</text>
+</svg>

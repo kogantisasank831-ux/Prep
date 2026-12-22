@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 222" role="img" aria-labelledby="w20-queue-title w20-queue-desc">
+<title id="w20-queue-title">Queue transitions</title>
+<desc id="w20-queue-desc">Submit records a job and idempotency key. Lease gives one worker temporary responsibility and increments delivery count. Acknowledge persists a terminal completed or degraded result. Otherwise the job is requeued for another bounded delivery or dead-lettered. Brokers usually deliver at least once, so consumers must expect duplicates.</desc>
+<defs>
+<marker id="w20-queue-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-queue-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-queue-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-queue-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="40" width="154.7" height="70" rx="10"/>
+<text class="fig-text" x="92.35" y="71.75" text-anchor="middle">Submit</text>
+<text class="fig-small" x="92.35" y="89.25" text-anchor="middle">job + idempotency key</text>
+<rect class="fig-box-alt" x="197.7" y="40" width="154.7" height="70" rx="10"/>
+<text class="fig-text" x="275.05" y="71.75" text-anchor="middle">Lease</text>
+<text class="fig-small" x="275.05" y="89.25" text-anchor="middle">delivery count +1</text>
+<polyline class="fig-arrow fig-arrow-accent" points="171.7,75 195.7,75" marker-end="url(#w20-queue-head-accent)"/>
+<rect class="fig-box-accent" x="380.3" y="40" width="154.7" height="70" rx="10"/>
+<text class="fig-text" x="457.65" y="71.75" text-anchor="middle">Acknowledge</text>
+<text class="fig-small" x="457.65" y="89.25" text-anchor="middle">terminal result stored</text>
+<polyline class="fig-arrow fig-arrow-accent" points="354.3,75 378.3,75" marker-end="url(#w20-queue-head-accent)"/>
+<rect class="fig-box" x="560" y="25" width="185" height="40" rx="6"/>
+<text class="fig-small" x="652.5" y="49.25" text-anchor="middle">requeue (bounded)</text>
+<rect class="fig-box-danger" x="560" y="80" width="185" height="40" rx="6"/>
+<text class="fig-small" x="652.5" y="104.25" text-anchor="middle">dead_letter</text>
+<polyline class="fig-arrow fig-arrow-danger" points="290,112 290,140 650,140 650,122" marker-end="url(#w20-queue-head-danger)"/>
+<text class="fig-small" x="470" y="155" text-anchor="middle">budget spent or permanent</text>
+<polyline class="fig-arrow" points="290,38 290,18 650,18 650,23" marker-end="url(#w20-queue-head)"/>
+<text class="fig-small" x="470" y="13" text-anchor="middle">transient failure</text>
+<text class="fig-small" x="380" y="185" text-anchor="middle">At-least-once delivery: a crash before acknowledgement redelivers finished work</text>
+<text class="fig-small" x="380" y="207" text-anchor="middle">Use idempotent consumers, an outbox/inbox or conditional writes, not “exactly once” claims</text>
+</svg>

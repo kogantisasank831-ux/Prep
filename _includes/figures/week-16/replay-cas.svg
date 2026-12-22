@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" role="img" aria-labelledby="w16-cas-title w16-cas-desc">
+<title id="w16-cas-title">Replay and compare-and-set</title>
+<desc id="w16-cas-desc">Re-submitting the same snapshot returns the existing revision with replayed true and no duplicate episodes. An update that names the current expected_revision succeeds and becomes revision 2. An update with a stale expected_revision fails with revision_conflict. Only approval may change, once, from awaiting_approval to approved or rejected.</desc>
+<defs>
+<marker id="w16-cas-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-cas-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-cas-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-cas-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15" y="80" width="180" height="80" rx="10"/>
+<text class="fig-text" x="105" y="108" text-anchor="middle">Stored</text>
+<text class="fig-small" x="105" y="125.5" text-anchor="middle">revision 1</text>
+<text class="fig-small" x="105" y="143" text-anchor="middle">awaiting_approval</text>
+<rect class="fig-box" x="250" y="15" width="220" height="55" rx="8"/>
+<text class="fig-small" x="360" y="46.75" text-anchor="middle">Same snapshot again</text>
+<rect class="fig-box" x="510" y="15" width="235" height="55" rx="8"/>
+<text class="fig-small" x="627.5" y="46.75" text-anchor="middle">replayed: true, no new episodes</text>
+<polyline class="fig-arrow" points="197,120 248,42" marker-end="url(#w16-cas-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="472,42 508,42" marker-end="url(#w16-cas-head-accent)"/>
+<rect class="fig-box" x="250" y="87" width="220" height="55" rx="8"/>
+<text class="fig-small" x="360" y="118.75" text-anchor="middle">expected_revision = 1</text>
+<rect class="fig-box-accent" x="510" y="87" width="235" height="55" rx="8"/>
+<text class="fig-small" x="627.5" y="118.75" text-anchor="middle">revision 2, one transition episode</text>
+<polyline class="fig-arrow" points="197,120 248,114" marker-end="url(#w16-cas-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="472,114 508,114" marker-end="url(#w16-cas-head-accent)"/>
+<rect class="fig-box" x="250" y="159" width="220" height="55" rx="8"/>
+<text class="fig-small" x="360" y="190.75" text-anchor="middle">expected_revision stale</text>
+<rect class="fig-box-danger" x="510" y="159" width="235" height="55" rx="8"/>
+<text class="fig-small" x="627.5" y="190.75" text-anchor="middle">revision_conflict</text>
+<polyline class="fig-arrow" points="197,120 248,186" marker-end="url(#w16-cas-head)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="472,186 508,186" marker-end="url(#w16-cas-head-danger)"/>
+<text class="fig-small" x="380" y="245" text-anchor="middle">Only approval may change, once. Supplier, evidence and calculation are immutable here.</text>
+</svg>

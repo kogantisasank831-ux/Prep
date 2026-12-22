@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 232" role="img" aria-labelledby="w20-fallback-title w20-fallback-desc">
+<title id="w20-fallback-title">Declared fallbacks</title>
+<desc id="w20-fallback-desc">Primary model unavailable falls back to a secondary model, keeping answer and model fields. Database timeout falls back to a bounded cache whose data is 45 seconds old. Vector store unavailable falls back to lexical search without semantic retrieval. All are labelled degraded. The invalid supplier API has no fallback and stops.</desc>
+<defs>
+<marker id="w20-fallback-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-fallback-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-fallback-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w20-fallback-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="12" width="220" height="38" rx="6"/>
+<text class="fig-small" x="125" y="35.25" text-anchor="middle">Primary model down</text>
+<rect class="fig-box-alt" x="270" y="12" width="220" height="38" rx="6"/>
+<text class="fig-small" x="380" y="35.25" text-anchor="middle">secondary model</text>
+<rect class="fig-box-accent" x="525" y="12" width="220" height="38" rx="6"/>
+<text class="fig-small" x="635" y="35.25" text-anchor="middle">different model named</text>
+<polyline class="fig-arrow" points="237,31 268,31" marker-end="url(#w20-fallback-head)"/>
+<polyline class="fig-arrow" points="492,31 523,31" marker-end="url(#w20-fallback-head)"/>
+<rect class="fig-box" x="15" y="60" width="220" height="38" rx="6"/>
+<text class="fig-small" x="125" y="83.25" text-anchor="middle">Database timeout</text>
+<rect class="fig-box-alt" x="270" y="60" width="220" height="38" rx="6"/>
+<text class="fig-small" x="380" y="83.25" text-anchor="middle">bounded cache</text>
+<rect class="fig-box-accent" x="525" y="60" width="220" height="38" rx="6"/>
+<text class="fig-small" x="635" y="83.25" text-anchor="middle">data 45 s old</text>
+<polyline class="fig-arrow" points="237,79 268,79" marker-end="url(#w20-fallback-head)"/>
+<polyline class="fig-arrow" points="492,79 523,79" marker-end="url(#w20-fallback-head)"/>
+<rect class="fig-box" x="15" y="108" width="220" height="38" rx="6"/>
+<text class="fig-small" x="125" y="131.25" text-anchor="middle">Vector store down</text>
+<rect class="fig-box-alt" x="270" y="108" width="220" height="38" rx="6"/>
+<text class="fig-small" x="380" y="131.25" text-anchor="middle">lexical search</text>
+<rect class="fig-box-accent" x="525" y="108" width="220" height="38" rx="6"/>
+<text class="fig-small" x="635" y="131.25" text-anchor="middle">no semantic recall</text>
+<polyline class="fig-arrow" points="237,127 268,127" marker-end="url(#w20-fallback-head)"/>
+<polyline class="fig-arrow" points="492,127 523,127" marker-end="url(#w20-fallback-head)"/>
+<rect class="fig-box" x="15" y="156" width="220" height="38" rx="6"/>
+<text class="fig-small" x="125" y="179.25" text-anchor="middle">Supplier API invalid</text>
+<rect class="fig-box-danger" x="270" y="156" width="220" height="38" rx="6"/>
+<text class="fig-small" x="380" y="179.25" text-anchor="middle">no declared fallback</text>
+<rect class="fig-box-danger" x="525" y="156" width="220" height="38" rx="6"/>
+<text class="fig-small" x="635" y="179.25" text-anchor="middle">stop: dead_letter</text>
+<polyline class="fig-arrow" points="237,175 268,175" marker-end="url(#w20-fallback-head)"/>
+<polyline class="fig-arrow" points="492,175 523,175" marker-end="url(#w20-fallback-head)"/>
+<text class="fig-small" x="380" y="222" text-anchor="middle">Fabricating a default supplier risk would be less reliable than an honest failure</text>
+</svg>

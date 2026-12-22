@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w38-schedule-title w38-schedule-desc">
+<title id="w38-schedule-title">Filter, then score</title>
+<desc id="w38-schedule-desc">For each unbound pod, the scheduler filters out nodes that are cordoned, have an untolerated taint, fail the selector or affinity, lack unreserved requests or break anti-affinity. It scores the rest with LeastAllocated or MostAllocated, spread constraints and preferences, then binds the best. If no node passes, the pod stays Pending with a census such as 0 of 5 available: 2 insufficient GPU, 3 did not match affinity.</desc>
+<defs>
+<marker id="w38-schedule-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-schedule-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-schedule-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w38-schedule-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15.0" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="95.75" y="65.5" text-anchor="middle">unbound pod</text>
+<rect class="fig-box-alt" x="204.5" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="285.25" y="56.75" text-anchor="middle">filter</text>
+<text class="fig-small" x="285.25" y="74.25" text-anchor="middle">taints, affinity, requests</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,60 202.5,60" marker-end="url(#w38-schedule-head-accent)"/>
+<rect class="fig-box-alt" x="394.0" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="474.75" y="56.75" text-anchor="middle">score</text>
+<text class="fig-small" x="474.75" y="74.25" text-anchor="middle">allocation, spread</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,60 392,60" marker-end="url(#w38-schedule-head-accent)"/>
+<rect class="fig-box-accent" x="583.5" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="664.25" y="56.75" text-anchor="middle">bind</text>
+<text class="fig-small" x="664.25" y="74.25" text-anchor="middle">best node</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,60 581.5,60" marker-end="url(#w38-schedule-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="203,97 203,133" marker-end="url(#w38-schedule-head-danger)"/>
+<text class="fig-small" x="208" y="120" text-anchor="start">no node passes</text>
+<rect class="fig-box-danger" x="15" y="135" width="730" height="75" rx="8"/>
+<text class="fig-text" x="380" y="169.25" text-anchor="middle">Pending: “0/5 nodes are available: 2 Insufficient nvidia.com/gpu, 3 didn’t match affinity”</text>
+<text class="fig-small" x="380" y="186.75" text-anchor="middle">read it as a census: 2 right kind but full, 3 wrong kind → add a GPU node</text>
+</svg>

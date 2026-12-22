@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="w37-voice-title w37-voice-desc">
+<title id="w37-voice-title">A voice-turn latency budget</title>
+<desc id="w37-voice-desc">End-of-speech detection 200 ms, final transcript 80, model time to first token 280, text-to-speech first audio 120, network 80: 760 ms against an 800 ms target.</desc>
+<defs>
+<marker id="w37-voice-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-voice-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-voice-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-voice-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="45" width="158.0" height="55" rx="4"/>
+<text class="fig-small" x="94" y="76.75" text-anchor="middle">200</text>
+<text class="fig-small" x="95" y="125" text-anchor="middle">end of speech</text>
+<rect class="fig-box" x="175.0" y="45" width="62.0" height="55" rx="4"/>
+<text class="fig-small" x="206" y="76.75" text-anchor="middle">80</text>
+<text class="fig-small" x="207" y="33" text-anchor="middle">STT final</text>
+<rect class="fig-box-alt" x="239.0" y="45" width="222.0" height="55" rx="4"/>
+<text class="fig-small" x="350" y="76.75" text-anchor="middle">280</text>
+<text class="fig-small" x="351" y="125" text-anchor="middle">model TTFT</text>
+<rect class="fig-box" x="463.0" y="45" width="94.0" height="55" rx="4"/>
+<text class="fig-small" x="510" y="76.75" text-anchor="middle">120</text>
+<text class="fig-small" x="511" y="33" text-anchor="middle">TTS first audio</text>
+<rect class="fig-box" x="559.0" y="45" width="62.0" height="55" rx="4"/>
+<text class="fig-small" x="590" y="76.75" text-anchor="middle">80</text>
+<text class="fig-small" x="591" y="125" text-anchor="middle">network</text>
+<text class="fig-label" x="621" y="160" text-anchor="end">total 760 ms</text>
+<polyline class="fig-arrow fig-arrow-danger" points="655.0,25 655.0,140"/>
+<text class="fig-label fig-label-danger" x="655" y="16" text-anchor="middle">800 ms target</text>
+</svg>

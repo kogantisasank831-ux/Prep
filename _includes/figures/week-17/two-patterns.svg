@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="w17-patterns-title w17-patterns-desc">
+<title id="w17-patterns-title">Two patterns called multi-agent</title>
+<desc id="w17-patterns-desc">In a supervisor with subagents, the supervisor keeps control, sends typed work and receives typed results; specialists never speak to the user. In a conversational handoff, control itself moves to another agent, which then talks to the user directly.</desc>
+<defs>
+<marker id="w17-patterns-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-patterns-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-patterns-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w17-patterns-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15" y="25" width="350" height="140" rx="10"/>
+<text class="fig-text" x="190" y="64.25" text-anchor="middle">Supervisor with subagents</text>
+<text class="fig-small" x="190" y="81.75" text-anchor="middle">supervisor keeps control</text>
+<text class="fig-small" x="190" y="99.25" text-anchor="middle">typed work out, typed findings back</text>
+<text class="fig-small" x="190" y="116.75" text-anchor="middle">specialists never talk to the user</text>
+<text class="fig-label" x="190" y="136.75" text-anchor="middle">this lab</text>
+<rect class="fig-box" x="395" y="25" width="350" height="140" rx="10"/>
+<text class="fig-text" x="570" y="74.25" text-anchor="middle">Conversational handoff</text>
+<text class="fig-small" x="570" y="91.75" text-anchor="middle">control moves to the next agent</text>
+<text class="fig-small" x="570" y="109.25" text-anchor="middle">it talks to the user directly</text>
+<text class="fig-small" x="570" y="126.75" text-anchor="middle">staged support, multi-turn transfer</text>
+<text class="fig-small" x="380" y="195" text-anchor="middle">Always say who owns state, who may speak to the user and how control returns</text>
+</svg>

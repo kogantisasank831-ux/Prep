@@ -3,8 +3,8 @@ layout: week
 week: 23
 phase: 6
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-23/
 title: "Defend a GenAI system design from requirement to failure mode"
@@ -48,6 +48,18 @@ fictional company with 8,000 employees. It is also the `enterprise-rag` case in
 the lab. Every number in it is an assumption you declare, not a fact about any
 real company or vendor.
 
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>run a GenAI design answer along one twelve-dimension spine, giving decision, evidence, trade-off and failure control for each;</li>
+<li>clarify requirements, declare assumptions and turn goals into gates that follow harm;</li>
+<li>draw ingestion and query paths with explicit trust boundaries and permission-drift controls;</li>
+<li>choose retrieval and models after constraints, with reasoning as a routing decision;</li>
+<li>carry a capacity and cost calculation with units; and</li>
+<li>design failure behavior per dependency and defend a rejected alternative.</li>
+</ul>
+</div>
+
 ## Before you start
 
 This route assumes working knowledge of RAG (Weeks 5–9), agents and tools
@@ -88,6 +100,11 @@ hiding missing fundamentals:
 11. capacity and cost; and
 12. failure behavior and recovery.
 
+<figure class="lesson-figure">
+{% include figures/week-23/answer-spine.svg %}
+<figcaption><strong>Figure 1.</strong> A checklist for completeness, not a script. Jump when asked, then come back.</figcaption>
+</figure>
+
 For every dimension state four things: the **decision**, the **evidence** that
 would test it, the **trade-off**, and a plausible **failure control**. The local
 rubric awards one point for each field. It deliberately does not score keywords
@@ -98,10 +115,24 @@ interviewer may jump straight to “how would you evaluate it?” That is fine:
 answer, then return to the spine so nothing critical is silently skipped. The
 spine is a checklist for completeness, not a script.
 
-**Checkpoint:** Why does model choice come sixth rather than first? Because a
-model is only good or bad relative to requirements, data, trust boundaries and
-the retrieval design. Choosing it first anchors the whole answer on a component
-instead of the problem.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why does model choice come sixth in the spine rather than first?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q1" value="0"><span>Models matter least.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q1" value="1"><span>A model is only good or bad relative to requirements, data, trust boundaries and retrieval design.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q1" value="2"><span>Interviewers dislike model talk.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q1" value="3"><span>It is alphabetical.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Choosing it first anchors the answer on a component instead of the problem.</p>
+</details>
+</div>
 
 ## Clarify the problem before drawing boxes
 
@@ -142,6 +173,25 @@ documents, English and German only at launch, and no mobile app in the first
 release. Saying non-goals aloud stops the interviewer from wondering whether
 you forgot them.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why say the non-goals (no writes, no external documents, two languages) aloud?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q2" value="0"><span>To shorten the interview.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q2" value="1"><span>So the interviewer knows they were excluded on purpose, not forgotten.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q2" value="2"><span>Non-goals are graded higher.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q2" value="3"><span>To avoid capacity maths.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Declared scope lets the interviewer change one assumption and watch the design adapt.</p>
+</details>
+</div>
+
 ## Translate goals into gates
 
 “Accurate and fast” is not measurable. Choose metrics tied to the case:
@@ -171,10 +221,24 @@ universal standards:
 | Latency | p95 time-to-first-token ≤ 2.5 s; p95 complete ≤ 8 s | Load test at peak rate |
 | Cost | ≤ an agreed budget per 1,000 questions | Token accounting per request |
 
-**Checkpoint:** Why is the permission gate “100%” when recall is only 0.90?
-Because one leaked restricted document is an incident, while one missed passage
-is a quality defect that abstention and citations make visible. Gates follow
-harm, not habit.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why is the permission gate 100% while the recall gate is only 0.90?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q3" value="0"><span>Permissions are easier to test.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q3" value="1"><span>One leaked restricted document is an incident; a missed passage is a quality defect that abstention and citations make visible.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q3" value="2"><span>Recall can’t exceed 0.90.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q3" value="3"><span>It is an industry standard.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Gates follow harm, not habit.</p>
+</details>
+</div>
 
 ## Show the data and trust paths
 
@@ -189,13 +253,10 @@ contract than a read-only search.
 
 ### The ingestion path
 
-~~~text
-document system ──change events──▶ ingestion queue ──▶ parser/OCR ──▶ chunker
-      │                                                                 │
-      └──ACL change events──▶ permission sync ──▶ ACL store             ▼
-                                              │                 embedder ──▶ index
-                                              └──────ACL version──────────┘
-~~~
+<figure class="lesson-figure">
+{% include figures/week-23/ingestion-path.svg %}
+<figcaption><strong>Figure 2.</strong> Event-driven, so freshness doesn’t depend on a poll interval.</figcaption>
+</figure>
 
 Walk through it in words:
 
@@ -213,16 +274,10 @@ Walk through it in words:
 
 ### The query path
 
-~~~text
-user ──SSO token──▶ API gateway ──▶ assistant service
-                                     │ 1. resolve user's groups (identity provider)
-                                     │ 2. hybrid retrieval WITH permission filter
-                                     │ 3. re-check each candidate against live ACL store
-                                     │ 4. build prompt from permitted passages only
-                                     │ 5. call model; validate citations
-                                     ▼
-                                answer + citations ──▶ user
-~~~
+<figure class="lesson-figure">
+{% include figures/week-23/query-path.svg %}
+<figcaption><strong>Figure 3.</strong> Step 3 closes the permission-drift gap; step 4 is the second trust boundary.</figcaption>
+</figure>
 
 Two trust boundaries matter. The first is the gateway, where the user's
 identity is authenticated. The second is the line between permitted passages
@@ -248,10 +303,24 @@ The design handles drift in two layers:
 The re-check costs one batched lookup per question, a few milliseconds. That is
 a cheap price for meeting the 15-minute revocation requirement.
 
-**Checkpoint:** The ACL store is unavailable. Should the assistant answer from
-the index's stored permissions instead? No. That would silently reintroduce the
-drift the re-check exists to stop. Fail closed: return a clear “search is
-temporarily limited” message and alert an operator.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The ACL store is unavailable. Should the assistant fall back to the permissions stored in the index?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q4" value="0"><span>Yes, they are usually right.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q4" value="1"><span>No. Fail closed with a “search is temporarily limited” message and alert an operator.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q4" value="2"><span>Yes, but only for low-risk documents.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q4" value="3"><span>Answer without citations.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Falling back would silently reintroduce the drift the re-check exists to stop.</p>
+</details>
+</div>
 
 ## Retrieval and tools for the running example
 
@@ -274,6 +343,25 @@ ms and more components to operate, in exchange for better recall on identifier
 queries. The evidence that justifies it is a recall@8 comparison on the golden
 set segmented by query type. If dense-only retrieval already met the gate on
 every segment, you would remove the lexical path.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>When would you remove the lexical (BM25) path from the hybrid retriever?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q5" value="0"><span>When it adds latency.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q5" value="1"><span>When dense-only retrieval already meets the recall gate on every query-type segment, including identifiers.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q5" value="2"><span>Never.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q5" value="3"><span>When the reranker is fast enough.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The evidence for hybrid is a segmented recall@8 comparison; without a gap it isn’t earning its cost.</p>
+</details>
+</div>
 
 ## Choose models after constraints
 
@@ -327,6 +415,25 @@ schema.”
 
 That answer names a baseline, an experiment, a privacy constraint and a fallback
 without claiming any one model is “the best.”
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Reasoning raises multi-document accuracy from 70% to 88% and changes lookups by under one point. What should the router do?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q6" value="0"><span>Use reasoning for everything.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q6" value="1"><span>Route only multi-document comparisons to a capped reasoning configuration.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q6" value="2"><span>Never use reasoning.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q6" value="3"><span>Use reasoning for lookups only.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Reasoning is a routing decision justified per question class, with a budget cap.</p>
+</details>
+</div>
 
 ## Evaluate before and after launch
 
@@ -421,6 +528,11 @@ concurrent questions at peak ≈ 1.5 × 4 = 6
 with 2× headroom            ≈ 12 concurrent model calls
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-23/capacity-path.svg %}
+<figcaption><strong>Figure 4.</strong> Every number is a declared assumption the interviewer can change.</figcaption>
+</figure>
+
 Twelve concurrent calls is modest. The design does not need its own GPU cluster
 for launch, which supports starting on a hosted model.
 
@@ -477,12 +589,24 @@ recall cost you must measure. This size fits comfortably in a managed vector
 service or a single PostgreSQL instance with pgvector (Week 12); it does not
 justify an exotic distributed design.
 
-**Checkpoint:** The interviewer says traffic will grow tenfold. What changes?
-Peak arrival becomes 15 questions/s and concurrency about 60, or 120 with
-headroom. Daily model cost rises to roughly $1,150. At that point the
-small-model routing experiment and provider rate limits become first-order
-concerns; the index size does not change, because it depends on documents, not
-users.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Traffic grows tenfold. Which of these does not change?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q7" value="0"><span>Peak arrival rate.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q7" value="1"><span>Concurrent model calls.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q7" value="2"><span>Daily model cost.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q7" value="3"><span>Index size, which depends on documents, not users.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>D.</strong> Peak becomes 15 q/s, concurrency about 60 (120 with headroom) and cost about $1,150 a day; routing and rate limits become first-order.</p>
+</details>
+</div>
 
 ## Design the failure answer before the happy demo
 
@@ -509,11 +633,35 @@ For the running example, the failure table is:
 | Release | New prompt raises citation failures | Automatic rollback to previous bundle | Nothing visible if caught at canary | Canary gate breach |
 | Model output | Cites a passage that was not retrieved | Strip the claim or abstain | Shorter answer or abstention | Citation-validation failure rate |
 
+<figure class="lesson-figure">
+{% include figures/week-23/failure-choices.svg %}
+<figcaption><strong>Figure 5.</strong> Different dependencies get different fallbacks, because the harms differ.</figcaption>
+</figure>
+
 Two details separate strong answers. First, the retry budget belongs to one
 layer, so a client retry, a gateway retry and an SDK retry do not multiply into
 eight provider calls (Week 20). Second, the ACL failure **fails closed** while
 the vector failure **degrades gracefully**: the right fallback depends on which
 harm is worse.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A client, a gateway and an SDK each retry provider calls. What’s the risk?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q8" value="0"><span>None; more retries help.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q8" value="1"><span>Retries multiply into many provider calls during an incident; one layer should own the budget.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q8" value="2"><span>Answers get cached twice.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q8" value="3"><span>Citations break.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Budgets multiply across layers. Pick one owner inside a total deadline.</p>
+</details>
+</div>
 
 ## Defend one rejected alternative
 
@@ -645,11 +793,24 @@ The hardest dimension is **evaluation design itself**.
 - Failure: flaky scenarios are quarantined with a reason, not silently deleted,
   and the quarantine list is reviewed weekly.
 
-**Checkpoint:** Which dimension is hardest in each case? RAG: authorization.
-Agent: consequential writes. Copilot: latency. Multimodal: field-level
-evaluation. Gateway: capacity and routing. Evaluation platform: statistical
-validity and isolation. Saying this aloud early shows the interviewer where you
-will spend your time.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which dimension is hardest for the enterprise RAG case, and for the agent case?</legend>
+<label class="lesson-check-option"><input type="radio" name="w23-q9" value="0"><span>Latency; capacity.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w23-q9" value="1"><span>Authorization; consequential writes.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q9" value="2"><span>Cost; evaluation.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w23-q9" value="3"><span>Evaluation; latency.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Copilot: latency. Multimodal: field-level evaluation. Gateway: capacity and routing. Evaluation platform: statistical validity and isolation.</p>
+</details>
+</div>
 
 ## Handle follow-up questions
 
@@ -748,6 +909,20 @@ without losing the stated goal.
 - Include deployment, monitoring, rollback and failure behavior.
 - Compare at least one rejected alternative.
 - Complete two timed cases and one adversarial follow-up round.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Use one spine and give decision, evidence, trade-off and failure control for each dimension.</li>
+<li>Ask the few questions that change the design, declare assumptions and set gates by harm.</li>
+<li>Authorize before the prompt: filter at retrieval, re-check against the live ACL store, and fail closed if it’s down.</li>
+<li>Choose retrieval and models after constraints; reasoning is a routed, capped configuration.</li>
+<li>Carry units through traffic, concurrency, tokens, cost and index size, and know which numbers scale with users.</li>
+<li>Design failure per dependency, keep one retry owner, and defend a rejected alternative with its reconsideration condition.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

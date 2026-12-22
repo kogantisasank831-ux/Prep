@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w16-lifecycle-title w16-lifecycle-desc">
+<title id="w16-lifecycle-title">Expiry, purge and forgetting</title>
+<desc id="w16-lifecycle-desc">A record is written with observed_at and expires_at, at most 90 days apart. After expiry, recall hides it immediately. A purge job later deletes the semantic row and cascades its episodes. Forget deletes before the deadline; it is scoped and idempotent.</desc>
+<defs>
+<marker id="w16-lifecycle-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-lifecycle-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-lifecycle-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w16-lifecycle-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="15.0" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="95.75" y="56.75" text-anchor="middle">Write</text>
+<text class="fig-small" x="95.75" y="74.25" text-anchor="middle">expiry ≤ 90 days</text>
+<rect class="fig-box" x="204.5" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="285.25" y="56.75" text-anchor="middle">Recall</text>
+<text class="fig-small" x="285.25" y="74.25" text-anchor="middle">while unexpired</text>
+<polyline class="fig-arrow fig-arrow-accent" points="178.5,60 202.5,60" marker-end="url(#w16-lifecycle-head-accent)"/>
+<rect class="fig-box-alt" x="394.0" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="474.75" y="56.75" text-anchor="middle">Expired</text>
+<text class="fig-small" x="474.75" y="74.25" text-anchor="middle">hidden at once</text>
+<polyline class="fig-arrow fig-arrow-accent" points="368,60 392,60" marker-end="url(#w16-lifecycle-head-accent)"/>
+<rect class="fig-box-danger" x="583.5" y="25" width="161.5" height="70" rx="10"/>
+<text class="fig-text" x="664.25" y="56.75" text-anchor="middle">Purge</text>
+<text class="fig-small" x="664.25" y="74.25" text-anchor="middle">row + episodes deleted</text>
+<polyline class="fig-arrow fig-arrow-accent" points="557.5,60 581.5,60" marker-end="url(#w16-lifecycle-head-accent)"/>
+<rect class="fig-box-danger" x="200" y="125" width="360" height="55" rx="10"/>
+<text class="fig-text" x="380" y="149.25" text-anchor="middle">forget(scope, case)</text>
+<text class="fig-small" x="380" y="166.75" text-anchor="middle">early deletion, true then false on repeat</text>
+<text class="fig-small" x="380" y="205" text-anchor="middle">Between expiry and purge, the bytes still exist: monitor cleanup lag</text>
+</svg>

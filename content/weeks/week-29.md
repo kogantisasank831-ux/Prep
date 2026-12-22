@@ -3,8 +3,8 @@ layout: week
 week: 29
 phase: 7
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-29/
 title: "Compare base, prompted, fine-tuned and RAG systems fairly"
@@ -34,6 +34,18 @@ The running example compares candidates for the procurement extraction task on
 the 150-clause unseen-family test set, and separately asks the question Phase 7
 was designed to answer: for **factual** questions about contracts, does
 fine-tuning beat retrieval?
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>write the decision, frozen test set, metric and gate before seeing results;</li>
+<li>compare base, prompted, fine-tuned and RAG candidates under constant, fair conditions;</li>
+<li>separate perplexity from task metrics and interpret precision, recall and F1 by business cost;</li>
+<li>segment results, handle contamination and report paired bootstrap intervals;</li>
+<li>evaluate reasoning modes with tokens, latency and seed variance; and</li>
+<li>bound human and LLM-judge evidence with randomisation and agreement measures like kappa.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -73,8 +85,32 @@ For the running example the plan reads:
 > **Comparison:** paired against the prompted base; adopt only if the 95%
 > interval for the difference excludes zero and the gate passes.
 
+<figure class="lesson-figure">
+{% include figures/week-29/evaluation-plan.svg %}
+<figcaption><strong>Figure 1.</strong> Four decisions to make before any candidate is scored.</figcaption>
+</figure>
+
 Writing it first prevents the most common evaluation failure: choosing the
 metric after seeing which one makes your favourite candidate win.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>After seeing the results, you notice per-field accuracy makes your fine-tune look better than exact match. What should you do?</legend>
+<label class="lesson-check-option"><input type="radio" name="w29-q1" value="0"><span>Switch the primary metric.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w29-q1" value="1"><span>Keep the frozen primary metric and report per-field accuracy as secondary.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q1" value="2"><span>Report whichever is higher.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q1" value="3"><span>Drop both.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Choosing the metric after the results is the most common evaluation failure.</p>
+</details>
+</div>
 
 ## Hold the comparison constant
 
@@ -91,6 +127,11 @@ record them: a weak base prompt makes the fine-tune comparison meaningless.
 Require exactly one terminal result per candidate and example, including
 timeouts, refusals and invalid outputs.
 
+<figure class="lesson-figure">
+{% include figures/week-29/candidate-matrix.svg %}
+<figcaption><strong>Figure 2.</strong> Each candidate gets its best fair configuration, recorded.</figcaption>
+</figure>
+
 For extraction the commands are:
 
 ~~~shell
@@ -104,11 +145,24 @@ Every candidate writes one row per test ID, including rows where the output was
 not valid JSON. Invalid output scores zero; it is never silently dropped. The
 script decodes greedily in fast mode so reruns are repeatable.
 
-**Checkpoint:** Why does the prompted base get two worked examples but the
-fine-tuned model none? Because each candidate gets its best fair configuration.
-The fine-tune learned the format in training; the base needs examples to see
-it. Giving the base a deliberately weak prompt would inflate the fine-tune's
-apparent gain.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why does the prompted base get two worked examples but the fine-tuned model none?</legend>
+<label class="lesson-check-option"><input type="radio" name="w29-q2" value="0"><span>To make the base win.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w29-q2" value="1"><span>Each candidate gets its best fair configuration; the fine-tune learned the format in training.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q2" value="2"><span>Examples are too long for the fine-tune.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q2" value="3"><span>It is a bug.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A deliberately weak base prompt would inflate the fine-tune’s gain.</p>
+</details>
+</div>
 
 ### Where RAG belongs in this comparison
 
@@ -124,6 +178,25 @@ and cites it. That is why Path.md predicts “RAG outperforms fine-tuning for
 factual knowledge”—and why that negative result for fine-tuning is still a
 valuable experiment. The CI lab below constructs exactly this situation so you
 can practise the comparison without a GPU.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A supplier contract was amended last week. Which candidate can answer “What is the notice period now?” and cite it?</legend>
+<label class="lesson-check-option"><input type="radio" name="w29-q3" value="0"><span>The fine-tuned model.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w29-q3" value="1"><span>The RAG system, which retrieves the current contract.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q3" value="2"><span>The base model.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q3" value="3"><span>None of them.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A fine-tune answers from memorised training data, confidently and without a source.</p>
+</details>
+</div>
 
 ## Separate language-model loss from task success
 
@@ -175,8 +248,32 @@ F1        = 2 × 0.857 × 0.800 / (0.857 + 0.800) = 0.828
 accuracy  = (60 + 65) / 150 = 0.833
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-29/confusion-matrix.svg %}
+<figcaption><strong>Figure 3.</strong> Positive class: <code>auto_renews = true</code>.</figcaption>
+</figure>
+
 Fifteen missed auto-renewals may matter far more than ten false alarms. The
 business cost decides which number gates release; F1 alone cannot.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>In the confusion matrix, which metric directly counts missed auto-renewals?</legend>
+<label class="lesson-check-option"><input type="radio" name="w29-q4" value="0"><span>Precision</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w29-q4" value="1"><span>Recall</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q4" value="2"><span>Accuracy</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q4" value="3"><span>Specificity</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Recall = 60 / (60 + 15) = 0.80; the 15 false negatives are the misses.</p>
+</details>
+</div>
 
 ## Segment before averaging
 
@@ -193,6 +290,25 @@ mistake the DPO pairs targeted.
 
 Read ten failures by hand for every candidate. Numbers tell you how often;
 examples tell you why.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Mean accuracy improved but the long-clause segment regressed. What do you report?</legend>
+<label class="lesson-check-option"><input type="radio" name="w29-q5" value="0"><span>Only the mean.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w29-q5" value="1"><span>Both, and read ten failures per candidate to see why.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q5" value="2"><span>Only the segment.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q5" value="3"><span>Neither until rerun.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A mean can improve while a critical subgroup regresses.</p>
+</details>
+</div>
 
 ## Exclude and investigate contamination
 
@@ -230,6 +346,11 @@ standard error (approx.) ≈ 0.032
 95% interval (approx.)   ≈ [0.02, 0.14]
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-29/paired-difference.svg %}
+<figcaption><strong>Figure 4.</strong> Width proportional to count. Only the 24 disagreements move the difference.</figcaption>
+</figure>
+
 The interval excludes zero, so the improvement is unlikely to be noise *for
 this kind of clause*. With only 30 test clauses and the same win rate, the
 interval would be about twice as wide on each side and could easily include
@@ -239,6 +360,25 @@ point estimate says.
 Notice that the paired view uses the 24 disagreements, not the 126 ties. Two
 models with 80% and 88% accuracy could disagree on 8 examples or on 60; the
 paired analysis tells you which.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Two models score 80% and 88% on the same 150 cases. Why compute a paired interval rather than compare the two accuracies?</legend>
+<label class="lesson-check-option"><input type="radio" name="w29-q6" value="0"><span>It is faster.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w29-q6" value="1"><span>They could disagree on 8 or on 60 cases; the paired view uses those disagreements directly.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q6" value="2"><span>Accuracy can’t be compared.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q6" value="3"><span>Bootstrap needs pairs.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Paired analysis on the same IDs removes case-difficulty variation from the comparison.</p>
+</details>
+</div>
 
 ## Evaluate reasoning modes honestly
 
@@ -265,6 +405,25 @@ Three things change, and you must report all three:
 For a short extraction task the usual outcome is that thinking adds cost and
 latency for little gain. For multi-step questions the balance can flip. The
 point is to measure, per task.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Thinking mode is sampled, not greedy. How should you report it?</legend>
+<label class="lesson-check-option"><input type="radio" name="w29-q7" value="0"><span>One run is enough.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w29-q7" value="1"><span>At least three seeds with mean and spread, plus tokens and latency.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q7" value="2"><span>Only the best seed.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q7" value="3"><span>Accuracy only.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Otherwise the comparison mixes signal with luck, and hides the cost.</p>
+</details>
+</div>
 
 ## Run human pairwise evaluation carefully
 
@@ -302,6 +461,25 @@ kappa = (0.85 − 0.53) / (1 − 0.53) = 0.68
 85% agreement sounds excellent; a kappa of 0.68 says the judge is useful but
 imperfect. Also check *which* items disagree: a judge that fails mostly on
 critical errors is unusable even with a high kappa.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Human and judge agree on 85 of 100 items; pass rates are 0.60 and 0.65. What is Cohen’s kappa?</legend>
+<label class="lesson-check-option"><input type="radio" name="w29-q8" value="0"><span>0.85</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w29-q8" value="1"><span>0.68</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q8" value="2"><span>0.53</span></label>
+<label class="lesson-check-option"><input type="radio" name="w29-q8" value="3"><span>0.32</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Chance agreement = 0.60×0.65 + 0.40×0.35 = 0.53; kappa = (0.85 − 0.53)/(1 − 0.53) ≈ 0.68.</p>
+</details>
+</div>
 
 ## Run the comparable synthetic evaluation
 
@@ -368,6 +546,20 @@ A complete conclusion for the running example has this shape:
 - Blind and randomise human pairwise review.
 - Validate an LLM judge against people before using it.
 - Include latency and cost per accepted task in the decision.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Freeze decision, test set, metric, gate and comparison rule before scoring candidates.</li>
+<li>Give every candidate its best fair configuration and one terminal row per example; invalid output scores zero.</li>
+<li>Perplexity is not task success; choose metrics and normalisation rules per behavior and business cost.</li>
+<li>Segment before averaging, read failures, and exclude and report contamination.</li>
+<li>Use paired intervals on the same IDs; small test sets cannot support confident conclusions.</li>
+<li>Treat reasoning modes, human pairwise ratings and LLM judges as evidence with bounded, measured reliability.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

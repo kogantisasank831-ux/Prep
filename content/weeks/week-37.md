@@ -3,7 +3,7 @@ layout: week
 week: 37
 phase: 8
 status: approved
-version: 1.0.0
+version: 1.1.0
 last_reviewed: 2026-12-20
 estimated_hours: 10
 permalink: /weeks/week-37/
@@ -51,6 +51,18 @@ This week is the capstone. You will:
 Every company in this week is fictional. Every number is an assumption you
 declare, not a fact about a real vendor. Prices are illustrative; check
 current prices before quoting any in a real interview.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>name the signals interviewers score and what separates mid, senior and staff answers;</li>
+<li>run a 45-minute round to a plan, open with the questions that change the design and name the hardest requirement;</li>
+<li>redo traffic, concurrency, token cost, KV cache, batch and latency estimates on a whiteboard;</li>
+<li>state a default, a switch condition and the evidence for the recurring GenAI trade-offs;</li>
+<li>work a voice, a document and a multi-tenant design end to end, with failure tables and rollout triggers; and</li>
+<li>handle follow-up ladders and twists, and score your answer with the rubric.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -100,6 +112,25 @@ will behave on a real project:
 The lab's rubric checks the first eight structurally. Communication needs a
 person, which is why the last hour of this week is a partnered mock.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>You say: “I chose a workflow over an agent; an agent would add cost with no measured gain on these cases.” Which signal does that mostly earn?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q1" value="0"><span>Scoping</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q1" value="1"><span>Judgement: a choice, a rejected alternative and the reason</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q1" value="2"><span>Operability</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q1" value="3"><span>Communication only</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Judgement is naming what you rejected, why, and what evidence would change your mind.</p>
+</details>
+</div>
+
 ### Level signals
 
 The same case is used for several levels. What changes is depth and
@@ -117,6 +148,25 @@ ownership:
 These descriptions are this course's practice bar, not any company's
 published standard. Companies differ, so ask your recruiter what the round
 covers and at what level you are being assessed.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What most distinguishes a staff-level answer from a senior one on trade-offs?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q2" value="0"><span>More options listed.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q2" value="1"><span>Adding when to revisit the choice and how to keep it reversible.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q2" value="2"><span>A bigger diagram.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q2" value="3"><span>Naming vendors.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Senior chooses with a reason; staff also plans for change over a year.</p>
+</details>
+</div>
 
 ### Red flags
 
@@ -137,6 +187,25 @@ Six habits reliably cost candidates the round. The lab flags each one:
 6. **Running out of time.** Finishing the sketch at minute 40 means no
    deep dive, no failure plan and no rollout.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A candidate says “the system prompt tells the model not to show other tenants’ data”. How does that score?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q3" value="0"><span>As a good security control.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q3" value="1"><span>As a red flag: authorisation must be enforced in code, outside the model.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q3" value="2"><span>As neutral.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q3" value="3"><span>As a reliability control.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A prompt is an instruction the model may not follow, and attackers can override it.</p>
+</details>
+</div>
+
 ## Run the round
 
 ### The 45-minute plan
@@ -150,6 +219,11 @@ Six habits reliably cost candidates the round. The lab flags each one:
 | 31–37 | Quality and safety | Offline and online metrics, release gate, threats and controls |
 | 37–42 | Failure and rollout | Failure rows, degraded mode, staged rollout with rollback triggers |
 | 42–45 | Wrap-up | Biggest risk, what you would build next, your questions |
+
+<figure class="lesson-figure">
+{% include figures/week-37/round-plan.svg %}
+<figcaption><strong>Figure 1.</strong> Box widths are to scale; the deep dive is where levels separate.</figcaption>
+</figure>
 
 The 60-minute plan in the lab adds a second deep dive and a longer wrap-up
 for evolution over a year. Both plans spend at least 30% of the time in deep
@@ -181,6 +255,25 @@ Finish the opening by naming the **hardest requirement**. Every case in the
 lab has one. Saying it early gives the deep dive a target and tells the
 interviewer you can find risk.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which clarifying question do candidates most often skip, though it sets where strictness goes?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q4" value="0"><span>How many users?</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q4" value="1"><span>What happens when it is wrong?</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q4" value="2"><span>Which cloud?</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q4" value="3"><span>Which model?</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The cost of a wrong answer decides where the design must be strict, such as hazard calls that must reach a human.</p>
+</details>
+</div>
+
 ### Steering the deep dive
 
 Offer the interviewer a choice anchored on the hardest requirement: "The two
@@ -193,6 +286,11 @@ Inside a deep dive, follow a small loop: state the decision, show the
 number or evidence behind it, name the rejected option, then describe how
 it fails and what happens next.
 
+<figure class="lesson-figure">
+{% include figures/week-37/deep-dive-loop.svg %}
+<figcaption><strong>Figure 2.</strong> One pass per decision; then offer the interviewer the next one.</figcaption>
+</figure>
+
 ### Take-home and design-document variants
 
 Some companies replace the live round with a written design document or a
@@ -201,6 +299,25 @@ numbers and trade-offs rises because you had time. Include an assumptions
 table, the arithmetic, a "considered and rejected" section, a failure table
 and a rollout plan. The lab's TOML answer format is a skeleton for exactly
 that document.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The live round becomes a written design document. What changes?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q5" value="0"><span>Nothing.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q5" value="1"><span>The bar on numbers and trade-offs rises, because you had time: include assumptions, arithmetic, rejected options, failures and rollout.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q5" value="2"><span>Numbers are no longer expected.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q5" value="3"><span>Only the diagram matters.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The same rubric applies, with less forgiveness.</p>
+</details>
+</div>
 
 ## The estimation sheet
 
@@ -219,6 +336,25 @@ by a peak factor. A business tool used 10 hours a day with a peak factor of
 2.5 turns 450,000 questions a day into 31 requests per second, not the 5 per
 second you get by dividing by 86,400.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>450,000 questions a day, used 10 hours a day, peak factor 2.5. Peak requests per second?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q6" value="0"><span>About 5</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q6" value="1"><span>About 12.5</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q6" value="2"><span>About 31</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q6" value="3"><span>About 450</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> 450,000 / 36,000 = 12.5 per second on average in active hours, × 2.5 = 31.</p>
+</details>
+</div>
+
 ### Concurrency and replicas
 
 Little's law says the number of requests in the system equals the arrival
@@ -234,6 +370,11 @@ are in flight. If one replica serves 32 concurrent sequences and you plan
 for 70% utilisation, you need ceil(125 / 22.4) = 6 replicas before
 headroom for a zone failure. Slots per replica is a measured number from a
 load test ([Week 33]({{ '/weeks/week-33/' | relative_url }})); say so.
+
+<figure class="lesson-figure">
+{% include figures/week-37/capacity.svg %}
+<figcaption><strong>Figure 3.</strong> Show every input so the interviewer can follow the arithmetic.</figcaption>
+</figure>
 
 ### Tokens and cost
 
@@ -264,6 +405,25 @@ need about 12.9 GiB of KV cache on top of the weights. Grouped-query
 attention is why this is 4 times smaller than the same model with 32 full
 heads, and why long contexts fill memory faster than people expect.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>KV bytes per token for 32 layers, 8 KV heads of dimension 128, in 16-bit?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q7" value="0"><span>32,768</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q7" value="1"><span>65,536</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q7" value="2"><span>131,072 (128 KiB)</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q7" value="3"><span>1,048,576</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> 2 × 32 × 8 × 128 × 2 = 131,072. The leading 2 is keys and values.</p>
+</details>
+</div>
+
 ### Batch throughput
 
 ```text
@@ -283,6 +443,11 @@ voice turn = end-of-speech detection + final transcript
            + model time to first token + text-to-speech first audio + network
            = 200 + 80 + 280 + 120 + 80 = 760 ms   (target 800 ms)
 ```
+
+<figure class="lesson-figure">
+{% include figures/week-37/voice-budget.svg %}
+<figcaption><strong>Figure 4.</strong> Stage widths to scale; the model is the largest single slice.</figcaption>
+</figure>
 
 People in conversation usually leave gaps of a few hundred milliseconds
 between turns, so voice systems feel slow long before chat systems do
@@ -311,6 +476,25 @@ python -m labs.week_37.demo estimate kv_cache_gib layers=32 kv_heads=8 head_dim=
     bytes_per_value=2 tokens_per_sequence=3300 sequences=32
 ```
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>You have computed cost per day. Which number should you finish on?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q8" value="0"><span>Tokens per second.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q8" value="1"><span>Cost per unit of work, such as per call, per claim or per tenant per month.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q8" value="2"><span>Cost per GPU.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q8" value="3"><span>Monthly cost of the largest model.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> That is the number a business decision uses.</p>
+</details>
+</div>
+
 ## The trade-off catalogue
 
 The same dozen decisions come up in almost every GenAI design. Have a
@@ -336,6 +520,25 @@ In an interview, use the catalogue in one sentence: "I'd start with a
 workflow, not an agent, because the steps are known; I'd switch if we found
 cases where the order genuinely depends on intermediate results, and I'd
 measure that on the replay set." That sentence earns a judgement signal.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>What is the catalogue’s default for “workflow or agent”, and when do you switch?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q9" value="0"><span>Agent; switch when it is too slow.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q9" value="1"><span>Workflow; switch when the steps cannot be known in advance and the tool set is small and safe.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q9" value="2"><span>Multi-agent always.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q9" value="3"><span>Agent; switch for compliance.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A default, a switch condition and the evidence you would collect make one judgement sentence.</p>
+</details>
+</div>
 
 ## The roadmap as a question bank
 
@@ -407,17 +610,10 @@ the design.
 
 ### Sketch
 
-```text
-caller ── telephony ── streaming STT ──┬── safety classifier ──► escalation (code)
-                                       │                             │
-                                       ▼                             ▼
-                               dialogue orchestrator ──────► dispatch queue + human
-                               (durable state machine)
-                                │        │         │
-                      model gateway  outage API  account lookup (verified caller only)
-                                │
-                          streaming TTS ──► caller
-```
+<figure class="lesson-figure">
+{% include figures/week-37/outage-sketch.svg %}
+<figcaption><strong>Figure 5.</strong> The model may add an escalation, never remove one; the hazard report is queued before the transfer starts.</figcaption>
+</figure>
 
 Trust boundaries: the caller's speech is untrusted input; the outage API and
 account lookup are external systems; the safety classifier and escalation
@@ -437,6 +633,25 @@ path are code, not prompts.
 - **Evidence.** A replay set of 400 recorded and synthetic calls, including
   120 hazard calls across accents, noise and indirect phrasing. Release gate:
   zero misses on hazard calls.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The classifier fires on a downed-line report, but the model thinks it is not a hazard. What happens?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q10" value="0"><span>The model decides.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q10" value="1"><span>Escalation proceeds: the model may add an escalation but can never remove one.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q10" value="2"><span>The caller is asked to confirm.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q10" value="3"><span>The call is dropped.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Tune for recall; a false escalation costs minutes of a human’s time, a miss can cost a life.</p>
+</details>
+</div>
 
 ### Trade-offs
 
@@ -511,6 +726,11 @@ exactly the Week 35 question:
    baseline and the prompted model's lower confidence bound, with no slice
    (claim type, document type) worse than manual.
 
+<figure class="lesson-figure">
+{% include figures/week-37/claim-cost.svg %}
+<figcaption><strong>Figure 6.</strong> Assumed prices and token counts; the decision is Week 35’s prompt-versus-fine-tune question with real labels.</figcaption>
+</figure>
+
 ### What else earns signal
 
 - **Per-field confidence and routing.** Low-confidence fields go to an
@@ -523,6 +743,25 @@ exactly the Week 35 question:
   route it to the prompted model as a fallback, collect labels, and retrain.
 - **Privacy.** Redact faces and plates before anything leaves the secure
   boundary; restrict who can view originals.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Why split the held-out evaluation by claim type rather than by random row?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q11" value="0"><span>It is faster.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q11" value="1"><span>A random split hides weak claim types inside the average; the gate needs every slice to beat manual keying.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q11" value="2"><span>Random splits leak labels by design.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q11" value="3"><span>Adjusters prefer it.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> One average metric is a red flag; slices are where harm hides.</p>
+</details>
+</div>
 
 ## Worked design 3: per-customer copilot in a B2B SaaS
 
@@ -583,6 +822,25 @@ demand ([Week 35]({{ '/weeks/week-35/' | relative_url }})). Train it only on
 that tenant's data, evaluate it on that tenant's held-out questions, and
 version it like any other release. A separate full model per tenant is the
 rejected option: the cost scales with tenants, not traffic.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Is a shared semantic cache across tenants acceptable for the copilot?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q12" value="0"><span>Yes, it saves money.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q12" value="1"><span>No. Key any cache by tenant and permission set, or one tenant’s numbers can reach another.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q12" value="2"><span>Only for the top 50 tenants.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q12" value="3"><span>Only at night.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Isolation is enforced by code at every layer: session identity, narrow tools, retriever filters and caches.</p>
+</details>
+</div>
 
 ## Three outlines
 
@@ -663,6 +921,25 @@ When you notice your own mistake, fix it out loud: "Wait, I divided by 24
 hours, but traffic is in a 6-hour window. Peak is 8.3 per second, not 0.7,
 so I need more capacity." Interviewers count self-correction as a strength.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Mid-answer the interviewer says volume has doubled. What is the best response?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q13" value="0"><span>Redesign from scratch.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q13" value="1"><span>Say what breaks first, the cheapest change that fixes it, and what you would measure to confirm.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q13" value="2"><span>Ignore it.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q13" value="3"><span>Ask for more time.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Twists test adaptation, not a new design.</p>
+</details>
+</div>
+
 ## Score your answer
 
 The rubric has eight areas scored 0 to 3. Use it after every mock.
@@ -706,6 +983,25 @@ deepest rung in every area.
 Then write your own. Run `mock` for a case, answer it aloud against the
 clock, write the answer into a TOML file and `review` it. `review` exits 1
 until you meet your target level.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Your answer scores 24 of 24 on the lab rubric. Is the architecture good?</legend>
+<label class="lesson-check-option"><input type="radio" name="w37-q14" value="0"><span>Yes, by definition.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w37-q14" value="1"><span>Not necessarily: the rubric checks structure and arithmetic, not whether ideas are wise. Pair it with a human mock.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q14" value="2"><span>Only if staff level.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w37-q14" value="3"><span>Only if under 45 minutes.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A well-formed answer with a bad architecture still scores well.</p>
+</details>
+</div>
 
 ## Practise with a partner
 
@@ -765,6 +1061,20 @@ You are done when you can show:
   catalogue;
 - answers to the third rung of every follow-up ladder for one case; and
 - a scored partner mock and the list of what you will change next time.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Interviewers score signals: scoping, numbers, structure, judgement, quality, reliability, security, operability and communication.</li>
+<li>Run the round to a plan, ask what happens when it is wrong, and name the hardest requirement early.</li>
+<li>Show the inputs: traffic over active hours, Little’s law, cost per unit of work, KV bytes and stage budgets.</li>
+<li>For every decision, give a default, a switch condition and the evidence you would collect.</li>
+<li>Keep safety and authorisation in code, give every dependency a failure row, and roll out with triggers.</li>
+<li>Answer follow-ups with mechanisms, handle twists in three moves, and correct yourself out loud.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

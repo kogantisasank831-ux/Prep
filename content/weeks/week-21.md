@@ -3,8 +3,8 @@ layout: week
 week: 21
 phase: 5
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-04
+version: 1.2.0
+last_reviewed: 2026-12-20
 estimated_hours: 8
 permalink: /weeks/week-21/
 title: "Optimise the whole inference path without trading away quality"
@@ -32,6 +32,18 @@ prompt”—each sometimes work and sometimes quietly break quality. This week
 teaches a discipline instead of a trick: fix a workload, measure a baseline,
 change one thing, and keep quality and failure behavior visible while cost and
 latency move.
+
+<div class="lesson-objectives">
+<p class="lesson-objectives-label">By the end of this week you will be able to</p>
+<ul>
+<li>fix a workload and baseline before changing anything;</li>
+<li>decompose cost and latency into input, output, prefill and decode, and find which side dominates;</li>
+<li>route by task class with a quality floor, one escalation and a trusted budget, including reasoning tokens;</li>
+<li>prune only optional context and cap output safely;</li>
+<li>separate TTFT from completion and optimise the critical path; and</li>
+<li>scope response caches correctly and lay out prompts so prefix caching works.</li>
+</ul>
+</div>
 
 ## Before you start
 
@@ -90,6 +102,11 @@ Latency is roughly:
 latency ≈ queue time + prefill (reading the input) + decode (writing each output token one by one)
 ~~~
 
+<figure class="lesson-figure">
+{% include figures/week-21/request-anatomy.svg %}
+<figcaption><strong>Figure 1.</strong> Decide which side dominates before choosing a fix.</figcaption>
+</figure>
+
 Two consequences drive most decisions:
 
 - **Output tokens are usually the expensive and slow part.** Many providers
@@ -102,6 +119,25 @@ So the first question for each task class is: which side dominates? The lab's
 `recommend-1` request is output-heavy (500 tokens out); `extract-1` is
 input-heavy (5,000 tokens in, 180 out). They need different fixes.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>The first strategy consumes a generator of requests, then the second strategy runs on the same generator. What goes wrong?</legend>
+<label class="lesson-check-option"><input type="radio" name="w21-q1" value="0"><span>Nothing.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w21-q1" value="1"><span>The second strategy sees an empty workload and appears to save almost everything.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q1" value="2"><span>Both strategies run twice.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q1" value="3"><span>The cache fills up.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Materialise the workload once so both strategies see the same requests.</p>
+</details>
+</div>
+
 ## Route by task and evidence
 
 A router should map observable request features to a model class. Keep the rule
@@ -111,6 +147,11 @@ small enough to inspect:
 2. complex recommendations begin on the large model;
 3. an estimated result below the quality floor escalates once; and
 4. work above the per-request cost budget is rejected explicitly.
+
+<figure class="lesson-figure">
+{% include figures/week-21/router.svg %}
+<figcaption><strong>Figure 2.</strong> Keep the rule small enough to read in a review.</figcaption>
+</figure>
 
 In production, replace the lab's synthetic quality function with an evaluation
 set segmented by task, language, risk and difficulty. Measure routing mistakes:
@@ -138,9 +179,24 @@ nothing, while the two extractions dropped to 85–86%. If extraction feeds an
 automated payment, that drop may be unacceptable and those requests should
 escalate. If a human reviews every extraction, it may be fine.
 
-**Checkpoint:** Why is “mean quality fell 5.75 points” a weak summary? Because
-the loss is concentrated in one task class. Always report quality per segment
-next to the cost saving.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Routing cut synthetic cost roughly in half and mean quality fell 5.75 points. Why is that summary weak?</legend>
+<label class="lesson-check-option"><input type="radio" name="w21-q2" value="0"><span>It isn’t; the trade is clearly good.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w21-q2" value="1"><span>The loss is concentrated in the extraction class, so report quality per segment beside the saving.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q2" value="2"><span>Mean quality can’t fall.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q2" value="3"><span>Cost isn’t measured.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The recommendation lost nothing while extractions dropped to 85–86%. Whether that is acceptable depends on what consumes them.</p>
+</details>
+</div>
 
 ### Reasoning budgets are a routing dimension
 
@@ -163,6 +219,25 @@ each, that is 20 million extra output tokens per day. At an illustrative $5 per
 million output tokens, about $100 per day—worth it only if those requests'
 measured accuracy gain justifies it.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>10% of 100,000 daily requests use 2,000 reasoning tokens each, at an illustrative $5 per million output tokens. What is the extra daily cost?</legend>
+<label class="lesson-check-option"><input type="radio" name="w21-q3" value="0"><span>About $10</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w21-q3" value="1"><span>About $100</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q3" value="2"><span>About $1,000</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q3" value="3"><span>Nothing; reasoning tokens aren’t billed.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> 10,000 × 2,000 = 20 million output tokens; 20 × $5 = $100, worth it only if measured accuracy gains justify it.</p>
+</details>
+</div>
+
 ## Count the tokens that decisions actually use
 
 Input tokens often mix four different things:
@@ -173,6 +248,11 @@ Input tokens often mix four different things:
 | required evidence | retrieved clause used by the answer | preserve |
 | optional evidence | redundant low-ranked passage | candidate for pruning |
 | history | earlier turns or tool traces | summarise or trim by policy |
+
+<figure class="lesson-figure">
+{% include figures/week-21/context-pruning.svg %}
+<figcaption><strong>Figure 3.</strong> Silently cutting required evidence turns a cost fix into a quality bug.</figcaption>
+</figure>
 
 The lab prunes only `optional_context_tokens`, never the declared required
 boundary. If input exceeds the context target and optional context is too small,
@@ -193,6 +273,25 @@ than “explain your answer”, and a `max_tokens` cap bounds the worst case. Ma
 sure a hit cap is detected and treated as a failure, not parsed as a complete
 answer.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A <code>max_tokens</code> cap is hit while writing JSON. How should the application treat the output?</legend>
+<label class="lesson-check-option"><input type="radio" name="w21-q4" value="0"><span>Parse what arrived.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w21-q4" value="1"><span>As a failure: detect the cap and do not treat truncated output as complete.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q4" value="2"><span>Retry with no cap.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q4" value="3"><span>Return it with a warning only.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Caps bound the worst case, but a truncated answer must not pass as a complete one.</p>
+</details>
+</div>
+
 ## Separate TTFT from completion latency
 
 Streaming improves perceived responsiveness because the first token arrives
@@ -210,6 +309,25 @@ Real measurements need percentiles, warm/cold state, queue time, batch size,
 model version and hardware. Compare p50 and tail latency; an optimisation that
 improves the median while making p99 unstable may be a regression.
 
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Streaming lowers time-to-first-token. Does it make the full answer arrive sooner?</legend>
+<label class="lesson-check-option"><input type="radio" name="w21-q5" value="0"><span>Yes, always.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w21-q5" value="1"><span>No. It improves perceived responsiveness; completion still includes all decode time.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q5" value="2"><span>Only on GPUs.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q5" value="3"><span>Only with caching.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> Report TTFT and completion separately, at p50 and tail percentiles.</p>
+</details>
+</div>
+
 ## Parallelise only independent work
 
 If two calls have no data or side-effect dependency, their latency contribution
@@ -220,6 +338,11 @@ In the routed strategy the four requests take 8,875 ms one after another but
 8,636 ms on the critical path, because only some of them are independent. The
 recommendation (6,576 ms) dominates either way; making the extractions faster
 barely changes the total. Optimise the critical path, not the cheapest step.
+
+<figure class="lesson-figure">
+{% include figures/week-21/critical-path.svg %}
+<figcaption><strong>Figure 4.</strong> Bar length is proportional to time. Speeding up a short step barely moves the total.</figcaption>
+</figure>
 
 Parallelism also increases simultaneous demand. Bound it with a semaphore or
 worker pool, propagate cancellation, retain per-item outcomes and respect
@@ -234,6 +357,25 @@ For work nobody waits on—nightly document classification, evaluation runs—ma
 hosted providers offer asynchronous batch interfaces at a discount in exchange
 for completion within hours. Moving offline work there is often the largest
 single saving available, with no quality change at all.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which change most reduces end-to-end latency in the routed lab strategy?</legend>
+<label class="lesson-check-option"><input type="radio" name="w21-q6" value="0"><span>Making the extractions faster.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w21-q6" value="1"><span>Speeding up the recommendation, which is on the critical path.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q6" value="2"><span>Running writes in parallel.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q6" value="3"><span>Adding more workers.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The recommendation dominates either way, so it is where time can be saved.</p>
+</details>
+</div>
 
 ## Cache a decision, not just text
 
@@ -278,16 +420,35 @@ documents go at the top; the user's question and retrieved passages go at the
 bottom. A timestamp or request ID at the top of the prompt silently defeats
 the cache for every request.
 
+<figure class="lesson-figure">
+{% include figures/week-21/cache-layers.svg %}
+<figcaption><strong>Figure 5.</strong> Two different layers: one skips the call, the other makes it cheaper.</figcaption>
+</figure>
+
 Self-hosted engines such as vLLM implement the same idea internally with
 automatic prefix caching across requests that share a prefix.
 
 Verify rather than assume: provider responses usually report cache-read and
 cache-write token counts. Log them and compute the hit rate per task class.
 
-**Checkpoint:** A 3,000-token system prompt is followed by a 400-token question.
-Roughly what share of input cost can prefix caching remove on a hit, if reads
-cost 0.1× base? The cached part costs 300 token-equivalents instead of 3,000,
-so input cost falls from 3,400 to 700 token-equivalents—about 79% less.
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A 3,000-token system prompt is followed by a 400-token question. If cache reads cost 0.1× base, roughly how much input cost does a prefix-cache hit remove?</legend>
+<label class="lesson-check-option"><input type="radio" name="w21-q7" value="0"><span>About 10%</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q7" value="1"><span>About 50%</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w21-q7" value="2"><span>About 79%</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q7" value="3"><span>About 100%</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>C.</strong> The cached part costs 300 token-equivalents instead of 3,000, so input falls from 3,400 to 700, about 79% less.</p>
+</details>
+</div>
 
 ## Build the quality–latency–cost decision table
 
@@ -304,6 +465,25 @@ Do not report one winning number. Use a trade-off table:
 Promote only a strategy whose quality and safety gates pass. Record the exact
 model, prompt, dataset, code and hardware versions so the comparison can be
 reproduced.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>An exact response cache keys on tenant and model only. What can go wrong?</legend>
+<label class="lesson-check-option"><input type="radio" name="w21-q8" value="0"><span>Nothing.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w21-q8" value="1"><span>A new prompt or data version still returns old answers.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q8" value="2"><span>Cross-tenant leaks.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w21-q8" value="3"><span>Cache misses on every request.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The key must include every input that can change the result: prompt version, data version and more.</p>
+</details>
+</div>
 
 ## Run the local lab
 
@@ -371,6 +551,20 @@ workload.
 - Order prompts stable-first so prefix caching can hit, and verify hit rates.
 - Treat synthetic units as teaching data, never current vendor pricing.
 - Pass the lab tests and explain what they do not prove.
+
+## Recap
+
+<div class="lesson-recap">
+<p class="lesson-recap-label">Key takeaways</p>
+<ul>
+<li>Fix the workload and baseline first; materialise inputs so strategies compare fairly.</li>
+<li>Find whether input or output dominates each task class; reasoning tokens bill as output.</li>
+<li>Route by task with a quality floor, one escalation and a trusted budget, and report quality per segment.</li>
+<li>Prune only optional context, and treat a hit output cap as a failure.</li>
+<li>Report TTFT and completion separately, optimise the critical path and move offline work to batch.</li>
+<li>Scope response caches by every input that matters, and put stable content first for prefix caching.</li>
+</ul>
+</div>
 
 ## Sources and further reading
 

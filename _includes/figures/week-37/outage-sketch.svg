@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="w37-outage-title w37-outage-desc">
+<title id="w37-outage-title">Outage voice agent: request path</title>
+<desc id="w37-outage-desc">Caller audio goes through telephony to streaming speech-to-text. Partial transcripts feed a safety classifier that triggers escalation in code, writing to the dispatch queue and a human. The dialogue orchestrator, a durable state machine, calls the model gateway, the outage API and account lookup for verified callers only, and speaks through streaming text-to-speech. Caller speech is untrusted; the outage API and account lookup are external.</desc>
+<defs>
+<marker id="w37-outage-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-outage-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-outage-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w37-outage-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="15" y="25" width="90" height="50" rx="8"/>
+<text class="fig-text" x="60" y="46.75" text-anchor="middle">caller</text>
+<text class="fig-small" x="60" y="64.25" text-anchor="middle">untrusted</text>
+<rect class="fig-box" x="125" y="25" width="110" height="50" rx="10"/>
+<text class="fig-text" x="180" y="55.5" text-anchor="middle">telephony</text>
+<rect class="fig-box" x="255" y="25" width="135" height="50" rx="10"/>
+<text class="fig-text" x="322.5" y="46.75" text-anchor="middle">streaming STT</text>
+<text class="fig-small" x="322.5" y="64.25" text-anchor="middle">partials</text>
+<rect class="fig-box-alt" x="410" y="25" width="150" height="50" rx="10"/>
+<text class="fig-text" x="485" y="46.75" text-anchor="middle">safety classifier</text>
+<text class="fig-small" x="485" y="64.25" text-anchor="middle">recall first</text>
+<rect class="fig-box-accent" x="580" y="25" width="165" height="50" rx="10"/>
+<text class="fig-text" x="662.5" y="46.75" text-anchor="middle">escalation</text>
+<text class="fig-small" x="662.5" y="64.25" text-anchor="middle">code, not prompt</text>
+<polyline class="fig-arrow" points="107,50 123,50" marker-end="url(#w37-outage-head)"/>
+<polyline class="fig-arrow" points="237,50 253,50" marker-end="url(#w37-outage-head)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="392,50 408,50" marker-end="url(#w37-outage-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="562,50 578,50" marker-end="url(#w37-outage-head-accent)"/>
+<rect class="fig-box-accent" x="200" y="120" width="260" height="55" rx="10"/>
+<text class="fig-text" x="330" y="144.25" text-anchor="middle">dialogue orchestrator</text>
+<text class="fig-small" x="330" y="161.75" text-anchor="middle">durable state machine</text>
+<rect class="fig-box-accent" x="545" y="120" width="200" height="55" rx="10"/>
+<text class="fig-text" x="645" y="144.25" text-anchor="middle">dispatch queue</text>
+<text class="fig-small" x="645" y="161.75" text-anchor="middle">+ human, within 2 min</text>
+<polyline class="fig-arrow" points="322,77 322,118" marker-end="url(#w37-outage-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="662,77 662,118" marker-end="url(#w37-outage-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="462,147 543,147" marker-end="url(#w37-outage-head-accent)"/>
+<text class="fig-small" x="502.5" y="140" text-anchor="middle">adds only</text>
+<rect class="fig-zone" x="300" y="195" width="445" height="75" rx="14"/>
+<text class="fig-label" x="735" y="213" text-anchor="end">external</text>
+<rect class="fig-box" x="130" y="215" width="150" height="45" rx="10"/>
+<text class="fig-text" x="205" y="243" text-anchor="middle">model gateway</text>
+<rect class="fig-box" x="315" y="222" width="170" height="40" rx="10"/>
+<text class="fig-small" x="400" y="246.25" text-anchor="middle">outage API</text>
+<rect class="fig-box" x="500" y="222" width="230" height="40" rx="10"/>
+<text class="fig-small" x="615" y="246.25" text-anchor="middle">account lookup: verified caller only</text>
+<polyline class="fig-arrow" points="250,177 205,213" marker-end="url(#w37-outage-head)"/>
+<polyline class="fig-arrow" points="330,177 400,220" marker-end="url(#w37-outage-head)"/>
+<polyline class="fig-arrow" points="420,177 600,220" marker-end="url(#w37-outage-head)"/>
+<rect class="fig-box" x="130" y="280" width="150" height="42" rx="10"/>
+<text class="fig-small" x="205" y="305.25" text-anchor="middle">streaming TTS</text>
+<polyline class="fig-arrow" points="205,262 205,278" marker-end="url(#w37-outage-head)"/>
+<polyline class="fig-arrow" points="128,301 60,301 60,77" marker-end="url(#w37-outage-head)"/>
+<text class="fig-small" x="92" y="296" text-anchor="middle">to caller</text>
+</svg>
