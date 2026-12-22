@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 254" role="img" aria-labelledby="w43-unit-title w43-unit-desc">
+<title id="w43-unit-title">Splitting requests or splitting users</title>
+<desc id="w43-unit-desc">On the left each request is assigned separately, so Ada gets old, new, old, new. On the right each user is assigned once, so Ada always gets the old version and Ben and Cleo always get the new one.</desc>
+<defs>
+<marker id="w43-unit-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w43-unit-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w43-unit-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label fig-label-danger" x="185" y="26" text-anchor="middle">split by request</text>
+<text class="fig-label" x="575" y="26" text-anchor="middle">split by user</text>
+<text class="fig-text" x="48" y="73" text-anchor="end">Ada</text>
+<rect class="fig-box" x="60" y="46" width="66" height="42" rx="10"/>
+<text class="fig-text" x="93" y="72" text-anchor="middle">OLD</text>
+<rect class="fig-box-accent" x="134" y="46" width="66" height="42" rx="10"/>
+<text class="fig-text" x="167" y="72" text-anchor="middle">NEW</text>
+<rect class="fig-box" x="208" y="46" width="66" height="42" rx="10"/>
+<text class="fig-text" x="241" y="72" text-anchor="middle">OLD</text>
+<rect class="fig-box-accent" x="282" y="46" width="66" height="42" rx="10"/>
+<text class="fig-text" x="315" y="72" text-anchor="middle">NEW</text>
+<text class="fig-text" x="48" y="129" text-anchor="end">Ben</text>
+<rect class="fig-box-accent" x="60" y="102" width="66" height="42" rx="10"/>
+<text class="fig-text" x="93" y="128" text-anchor="middle">NEW</text>
+<text class="fig-text" x="48" y="185" text-anchor="end">Cleo</text>
+<rect class="fig-box-accent" x="60" y="158" width="66" height="42" rx="10"/>
+<text class="fig-text" x="93" y="184" text-anchor="middle">NEW</text>
+<rect class="fig-box" x="134" y="158" width="66" height="42" rx="10"/>
+<text class="fig-text" x="167" y="184" text-anchor="middle">OLD</text>
+<rect class="fig-box-accent" x="208" y="158" width="66" height="42" rx="10"/>
+<text class="fig-text" x="241" y="184" text-anchor="middle">NEW</text>
+<text class="fig-text" x="438" y="73" text-anchor="end">Ada</text>
+<rect class="fig-box" x="450" y="46" width="66" height="42" rx="10"/>
+<text class="fig-text" x="483" y="72" text-anchor="middle">OLD</text>
+<rect class="fig-box" x="524" y="46" width="66" height="42" rx="10"/>
+<text class="fig-text" x="557" y="72" text-anchor="middle">OLD</text>
+<rect class="fig-box" x="598" y="46" width="66" height="42" rx="10"/>
+<text class="fig-text" x="631" y="72" text-anchor="middle">OLD</text>
+<rect class="fig-box" x="672" y="46" width="66" height="42" rx="10"/>
+<text class="fig-text" x="705" y="72" text-anchor="middle">OLD</text>
+<text class="fig-text" x="438" y="129" text-anchor="end">Ben</text>
+<rect class="fig-box-accent" x="450" y="102" width="66" height="42" rx="10"/>
+<text class="fig-text" x="483" y="128" text-anchor="middle">NEW</text>
+<text class="fig-text" x="438" y="185" text-anchor="end">Cleo</text>
+<rect class="fig-box-accent" x="450" y="158" width="66" height="42" rx="10"/>
+<text class="fig-text" x="483" y="184" text-anchor="middle">NEW</text>
+<rect class="fig-box-accent" x="524" y="158" width="66" height="42" rx="10"/>
+<text class="fig-text" x="557" y="184" text-anchor="middle">NEW</text>
+<rect class="fig-box-accent" x="598" y="158" width="66" height="42" rx="10"/>
+<text class="fig-text" x="631" y="184" text-anchor="middle">NEW</text>
+<text class="fig-small" x="200" y="236" text-anchor="middle">Ada meets two versions in one conversation</text>
+<text class="fig-small" x="590" y="236" text-anchor="middle">each person sees one version throughout</text>
+<line class="fig-zone" x1="380" y1="20" x2="380" y2="245"/>
+</svg>

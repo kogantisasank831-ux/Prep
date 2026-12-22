@@ -1465,6 +1465,47 @@ Be ready to explain:
 * When you would choose screenshots, page structure or an API
 * What stops a web page from giving your agent orders
 
+## Week 43 — A/B testing AI features: proving a change helped real users
+
+Week 43 can be taken any time after Week 32; it comes later only because it
+was added later. It assumes offline evaluation (Week 9) and noise-aware gates
+(Week 32).
+
+### Learn
+
+* What an A/B test can prove that an offline evaluation cannot
+* The written plan: one main metric, guardrails, size and decision rule
+* Splitting users with a salted hash, and leaks through caches, memory and rate limits
+* Choosing outcomes over thumbs and judge scores
+* Sample size, power, affected users only, and CUPED
+* Sample ratio mismatch, assignment logging and intention to treat
+* Uncertainty over users, not requests (the delta method)
+* Peeking, sequential tests, many comparisons and the winner's curse
+* Non-inferiority margins for cheaper models
+* Holdbacks, fairness to users, and what to do when you can't split them
+
+### Build
+
+Plan, check and judge six changes to a fictional help assistant on simulated users:
+
+* A prompt that the judge and thumbs prefer, and that helps fewer people
+* A prompt the judge shrugs at, and that helps
+* A cheaper model tested against a margin
+* A "win" caused by timeouts that were never logged
+* A day-2 result that fades by day 14
+* An A/A test, replayed to measure false alarms
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you would prove that a prompt change helped users
+* Why thumbs-up is a poor main metric
+* What you do when the arms are not the planned sizes
+* Why you can't stop as soon as p drops below 0.05
+* How you would show that a cheaper model is good enough
+* What to do with too few users for a test
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

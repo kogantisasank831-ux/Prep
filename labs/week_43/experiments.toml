@@ -1,0 +1,88 @@
+# Every plan here was written before its data was looked at. All values are fictional.
+
+[[experiment]]
+name = "warm-tone"
+change = "A warmer system prompt with longer, friendlier answers"
+hypothesis = "Friendlier answers make people more likely to finish the task themselves"
+rule = "superiority"
+users = 16000
+mde = 0.02
+judge_wins = 134
+judge_pairs = 200
+[experiment.world]
+lift = -0.028
+vote_up_shift = 0.14
+seconds_shift = 0.7
+cost_pence_shift = 0.10
+
+[[experiment]]
+name = "cite-steps"
+change = "Ask one clarifying question when needed, then give numbered steps with a help-page link"
+hypothesis = "Clear steps mean fewer people come back or contact support"
+rule = "superiority"
+users = 16000
+mde = 0.02
+judge_wins = 97
+judge_pairs = 200
+[experiment.world]
+lift = 0.027
+vote_up_shift = 0.0
+seconds_shift = 0.2
+cost_pence_shift = 0.06
+
+[[experiment]]
+name = "small-model"
+change = "Replace the large model with a smaller one, same prompt"
+hypothesis = "The smaller model costs less and loses no more than 2 points of resolution"
+rule = "non-inferiority"
+users = 25000  # more than the others: the real loss may use up part of the margin
+mde = 0.02
+margin = 0.02
+judge_wins = 88
+judge_pairs = 200
+[experiment.world]
+lift = -0.003
+vote_up_shift = -0.01
+seconds_shift = -0.9
+cost_pence_shift = -0.52
+
+[[experiment]]
+name = "long-context"
+change = "Send the user's whole account history with every request"
+hypothesis = "More context gives more specific answers"
+rule = "superiority"
+users = 16000
+mde = 0.02
+judge_wins = 119
+judge_pairs = 200
+[experiment.world]
+lift = 0.015
+vote_up_shift = 0.02
+seconds_shift = 0.6
+cost_pence_shift = 0.25
+timeout_if_solvable = 0.06
+timeout_if_hard = 0.30
+
+[[experiment]]
+name = "new-greeting"
+change = "Reword the assistant's opening line"
+hypothesis = "A clearer opening line gets better questions"
+rule = "superiority"
+users = 16000
+mde = 0.02
+judge_wins = 104
+judge_pairs = 200
+[experiment.world]
+lift = 0.003
+
+[[experiment]]
+name = "same-same"
+change = "Nothing. Both arms get the current version (an A/A test)"
+hypothesis = "There is no difference to find"
+rule = "superiority"
+users = 16000
+mde = 0.02
+judge_wins = 100
+judge_pairs = 200
+[experiment.world]
+lift = 0.0
