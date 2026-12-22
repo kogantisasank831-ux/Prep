@@ -1,0 +1,76 @@
+# The semantic layer: one agreed definition per metric. The compiler, not the
+# model, turns these into SQL. Every name here needs an owner.
+[metrics.net_revenue]
+description = "Money taken minus refunds, by payment date, in pounds"
+owner = "finance"
+table = "payments"
+time = "paid_at"
+expr = "SUM(CASE payments.kind WHEN 'refund' THEN -payments.amount_cents ELSE payments.amount_cents END) / 100.0"
+
+[metrics.bookings]
+description = "Every booking made, including cancelled ones"
+owner = "operations"
+table = "rentals"
+time = "started_at"
+expr = "COUNT(rentals.rental_id)"
+
+[metrics.rentals]
+description = "Bookings that were not cancelled"
+owner = "operations"
+table = "rentals"
+time = "started_at"
+expr = "COUNT(CASE WHEN rentals.status <> 'X' THEN rentals.rental_id END)"
+
+[metrics.cancellation_rate]
+description = "Share of bookings that were cancelled, 0 to 1"
+owner = "operations"
+table = "rentals"
+time = "started_at"
+expr = "AVG(CASE rentals.status WHEN 'X' THEN 1.0 ELSE 0.0 END)"
+
+[metrics.hire_value]
+description = "Agreed price of bikes on bookings that were not cancelled, in pounds"
+owner = "finance"
+table = "rental_bikes"
+needs = ["rentals"]
+time = "rentals.started_at"
+expr = "SUM(CASE WHEN rentals.status <> 'X' THEN rental_bikes.day_rate_cents * rental_bikes.days ELSE 0 END) / 100.0"
+
+[metrics.bikes_hired]
+description = "Bikes on bookings that were not cancelled"
+owner = "operations"
+table = "rental_bikes"
+needs = ["rentals"]
+time = "rentals.started_at"
+expr = "COUNT(CASE WHEN rentals.status <> 'X' THEN rental_bikes.bike_id END)"
+
+[metrics.service_cost]
+description = "Workshop cost by the date the job was opened, in pounds"
+owner = "workshop"
+table = "svc_log"
+time = "opened_on"
+expr = "SUM(svc_log.cost_cents) / 100.0"
+
+[metrics.service_jobs]
+description = "Workshop jobs by the date they were opened"
+owner = "workshop"
+table = "svc_log"
+time = "opened_on"
+expr = "COUNT(svc_log.svc_id)"
+
+[metrics.customers]
+description = "Registered customers"
+owner = "marketing"
+table = "customers"
+time = "joined_on"
+expr = "COUNT(customers.customer_id)"
+
+# "via" names the relationship to follow when several lead to the same table.
+[dimensions]
+store = { column = "stores.name", via = ["rentals.out_store", "bikes.store_id", "customers.home_store"] }
+return_store = { column = "stores.name", via = ["rentals.in_store"] }
+region = { column = "stores.region", via = ["rentals.out_store", "bikes.store_id", "customers.home_store"] }
+category = { column = "models.category" }
+tier = { column = "customers.tier" }
+reason = { column = "svc_log.reason" }
+month = { column = "month" }

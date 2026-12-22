@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="w40-agent-flow-title w40-agent-flow-desc">
+<title id="w40-agent-flow-title">The checked data agent</title>
+<desc id="w40-agent-flow-desc">A question is read into metrics, dimensions and filters. The semantic layer answers it if every word is covered. If not, the agent links tables, drafts SQL along the ERD and checks the grain. Unknown words or an unsafe breakdown lead to a refusal or clarifying question. All SQL runs through the guard. A database error goes back for one repair.</desc>
+<defs>
+<marker id="w40-agent-flow-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-agent-flow-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-agent-flow-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-agent-flow-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="40" width="150" height="66" rx="10"/>
+<text class="fig-text" x="95" y="69.5" text-anchor="middle">Read question</text>
+<text class="fig-small" x="95" y="86.5" text-anchor="middle">metric, by, filter</text>
+<rect class="fig-box-strong" x="225" y="40" width="180" height="66" rx="10"/>
+<text class="fig-text" x="315" y="69.5" text-anchor="middle">Semantic layer</text>
+<text class="fig-small" x="315" y="86.5" text-anchor="middle">every word covered?</text>
+<rect class="fig-box-accent" x="560" y="40" width="180" height="66" rx="10"/>
+<text class="fig-text" x="650" y="69.5" text-anchor="middle">Compile</text>
+<text class="fig-small" x="650" y="86.5" text-anchor="middle">agreed definitions</text>
+<polyline class="fig-arrow" points="172,73 223,73" marker-end="url(#w40-agent-flow-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="407,73 558,73" marker-end="url(#w40-agent-flow-head-accent)"/>
+<text class="fig-small" x="482" y="62" text-anchor="middle">covered</text>
+<rect class="fig-box-alt" x="225" y="165" width="180" height="66" rx="10"/>
+<text class="fig-text" x="315" y="194.5" text-anchor="middle">Draft SQL</text>
+<text class="fig-small" x="315" y="211.5" text-anchor="middle">ERD + notes</text>
+<polyline class="fig-arrow fig-arrow-alt" points="315,108 315,163" marker-end="url(#w40-agent-flow-head-alt)"/>
+<text class="fig-small" x="325" y="140" text-anchor="start">no metric for it</text>
+<rect class="fig-box-alt" x="560" y="165" width="180" height="66" rx="10"/>
+<text class="fig-text" x="650" y="194.5" text-anchor="middle">Grain check</text>
+<text class="fig-small" x="650" y="211.5" text-anchor="middle">any one-to-many step?</text>
+<polyline class="fig-arrow fig-arrow-alt" points="407,190 558,190" marker-end="url(#w40-agent-flow-head-alt)"/>
+<rect class="fig-box-danger" x="20" y="165" width="150" height="66" rx="10"/>
+<text class="fig-text" x="95" y="194.5" text-anchor="middle">Say why not</text>
+<text class="fig-small" x="95" y="211.5" text-anchor="middle">or ask one question</text>
+<polyline class="fig-arrow fig-arrow-danger" points="223,85 195,85 195,180 172,180" marker-end="url(#w40-agent-flow-head-danger)"/>
+<text class="fig-small" x="188" y="140" text-anchor="end">unknown word</text>
+<rect class="fig-box-strong" x="395" y="295" width="200" height="66" rx="10"/>
+<text class="fig-text" x="495" y="324.5" text-anchor="middle">Guard</text>
+<text class="fig-small" x="495" y="341.5" text-anchor="middle">scoped, SELECT only</text>
+<polyline class="fig-arrow fig-arrow-alt" points="650,233 650,328 597,328" marker-end="url(#w40-agent-flow-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="742,73 752,73 752,345 597,345" marker-end="url(#w40-agent-flow-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="393,328 270,328 270,233" marker-end="url(#w40-agent-flow-head-danger)"/>
+<text class="fig-small" x="262" y="300" text-anchor="end">error: one repair</text>
+<polyline class="fig-arrow" points="495,363 495,388" marker-end="url(#w40-agent-flow-head)"/>
+<text class="fig-small" x="507" y="385" text-anchor="start">rows, SQL and definitions</text>
+<polyline class="fig-arrow fig-arrow-danger" points="558,215 430,215 430,262 95,262 95,233" marker-end="url(#w40-agent-flow-head-danger)"/>
+<text class="fig-small" x="178" y="256" text-anchor="middle">no safe breakdown</text>
+</svg>
