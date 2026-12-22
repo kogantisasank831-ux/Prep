@@ -76,4 +76,6 @@ Every question comes from the approved [Interview prep role banks]({{ '/intervie
 
 ## Further practice
 
+For coding rounds, use the [timed interview builds]({{ '/interview-prep/timed-builds/' | relative_url }}): 45 to 90 minutes on one realistic problem, with hidden checks.
+
 [Interview Room by Deepankar Kotnala](https://deepankarkotnala.github.io/interview_prep/) ([`deepankarkotnala/interview_prep`](https://github.com/deepankarkotnala/interview_prep), reviewed at commit `b487032a09e7ae3e0630cf1da660b62a3d988b4a`) is a separate external library with additional topic banks and visual explanations. Prep links to it but does not copy or certify its material.

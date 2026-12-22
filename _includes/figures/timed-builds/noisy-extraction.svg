@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="tb-noisy-extraction-title tb-noisy-extraction-desc">
+<title id="tb-noisy-extraction-title">The path of one reply</title>
+<desc id="tb-noisy-extraction-desc">A model reply goes through find the JSON, check the types, check the evidence. If any step fails there is one repair call, and a second failure goes to a person.</desc>
+<defs><marker id="tb-noisy-extraction-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fig-box" x="15.0" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="77.6" y="60.0" text-anchor="middle">Reply</text>
+<text class="fig-small" x="77.6" y="80.0" text-anchor="middle">prose, fences</text>
+<text class="fig-small" x="77.6" y="97.0" text-anchor="middle">or clean JSON</text>
+<rect class="fig-box-alt" x="166.2" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="228.8" y="69.0" text-anchor="middle">Find JSON</text>
+<text class="fig-small" x="228.8" y="89.0" text-anchor="middle">first object</text>
+<polyline class="fig-arrow fig-arrow-accent" points="143.2,74 163.2,74" marker-end="url(#tb-noisy-extraction-head)"/>
+<rect class="fig-box-alt" x="317.4" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="380.0" y="69.0" text-anchor="middle">Check types</text>
+<text class="fig-small" x="380.0" y="89.0" text-anchor="middle">finite, real date</text>
+<polyline class="fig-arrow fig-arrow-accent" points="294.4,74 314.4,74" marker-end="url(#tb-noisy-extraction-head)"/>
+<rect class="fig-box-accent" x="468.6" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="531.2" y="60.0" text-anchor="middle">Check evidence</text>
+<text class="fig-small" x="531.2" y="80.0" text-anchor="middle">quote is in the email</text>
+<text class="fig-small" x="531.2" y="97.0" text-anchor="middle">total is in the quote</text>
+<polyline class="fig-arrow fig-arrow-accent" points="445.6,74 465.6,74" marker-end="url(#tb-noisy-extraction-head)"/>
+<rect class="fig-box" x="619.8" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="682.4" y="60.0" text-anchor="middle">Quote</text>
+<text class="fig-small" x="682.4" y="80.0" text-anchor="middle">or one repair,</text>
+<text class="fig-small" x="682.4" y="97.0" text-anchor="middle">then a person</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.8,74 616.8,74" marker-end="url(#tb-noisy-extraction-head)"/>
+<text class="fig-small" x="380" y="163" text-anchor="middle">Type checks catch malformed values. Only the evidence check catches an invented one.</text>
+</svg>

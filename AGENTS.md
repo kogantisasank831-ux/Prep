@@ -21,6 +21,7 @@ Prep is a static GitHub Pages learning site for a 40-week Applied GenAI roadmap.
 - `interview-prep/`: public role banks, interview index, and revision pages.
 - `cheat-sheets/index.md`: the public 40-sheet collection hub.
 - `interview-room/index.md`, `interview-room.js`, and `interview-room/questions.json`: the built-in Interview Room practice modes. The deck is generated from the role banks by `scripts/build_interview_room.py`; never edit it by hand.
+- `interview-prep/timed-builds/` and `labs/timed_builds/`: the timed interview builds, a practice set outside the numbered weeks. `labs/timed_builds/LOGIC.md` is its contract; the faults in two starters are deliberate.
 - `.github/workflows/weekly-assessments.yml`: the canonical test and release gates.
 - `_config.yml`, `_layouts/`, `styles.css`, `week.css`, `shell.js`, and `week.js`: GitHub Pages rendering and navigation contracts.
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="tb-qa-with-evals-title tb-qa-with-evals-desc">
+<title id="tb-qa-with-evals-title">The loop that improves the system</title>
+<desc id="tb-qa-with-evals-desc">A question goes to retrieval over current articles, then either to the writer or to a refusal. The eval set runs the whole path, and its failures say whether to change retrieval, the limit or the writer.</desc>
+<defs><marker id="tb-qa-with-evals-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fig-box" x="15.0" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="77.6" y="69.0" text-anchor="middle">Question</text>
+<text class="fig-small" x="77.6" y="89.0" text-anchor="middle">in members&#x27; words</text>
+<rect class="fig-box-alt" x="166.2" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="228.8" y="60.0" text-anchor="middle">Retrieve</text>
+<text class="fig-small" x="228.8" y="80.0" text-anchor="middle">current articles</text>
+<text class="fig-small" x="228.8" y="97.0" text-anchor="middle">only</text>
+<polyline class="fig-arrow fig-arrow-accent" points="143.2,74 163.2,74" marker-end="url(#tb-qa-with-evals-head)"/>
+<rect class="fig-box-accent" x="317.4" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="380.0" y="69.0" text-anchor="middle">Supported?</text>
+<text class="fig-small" x="380.0" y="89.0" text-anchor="middle">if not, say so</text>
+<polyline class="fig-arrow fig-arrow-accent" points="294.4,74 314.4,74" marker-end="url(#tb-qa-with-evals-head)"/>
+<rect class="fig-box-alt" x="468.6" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="531.2" y="60.0" text-anchor="middle">Write</text>
+<text class="fig-small" x="531.2" y="80.0" text-anchor="middle">answer and</text>
+<text class="fig-small" x="531.2" y="97.0" text-anchor="middle">citation</text>
+<polyline class="fig-arrow fig-arrow-accent" points="445.6,74 465.6,74" marker-end="url(#tb-qa-with-evals-head)"/>
+<rect class="fig-box-accent" x="619.8" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="682.4" y="60.0" text-anchor="middle">Eval set</text>
+<text class="fig-small" x="682.4" y="80.0" text-anchor="middle">reads the failures,</text>
+<text class="fig-small" x="682.4" y="97.0" text-anchor="middle">picks the next fix</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.8,74 616.8,74" marker-end="url(#tb-qa-with-evals-head)"/>
+<text class="fig-small" x="380" y="163" text-anchor="middle">Two scores, kept apart: right answers when there is one, and refusals when there is not</text>
+</svg>
