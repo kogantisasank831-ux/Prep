@@ -1,0 +1,3202 @@
+{
+  "schema_version": 1,
+  "week": 41,
+  "version": "1.0.0",
+  "title": "Live model APIs: prompt caching and batching",
+  "source_lesson": "/weeks/week-41/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W41-Q001",
+      "type": "single",
+      "topic": "Prefix matching",
+      "difficulty": "foundation",
+      "prompt": "What must be true for a request to read a provider's prompt cache?",
+      "explanation": "The match is an exact prefix match on the content, so wording, user and length are irrelevant unless they change that prefix.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It asks the same question in different words"
+        },
+        {
+          "id": "o2",
+          "text": "It comes from the same user within a minute"
+        },
+        {
+          "id": "o3",
+          "text": "It starts with exactly the same content as a stored prefix"
+        },
+        {
+          "id": "o4",
+          "text": "It uses the same number of tokens"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q002",
+      "type": "single",
+      "topic": "Prompt caching",
+      "difficulty": "foundation",
+      "prompt": "What does prompt caching change about a model's answer?",
+      "explanation": "The model still runs on the full prompt. Returning a stored answer is a response cache, which is a different technique.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Nothing: only the price and time to first token change"
+        },
+        {
+          "id": "o2",
+          "text": "It returns the previous answer word for word"
+        },
+        {
+          "id": "o3",
+          "text": "It makes the answer shorter"
+        },
+        {
+          "id": "o4",
+          "text": "It lowers the temperature"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W41-Q003",
+      "type": "single",
+      "topic": "Batch APIs",
+      "difficulty": "foundation",
+      "prompt": "What discount do both providers' batch APIs give on normal token prices?",
+      "explanation": "Both the Claude Message Batches API and the OpenAI Batch API charge half price in exchange for a completion window of up to 24 hours.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "10%"
+        },
+        {
+          "id": "o2",
+          "text": "25%"
+        },
+        {
+          "id": "o3",
+          "text": "90%"
+        },
+        {
+          "id": "o4",
+          "text": "50%"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q004",
+      "type": "single",
+      "topic": "Batch APIs",
+      "difficulty": "foundation",
+      "prompt": "How long may a batch take before unfinished requests expire?",
+      "explanation": "24 hours is the window you must plan for. Finishing in an hour is common on Claude but it is not promised, and 29 days is result retention.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "5 minutes"
+        },
+        {
+          "id": "o2",
+          "text": "24 hours"
+        },
+        {
+          "id": "o3",
+          "text": "1 hour"
+        },
+        {
+          "id": "o4",
+          "text": "29 days"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W41-Q005",
+      "type": "single",
+      "topic": "Layout",
+      "difficulty": "foundation",
+      "prompt": "Where should a request's current timestamp go?",
+      "explanation": "Everything after a changed character is processed again, so changing content belongs at the end of the prompt.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "At the top of the system prompt"
+        },
+        {
+          "id": "o2",
+          "text": "In the newest message, after every breakpoint"
+        },
+        {
+          "id": "o3",
+          "text": "Inside the first tool description"
+        },
+        {
+          "id": "o4",
+          "text": "Between the policy and the manual"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W41-Q006",
+      "type": "single",
+      "topic": "Prompt caching",
+      "difficulty": "foundation",
+      "prompt": "What does a cache breakpoint mark?",
+      "explanation": "Entries are written at breakpoints and cover everything from the start of the prompt up to that point.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The point where the model stops writing"
+        },
+        {
+          "id": "o2",
+          "text": "The start of the user's message"
+        },
+        {
+          "id": "o3",
+          "text": "The place where old history is deleted"
+        },
+        {
+          "id": "o4",
+          "text": "The end of a prefix worth storing"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q007",
+      "type": "single",
+      "topic": "Batch results",
+      "difficulty": "foundation",
+      "prompt": "Results from a batch come back in a mixed order. How do you connect each one to its input?",
+      "explanation": "Both providers return the custom_id you supplied, and neither promises input order.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "By its custom_id"
+        },
+        {
+          "id": "o2",
+          "text": "By its position in the results"
+        },
+        {
+          "id": "o3",
+          "text": "By its completion time"
+        },
+        {
+          "id": "o4",
+          "text": "By its token count"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W41-Q008",
+      "type": "single",
+      "topic": "Cache pricing",
+      "difficulty": "foundation",
+      "prompt": "On Claude Sonnet 5.6 at the prices in the lesson, what does a cache read cost compared with normal input?",
+      "explanation": "A read is $0.10 per million against $2.00 for normal input. 1.25 and 2 are the write multipliers for the two lifetimes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "0.5 times"
+        },
+        {
+          "id": "o2",
+          "text": "1.25 times"
+        },
+        {
+          "id": "o3",
+          "text": "0.05 times"
+        },
+        {
+          "id": "o4",
+          "text": "2 times"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q009",
+      "type": "single",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Which technique skips the model entirely?",
+      "explanation": "A response cache returns a stored answer. A prompt cache, a batch API and continuous batching all still run the model.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Prompt cache"
+        },
+        {
+          "id": "o2",
+          "text": "Batch API"
+        },
+        {
+          "id": "o3",
+          "text": "Response cache"
+        },
+        {
+          "id": "o4",
+          "text": "Continuous batching"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q010",
+      "type": "single",
+      "topic": "Usage",
+      "difficulty": "foundation",
+      "prompt": "Which Claude usage field shows tokens reused from the cache?",
+      "explanation": "cache_creation_input_tokens counts writes, and input_tokens counts only the part after the last breakpoint.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "cache_read_input_tokens"
+        },
+        {
+          "id": "o2",
+          "text": "cache_creation_input_tokens"
+        },
+        {
+          "id": "o3",
+          "text": "input_tokens"
+        },
+        {
+          "id": "o4",
+          "text": "output_tokens"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W41-Q011",
+      "type": "single",
+      "topic": "Layout",
+      "difficulty": "applied",
+      "prompt": "An agent has one breakpoint after its 14,000-token manual and none on the conversation. Runs last 12 calls and add about 1,000 tokens each. What is the best change?",
+      "explanation": "The history is resent on every call and becomes nearly as large as the manual, so caching the tail removes most of the remaining cost.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Move the manual after the conversation"
+        },
+        {
+          "id": "o2",
+          "text": "Drop old tool results on every call"
+        },
+        {
+          "id": "o3",
+          "text": "Raise the lifetime to one hour"
+        },
+        {
+          "id": "o4",
+          "text": "Add a second breakpoint that moves with the newest message"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q012",
+      "type": "single",
+      "topic": "Write surcharge",
+      "difficulty": "applied",
+      "prompt": "A route has breakpoints but every request writes a new entry that no request reads, using the 5-minute lifetime. How does its cached-prefix cost compare with no caching?",
+      "explanation": "Each write costs 1.25 times normal input. Without reads there is nothing to pay the surcharge back.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The same"
+        },
+        {
+          "id": "o2",
+          "text": "About 25% higher"
+        },
+        {
+          "id": "o3",
+          "text": "About 95% lower"
+        },
+        {
+          "id": "o4",
+          "text": "About 50% lower"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W41-Q013",
+      "type": "single",
+      "topic": "Trimming",
+      "difficulty": "applied",
+      "prompt": "A team drops the oldest tool result on every call to save tokens, and the bill rises. Why?",
+      "explanation": "A sliding window changes the start of the history on every call. That turns cheap reads of the whole tail into repeated writes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Dropping results increases output tokens"
+        },
+        {
+          "id": "o2",
+          "text": "The history no longer starts the same way, so only the static part can be read"
+        },
+        {
+          "id": "o3",
+          "text": "The provider charges for deleted tokens"
+        },
+        {
+          "id": "o4",
+          "text": "Tool results are never cacheable"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W41-Q014",
+      "type": "single",
+      "topic": "Lifetimes",
+      "difficulty": "applied",
+      "prompt": "Sessions that share a 14,000-token prefix start 20 minutes apart on Claude. Which choice is cheapest for that prefix?",
+      "explanation": "The 5-minute entry has always expired by the next session. The 1-hour entry is read each time, and each read restarts its clock.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The 5-minute lifetime"
+        },
+        {
+          "id": "o2",
+          "text": "No breakpoint"
+        },
+        {
+          "id": "o3",
+          "text": "A 5-minute lifetime with top-level caching"
+        },
+        {
+          "id": "o4",
+          "text": "The 1-hour lifetime"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q015",
+      "type": "single",
+      "topic": "Lifetimes",
+      "difficulty": "applied",
+      "prompt": "One request arrives every 90 minutes on Claude. Which is cheapest for its shared prefix?",
+      "explanation": "Both lifetimes expire before the next request, so every request would pay a write surcharge and never read.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "No caching"
+        },
+        {
+          "id": "o2",
+          "text": "The 1-hour lifetime"
+        },
+        {
+          "id": "o3",
+          "text": "The 5-minute lifetime"
+        },
+        {
+          "id": "o4",
+          "text": "Either lifetime, since reads are cheap"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W41-Q016",
+      "type": "single",
+      "topic": "Fan-out",
+      "difficulty": "applied",
+      "prompt": "Twenty workers start at the same instant with the same uncached prefix. What should change?",
+      "explanation": "An entry is readable only after the writing request has begun to respond, so simultaneous requests all miss.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Give each worker its own breakpoint position"
+        },
+        {
+          "id": "o2",
+          "text": "Send all twenty twice"
+        },
+        {
+          "id": "o3",
+          "text": "Send one request, wait for its response to start, then send the rest"
+        },
+        {
+          "id": "o4",
+          "text": "Lower max_tokens on all twenty"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q017",
+      "type": "single",
+      "topic": "Usage",
+      "difficulty": "applied",
+      "prompt": "A Claude response shows input_tokens 200, cache_read_input_tokens 9,000 and cache_creation_input_tokens 800. How long was the prompt?",
+      "explanation": "On Claude the three fields do not overlap, so the prompt is their sum.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "9,000 tokens"
+        },
+        {
+          "id": "o2",
+          "text": "9,200 tokens"
+        },
+        {
+          "id": "o3",
+          "text": "10,000 tokens"
+        },
+        {
+          "id": "o4",
+          "text": "200 tokens"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q018",
+      "type": "single",
+      "topic": "Usage",
+      "difficulty": "applied",
+      "prompt": "An OpenAI response shows input_tokens 10,000, cached_tokens 9,000 and cache_write_tokens 800. How many tokens are billed at the normal input price?",
+      "explanation": "On OpenAI input_tokens already includes the cached and written tokens, so subtract both.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "200"
+        },
+        {
+          "id": "o2",
+          "text": "10,000"
+        },
+        {
+          "id": "o3",
+          "text": "1,000"
+        },
+        {
+          "id": "o4",
+          "text": "19,800"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W41-Q019",
+      "type": "single",
+      "topic": "Diagnosis",
+      "difficulty": "applied",
+      "prompt": "Cache reads fall to zero straight after a deployment that touched only a tool description. Why does the unchanged system prompt miss too?",
+      "explanation": "On Claude the order is tools, system, messages. A change in tools invalidates everything that follows.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "System prompts expire at every deployment"
+        },
+        {
+          "id": "o2",
+          "text": "Tool descriptions are never cached"
+        },
+        {
+          "id": "o3",
+          "text": "The model was retired"
+        },
+        {
+          "id": "o4",
+          "text": "Tools come before the system prompt, so the prefix changed"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q020",
+      "type": "single",
+      "topic": "Diagnosis",
+      "difficulty": "applied",
+      "prompt": "Two consecutive requests are textually identical in their shared part and well above the minimum, yet the second reads nothing. They were sent 9 minutes apart with the default Claude lifetime. What is the likely cause?",
+      "explanation": "The default lifetime is five minutes. Text differences are ruled out, so check time, minimum size and concurrency.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The clock moved in the prompt"
+        },
+        {
+          "id": "o2",
+          "text": "The entry expired"
+        },
+        {
+          "id": "o3",
+          "text": "The tools were reordered"
+        },
+        {
+          "id": "o4",
+          "text": "The lookback window was exceeded"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W41-Q021",
+      "type": "single",
+      "topic": "Caching in batches",
+      "difficulty": "applied",
+      "prompt": "A batch trial with the 1-hour lifetime reads the shared prefix on 40% of requests. Break-even is 51%. What does this mean?",
+      "explanation": "Below break-even, the surcharge on the misses is larger than the saving on the hits. The batch discount is unaffected.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The job saves 40%"
+        },
+        {
+          "id": "o2",
+          "text": "The breakpoints make the job dearer than having none"
+        },
+        {
+          "id": "o3",
+          "text": "The batch discount is lost"
+        },
+        {
+          "id": "o4",
+          "text": "The hit rate is good enough because reads are cheap"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W41-Q022",
+      "type": "single",
+      "topic": "Lane choice",
+      "difficulty": "applied",
+      "prompt": "2,400 labels share a 3,200-token rubric and have short inputs. Which costs least at the lesson's prices?",
+      "explanation": "The discounts multiply when hits are frequent. In the lab this is $3.09, against $5.82 for synchronous with caching and $10.20 for a plain batch.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A batch without caching"
+        },
+        {
+          "id": "o2",
+          "text": "Synchronous calls without caching"
+        },
+        {
+          "id": "o3",
+          "text": "Synchronous calls with caching"
+        },
+        {
+          "id": "o4",
+          "text": "A batch with a high cache hit rate"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q023",
+      "type": "single",
+      "topic": "Lane choice",
+      "difficulty": "applied",
+      "prompt": "An agent must check stock with your own tool, then write an order while a customer waits. Which lane fits?",
+      "explanation": "Someone is waiting, and a batch request cannot stop to call your code. Each step would become its own batch.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Synchronous with caching"
+        },
+        {
+          "id": "o2",
+          "text": "Batch with caching"
+        },
+        {
+          "id": "o3",
+          "text": "Batch without caching"
+        },
+        {
+          "id": "o4",
+          "text": "A batch for the first step and synchronous for the second"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W41-Q024",
+      "type": "single",
+      "topic": "Crash recovery",
+      "difficulty": "applied",
+      "prompt": "A job crashed after calling the batch create endpoint and before saving the batch id. The ledger says submitting. What comes first on restart?",
+      "explanation": "The batch may be running already. Adopting it is free, while a second submission pays for every item twice.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Resubmit everything"
+        },
+        {
+          "id": "o2",
+          "text": "Mark the items as failed"
+        },
+        {
+          "id": "o3",
+          "text": "Look for a batch that already contains the items"
+        },
+        {
+          "id": "o4",
+          "text": "Delete the ledger"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q025",
+      "type": "single",
+      "topic": "Partial failure",
+      "difficulty": "applied",
+      "prompt": "In a finished batch, 12 requests expired and 3 were invalid. What do you do?",
+      "explanation": "Expired requests never ran and may succeed next time. An invalid request fails the same way each time until it is fixed.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Resend all 15"
+        },
+        {
+          "id": "o2",
+          "text": "Resend the whole batch"
+        },
+        {
+          "id": "o3",
+          "text": "Resend the 12 and send the 3 for repair"
+        },
+        {
+          "id": "o4",
+          "text": "Send all 15 to a person"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q026",
+      "type": "single",
+      "topic": "Output validation",
+      "difficulty": "applied",
+      "prompt": "A Claude batch result has type succeeded. What does that prove?",
+      "explanation": "You still need to check the stop reason, the schema and the allowed values before you store the content.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The request ran to a response"
+        },
+        {
+          "id": "o2",
+          "text": "The output matches your schema"
+        },
+        {
+          "id": "o3",
+          "text": "The answer is correct"
+        },
+        {
+          "id": "o4",
+          "text": "The output was not cut off"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W41-Q027",
+      "type": "single",
+      "topic": "Deadlines",
+      "difficulty": "applied",
+      "prompt": "A batch is 60% complete with 40 minutes left before your deadline. The live lane needs 35 minutes for the rest and cancelled results take 10 minutes to appear. What went wrong?",
+      "explanation": "You need 35 plus 10 minutes, but only 40 remain. The latest safe cut-over was 45 minutes before the deadline.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Nothing: 35 is less than 40"
+        },
+        {
+          "id": "o2",
+          "text": "The batch should have used caching"
+        },
+        {
+          "id": "o3",
+          "text": "The batch must be resent in full"
+        },
+        {
+          "id": "o4",
+          "text": "The cut-over point has already passed"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q028",
+      "type": "single",
+      "topic": "Rate limits",
+      "difficulty": "applied",
+      "prompt": "A team caches a long prefix on a current OpenAI model to escape a tokens-per-minute limit. What happens?",
+      "explanation": "OpenAI counts cached tokens toward tokens per minute. Claude's input limit for current models does not count cache reads.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Both the bill and token use against the limit fall"
+        },
+        {
+          "id": "o2",
+          "text": "The bill falls but the limit is reached just as fast"
+        },
+        {
+          "id": "o3",
+          "text": "The limit is lifted for cached traffic"
+        },
+        {
+          "id": "o4",
+          "text": "Requests are rejected"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W41-Q029",
+      "type": "single",
+      "topic": "Monitoring",
+      "difficulty": "applied",
+      "prompt": "Which alert finds a clock added to a system prompt soonest?",
+      "explanation": "A broken cache raises no error and does not change answers. It shows as large writes and low reads.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The error rate of the model endpoint"
+        },
+        {
+          "id": "o2",
+          "text": "Tokens written per call rising to nearly the whole prompt"
+        },
+        {
+          "id": "o3",
+          "text": "The average length of answers"
+        },
+        {
+          "id": "o4",
+          "text": "The number of active users"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W41-Q030",
+      "type": "single",
+      "topic": "Lookback",
+      "difficulty": "applied",
+      "prompt": "On Claude, one agent turn adds 40 separate small blocks. The tail breakpoint reads only the static part although no text changed. What fixes it?",
+      "explanation": "A breakpoint looks back at most 20 positions for an earlier entry. An intermediate breakpoint keeps an entry within reach.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Use a longer lifetime"
+        },
+        {
+          "id": "o2",
+          "text": "Shorten the static part"
+        },
+        {
+          "id": "o3",
+          "text": "Move the breakpoint to the first message"
+        },
+        {
+          "id": "o4",
+          "text": "Place an extra breakpoint part-way through the added blocks"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q031",
+      "type": "multiple",
+      "topic": "Layout",
+      "difficulty": "foundation",
+      "prompt": "Which of these belong in the stable, cached part of a prompt?",
+      "explanation": "Stable content goes first and is shared across requests. The time and the newest question change on every call.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tool definitions in a fixed order"
+        },
+        {
+          "id": "o2",
+          "text": "A reference manual shared by all sessions"
+        },
+        {
+          "id": "o3",
+          "text": "The user's newest question"
+        },
+        {
+          "id": "o4",
+          "text": "A long policy document"
+        },
+        {
+          "id": "o5",
+          "text": "The current time"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q032",
+      "type": "multiple",
+      "topic": "Batch candidates",
+      "difficulty": "foundation",
+      "prompt": "Which jobs suit a batch API?",
+      "explanation": "A batch fits independent work that can wait up to 24 hours. A chat and a live agent step have someone waiting.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Choosing an agent's next tool while a user waits"
+        },
+        {
+          "id": "o2",
+          "text": "Running an evaluation set overnight"
+        },
+        {
+          "id": "o3",
+          "text": "Answering a customer in a chat"
+        },
+        {
+          "id": "o4",
+          "text": "Labelling last night's tickets"
+        },
+        {
+          "id": "o5",
+          "text": "Re-summarising an archive after a prompt change"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q033",
+      "type": "multiple",
+      "topic": "Cache limits",
+      "difficulty": "foundation",
+      "prompt": "Which facts about prompt caches are true?",
+      "explanation": "A miss is silent and shows only in usage, and entries are isolated between organisations.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A miss raises an API error"
+        },
+        {
+          "id": "o2",
+          "text": "Entries expire"
+        },
+        {
+          "id": "o3",
+          "text": "A match must start at the beginning of the prompt"
+        },
+        {
+          "id": "o4",
+          "text": "Caches are shared between organisations"
+        },
+        {
+          "id": "o5",
+          "text": "Very short prefixes are not cached"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q034",
+      "type": "multiple",
+      "topic": "Failure handling",
+      "difficulty": "foundation",
+      "prompt": "Which batch outcomes are worth sending again without a change?",
+      "explanation": "Expiry and server errors may pass on another attempt. The others need a fix or a person first.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The request body was invalid"
+        },
+        {
+          "id": "o2",
+          "text": "The id contained an illegal character"
+        },
+        {
+          "id": "o3",
+          "text": "The provider reported a temporary server error"
+        },
+        {
+          "id": "o4",
+          "text": "The label was not in the allowed list"
+        },
+        {
+          "id": "o5",
+          "text": "The request expired"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q035",
+      "type": "multiple",
+      "topic": "Usage",
+      "difficulty": "foundation",
+      "prompt": "Which numbers do you need to price the input side of one cached call?",
+      "explanation": "Price depends on tokens per category. Writes must be split by lifetime because each has its own multiplier.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tokens read from the cache"
+        },
+        {
+          "id": "o2",
+          "text": "The number of breakpoints"
+        },
+        {
+          "id": "o3",
+          "text": "Tokens at the normal price"
+        },
+        {
+          "id": "o4",
+          "text": "Tokens written, by lifetime"
+        },
+        {
+          "id": "o5",
+          "text": "The number of messages"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q036",
+      "type": "multiple",
+      "topic": "Batch design",
+      "difficulty": "foundation",
+      "prompt": "What makes a good custom_id for a labelling job?",
+      "explanation": "A stable, meaningful id lets you skip finished work and rerun changed work. Personal data does not belong in it, and positions move.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The record's own identifier"
+        },
+        {
+          "id": "o2",
+          "text": "A short hash of the input text"
+        },
+        {
+          "id": "o3",
+          "text": "The row's position today"
+        },
+        {
+          "id": "o4",
+          "text": "The prompt version"
+        },
+        {
+          "id": "o5",
+          "text": "The customer's name"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q037",
+      "type": "multiple",
+      "topic": "Similar names",
+      "difficulty": "foundation",
+      "prompt": "Which of these still run the model on each request?",
+      "explanation": "Only a stored answer avoids the model. Prompt caching reuses prefix work and the two kinds of batching only schedule it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A stored answer in a FAQ page"
+        },
+        {
+          "id": "o2",
+          "text": "Batch API"
+        },
+        {
+          "id": "o3",
+          "text": "A response cache hit"
+        },
+        {
+          "id": "o4",
+          "text": "Prompt cache"
+        },
+        {
+          "id": "o5",
+          "text": "Continuous batching"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q038",
+      "type": "multiple",
+      "topic": "Invalidation",
+      "difficulty": "applied",
+      "prompt": "Which code changes can silently destroy cache reads across an agent loop?",
+      "explanation": "The first four change the prefix or the cache it belongs to. Append-only history is the healthy pattern.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Sending some steps to a different model"
+        },
+        {
+          "id": "o2",
+          "text": "Building the tool list from an unordered set"
+        },
+        {
+          "id": "o3",
+          "text": "Writing JSON with an unstable key order"
+        },
+        {
+          "id": "o4",
+          "text": "Appending each new message at the end"
+        },
+        {
+          "id": "o5",
+          "text": "Summarising the history after every turn"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q039",
+      "type": "multiple",
+      "topic": "Diagnosis",
+      "difficulty": "applied",
+      "prompt": "Two requests have no text difference in their shared prefix, but the second reads nothing. Which causes remain possible?",
+      "explanation": "Edits and timestamps are text differences, which are ruled out. Time, size and concurrency remain.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The second was sent before the first began to answer"
+        },
+        {
+          "id": "o2",
+          "text": "A timestamp changed in the system prompt"
+        },
+        {
+          "id": "o3",
+          "text": "The prefix is below the minimum size"
+        },
+        {
+          "id": "o4",
+          "text": "A tool description was edited"
+        },
+        {
+          "id": "o5",
+          "text": "The entry expired"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q040",
+      "type": "multiple",
+      "topic": "Prewarming",
+      "difficulty": "applied",
+      "prompt": "When is prewarming a sensible use of a request?",
+      "explanation": "Prewarming pays a write in advance. It helps when many reads or a waiting user follow, and wastes money otherwise.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "At the start of the day, before the first user arrives"
+        },
+        {
+          "id": "o2",
+          "text": "For a prefix below the minimum size"
+        },
+        {
+          "id": "o3",
+          "text": "Before a known burst that shares a prefix"
+        },
+        {
+          "id": "o4",
+          "text": "Every minute while steady traffic keeps the entry warm"
+        },
+        {
+          "id": "o5",
+          "text": "For a prefix that differs for every user and is used once"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q041",
+      "type": "multiple",
+      "topic": "Caching in batches",
+      "difficulty": "applied",
+      "prompt": "Which statements about caching inside a batch are correct?",
+      "explanation": "Write prices are halved along with the rest but remain dearer than normal batch input. Order is not guaranteed.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Hits are best effort because requests run concurrently"
+        },
+        {
+          "id": "o2",
+          "text": "A longer lifetime raises the hit rate needed to break even"
+        },
+        {
+          "id": "o3",
+          "text": "Results in input order guarantee hits"
+        },
+        {
+          "id": "o4",
+          "text": "A longer lifetime can raise the hit rate"
+        },
+        {
+          "id": "o5",
+          "text": "The batch discount removes the write surcharge"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q042",
+      "type": "multiple",
+      "topic": "Ledger",
+      "difficulty": "applied",
+      "prompt": "Which practices prevent paying twice for a batch item?",
+      "explanation": "Intent, recovery and idempotent ids work together. Duplicate submission is the very failure to avoid.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Matching results by position"
+        },
+        {
+          "id": "o2",
+          "text": "Looking for an existing batch after a crash"
+        },
+        {
+          "id": "o3",
+          "text": "Sending each item in two batches for safety"
+        },
+        {
+          "id": "o4",
+          "text": "Recording the submission before sending it"
+        },
+        {
+          "id": "o5",
+          "text": "Skipping ids that are already done"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q043",
+      "type": "multiple",
+      "topic": "Validation",
+      "difficulty": "applied",
+      "prompt": "What should you check before storing a succeeded batch label?",
+      "explanation": "Model output is untrusted input. Order and duration say nothing about whether the content is usable.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "That it arrived in input order"
+        },
+        {
+          "id": "o2",
+          "text": "The stop reason"
+        },
+        {
+          "id": "o3",
+          "text": "That the label is one of the allowed values"
+        },
+        {
+          "id": "o4",
+          "text": "That it took under an hour"
+        },
+        {
+          "id": "o5",
+          "text": "That the output parses against the schema"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q044",
+      "type": "multiple",
+      "topic": "Limits",
+      "difficulty": "applied",
+      "prompt": "Which are true of the providers as described in the lesson?",
+      "explanation": "The rules differ for cached tokens, which is why the same caching change can raise throughput on one provider only.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Batch work uses a separate limit pool on both"
+        },
+        {
+          "id": "o2",
+          "text": "Batch requests share the live token limit on both"
+        },
+        {
+          "id": "o3",
+          "text": "OpenAI counts cached tokens toward tokens per minute"
+        },
+        {
+          "id": "o4",
+          "text": "Caching raises the request-per-minute limit on both"
+        },
+        {
+          "id": "o5",
+          "text": "Claude's current-model input limit ignores cache reads"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q045",
+      "type": "multiple",
+      "topic": "Deadline",
+      "difficulty": "applied",
+      "prompt": "Which inputs do you need to compute a safe cut-over from batch to live?",
+      "explanation": "Cut over at the last moment when settling time plus live time for the remainder still fits before the deadline.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The live request rate you may use"
+        },
+        {
+          "id": "o2",
+          "text": "The deadline"
+        },
+        {
+          "id": "o3",
+          "text": "Work still unfinished at each moment"
+        },
+        {
+          "id": "o4",
+          "text": "How long cancelled results take to appear"
+        },
+        {
+          "id": "o5",
+          "text": "The temperature setting"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q046",
+      "type": "multiple",
+      "topic": "Monitoring",
+      "difficulty": "applied",
+      "prompt": "Which signals belong on a caching dashboard?",
+      "explanation": "Read share and write size reveal a broken prefix, deployments explain sudden steps, and task cost shows the effect.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Cache read share per route"
+        },
+        {
+          "id": "o2",
+          "text": "Deployment markers"
+        },
+        {
+          "id": "o3",
+          "text": "The model's name length"
+        },
+        {
+          "id": "o4",
+          "text": "Tokens written per call"
+        },
+        {
+          "id": "o5",
+          "text": "Cost per finished task"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q047",
+      "type": "multiple",
+      "topic": "Lifetimes",
+      "difficulty": "applied",
+      "prompt": "For which traffic does the 1-hour Claude lifetime beat both 5 minutes and no caching?",
+      "explanation": "One hour wins when gaps are longer than 5 minutes but shorter than 60. Steady traffic keeps the cheaper entry alive.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A prefix used once"
+        },
+        {
+          "id": "o2",
+          "text": "A shared prefix used every 45 minutes all day"
+        },
+        {
+          "id": "o3",
+          "text": "A prefix used every 3 hours"
+        },
+        {
+          "id": "o4",
+          "text": "A shared prefix used every 10 minutes all day"
+        },
+        {
+          "id": "o5",
+          "text": "A prefix used every minute all day"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W41-Q048",
+      "type": "multiple",
+      "topic": "Privacy",
+      "difficulty": "applied",
+      "prompt": "Which precautions fit batch and cached data?",
+      "explanation": "Batches store requests and results for days to weeks, so retention needs a decision and ids should be neutral.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Assume batches keep nothing"
+        },
+        {
+          "id": "o2",
+          "text": "Check whether the agreement covers batch retention"
+        },
+        {
+          "id": "o3",
+          "text": "Keep personal data out of custom ids"
+        },
+        {
+          "id": "o4",
+          "text": "Put the customer's email in the id for tracing"
+        },
+        {
+          "id": "o5",
+          "text": "Delete result files after loading them"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q049",
+      "type": "multiple",
+      "topic": "Provider differences",
+      "difficulty": "applied",
+      "prompt": "Which differences between the two providers are described correctly?",
+      "explanation": "Current models at both providers charge 1.25 times for the short write, and both return the custom_id.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "OpenAI's short lifetime is 30 minutes, Claude's is 5"
+        },
+        {
+          "id": "o2",
+          "text": "Only OpenAI returns a custom_id"
+        },
+        {
+          "id": "o3",
+          "text": "OpenAI lists failed batch requests in a separate file"
+        },
+        {
+          "id": "o4",
+          "text": "Only Claude charges for cache writes on current models"
+        },
+        {
+          "id": "o5",
+          "text": "OpenAI input_tokens covers the whole prompt, Claude's only the part after the last breakpoint"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W41-Q050",
+      "type": "multiple",
+      "topic": "Trimming",
+      "difficulty": "applied",
+      "prompt": "When is trimming an agent's history still right, despite its cache cost?",
+      "explanation": "Trimming forces a rewrite. Do it rarely, in one large step, and for a reason other than the token count alone.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Old results are distracting the model"
+        },
+        {
+          "id": "o2",
+          "text": "Whenever the cache is warm"
+        },
+        {
+          "id": "o3",
+          "text": "The context window is nearly full"
+        },
+        {
+          "id": "o4",
+          "text": "Every call, to keep tokens low"
+        },
+        {
+          "id": "o5",
+          "text": "Before every tool call"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "id": "W41-Q051",
+      "type": "match",
+      "topic": "Similar names",
+      "difficulty": "foundation",
+      "prompt": "Match each technique to what it does.",
+      "explanation": "The names are close, but only the first skips the model, and only the third delays it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Response cache"
+        },
+        {
+          "id": "l2",
+          "text": "Prompt cache"
+        },
+        {
+          "id": "l3",
+          "text": "Batch API"
+        },
+        {
+          "id": "l4",
+          "text": "Continuous batching"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Runs a set of requests later at half price"
+        },
+        {
+          "id": "r2",
+          "text": "Returns a stored answer without the model"
+        },
+        {
+          "id": "r3",
+          "text": "Shares GPU steps between live requests"
+        },
+        {
+          "id": "r4",
+          "text": "Reuses the processed beginning of a prompt"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W41-Q052",
+      "type": "match",
+      "topic": "Prices",
+      "difficulty": "foundation",
+      "prompt": "Match each Claude Sonnet 5.6 token type to its price relative to normal input.",
+      "explanation": "Reads are cheapest, both writes cost more than normal input, and the batch lane halves the normal price.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Cache read"
+        },
+        {
+          "id": "l2",
+          "text": "5-minute write"
+        },
+        {
+          "id": "l3",
+          "text": "1-hour write"
+        },
+        {
+          "id": "l4",
+          "text": "Batch input without caching"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "1.25 times"
+        },
+        {
+          "id": "r2",
+          "text": "0.5 times"
+        },
+        {
+          "id": "r3",
+          "text": "0.05 times"
+        },
+        {
+          "id": "r4",
+          "text": "2 times"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W41-Q053",
+      "type": "match",
+      "topic": "Batch facts",
+      "difficulty": "foundation",
+      "prompt": "Match each number to what it describes in the Claude batch API.",
+      "explanation": "These come from the provider's documentation as read on 22 December 2026 and should be checked again before use.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "24 hours"
+        },
+        {
+          "id": "l2",
+          "text": "29 days"
+        },
+        {
+          "id": "l3",
+          "text": "100,000"
+        },
+        {
+          "id": "l4",
+          "text": "64"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Most characters in a custom_id"
+        },
+        {
+          "id": "r2",
+          "text": "Most requests in one batch"
+        },
+        {
+          "id": "r3",
+          "text": "Longest processing time"
+        },
+        {
+          "id": "r4",
+          "text": "How long results are kept"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W41-Q054",
+      "type": "match",
+      "topic": "Outcomes",
+      "difficulty": "foundation",
+      "prompt": "Match each batch outcome to the next action.",
+      "explanation": "The action depends on the reason. Only expiry benefits from an unchanged resend here.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Expired"
+        },
+        {
+          "id": "l2",
+          "text": "Invalid request"
+        },
+        {
+          "id": "l3",
+          "text": "Succeeded with a valid label"
+        },
+        {
+          "id": "l4",
+          "text": "Succeeded with an unknown label"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Store it"
+        },
+        {
+          "id": "r2",
+          "text": "Send it to a person"
+        },
+        {
+          "id": "r3",
+          "text": "Fix the request first"
+        },
+        {
+          "id": "r4",
+          "text": "Send it again"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W41-Q055",
+      "type": "match",
+      "topic": "Layout",
+      "difficulty": "foundation",
+      "prompt": "Match each kind of content to its place in the prompt.",
+      "explanation": "Order content from most stable to most changing so that the shared prefix is as long as possible.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Tool definitions"
+        },
+        {
+          "id": "l2",
+          "text": "Policy and manual"
+        },
+        {
+          "id": "l3",
+          "text": "Conversation so far"
+        },
+        {
+          "id": "l4",
+          "text": "Current time"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "After the reference documents"
+        },
+        {
+          "id": "r2",
+          "text": "First"
+        },
+        {
+          "id": "r3",
+          "text": "In the newest message"
+        },
+        {
+          "id": "r4",
+          "text": "After the tools"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W41-Q056",
+      "type": "match",
+      "topic": "Diagnosis",
+      "difficulty": "applied",
+      "prompt": "Match each symptom to its likely cause.",
+      "explanation": "Where and when the reads vanish points to the part of the prefix that changed.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Zero reads on every call"
+        },
+        {
+          "id": "l2",
+          "text": "Zero reads since the last release"
+        },
+        {
+          "id": "l3",
+          "text": "Only the static part is read"
+        },
+        {
+          "id": "l4",
+          "text": "Zero reads on some steps of a run"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Tool definitions changed"
+        },
+        {
+          "id": "r2",
+          "text": "A router switched the model"
+        },
+        {
+          "id": "r3",
+          "text": "A clock at the top of the prompt"
+        },
+        {
+          "id": "r4",
+          "text": "History is trimmed on each call"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W41-Q057",
+      "type": "match",
+      "topic": "Lifetimes",
+      "difficulty": "applied",
+      "prompt": "Match each gap between requests to the cheapest choice on Claude.",
+      "explanation": "Pick the shortest lifetime longer than the usual gap, and skip caching when none is long enough.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "2 minutes"
+        },
+        {
+          "id": "l2",
+          "text": "30 minutes, all day"
+        },
+        {
+          "id": "l3",
+          "text": "3 hours"
+        },
+        {
+          "id": "l4",
+          "text": "A burst of 20 at once"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Send one first, then the rest"
+        },
+        {
+          "id": "r2",
+          "text": "No caching"
+        },
+        {
+          "id": "r3",
+          "text": "5-minute lifetime"
+        },
+        {
+          "id": "r4",
+          "text": "1-hour lifetime"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W41-Q058",
+      "type": "match",
+      "topic": "Usage fields",
+      "difficulty": "applied",
+      "prompt": "Match each usage field to its meaning.",
+      "explanation": "Adding the fields is right for Claude and double-counts on OpenAI.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Claude input_tokens"
+        },
+        {
+          "id": "l2",
+          "text": "OpenAI input_tokens"
+        },
+        {
+          "id": "l3",
+          "text": "Claude cache_creation_input_tokens"
+        },
+        {
+          "id": "l4",
+          "text": "OpenAI cached_tokens"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Tokens written on Claude"
+        },
+        {
+          "id": "r2",
+          "text": "Tokens read on OpenAI"
+        },
+        {
+          "id": "r3",
+          "text": "The whole prompt"
+        },
+        {
+          "id": "r4",
+          "text": "Only tokens after the last breakpoint"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W41-Q059",
+      "type": "match",
+      "topic": "Ledger",
+      "difficulty": "applied",
+      "prompt": "Match each ledger state to what it means.",
+      "explanation": "The submitting state is what makes a crash between the create call and the save recoverable.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "pending"
+        },
+        {
+          "id": "l2",
+          "text": "submitting"
+        },
+        {
+          "id": "l3",
+          "text": "submitted"
+        },
+        {
+          "id": "l4",
+          "text": "review"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Batch id saved"
+        },
+        {
+          "id": "r2",
+          "text": "Not sent yet"
+        },
+        {
+          "id": "r3",
+          "text": "Needs a person"
+        },
+        {
+          "id": "r4",
+          "text": "Intention saved, batch id unknown"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W41-Q060",
+      "type": "match",
+      "topic": "Break-even",
+      "difficulty": "applied",
+      "prompt": "Match each cached batch setting to its result against a batch with no breakpoints.",
+      "explanation": "Break-even is about 21% for the 5-minute write and 51% for the 1-hour write.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "5-minute, 15% hits"
+        },
+        {
+          "id": "l2",
+          "text": "5-minute, 60% hits"
+        },
+        {
+          "id": "l3",
+          "text": "1-hour, 30% hits"
+        },
+        {
+          "id": "l4",
+          "text": "1-hour, 98% hits"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Cheaper"
+        },
+        {
+          "id": "r2",
+          "text": "Much cheaper"
+        },
+        {
+          "id": "r3",
+          "text": "Slightly dearer"
+        },
+        {
+          "id": "r4",
+          "text": "Clearly dearer"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W41-Q061",
+      "type": "match",
+      "topic": "Lanes",
+      "difficulty": "applied",
+      "prompt": "Match each job to its lane.",
+      "explanation": "First ask who is waiting, then ask how much text the requests share.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Technician waiting for a repair step"
+        },
+        {
+          "id": "l2",
+          "text": "Overnight labels with a long shared rubric"
+        },
+        {
+          "id": "l3",
+          "text": "Overnight one-off prompts that share nothing"
+        },
+        {
+          "id": "l4",
+          "text": "Labels needed in 20 minutes with a shared rubric"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Synchronous with a cached rubric"
+        },
+        {
+          "id": "r2",
+          "text": "Batch with no breakpoints"
+        },
+        {
+          "id": "r3",
+          "text": "Synchronous with a cached tail"
+        },
+        {
+          "id": "r4",
+          "text": "Batch, with caching if the trial hit rate is high"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W41-Q062",
+      "type": "match",
+      "topic": "Guards",
+      "difficulty": "applied",
+      "prompt": "Match each guard to the failure it catches.",
+      "explanation": "Each guard is cheap and runs before the failure becomes a bill or bad data.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Prefix test on two built requests"
+        },
+        {
+          "id": "l2",
+          "text": "One live test request"
+        },
+        {
+          "id": "l3",
+          "text": "Attempt limit"
+        },
+        {
+          "id": "l4",
+          "text": "Allowed-value check"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "An item that keeps failing"
+        },
+        {
+          "id": "r2",
+          "text": "A label the model invented"
+        },
+        {
+          "id": "r3",
+          "text": "A misspelt parameter in the batch template"
+        },
+        {
+          "id": "r4",
+          "text": "A clock added to the system prompt"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W41-Q063",
+      "type": "match",
+      "topic": "Cost effects",
+      "difficulty": "applied",
+      "prompt": "Match each change to its effect in the lab's 12-call run.",
+      "explanation": "What counts is the price of each token, not only their number.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Move the clock to the newest message"
+        },
+        {
+          "id": "l2",
+          "text": "Drop old tool results each call"
+        },
+        {
+          "id": "l3",
+          "text": "Remove the tail breakpoint"
+        },
+        {
+          "id": "l4",
+          "text": "Remove all breakpoints"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "The history is paid at the normal price"
+        },
+        {
+          "id": "r2",
+          "text": "Most input becomes cache reads"
+        },
+        {
+          "id": "r3",
+          "text": "Every token is paid at the normal price"
+        },
+        {
+          "id": "r4",
+          "text": "Fewer tokens but a higher bill"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W41-Q064",
+      "type": "match",
+      "topic": "Provider controls",
+      "difficulty": "applied",
+      "prompt": "Match each parameter to its job.",
+      "explanation": "Both providers offer marking, lifetime and prewarming controls under different names.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Claude cache_control"
+        },
+        {
+          "id": "l2",
+          "text": "OpenAI prompt_cache_options"
+        },
+        {
+          "id": "l3",
+          "text": "Claude max_tokens=0"
+        },
+        {
+          "id": "l4",
+          "text": "Claude diagnostics"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Sets mode, lifetime and prewarming"
+        },
+        {
+          "id": "r2",
+          "text": "Names the part of the prefix that changed"
+        },
+        {
+          "id": "r3",
+          "text": "Marks a breakpoint"
+        },
+        {
+          "id": "r4",
+          "text": "Fills the cache without an answer"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W41-Q065",
+      "type": "match",
+      "topic": "Deadlines",
+      "difficulty": "applied",
+      "prompt": "Match each term to its role in a deadline plan.",
+      "explanation": "The cut-over is the last moment when settling time plus remainder divided by live rate still fits.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Settling time"
+        },
+        {
+          "id": "l2",
+          "text": "Live rate"
+        },
+        {
+          "id": "l3",
+          "text": "Cut-over"
+        },
+        {
+          "id": "l4",
+          "text": "Remainder"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Items the batch has not finished"
+        },
+        {
+          "id": "r2",
+          "text": "Latest safe moment to stop waiting"
+        },
+        {
+          "id": "r3",
+          "text": "Wait for cancelled results to appear"
+        },
+        {
+          "id": "r4",
+          "text": "Speed at which the remainder can be sent"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W41-Q066",
+      "type": "short",
+      "topic": "Batch results",
+      "difficulty": "foundation",
+      "prompt": "Which request field do you use to match a batch result to its input? Give the field name.",
+      "explanation": "Results may arrive in any order, so the custom_id is the only reliable link.",
+      "accepted": [
+        "custom_id",
+        "custom id"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q067",
+      "type": "short",
+      "topic": "Lifetimes",
+      "difficulty": "foundation",
+      "prompt": "What is Claude's default prompt cache lifetime, in minutes? Give a number.",
+      "explanation": "The default ephemeral entry lives five minutes, and each read restarts that time.",
+      "accepted": [
+        "5",
+        "five",
+        "5 minutes",
+        "5 min"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q068",
+      "type": "short",
+      "topic": "Batch pricing",
+      "difficulty": "foundation",
+      "prompt": "A job costs $40 on the live endpoint without caching. What does it cost through a batch API, in dollars?",
+      "explanation": "Batch APIs charge half of the normal price for input and output tokens.",
+      "accepted": [
+        "20",
+        "$20",
+        "20.00",
+        "$20.00"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q069",
+      "type": "short",
+      "topic": "Claude order",
+      "difficulty": "foundation",
+      "prompt": "On Claude, which part of the request comes first in the cached prefix: messages, system or tools? One word.",
+      "explanation": "The order is tools, system, messages, so changing a tool invalidates everything.",
+      "accepted": [
+        "tools",
+        "tool"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q070",
+      "type": "short",
+      "topic": "Prewarming",
+      "difficulty": "foundation",
+      "prompt": "To fill Claude's cache without generating an answer, what value do you give max_tokens?",
+      "explanation": "max_tokens of 0 processes and writes the prompt and returns no output. It is not available inside a batch.",
+      "accepted": [
+        "0",
+        "zero"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q071",
+      "type": "short",
+      "topic": "Usage",
+      "difficulty": "applied",
+      "prompt": "A Claude response reports input_tokens 50, cache_read_input_tokens 14,000 and cache_creation_input_tokens 950. How many tokens long was the prompt?",
+      "explanation": "The three fields do not overlap on Claude, so add them: 50 + 14,000 + 950.",
+      "accepted": [
+        "15000",
+        "15,000",
+        "15000 tokens",
+        "15,000 tokens"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q072",
+      "type": "short",
+      "topic": "Usage",
+      "difficulty": "applied",
+      "prompt": "An OpenAI response reports input_tokens 12,000, cached_tokens 10,000 and cache_write_tokens 1,500. How many tokens are charged at the normal input price?",
+      "explanation": "input_tokens includes the other two on OpenAI: 12,000 − 10,000 − 1,500.",
+      "accepted": [
+        "500",
+        "500 tokens"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q073",
+      "type": "short",
+      "topic": "Break-even",
+      "difficulty": "applied",
+      "prompt": "With normal input at $2, a write at $4 and a read at $0.10, what cache hit rate breaks even? Give a whole percentage.",
+      "explanation": "(4 − 2) / (4 − 0.10) = 0.513, so just over half the requests must hit.",
+      "accepted": [
+        "51",
+        "51%",
+        "51 %",
+        "51 percent"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q074",
+      "type": "short",
+      "topic": "Break-even",
+      "difficulty": "applied",
+      "prompt": "With a 2× write price and 0.05× reads, how many requests inside one lifetime are needed before caching is cheaper than not caching? Give a number.",
+      "explanation": "Two requests cost 2.05 against 2. Three cost 2.10 against 3, so the third pays it back.",
+      "accepted": [
+        "3",
+        "three"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q075",
+      "type": "short",
+      "topic": "Cost",
+      "difficulty": "applied",
+      "prompt": "20,000 tokens are read from cache at $0.10 per million, on each of 1,000 calls. What do the reads cost in dollars?",
+      "explanation": "20,000 × 1,000 is 20 million tokens, and 20 × $0.10 is $2.",
+      "accepted": [
+        "2",
+        "$2",
+        "2.00",
+        "$2.00"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q076",
+      "type": "short",
+      "topic": "Lookback",
+      "difficulty": "applied",
+      "prompt": "On Claude, how many positions, counting itself, does a breakpoint look back for an earlier entry? Give a number.",
+      "explanation": "An entry further back than 20 positions is not found, even though no text has changed.",
+      "accepted": [
+        "20",
+        "twenty"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q077",
+      "type": "short",
+      "topic": "Rate limits",
+      "difficulty": "applied",
+      "prompt": "Requests have 14,000 cached and 1,000 new tokens. The limit is 2,000,000 input tokens a minute and cached reads do not count. How many warm requests a minute does this limit allow?",
+      "explanation": "Only the 1,000 new tokens count, so 2,000,000 / 1,000 = 2,000. If cached tokens counted, it would be 133.",
+      "accepted": [
+        "2000",
+        "2,000"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q078",
+      "type": "short",
+      "topic": "Deadline",
+      "difficulty": "applied",
+      "prompt": "600 items remain. The live lane handles 60 a minute and cancelled results take 10 minutes to appear. How many minutes before the deadline must you cut over at the latest?",
+      "explanation": "Ten minutes to settle plus 600 / 60 = 10 minutes to send.",
+      "accepted": [
+        "20",
+        "20 minutes",
+        "20 min",
+        "twenty"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q079",
+      "type": "short",
+      "topic": "Ledger",
+      "difficulty": "applied",
+      "prompt": "In the lab's ledger, which state is saved before the batch create call is made? One word.",
+      "explanation": "Saving submitting first means a crash leaves evidence that a batch may already exist.",
+      "accepted": [
+        "submitting"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q080",
+      "type": "short",
+      "topic": "Fan-out",
+      "difficulty": "applied",
+      "prompt": "Ten requests share a cold prefix. You send one, wait for its answer to start, then send the other nine. How many of the ten pay the cache write price for the prefix?",
+      "explanation": "Only the first writes. The other nine read the entry because it became available when the first response started.",
+      "accepted": [
+        "1",
+        "one"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W41-Q081",
+      "type": "code",
+      "topic": "Claude usage",
+      "difficulty": "foundation",
+      "prompt": "Implement claude_prompt_tokens(usage): return the full prompt length from a Claude usage dict by adding input_tokens, cache_read_input_tokens and cache_creation_input_tokens. The two cache fields may be missing or None; count them as 0.",
+      "explanation": "The reference implements claude_prompt_tokens exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: claude usage.",
+      "starter": "def claude_prompt_tokens(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def claude_prompt_tokens(usage):\n    return (\n        usage['input_tokens']\n        + (usage.get('cache_read_input_tokens') or 0)\n        + (usage.get('cache_creation_input_tokens') or 0)\n    )\n",
+      "checks": [
+        {
+          "label": "Adds all three",
+          "code": "assert claude_prompt_tokens({'input_tokens': 50, 'cache_read_input_tokens': 14000, 'cache_creation_input_tokens': 950}) == 15000"
+        },
+        {
+          "label": "Missing cache fields",
+          "code": "assert claude_prompt_tokens({'input_tokens': 70}) == 70"
+        },
+        {
+          "label": "None counts as zero",
+          "code": "assert claude_prompt_tokens({'input_tokens': 70, 'cache_read_input_tokens': None, 'cache_creation_input_tokens': 5}) == 75"
+        },
+        {
+          "label": "Write only",
+          "code": "assert claude_prompt_tokens({'input_tokens': 1, 'cache_creation_input_tokens': 9}) == 10"
+        },
+        {
+          "label": "Read only",
+          "code": "assert claude_prompt_tokens({'input_tokens': 0, 'cache_read_input_tokens': 9}) == 9"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q082",
+      "type": "code",
+      "topic": "OpenAI usage",
+      "difficulty": "foundation",
+      "prompt": "Implement openai_split(input_tokens, cached, written): return (fresh, read, written) for an OpenAI response, where input_tokens already includes the cached and written tokens. Raise ValueError if fresh would be negative.",
+      "explanation": "The reference implements openai_split exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: openai usage.",
+      "starter": "def openai_split(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def openai_split(input_tokens, cached, written):\n    fresh = input_tokens - cached - written\n    if fresh < 0:\n        raise ValueError('parts exceed input_tokens')\n    return fresh, cached, written\n",
+      "checks": [
+        {
+          "label": "Splits a mixed call",
+          "code": "assert openai_split(10000, 9000, 800) == (200, 9000, 800)"
+        },
+        {
+          "label": "No cache",
+          "code": "assert openai_split(500, 0, 0) == (500, 0, 0)"
+        },
+        {
+          "label": "Fully cached",
+          "code": "assert openai_split(2048, 2048, 0) == (0, 2048, 0)"
+        },
+        {
+          "label": "Write only",
+          "code": "assert openai_split(3000, 0, 2900) == (100, 0, 2900)"
+        },
+        {
+          "label": "Rejects impossible parts",
+          "code": "assert raises(ValueError, openai_split, 100, 90, 20)"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q083",
+      "type": "code",
+      "topic": "Input cost",
+      "difficulty": "foundation",
+      "prompt": "Implement input_cost(fresh, read, written, base, read_mult, write_mult): return the input cost in dollars, rounded to 6 decimals. base is the normal price per million tokens. Reads cost base * read_mult and writes cost base * write_mult.",
+      "explanation": "The reference implements input_cost exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: input cost.",
+      "starter": "def input_cost(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def input_cost(fresh, read, written, base, read_mult, write_mult):\n    units = fresh + read * read_mult + written * write_mult\n    return round(units * base / 1_000_000, 6)\n",
+      "checks": [
+        {
+          "label": "Fresh tokens",
+          "code": "assert input_cost(1_000_000, 0, 0, 2.0, 0.05, 1.25) == 2.0"
+        },
+        {
+          "label": "Read tokens",
+          "code": "assert input_cost(0, 1_000_000, 0, 2.0, 0.05, 1.25) == 0.1"
+        },
+        {
+          "label": "Written tokens",
+          "code": "assert input_cost(0, 0, 1_000_000, 2.0, 0.05, 1.25) == 2.5"
+        },
+        {
+          "label": "Mixed call",
+          "code": "assert input_cost(200, 9000, 800, 2.0, 0.05, 1.25) == 0.0033"
+        },
+        {
+          "label": "Nothing sent",
+          "code": "assert input_cost(0, 0, 0, 2.0, 0.05, 2.0) == 0"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q084",
+      "type": "code",
+      "topic": "Prefix match",
+      "difficulty": "foundation",
+      "prompt": "Implement common_prefix(a, b): given two lists of prompt blocks, return how many leading blocks are identical. Stop at the first difference.",
+      "explanation": "The reference implements common_prefix exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: prefix match.",
+      "starter": "def common_prefix(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def common_prefix(a, b):\n    count = 0\n    for left, right in zip(a, b):\n        if left != right:\n            break\n        count += 1\n    return count\n",
+      "checks": [
+        {
+          "label": "Append-only history",
+          "code": "assert common_prefix(['t', 's', 'u1'], ['t', 's', 'u1', 'a1']) == 3"
+        },
+        {
+          "label": "Stops at the first difference",
+          "code": "assert common_prefix(['t', 'clock1', 'manual'], ['t', 'clock2', 'manual']) == 1"
+        },
+        {
+          "label": "Different start",
+          "code": "assert common_prefix(['x', 'b'], ['y', 'b']) == 0"
+        },
+        {
+          "label": "Empty input",
+          "code": "assert common_prefix([], ['a']) == 0"
+        },
+        {
+          "label": "Identical",
+          "code": "assert common_prefix(['a', 'b'], ['a', 'b']) == 2"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q085",
+      "type": "code",
+      "topic": "Custom id",
+      "difficulty": "foundation",
+      "prompt": "Implement valid_custom_id(value): return True if value is a string of 1 to 64 characters that are all ASCII letters, digits, hyphens or underscores. Anything else, including a trailing newline, is False.",
+      "explanation": "The reference implements valid_custom_id exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: custom id.",
+      "starter": "def valid_custom_id(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef valid_custom_id(value):\n    return isinstance(value, str) and re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', value) is not None\n",
+      "checks": [
+        {
+          "label": "Typical id",
+          "code": "assert valid_custom_id('rep-0007_v3_9e8061135f') is True"
+        },
+        {
+          "label": "Length limits",
+          "code": "assert valid_custom_id('a' * 64) is True and valid_custom_id('a' * 65) is False and valid_custom_id('') is False"
+        },
+        {
+          "label": "Illegal characters",
+          "code": "assert valid_custom_id('rep 7') is False and valid_custom_id('a@b.com') is False"
+        },
+        {
+          "label": "Trailing newline",
+          "code": "assert valid_custom_id('rep-1\\n') is False"
+        },
+        {
+          "label": "Not a string",
+          "code": "assert valid_custom_id(7) is False"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q086",
+      "type": "code",
+      "topic": "Batch packing",
+      "difficulty": "foundation",
+      "prompt": "Implement pack(ids, limit): split the list ids into consecutive batches of at most limit items, keeping the order. Return a list of lists, with no empty batch. Raise ValueError if limit < 1.",
+      "explanation": "The reference implements pack exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: batch packing.",
+      "starter": "def pack(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def pack(ids, limit):\n    if limit < 1:\n        raise ValueError('limit must be positive')\n    return [ids[i:i + limit] for i in range(0, len(ids), limit)]\n",
+      "checks": [
+        {
+          "label": "Uneven split",
+          "code": "assert pack(['a', 'b', 'c'], 2) == [['a', 'b'], ['c']]"
+        },
+        {
+          "label": "Exact split",
+          "code": "assert pack([1, 2, 3, 4], 2) == [[1, 2], [3, 4]]"
+        },
+        {
+          "label": "Nothing to send",
+          "code": "assert pack([], 5) == []"
+        },
+        {
+          "label": "One batch",
+          "code": "assert pack([1, 2], 10) == [[1, 2]]"
+        },
+        {
+          "label": "Rejects a bad limit",
+          "code": "assert raises(ValueError, pack, [1], 0)"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q087",
+      "type": "code",
+      "topic": "Read share",
+      "difficulty": "foundation",
+      "prompt": "Implement read_share(calls): calls is a list of (fresh, read, written) tuples for one route. Return total read tokens divided by all input tokens, rounded to 3 decimals. Return 0.0 when there are no tokens.",
+      "explanation": "The reference implements read_share exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: read share.",
+      "starter": "def read_share(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def read_share(calls):\n    total = sum(f + r + w for f, r, w in calls)\n    if total == 0:\n        return 0.0\n    return round(sum(r for _, r, _ in calls) / total, 3)\n",
+      "checks": [
+        {
+          "label": "One call",
+          "code": "assert read_share([(100, 800, 100)]) == 0.8"
+        },
+        {
+          "label": "Weights by tokens",
+          "code": "assert read_share([(0, 0, 9000), (0, 900, 100)]) == 0.09"
+        },
+        {
+          "label": "No calls",
+          "code": "assert read_share([]) == 0.0"
+        },
+        {
+          "label": "No reads",
+          "code": "assert read_share([(10, 0, 0)]) == 0.0"
+        },
+        {
+          "label": "Empty call ignored",
+          "code": "assert read_share([(0, 0, 0), (0, 10, 0)]) == 1.0"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q088",
+      "type": "code",
+      "topic": "Break-even",
+      "difficulty": "applied",
+      "prompt": "Implement break_even_hit_rate(write_mult, read_mult): all prices are relative to normal input at 1. Return the hit rate at which caching costs the same as not caching, rounded to 3 decimals. Every request either reads or writes the prefix. Raise ValueError unless read_mult < 1. If write_mult <= 1, return 0.0.",
+      "explanation": "The reference implements break_even_hit_rate exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: break-even.",
+      "starter": "def break_even_hit_rate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def break_even_hit_rate(write_mult, read_mult):\n    if read_mult >= 1:\n        raise ValueError('reads must be cheaper than normal input')\n    if write_mult <= 1:\n        return 0.0\n    return round((write_mult - 1) / (write_mult - read_mult), 3)\n",
+      "checks": [
+        {
+          "label": "Short lifetime",
+          "code": "assert break_even_hit_rate(1.25, 0.05) == 0.208"
+        },
+        {
+          "label": "One-hour lifetime",
+          "code": "assert break_even_hit_rate(2.0, 0.05) == 0.513"
+        },
+        {
+          "label": "Twelve-hour lifetime",
+          "code": "assert break_even_hit_rate(2.5, 0.05) == 0.612"
+        },
+        {
+          "label": "Free writes",
+          "code": "assert break_even_hit_rate(1.0, 0.1) == 0.0"
+        },
+        {
+          "label": "Rejects dear reads",
+          "code": "assert raises(ValueError, break_even_hit_rate, 1.25, 1.0)"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q089",
+      "type": "code",
+      "topic": "Break-even",
+      "difficulty": "applied",
+      "prompt": "Implement requests_to_pay_back(write_mult, read_mult): one request writes a prefix and later ones read it. Return the smallest number of requests n >= 1 for which write_mult + (n - 1) * read_mult < n. Raise ValueError if read_mult >= 1.",
+      "explanation": "The reference implements requests_to_pay_back exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: break-even.",
+      "starter": "def requests_to_pay_back(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def requests_to_pay_back(write_mult, read_mult):\n    if read_mult >= 1:\n        raise ValueError('never pays back')\n    n = 1\n    while write_mult + (n - 1) * read_mult >= n:\n        n += 1\n    return n\n",
+      "checks": [
+        {
+          "label": "Short lifetime",
+          "code": "assert requests_to_pay_back(1.25, 0.05) == 2"
+        },
+        {
+          "label": "Long lifetime",
+          "code": "assert requests_to_pay_back(2.0, 0.05) == 3"
+        },
+        {
+          "label": "Equal cost is not cheaper",
+          "code": "assert requests_to_pay_back(1.5, 0.5) == 3"
+        },
+        {
+          "label": "No surcharge",
+          "code": "assert requests_to_pay_back(1.0, 0.0) == 2"
+        },
+        {
+          "label": "Rejects dear reads",
+          "code": "assert raises(ValueError, requests_to_pay_back, 1.25, 1.0)"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q090",
+      "type": "code",
+      "topic": "Cache lifetime",
+      "difficulty": "applied",
+      "prompt": "Implement replay(times, ttl): times is a sorted list of request start times in minutes, all sharing one prefix. A request reads the entry if it starts less than ttl minutes after the previous request, because every read or write restarts the clock. Otherwise it writes. Return (writes, reads).",
+      "explanation": "The reference implements replay exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: cache lifetime.",
+      "starter": "def replay(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def replay(times, ttl):\n    writes = reads = 0\n    last = None\n    for now in times:\n        if last is not None and now - last < ttl:\n            reads += 1\n        else:\n            writes += 1\n        last = now\n    return writes, reads\n",
+      "checks": [
+        {
+          "label": "Reads restart the clock",
+          "code": "assert replay([0, 4, 8, 12], 5) == (1, 3)"
+        },
+        {
+          "label": "Every gap too long",
+          "code": "assert replay([0, 10, 20], 5) == (3, 0)"
+        },
+        {
+          "label": "Expiry boundary",
+          "code": "assert replay([0, 5], 5) == (2, 0)"
+        },
+        {
+          "label": "Cold period in the middle",
+          "code": "assert replay([0, 2, 30, 31], 5) == (2, 2)"
+        },
+        {
+          "label": "No requests",
+          "code": "assert replay([], 5) == (0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q091",
+      "type": "code",
+      "topic": "Cache lifetime",
+      "difficulty": "applied",
+      "prompt": "Implement best_lifetime(gap, n, options, read_mult): n requests share a prefix and start gap minutes apart. options maps a name to (ttl_minutes, write_mult). An option costs write_mult + (n - 1) * read_mult if gap < ttl, otherwise n * write_mult. Not caching costs n. Return the name of the cheapest choice, using 'none' for not caching. On a tie prefer 'none', then the option listed first.",
+      "explanation": "The reference implements best_lifetime exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: cache lifetime.",
+      "starter": "def best_lifetime(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def best_lifetime(gap, n, options, read_mult):\n    best, best_cost = 'none', n\n    for name, (ttl, write) in options.items():\n        cost = write + (n - 1) * read_mult if gap < ttl else n * write\n        if cost < best_cost:\n            best, best_cost = name, cost\n    return best\n",
+      "checks": [
+        {
+          "label": "Short gap",
+          "code": "assert best_lifetime(2, 12, {'5m': (5, 1.25), '1h': (60, 2.0)}, 0.05) == '5m'"
+        },
+        {
+          "label": "Medium gap",
+          "code": "assert best_lifetime(20, 12, {'5m': (5, 1.25), '1h': (60, 2.0)}, 0.05) == '1h'"
+        },
+        {
+          "label": "Long gap",
+          "code": "assert best_lifetime(90, 12, {'5m': (5, 1.25), '1h': (60, 2.0)}, 0.05) == 'none'"
+        },
+        {
+          "label": "Too few requests to pay back",
+          "code": "assert best_lifetime(20, 2, {'5m': (5, 1.25), '1h': (60, 2.0)}, 0.05) == 'none'"
+        },
+        {
+          "label": "Order of options does not matter",
+          "code": "assert best_lifetime(2, 12, {'1h': (60, 2.0), '5m': (5, 1.25)}, 0.05) == '5m'"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q092",
+      "type": "code",
+      "topic": "Diagnosis",
+      "difficulty": "applied",
+      "prompt": "Implement first_change(before, after): each request is a dict with keys model (a string), tools, system and messages (lists of strings). Return 'model' if the models differ, 'tools' if the tool lists differ, 'system' if the system lists differ, 'messages' if before['messages'] is not a prefix of after['messages'], otherwise None. Check in that order.",
+      "explanation": "The reference implements first_change exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: diagnosis.",
+      "starter": "def first_change(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def first_change(before, after):\n    for part in ('model', 'tools', 'system'):\n        if before[part] != after[part]:\n            return part\n    old = before['messages']\n    if after['messages'][:len(old)] != old:\n        return 'messages'\n    return None\n",
+      "checks": [
+        {
+          "label": "Healthy append",
+          "code": "assert first_change({'model': 'm', 'tools': ['t'], 'system': ['s'], 'messages': ['u']}, {'model': 'm', 'tools': ['t'], 'system': ['s'], 'messages': ['u', 'a']}) is None"
+        },
+        {
+          "label": "Tool order counts",
+          "code": "assert first_change({'model': 'm', 'tools': ['a', 'b'], 'system': ['s'], 'messages': []}, {'model': 'm', 'tools': ['b', 'a'], 'system': ['x'], 'messages': []}) == 'tools'"
+        },
+        {
+          "label": "Clock in system",
+          "code": "assert first_change({'model': 'm', 'tools': [], 'system': ['14:01'], 'messages': ['u']}, {'model': 'm', 'tools': [], 'system': ['14:02'], 'messages': ['u']}) == 'system'"
+        },
+        {
+          "label": "Trimmed history",
+          "code": "assert first_change({'model': 'm', 'tools': [], 'system': [], 'messages': ['a', 'b']}, {'model': 'm', 'tools': [], 'system': [], 'messages': ['b', 'c']}) == 'messages'"
+        },
+        {
+          "label": "Model first",
+          "code": "assert first_change({'model': 'm', 'tools': [], 'system': [], 'messages': []}, {'model': 'n', 'tools': ['t'], 'system': [], 'messages': []}) == 'model'"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q093",
+      "type": "code",
+      "topic": "Breakpoint order",
+      "difficulty": "applied",
+      "prompt": "Implement valid_ttls(ttls, max_breakpoints=4): ttls lists each breakpoint's lifetime in minutes, in prompt order. Return True if there are at most max_breakpoints and no lifetime is longer than one before it. An empty list is valid.",
+      "explanation": "The reference implements valid_ttls exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: breakpoint order.",
+      "starter": "def valid_ttls(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def valid_ttls(ttls, max_breakpoints=4):\n    if len(ttls) > max_breakpoints:\n        return False\n    return all(a >= b for a, b in zip(ttls, ttls[1:]))\n",
+      "checks": [
+        {
+          "label": "Long before short",
+          "code": "assert valid_ttls([60, 5]) is True"
+        },
+        {
+          "label": "Short before long",
+          "code": "assert valid_ttls([5, 60]) is False"
+        },
+        {
+          "label": "Equal lifetimes",
+          "code": "assert valid_ttls([5, 5, 5, 5]) is True"
+        },
+        {
+          "label": "Too many",
+          "code": "assert valid_ttls([5] * 5) is False"
+        },
+        {
+          "label": "Empty and late error",
+          "code": "assert valid_ttls([]) is True and valid_ttls([60, 5, 60]) is False"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q094",
+      "type": "code",
+      "topic": "Batch results",
+      "difficulty": "applied",
+      "prompt": "Implement join_results(ids, results): results is a list of (custom_id, output) in any order. Return (outputs, missing): outputs lists the output for each id in ids order, with None where there is no result, and missing lists the ids without a result in ids order. Raise ValueError if results contains an id not in ids or the same id twice.",
+      "explanation": "The reference implements join_results exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: batch results.",
+      "starter": "def join_results(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def join_results(ids, results):\n    found = {}\n    for custom_id, output in results:\n        if custom_id not in ids or custom_id in found:\n            raise ValueError(custom_id)\n        found[custom_id] = output\n    return [found.get(i) for i in ids], [i for i in ids if i not in found]\n",
+      "checks": [
+        {
+          "label": "Restores the order",
+          "code": "assert join_results(['a', 'b'], [('b', 2), ('a', 1)]) == ([1, 2], [])"
+        },
+        {
+          "label": "Reports missing ids",
+          "code": "assert join_results(['a', 'b', 'c'], [('c', 3), ('a', 1)]) == ([1, None, 3], ['b'])"
+        },
+        {
+          "label": "Unknown id",
+          "code": "assert raises(ValueError, join_results, ['a'], [('z', 1)])"
+        },
+        {
+          "label": "Duplicate id",
+          "code": "assert raises(ValueError, join_results, ['a'], [('a', 1), ('a', 2)])"
+        },
+        {
+          "label": "Nothing back",
+          "code": "assert join_results(['a'], []) == ([None], ['a'])"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q095",
+      "type": "code",
+      "topic": "Failure handling",
+      "difficulty": "applied",
+      "prompt": "Implement next_state(outcome, attempts, max_attempts=3): attempts counts tries so far, including this one. 'succeeded' returns 'done'. 'expired' and 'server_error' return 'pending' if attempts < max_attempts, otherwise 'review'. 'invalid_request' and 'truncated' return 'review'. Any other outcome raises ValueError.",
+      "explanation": "The reference implements next_state exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: failure handling.",
+      "starter": "def next_state(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def next_state(outcome, attempts, max_attempts=3):\n    if outcome == 'succeeded':\n        return 'done'\n    if outcome in ('expired', 'server_error'):\n        return 'pending' if attempts < max_attempts else 'review'\n    if outcome in ('invalid_request', 'truncated'):\n        return 'review'\n    raise ValueError(outcome)\n",
+      "checks": [
+        {
+          "label": "Success",
+          "code": "assert next_state('succeeded', 3) == 'done'"
+        },
+        {
+          "label": "Retry a temporary failure",
+          "code": "assert next_state('expired', 1) == 'pending' and next_state('server_error', 2) == 'pending'"
+        },
+        {
+          "label": "Attempts used up",
+          "code": "assert next_state('expired', 3) == 'review'"
+        },
+        {
+          "label": "Never retry a bad request",
+          "code": "assert next_state('invalid_request', 1) == 'review' and next_state('truncated', 1) == 'review'"
+        },
+        {
+          "label": "Unknown outcome",
+          "code": "assert raises(ValueError, next_state, 'lost', 1)"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q096",
+      "type": "code",
+      "topic": "Crash recovery",
+      "difficulty": "applied",
+      "prompt": "Implement recover(waiting, batches, known): waiting is a list of ids left in the submitting state. batches is a list of (batch_id, ids) held by the provider, and known is a set of batch ids already recorded. Return (adopted, pending): adopted maps each waiting id to the first unknown batch that contains it, and pending lists the waiting ids found in none, in order.",
+      "explanation": "The reference implements recover exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: crash recovery.",
+      "starter": "def recover(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def recover(waiting, batches, known):\n    adopted, pending = {}, []\n    for item in waiting:\n        for batch_id, ids in batches:\n            if batch_id not in known and item in ids:\n                adopted[item] = batch_id\n                break\n        else:\n            pending.append(item)\n    return adopted, pending\n",
+      "checks": [
+        {
+          "label": "Adopts the lost batch",
+          "code": "assert recover(['a', 'b'], [('b1', ['a', 'b'])], set()) == ({'a': 'b1', 'b': 'b1'}, [])"
+        },
+        {
+          "label": "Nothing was created",
+          "code": "assert recover(['a', 'b'], [], set()) == ({}, ['a', 'b'])"
+        },
+        {
+          "label": "Ignores an earlier attempt",
+          "code": "assert recover(['a'], [('b1', ['a'])], {'b1'}) == ({}, ['a'])"
+        },
+        {
+          "label": "Prefers the unknown batch",
+          "code": "assert recover(['a'], [('b1', ['a']), ('b2', ['a'])], {'b1'}) == ({'a': 'b2'}, [])"
+        },
+        {
+          "label": "Partly found",
+          "code": "assert recover(['a', 'c'], [('b1', ['a'])], set()) == ({'a': 'b1'}, ['c'])"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q097",
+      "type": "code",
+      "topic": "Label validation",
+      "difficulty": "applied",
+      "prompt": "Implement check_label(record, allowed): record is an already parsed model output. Return 'ok' only if it is a dict with exactly the keys fault and safety, fault is a string in allowed, and safety is a bool. Otherwise return 'review'. Never raise for odd input.",
+      "explanation": "The reference implements check_label exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: label validation.",
+      "starter": "def check_label(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def check_label(record, allowed):\n    if not isinstance(record, dict) or set(record) != {'fault', 'safety'}:\n        return 'review'\n    fault = record['fault']\n    if not isinstance(fault, str) or fault not in allowed:\n        return 'review'\n    return 'ok' if isinstance(record['safety'], bool) else 'review'\n",
+      "checks": [
+        {
+          "label": "Valid label",
+          "code": "assert check_label({'fault': 'drainage', 'safety': False}, {'drainage'}) == 'ok'"
+        },
+        {
+          "label": "Invented label",
+          "code": "assert check_label({'fault': 'ghost', 'safety': False}, {'drainage'}) == 'review'"
+        },
+        {
+          "label": "Safety must be a bool",
+          "code": "assert check_label({'fault': 'drainage', 'safety': 1}, {'drainage'}) == 'review' and check_label({'fault': 'drainage', 'safety': 'no'}, {'drainage'}) == 'review'"
+        },
+        {
+          "label": "Missing or extra keys",
+          "code": "assert check_label({'fault': 'drainage'}, {'drainage'}) == 'review' and check_label({'fault': 'drainage', 'safety': True, 'note': ''}, {'drainage'}) == 'review'"
+        },
+        {
+          "label": "Odd input",
+          "code": "assert check_label(['drainage'], {'drainage'}) == 'review' and check_label({'fault': ['drainage'], 'safety': True}, {'drainage'}) == 'review'"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q098",
+      "type": "code",
+      "topic": "Batch cost",
+      "difficulty": "applied",
+      "prompt": "Implement batch_cost(n, shared, own, output, hit_rate, prices): n batch requests each send shared cached tokens and own uncached tokens and return output tokens. prices has input, read, write and output, in dollars per million at normal rates. A share hit_rate of requests reads the shared tokens and the rest write them. Everything is then halved for the batch. Return dollars rounded to 2 decimals. Raise ValueError if hit_rate is outside 0 to 1.",
+      "explanation": "The reference implements batch_cost exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: batch cost.",
+      "starter": "def batch_cost(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def batch_cost(n, shared, own, output, hit_rate, prices):\n    if not 0 <= hit_rate <= 1:\n        raise ValueError(hit_rate)\n    prefix = hit_rate * prices['read'] + (1 - hit_rate) * prices['write']\n    each = shared * prefix + own * prices['input'] + output * prices['output']\n    return round(n * each / 1_000_000 * 0.5, 2)\n",
+      "checks": [
+        {
+          "label": "Misses pay the write price",
+          "code": "assert batch_cost(1000, 1000, 0, 0, 0, {'input': 2, 'read': 0.1, 'write': 4, 'output': 10}) == 2.0"
+        },
+        {
+          "label": "All hits",
+          "code": "assert batch_cost(1000, 10000, 0, 0, 1, {'input': 2, 'read': 0.1, 'write': 4, 'output': 10}) == 0.5"
+        },
+        {
+          "label": "Own input and output",
+          "code": "assert batch_cost(1000, 0, 1000, 100, 0.5, {'input': 2, 'read': 0.1, 'write': 2.5, 'output': 10}) == 1.5"
+        },
+        {
+          "label": "Mixed hit rate",
+          "code": "assert batch_cost(1000, 10000, 0, 0, 0.5, {'input': 2, 'read': 0.1, 'write': 2.5, 'output': 10}) == 6.5"
+        },
+        {
+          "label": "Rejects a bad rate",
+          "code": "assert raises(ValueError, batch_cost, 1, 1, 1, 1, 1.2, {'input': 2, 'read': 0.1, 'write': 4, 'output': 10})"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q099",
+      "type": "code",
+      "topic": "Deadline",
+      "difficulty": "applied",
+      "prompt": "Implement cut_over(done, total, rate, settle): done[m] is how many items the batch has finished after m minutes, and the deadline is minute len(done) - 1. Cutting over at minute m finishes at m + settle + (total - done[m]) / rate. Return None if done reaches total by the deadline. Otherwise return the latest minute m whose finish time is within the deadline. Raise ValueError if there is no such minute.",
+      "explanation": "The reference implements cut_over exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: deadline.",
+      "starter": "def cut_over(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def cut_over(done, total, rate, settle):\n    deadline = len(done) - 1\n    if done[-1] >= total:\n        return None\n    for m in range(deadline, -1, -1):\n        if m + settle + (total - done[m]) / rate <= deadline:\n            return m\n    raise ValueError('deadline cannot be met')\n",
+      "checks": [
+        {
+          "label": "Batch is on time",
+          "code": "assert cut_over([0, 5, 10], 10, 1, 0) is None"
+        },
+        {
+          "label": "No progress",
+          "code": "assert cut_over([0] * 11, 40, 10, 2) == 4"
+        },
+        {
+          "label": "Progress buys time",
+          "code": "assert cut_over([0, 10, 20, 30, 30, 30, 30, 30, 30, 30, 30], 40, 10, 2) == 7"
+        },
+        {
+          "label": "Exact fit counts",
+          "code": "assert cut_over([0, 0, 0, 0], 20, 10, 1) == 0"
+        },
+        {
+          "label": "Impossible",
+          "code": "assert raises(ValueError, cut_over, [0, 0, 0], 100, 10, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W41-Q100",
+      "type": "code",
+      "topic": "Rate limits",
+      "difficulty": "applied",
+      "prompt": "Implement warm_rpm(limit, cached, fresh, counts_reads): return the whole number of requests per minute that an input limit in tokens per minute allows. Each request has cached tokens read from the cache and fresh new ones. If counts_reads is True both count toward the limit, otherwise only the fresh ones. Round down. Raise ValueError if no token of a request counts.",
+      "explanation": "The reference implements warm_rpm exactly as specified with the standard library. It practises one checkable piece of the Week 41 lab: rate limits.",
+      "starter": "def warm_rpm(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def warm_rpm(limit, cached, fresh, counts_reads):\n    counted = fresh + (cached if counts_reads else 0)\n    if counted <= 0:\n        raise ValueError('no counted tokens')\n    return limit // counted\n",
+      "checks": [
+        {
+          "label": "Reads are free",
+          "code": "assert warm_rpm(2_000_000, 14000, 1000, False) == 2000"
+        },
+        {
+          "label": "Reads count",
+          "code": "assert warm_rpm(2_000_000, 14000, 1000, True) == 133"
+        },
+        {
+          "label": "Rounds down",
+          "code": "assert warm_rpm(1000, 0, 300, False) == 3"
+        },
+        {
+          "label": "Fully cached and counted",
+          "code": "assert warm_rpm(1000, 100, 0, True) == 10"
+        },
+        {
+          "label": "Nothing counted",
+          "code": "assert raises(ValueError, warm_rpm, 1000, 100, 0, False)"
+        }
+      ]
+    }
+  ]
+}
