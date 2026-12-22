@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 40-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 43-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1072,4 +1072,20 @@ print prompts for a real model and score the SQL it returns. See
 python -m pytest tests/test_week40_text_to_sql.py tests/test_week40_assessment.py -q
 python -m labs.week_40.demo smoke
 python -m labs.week_40.demo compare --set heldout
+```
+
+## Week 43 published curriculum
+
+Week 43 (Phase 8) covers A/B testing AI features: written plans, splitting
+users, choosing outcomes over thumbs and judge scores, sample size, missing
+users, uncertainty over users, early stopping, non-inferiority for cheaper
+models, and the decision record. The offline lab in `labs/week_43` tests six
+changes to a fictional help assistant on simulated users and shows the true
+effect beside each result. See
+[`labs/week_43/README.md`](labs/week_43/README.md).
+
+```shell
+python -m pytest tests/test_week43_ab_testing.py tests/test_week43_assessment.py -q
+python -m labs.week_43.demo smoke
+python -m labs.week_43.demo compare
 ```

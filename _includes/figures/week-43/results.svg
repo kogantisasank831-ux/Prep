@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 326" role="img" aria-labelledby="w43-results-title w43-results-desc">
+<title id="w43-results-title">Six experiments, three ways of keeping score</title>
+<desc id="w43-results-desc">For each experiment the judge win rate, the change in thumbs-up share, and the change in requests resolved with its 95 percent interval. warm-tone wins with the judge and on thumbs but lowers resolution. cite-steps ties with the judge and raises resolution. small-model stays inside its two-point margin. long-context lowers resolution. new-greeting and same-same have intervals that include zero.</desc>
+<defs>
+<marker id="w43-results-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w43-results-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w43-results-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="122" y="26" text-anchor="end">experiment</text>
+<text class="fig-label" x="166" y="26" text-anchor="middle">judge</text>
+<text class="fig-label" x="236" y="26" text-anchor="middle">thumbs</text>
+<text class="fig-label" x="470" y="26" text-anchor="middle">change in requests resolved, points</text>
+<line class="fig-zone" x1="302" y1="42" x2="302" y2="292"/>
+<text class="fig-small" x="302" y="312" text-anchor="middle">-4</text>
+<line class="fig-zone" x1="344" y1="42" x2="344" y2="292"/>
+<text class="fig-small" x="344" y="312" text-anchor="middle">-3</text>
+<line class="fig-zone" x1="386" y1="42" x2="386" y2="292"/>
+<text class="fig-small" x="386" y="312" text-anchor="middle">-2</text>
+<line class="fig-zone" x1="428" y1="42" x2="428" y2="292"/>
+<text class="fig-small" x="428" y="312" text-anchor="middle">-1</text>
+<line class="fig-arrow" x1="470" y1="42" x2="470" y2="292"/>
+<text class="fig-small" x="470" y="312" text-anchor="middle">0</text>
+<line class="fig-zone" x1="512" y1="42" x2="512" y2="292"/>
+<text class="fig-small" x="512" y="312" text-anchor="middle">+1</text>
+<line class="fig-zone" x1="554" y1="42" x2="554" y2="292"/>
+<text class="fig-small" x="554" y="312" text-anchor="middle">+2</text>
+<line class="fig-zone" x1="596" y1="42" x2="596" y2="292"/>
+<text class="fig-small" x="596" y="312" text-anchor="middle">+3</text>
+<line class="fig-zone" x1="638" y1="42" x2="638" y2="292"/>
+<text class="fig-small" x="638" y="312" text-anchor="middle">+4</text>
+<text class="fig-text" x="122" y="71" text-anchor="end">warm-tone</text>
+<text class="fig-small" x="166" y="71" text-anchor="middle">67%</text>
+<text class="fig-small" x="236" y="71" text-anchor="middle">+13.2</text>
+<line class="fig-arrow fig-arrow-danger" style="stroke-dasharray:none;stroke-width:3" x1="334.8" y1="66" x2="439.7" y2="66"/><circle class="fig-head fig-head-danger" cx="387.2" cy="66" r="6"/>
+<text class="fig-small" x="664" y="71" text-anchor="start">do not ship</text>
+<text class="fig-text" x="122" y="112" text-anchor="end">cite-steps</text>
+<text class="fig-small" x="166" y="112" text-anchor="middle">48.5%</text>
+<text class="fig-small" x="236" y="112" text-anchor="middle">+1.4</text>
+<line class="fig-arrow fig-arrow-accent" style="stroke-dasharray:none;stroke-width:3" x1="514.8" y1="107" x2="621.2" y2="107"/><circle class="fig-head fig-head-accent" cx="568.0" cy="107" r="6"/>
+<text class="fig-small" x="664" y="112" text-anchor="start">ship</text>
+<text class="fig-text" x="122" y="153" text-anchor="end">small-model</text>
+<text class="fig-small" x="166" y="153" text-anchor="middle">44%</text>
+<text class="fig-small" x="236" y="153" text-anchor="middle">-2.2</text>
+<line class="fig-arrow fig-arrow-accent" style="stroke-dasharray:none;stroke-width:3" x1="393.7" y1="148" x2="476.1" y2="148"/><circle class="fig-head fig-head-accent" cx="434.9" cy="148" r="6"/>
+<text class="fig-small" x="664" y="153" text-anchor="start">ship</text>
+<text class="fig-text" x="122" y="194" text-anchor="end">long-context</text>
+<text class="fig-small" x="166" y="194" text-anchor="middle">59.5%</text>
+<text class="fig-small" x="236" y="194" text-anchor="middle">+6.5</text>
+<line class="fig-arrow fig-arrow-danger" style="stroke-dasharray:none;stroke-width:3" x1="327.7" y1="189" x2="428.1" y2="189"/><circle class="fig-head fig-head-danger" cx="377.9" cy="189" r="6"/>
+<text class="fig-small" x="664" y="194" text-anchor="start">do not ship</text>
+<text class="fig-text" x="122" y="235" text-anchor="end">new-greeting</text>
+<text class="fig-small" x="166" y="235" text-anchor="middle">52%</text>
+<text class="fig-small" x="236" y="235" text-anchor="middle">-0.6</text>
+<line class="fig-arrow fig-arrow-alt" style="stroke-dasharray:none;stroke-width:3" x1="440.3" y1="230" x2="542.0" y2="230"/><circle class="fig-head fig-head-alt" cx="491.1" cy="230" r="6"/>
+<text class="fig-small" x="664" y="235" text-anchor="start">inconclusive</text>
+<text class="fig-text" x="122" y="276" text-anchor="end">same-same</text>
+<text class="fig-small" x="166" y="276" text-anchor="middle">50%</text>
+<text class="fig-small" x="236" y="276" text-anchor="middle">0.0</text>
+<line class="fig-arrow fig-arrow-alt" style="stroke-dasharray:none;stroke-width:3" x1="419.3" y1="271" x2="519.8" y2="271"/><circle class="fig-head fig-head-alt" cx="469.6" cy="271" r="6"/>
+<text class="fig-small" x="664" y="276" text-anchor="start">inconclusive</text>
+<line class="fig-arrow fig-arrow-danger" x1="386" y1="134" x2="386" y2="162"/>
+<text class="fig-small" x="380" y="153" text-anchor="end">margin</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 378" role="img" aria-labelledby="w43-decision-title w43-decision-desc">
+<title id="w43-decision-title">Reading a result in a fixed order</title>
+<desc id="w43-decision-desc">First check that the arms are the planned sizes; if not, the test is invalid. Then check whether the main metric dropped, then whether the guardrails are within limits; either failure means do not ship. Then check whether the interval is clear of the decision line; if not, the result is inconclusive. Otherwise ship, ramp up and keep a holdback.</desc>
+<defs>
+<marker id="w43-decision-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w43-decision-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w43-decision-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-strong" x="60" y="14" width="280" height="50" rx="10"/>
+<text class="fig-text" x="200" y="44" text-anchor="middle">Arm sizes as planned?</text>
+<rect class="fig-box-danger" x="470" y="14" width="230" height="50" rx="10"/>
+<text class="fig-text" x="585" y="35.5" text-anchor="middle">invalid</text>
+<text class="fig-small" x="585" y="53.5" text-anchor="middle">find the cause</text>
+<polyline class="fig-arrow fig-arrow-danger" points="342,39 468,39" marker-end="url(#w43-decision-head-danger)"/>
+<text class="fig-small" x="405" y="32" text-anchor="middle">no</text>
+<polyline class="fig-arrow fig-arrow-accent" points="200,66 200,88" marker-end="url(#w43-decision-head-accent)"/>
+<text class="fig-small" x="212" y="82" text-anchor="start">yes</text>
+<rect class="fig-box-strong" x="60" y="90" width="280" height="50" rx="10"/>
+<text class="fig-text" x="200" y="120" text-anchor="middle">Did the main metric drop?</text>
+<rect class="fig-box-danger" x="470" y="90" width="230" height="50" rx="10"/>
+<text class="fig-text" x="585" y="120" text-anchor="middle">do not ship</text>
+<polyline class="fig-arrow fig-arrow-danger" points="342,115 468,115" marker-end="url(#w43-decision-head-danger)"/>
+<text class="fig-small" x="405" y="108" text-anchor="middle">yes</text>
+<polyline class="fig-arrow fig-arrow-accent" points="200,142 200,164" marker-end="url(#w43-decision-head-accent)"/>
+<text class="fig-small" x="212" y="158" text-anchor="start">no</text>
+<rect class="fig-box-strong" x="60" y="166" width="280" height="50" rx="10"/>
+<text class="fig-text" x="200" y="196" text-anchor="middle">Guardrails within limits?</text>
+<rect class="fig-box-danger" x="470" y="166" width="230" height="50" rx="10"/>
+<text class="fig-text" x="585" y="196" text-anchor="middle">do not ship</text>
+<polyline class="fig-arrow fig-arrow-danger" points="342,191 468,191" marker-end="url(#w43-decision-head-danger)"/>
+<text class="fig-small" x="405" y="184" text-anchor="middle">no</text>
+<polyline class="fig-arrow fig-arrow-accent" points="200,218 200,240" marker-end="url(#w43-decision-head-accent)"/>
+<text class="fig-small" x="212" y="234" text-anchor="start">yes</text>
+<rect class="fig-box-strong" x="60" y="242" width="280" height="50" rx="10"/>
+<text class="fig-text" x="200" y="272" text-anchor="middle">Interval clear of the line?</text>
+<rect class="fig-box-alt" x="470" y="242" width="230" height="50" rx="10"/>
+<text class="fig-text" x="585" y="263.5" text-anchor="middle">inconclusive</text>
+<text class="fig-small" x="585" y="281.5" text-anchor="middle">bigger test or drop it</text>
+<polyline class="fig-arrow fig-arrow-danger" points="342,267 468,267" marker-end="url(#w43-decision-head-danger)"/>
+<text class="fig-small" x="405" y="260" text-anchor="middle">no</text>
+<polyline class="fig-arrow fig-arrow-accent" points="200,294 200,316" marker-end="url(#w43-decision-head-accent)"/>
+<text class="fig-small" x="212" y="310" text-anchor="start">yes</text>
+<rect class="fig-box-accent" x="60" y="318" width="280" height="50" rx="10"/>
+<text class="fig-text" x="200" y="339.5" text-anchor="middle">ship</text>
+<text class="fig-small" x="200" y="357.5" text-anchor="middle">ramp up, keep a holdback</text>
+<text class="fig-small" x="470" y="340" text-anchor="start">the line is zero for an improvement,</text>
+<text class="fig-small" x="470" y="358" text-anchor="start">or minus the margin for a cheaper swap</text>
+</svg>

@@ -1,0 +1,3195 @@
+{
+  "schema_version": 1,
+  "week": 43,
+  "version": "1.0.0",
+  "title": "A/B testing AI features: proving a change helped real users",
+  "source_lesson": "/weeks/week-43/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W43-Q001",
+      "type": "single",
+      "topic": "A/B test",
+      "difficulty": "foundation",
+      "prompt": "What makes an A/B test able to show that a change caused a result?",
+      "explanation": "Chance makes the groups alike in everything except the version, so a difference beyond chance points to the change.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An LLM judge scores both versions"
+        },
+        {
+          "id": "o2",
+          "text": "The new version is tested on the most active users"
+        },
+        {
+          "id": "o3",
+          "text": "Chance decides which users get which version"
+        },
+        {
+          "id": "o4",
+          "text": "The test runs for at least a month"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q002",
+      "type": "single",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "In an A/B test, what is the control group?",
+      "explanation": "Control keeps the current version, so there is something to compare the change with.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The users who get the new version"
+        },
+        {
+          "id": "o2",
+          "text": "The staff who supervise the test"
+        },
+        {
+          "id": "o3",
+          "text": "The users who keep the current version"
+        },
+        {
+          "id": "o4",
+          "text": "The users who are left out of the data"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q003",
+      "type": "single",
+      "topic": "Offline tests",
+      "difficulty": "foundation",
+      "prompt": "What can an offline evaluation on saved questions not tell you?",
+      "explanation": "It scores answers. Only live users can show what people do after reading them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Whether the answer contains the right facts"
+        },
+        {
+          "id": "o2",
+          "text": "How long the model took to respond"
+        },
+        {
+          "id": "o3",
+          "text": "Whether the output is valid JSON"
+        },
+        {
+          "id": "o4",
+          "text": "What users did after reading the answer"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q004",
+      "type": "single",
+      "topic": "Assignment",
+      "difficulty": "foundation",
+      "prompt": "A user returns on the fifth day of a test. Which version should they see?",
+      "explanation": "Sticky assignment keeps each experience consistent and each user in one arm.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Whichever version is faster that day"
+        },
+        {
+          "id": "o2",
+          "text": "The version that is currently winning"
+        },
+        {
+          "id": "o3",
+          "text": "A new random choice each visit"
+        },
+        {
+          "id": "o4",
+          "text": "The same version as before"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q005",
+      "type": "single",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "What is a guardrail metric?",
+      "explanation": "A guardrail protects something you are not trying to improve, such as latency or cost.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A metric chosen after the results arrive"
+        },
+        {
+          "id": "o2",
+          "text": "The one metric that decides if the change helped"
+        },
+        {
+          "id": "o3",
+          "text": "Something that must not get worse than a set limit"
+        },
+        {
+          "id": "o4",
+          "text": "A score that only the judge can see"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q006",
+      "type": "single",
+      "topic": "A/A test",
+      "difficulty": "foundation",
+      "prompt": "What is an A/A test?",
+      "explanation": "Both arms are identical, so any \"effect\" comes from luck or a broken pipeline.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A test in which users pick their arm"
+        },
+        {
+          "id": "o2",
+          "text": "A test with two new versions and no control"
+        },
+        {
+          "id": "o3",
+          "text": "A test that is run twice in a row"
+        },
+        {
+          "id": "o4",
+          "text": "A test in which both arms get the same version"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q007",
+      "type": "single",
+      "topic": "Intervals",
+      "difficulty": "foundation",
+      "prompt": "A result is +2.3 points with a 95% interval of +1.1 to +3.6. What is the best plain reading?",
+      "explanation": "The interval is the range of effects that fit the data well, and all of it is above zero.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The change helped 2.3% of the time"
+        },
+        {
+          "id": "o2",
+          "text": "95% of users improved by 2.3 points"
+        },
+        {
+          "id": "o3",
+          "text": "There is a 95% chance the gain is exactly 2.3"
+        },
+        {
+          "id": "o4",
+          "text": "The change helped, probably by 1.1 to 3.6 points"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q008",
+      "type": "single",
+      "topic": "Thumbs",
+      "difficulty": "foundation",
+      "prompt": "Why is thumbs-up share a weak main metric?",
+      "explanation": "Votes come from a small group who choose to vote, and pleasant answers score well even when they do not help.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Votes cannot be stored for each user"
+        },
+        {
+          "id": "o2",
+          "text": "It takes too long to calculate"
+        },
+        {
+          "id": "o3",
+          "text": "Votes are always positive"
+        },
+        {
+          "id": "o4",
+          "text": "Few people vote, and they may not be typical"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q009",
+      "type": "single",
+      "topic": "Unit",
+      "difficulty": "foundation",
+      "prompt": "What is usually the best unit to split for a help assistant used many times by each person?",
+      "explanation": "Splitting by user keeps each person on one version and allows outcomes such as coming back.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The user"
+        },
+        {
+          "id": "o2",
+          "text": "The request"
+        },
+        {
+          "id": "o3",
+          "text": "The word"
+        },
+        {
+          "id": "o4",
+          "text": "The hour of the day"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W43-Q010",
+      "type": "single",
+      "topic": "Power",
+      "difficulty": "foundation",
+      "prompt": "What does 80% power mean?",
+      "explanation": "Power is the chance of detecting an effect of the planned size when it is really there.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A real effect of the planned size is detected 80% of the time"
+        },
+        {
+          "id": "o2",
+          "text": "The result is 80% likely to be true"
+        },
+        {
+          "id": "o3",
+          "text": "The metric improves by 80%"
+        },
+        {
+          "id": "o4",
+          "text": "80% of users see the new version"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W43-Q011",
+      "type": "single",
+      "topic": "Judge and outcome",
+      "difficulty": "applied",
+      "prompt": "A judge prefers the new answers 67% of the time, but fewer users resolve their problem. What is the best explanation?",
+      "explanation": "Judges score the text, and are known to like longer and friendlier answers. They do not see what happens next.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The judge should be asked twice"
+        },
+        {
+          "id": "o2",
+          "text": "Users did not read the new answers"
+        },
+        {
+          "id": "o3",
+          "text": "The judge rewards how answers read, and users need them to work"
+        },
+        {
+          "id": "o4",
+          "text": "The test must have been set up wrongly"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q012",
+      "type": "single",
+      "topic": "Sycophancy",
+      "difficulty": "applied",
+      "prompt": "What does OpenAI's account of its April 2025 GPT-4o update show about A/B tests?",
+      "explanation": "The A/B signals looked good because they did not measure flattery. A test only covers what it measures.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A/B tests are not useful for AI models"
+        },
+        {
+          "id": "o2",
+          "text": "A test can look positive and miss harm that it does not measure"
+        },
+        {
+          "id": "o3",
+          "text": "Expert testers should be ignored when users are happy"
+        },
+        {
+          "id": "o4",
+          "text": "Offline evaluations always catch behaviour problems"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q013",
+      "type": "single",
+      "topic": "Sample size",
+      "difficulty": "applied",
+      "prompt": "A test needs 7,000 users per arm to detect 2 points. About how many does it need to detect 1 point?",
+      "explanation": "Size depends on one over the effect squared, so half the effect needs four times the users.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "14,000"
+        },
+        {
+          "id": "o2",
+          "text": "3,500"
+        },
+        {
+          "id": "o3",
+          "text": "28,000"
+        },
+        {
+          "id": "o4",
+          "text": "7,000"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q014",
+      "type": "single",
+      "topic": "Sample size",
+      "difficulty": "applied",
+      "prompt": "Using 16 x sd^2 / effect^2 with sd 0.5 and an effect of 0.05, how many users per arm are needed?",
+      "explanation": "The sum is 16 x 0.25 / 0.0025, which is 1,600 users in each arm.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "800"
+        },
+        {
+          "id": "o2",
+          "text": "1,600"
+        },
+        {
+          "id": "o3",
+          "text": "160"
+        },
+        {
+          "id": "o4",
+          "text": "16,000"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q015",
+      "type": "single",
+      "topic": "SRM",
+      "difficulty": "applied",
+      "prompt": "A 50/50 test has 7,955 users in control and 7,418 in treatment. What should you do first?",
+      "explanation": "That gap is far beyond chance. The missing users probably differ from the rest, so no metric can be trusted yet.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Delete 537 control users at random"
+        },
+        {
+          "id": "o2",
+          "text": "Find out why users are missing"
+        },
+        {
+          "id": "o3",
+          "text": "Report the result with wider intervals"
+        },
+        {
+          "id": "o4",
+          "text": "Read the main metric, then decide"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q016",
+      "type": "single",
+      "topic": "SRM cause",
+      "difficulty": "applied",
+      "prompt": "Only answers that arrive are logged, and the new version times out on hard questions. How does this bias the result?",
+      "explanation": "Hard, unresolved requests vanish from the treatment arm, so what remains looks better.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The new version looks better than it is"
+        },
+        {
+          "id": "o2",
+          "text": "The new version looks worse than it is"
+        },
+        {
+          "id": "o3",
+          "text": "Both arms look equally worse"
+        },
+        {
+          "id": "o4",
+          "text": "There is no bias, because timeouts are rare"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W43-Q017",
+      "type": "single",
+      "topic": "Logging",
+      "difficulty": "applied",
+      "prompt": "Where should the assignment be logged so that failures still count?",
+      "explanation": "Logging before the call means a timeout cannot erase the user.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "On the server, before the model is called"
+        },
+        {
+          "id": "o2",
+          "text": "In the billing report, at the end of the month"
+        },
+        {
+          "id": "o3",
+          "text": "In the judge, after scoring"
+        },
+        {
+          "id": "o4",
+          "text": "In the browser, after the answer is shown"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W43-Q018",
+      "type": "single",
+      "topic": "Unit mismatch",
+      "difficulty": "applied",
+      "prompt": "Users are split, but the standard error treats each request as independent. What happens?",
+      "explanation": "One user's requests go together, so the method overstates how much evidence there is. In the lab, false alarms rise from about 5% to 17%.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Nothing, if there are many requests"
+        },
+        {
+          "id": "o2",
+          "text": "The estimate moves towards zero"
+        },
+        {
+          "id": "o3",
+          "text": "There are too few false alarms"
+        },
+        {
+          "id": "o4",
+          "text": "There are too many false alarms"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q019",
+      "type": "single",
+      "topic": "Peeking",
+      "difficulty": "applied",
+      "prompt": "A team checks daily for 14 days and stops at the first p < 0.05. In the lab, how often does this give a false win or loss when nothing changed?",
+      "explanation": "Fourteen looks give luck many chances. The lab measured 21.7%.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "About 5% of the time"
+        },
+        {
+          "id": "o2",
+          "text": "About 22% of the time"
+        },
+        {
+          "id": "o3",
+          "text": "About 75% of the time"
+        },
+        {
+          "id": "o4",
+          "text": "About 0.5% of the time"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q020",
+      "type": "single",
+      "topic": "Sequential tests",
+      "difficulty": "applied",
+      "prompt": "A team wants to check results every day and stop whenever they are clear. What should they use?",
+      "explanation": "Always-valid methods keep the false-alarm rate under control for any number of looks, in return for wider intervals.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An ordinary 95% interval"
+        },
+        {
+          "id": "o2",
+          "text": "A one-sided p-value"
+        },
+        {
+          "id": "o3",
+          "text": "An always-valid interval"
+        },
+        {
+          "id": "o4",
+          "text": "A larger model as the judge"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q021",
+      "type": "single",
+      "topic": "Non-inferiority",
+      "difficulty": "applied",
+      "prompt": "A cheaper model gives -0.8 points, interval -1.8 to +0.2, and the agreed margin is 2 points. What is the decision?",
+      "explanation": "The whole interval is above minus 2, so any loss is smaller than the agreed amount.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Run it again, because the result is not significant"
+        },
+        {
+          "id": "o2",
+          "text": "Reject it, because the interval includes zero"
+        },
+        {
+          "id": "o3",
+          "text": "Reject it, because the estimate is negative"
+        },
+        {
+          "id": "o4",
+          "text": "Accept it, because the loss is within the margin"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q022",
+      "type": "single",
+      "topic": "Non-inferiority",
+      "difficulty": "applied",
+      "prompt": "Why is \"no significant difference\" not enough to approve a cheaper model?",
+      "explanation": "A small test rarely finds anything. You need to show that a loss as large as the margin is ruled out.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A test that is too small would say the same about a much worse model"
+        },
+        {
+          "id": "o2",
+          "text": "Significance only applies to more expensive models"
+        },
+        {
+          "id": "o3",
+          "text": "The p-value must be exactly 1"
+        },
+        {
+          "id": "o4",
+          "text": "Cheaper models cannot be tested online"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W43-Q023",
+      "type": "single",
+      "topic": "Triggered analysis",
+      "difficulty": "applied",
+      "prompt": "A new prompt only affects tax questions. Which group is fair to analyse on its own?",
+      "explanation": "Asking about tax happens before either version runs, so it cannot depend on the arm.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Treatment users who pressed thumbs-up"
+        },
+        {
+          "id": "o2",
+          "text": "Users whose answer contained a tax link"
+        },
+        {
+          "id": "o3",
+          "text": "Users in both arms who asked about tax"
+        },
+        {
+          "id": "o4",
+          "text": "Users whose problem was resolved"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q024",
+      "type": "single",
+      "topic": "CUPED",
+      "difficulty": "applied",
+      "prompt": "Which value is safe to use for a CUPED adjustment?",
+      "explanation": "The covariate must be fixed before the test, or the adjustment can remove part of the effect.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The user's number of requests during the test"
+        },
+        {
+          "id": "o2",
+          "text": "The user's resolution rate in the month before the test"
+        },
+        {
+          "id": "o3",
+          "text": "Whether the user voted on a new answer"
+        },
+        {
+          "id": "o4",
+          "text": "The length of the answers the user received"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q025",
+      "type": "single",
+      "topic": "Winner's curse",
+      "difficulty": "applied",
+      "prompt": "A small test reports a gain of 4.6 points. Larger tests of the same change find 2.6. Why?",
+      "explanation": "A small test reaches significance only when luck has pushed the estimate up.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Larger tests always report smaller standard deviations"
+        },
+        {
+          "id": "o2",
+          "text": "Small tests only announce wins that luck has exaggerated"
+        },
+        {
+          "id": "o3",
+          "text": "The change wore off between tests"
+        },
+        {
+          "id": "o4",
+          "text": "Small tests use a different metric"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q026",
+      "type": "single",
+      "topic": "Segments",
+      "difficulty": "applied",
+      "prompt": "After an A/A test you check 12 customer types and one shows p = 0.03. What does it mean?",
+      "explanation": "With 12 looks, at least one \"significant\" result appears in about half of tests in which nothing changed.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "That customer type prefers the new version"
+        },
+        {
+          "id": "o2",
+          "text": "The random split has failed"
+        },
+        {
+          "id": "o3",
+          "text": "Probably nothing, because 12 looks make one lucky result likely"
+        },
+        {
+          "id": "o4",
+          "text": "The main metric was chosen badly"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q027",
+      "type": "single",
+      "topic": "Caches",
+      "difficulty": "applied",
+      "prompt": "A saved-answer cache uses only the question text as its key during an A/B test. What is the risk?",
+      "explanation": "Control users can be served treatment answers, which makes the arms more alike.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The cache makes both arms cheaper"
+        },
+        {
+          "id": "o2",
+          "text": "One arm can receive the other arm's answers"
+        },
+        {
+          "id": "o3",
+          "text": "The hash stops being random"
+        },
+        {
+          "id": "o4",
+          "text": "The sample size doubles"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q028",
+      "type": "single",
+      "topic": "Version drift",
+      "difficulty": "applied",
+      "prompt": "Halfway through a test the provider updates the model behind an alias used by one arm. What is the main problem?",
+      "explanation": "The arm is now a mixture of two versions, so the estimate describes neither.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The control group must be deleted"
+        },
+        {
+          "id": "o2",
+          "text": "The user ids change"
+        },
+        {
+          "id": "o3",
+          "text": "The interval becomes narrower"
+        },
+        {
+          "id": "o4",
+          "text": "The result no longer describes one fixed version"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q029",
+      "type": "single",
+      "topic": "Rare harm",
+      "difficulty": "applied",
+      "prompt": "A change might cause a dangerous answer about once in 50,000 requests. How should you check for it?",
+      "explanation": "An A/B test is too small to see it, and users should not be exposed in order to find out.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "With thumbs-down votes after release"
+        },
+        {
+          "id": "o2",
+          "text": "With an A/B test on 5,000 users"
+        },
+        {
+          "id": "o3",
+          "text": "With targeted safety tests before release"
+        },
+        {
+          "id": "o4",
+          "text": "With a one-day canary"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q030",
+      "type": "single",
+      "topic": "Decision",
+      "difficulty": "applied",
+      "prompt": "Main metric: +0.5 points, interval -0.7 to +1.7. The smallest gain worth having is 2. What should you do?",
+      "explanation": "The interval rules out a gain worth having, so more data would not change the decision.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Ship it, because the estimate is positive"
+        },
+        {
+          "id": "o2",
+          "text": "Report that the change has no effect at all"
+        },
+        {
+          "id": "o3",
+          "text": "Keep running until p is below 0.05"
+        },
+        {
+          "id": "o4",
+          "text": "Drop the change, because a gain of 2 points is unlikely"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q031",
+      "type": "multiple",
+      "topic": "Plan",
+      "difficulty": "foundation",
+      "prompt": "Which items belong in the plan before the test starts?",
+      "explanation": "Each of these is easy to bend once the results are visible.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The rule for shipping"
+        },
+        {
+          "id": "o2",
+          "text": "The observed p-value"
+        },
+        {
+          "id": "o3",
+          "text": "The number of users"
+        },
+        {
+          "id": "o4",
+          "text": "The winning version"
+        },
+        {
+          "id": "o5",
+          "text": "The main metric"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q032",
+      "type": "multiple",
+      "topic": "Random split",
+      "difficulty": "foundation",
+      "prompt": "Which are random splits that keep each user in one arm?",
+      "explanation": "Both depend only on chance fixed at the start. The others depend on time, choice or the visit.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A hash of the experiment name and user id"
+        },
+        {
+          "id": "o2",
+          "text": "A random draw per user that is saved and reused"
+        },
+        {
+          "id": "o3",
+          "text": "Letting users turn on the new version"
+        },
+        {
+          "id": "o4",
+          "text": "A coin toss on every request"
+        },
+        {
+          "id": "o5",
+          "text": "Old users in one arm and new users in the other"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q033",
+      "type": "multiple",
+      "topic": "Guardrails",
+      "difficulty": "foundation",
+      "prompt": "Which are sensible guardrails for a help assistant?",
+      "explanation": "They protect speed, cost and support staff while the main metric measures help.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Cost per request"
+        },
+        {
+          "id": "o2",
+          "text": "Complaints per 1,000 requests"
+        },
+        {
+          "id": "o3",
+          "text": "Seconds until the answer"
+        },
+        {
+          "id": "o4",
+          "text": "The number of tests this year"
+        },
+        {
+          "id": "o5",
+          "text": "The name of the prompt"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q034",
+      "type": "multiple",
+      "topic": "Offline and online",
+      "difficulty": "foundation",
+      "prompt": "Which questions need live users to answer?",
+      "explanation": "Behaviour after the answer can only be seen live. The others can be checked on saved data.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Does the answer cite a real page?"
+        },
+        {
+          "id": "o2",
+          "text": "Do people contact support less?"
+        },
+        {
+          "id": "o3",
+          "text": "How many tokens does the prompt use?"
+        },
+        {
+          "id": "o4",
+          "text": "Is the output valid JSON?"
+        },
+        {
+          "id": "o5",
+          "text": "Do people come back with the same problem?"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q035",
+      "type": "multiple",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Which statements about a 95% interval are right?",
+      "explanation": "A wide interval means little information. Including zero means unclear, not equal.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It gets narrower with more users"
+        },
+        {
+          "id": "o2",
+          "text": "It proves no effect when it includes zero"
+        },
+        {
+          "id": "o3",
+          "text": "It holds 95% of the users"
+        },
+        {
+          "id": "o4",
+          "text": "It is the same width for every metric"
+        },
+        {
+          "id": "o5",
+          "text": "It shows a range of effects that fit the data"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q036",
+      "type": "multiple",
+      "topic": "Weak signals",
+      "difficulty": "foundation",
+      "prompt": "Which signals can rise even when an assistant helps fewer people?",
+      "explanation": "All three can reflect tone, length or being stuck. The others count outcomes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tasks completed without support"
+        },
+        {
+          "id": "o2",
+          "text": "Problems confirmed as fixed"
+        },
+        {
+          "id": "o3",
+          "text": "Minutes spent chatting"
+        },
+        {
+          "id": "o4",
+          "text": "Thumbs-up share"
+        },
+        {
+          "id": "o5",
+          "text": "A judge score that likes long answers"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q037",
+      "type": "multiple",
+      "topic": "Rollout",
+      "difficulty": "foundation",
+      "prompt": "Which steps come before an A/B test on half of users?",
+      "explanation": "Each finds problems while few or no users are exposed.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An offline evaluation"
+        },
+        {
+          "id": "o2",
+          "text": "A small canary"
+        },
+        {
+          "id": "o3",
+          "text": "Removing the old version"
+        },
+        {
+          "id": "o4",
+          "text": "A holdback after launch"
+        },
+        {
+          "id": "o5",
+          "text": "Release to everyone"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q038",
+      "type": "multiple",
+      "topic": "SRM causes",
+      "difficulty": "applied",
+      "prompt": "Which problems can make the arm sizes differ from the plan?",
+      "explanation": "Each loses or moves users in one arm. The size of the effect or the metric does not change who is counted.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Timeouts in one arm are never logged"
+        },
+        {
+          "id": "o2",
+          "text": "Bot filtering removes more users from one arm"
+        },
+        {
+          "id": "o3",
+          "text": "A redirect in one arm loses some users"
+        },
+        {
+          "id": "o4",
+          "text": "The interval is wide"
+        },
+        {
+          "id": "o5",
+          "text": "The main metric improves"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q039",
+      "type": "multiple",
+      "topic": "AI versions",
+      "difficulty": "applied",
+      "prompt": "Which parts should be recorded with every answer in a test of an AI feature?",
+      "explanation": "Together they identify the version that actually ran.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The retrieval index version"
+        },
+        {
+          "id": "o2",
+          "text": "The prompt version"
+        },
+        {
+          "id": "o3",
+          "text": "The number of people on the team"
+        },
+        {
+          "id": "o4",
+          "text": "The final p-value"
+        },
+        {
+          "id": "o5",
+          "text": "The model snapshot"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q040",
+      "type": "multiple",
+      "topic": "Contamination",
+      "difficulty": "applied",
+      "prompt": "Which situations let one arm affect the other?",
+      "explanation": "Each passes something between arms. Pinned versions and hashed ids do not.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A hash salted with the experiment name"
+        },
+        {
+          "id": "o2",
+          "text": "A shared rate limit that the new version uses up"
+        },
+        {
+          "id": "o3",
+          "text": "Different pinned model snapshots"
+        },
+        {
+          "id": "o4",
+          "text": "Colleagues in one account comparing answers"
+        },
+        {
+          "id": "o5",
+          "text": "A shared answer cache with no version in the key"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q041",
+      "type": "multiple",
+      "topic": "Small samples",
+      "difficulty": "applied",
+      "prompt": "You have too few users to detect your smallest useful effect. Which are honest options?",
+      "explanation": "Each accepts the limit or changes the design. The others produce a result without evidence.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Count each request as a separate user"
+        },
+        {
+          "id": "o2",
+          "text": "Stop on the first good day"
+        },
+        {
+          "id": "o3",
+          "text": "Test a bigger change"
+        },
+        {
+          "id": "o4",
+          "text": "Decide on other evidence and record that"
+        },
+        {
+          "id": "o5",
+          "text": "Run for longer"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q042",
+      "type": "multiple",
+      "topic": "Peeking",
+      "difficulty": "applied",
+      "prompt": "Which practices keep false alarms near the planned level?",
+      "explanation": "They fix the number of looks or allow for it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Extending the test until p < 0.05"
+        },
+        {
+          "id": "o2",
+          "text": "Planned interim looks with stricter limits"
+        },
+        {
+          "id": "o3",
+          "text": "Stopping at the first p < 0.05"
+        },
+        {
+          "id": "o4",
+          "text": "Deciding once, on a date fixed in advance"
+        },
+        {
+          "id": "o5",
+          "text": "An always-valid interval"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q043",
+      "type": "multiple",
+      "topic": "Non-inferiority",
+      "difficulty": "applied",
+      "prompt": "Which statements about a non-inferiority margin are right?",
+      "explanation": "It is a business trade agreed first, and the whole interval has to clear it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The whole interval must be above minus the margin"
+        },
+        {
+          "id": "o2",
+          "text": "It is agreed before the test"
+        },
+        {
+          "id": "o3",
+          "text": "It is the largest loss you would accept"
+        },
+        {
+          "id": "o4",
+          "text": "It is always 5 points"
+        },
+        {
+          "id": "o5",
+          "text": "It should be set from the observed loss"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W43-Q044",
+      "type": "multiple",
+      "topic": "Triggered analysis",
+      "difficulty": "applied",
+      "prompt": "Which conditions are safe for choosing the users to analyse?",
+      "explanation": "They are fixed before the version can act. The others depend on what the version did.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The user asked about invoices"
+        },
+        {
+          "id": "o2",
+          "text": "The user clicked a link in the new answer"
+        },
+        {
+          "id": "o3",
+          "text": "The user signed up before the test"
+        },
+        {
+          "id": "o4",
+          "text": "The question was written in French"
+        },
+        {
+          "id": "o5",
+          "text": "The answer was longer than 200 words"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q045",
+      "type": "multiple",
+      "topic": "Bias",
+      "difficulty": "applied",
+      "prompt": "Which analysis choices can create a false improvement?",
+      "explanation": "Each keeps better cases in one arm, or searches until something looks good.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Checking the arm sizes first"
+        },
+        {
+          "id": "o2",
+          "text": "Keeping only users who finished the conversation"
+        },
+        {
+          "id": "o3",
+          "text": "Counting everyone who was assigned"
+        },
+        {
+          "id": "o4",
+          "text": "Dropping requests that timed out"
+        },
+        {
+          "id": "o5",
+          "text": "Choosing the metric after seeing the results"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q046",
+      "type": "multiple",
+      "topic": "Metric checks",
+      "difficulty": "applied",
+      "prompt": "\"Resolved\" means no repeat question and no support contact in 72 hours. Which checks would test this metric?",
+      "explanation": "They compare the metric with what really happened to people.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Phone some resolved users and ask"
+        },
+        {
+          "id": "o2",
+          "text": "Compare with users who confirm that the problem is fixed"
+        },
+        {
+          "id": "o3",
+          "text": "Ask the judge if it likes the definition"
+        },
+        {
+          "id": "o4",
+          "text": "Look for users who left the product"
+        },
+        {
+          "id": "o5",
+          "text": "Raise the target until fewer requests count"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q047",
+      "type": "multiple",
+      "topic": "Decision record",
+      "difficulty": "applied",
+      "prompt": "What should a one-page decision record include?",
+      "explanation": "A reader should be able to check the data, the result and what remains unknown.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The names of users in each arm"
+        },
+        {
+          "id": "o2",
+          "text": "The arm sizes and check"
+        },
+        {
+          "id": "o3",
+          "text": "What the team is still unsure about"
+        },
+        {
+          "id": "o4",
+          "text": "The effect with its interval"
+        },
+        {
+          "id": "o5",
+          "text": "Only the metrics that improved"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q048",
+      "type": "multiple",
+      "topic": "Holdback",
+      "difficulty": "applied",
+      "prompt": "What can a holdback after launch show?",
+      "explanation": "It compares the versions over a longer time. It cannot repair a broken test or show each user both versions.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Whether a later model update changed the effect"
+        },
+        {
+          "id": "o2",
+          "text": "Whether the gain lasts"
+        },
+        {
+          "id": "o3",
+          "text": "How the judge would score old answers"
+        },
+        {
+          "id": "o4",
+          "text": "What every user would have done with both versions"
+        },
+        {
+          "id": "o5",
+          "text": "Which users were missing from the test"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W43-Q049",
+      "type": "multiple",
+      "topic": "Multiple comparisons",
+      "difficulty": "applied",
+      "prompt": "You look at 14 metrics in 12 groups. Which responses are sound?",
+      "explanation": "Name what matters in advance, correct for the rest, and retest surprises.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Drop the groups that got worse"
+        },
+        {
+          "id": "o2",
+          "text": "Treat a surprise as an idea for a new test"
+        },
+        {
+          "id": "o3",
+          "text": "Name the main metric and key groups beforehand"
+        },
+        {
+          "id": "o4",
+          "text": "Use a stricter cutoff for several deciding comparisons"
+        },
+        {
+          "id": "o5",
+          "text": "Report the smallest p-value as the result"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W43-Q050",
+      "type": "multiple",
+      "topic": "Ethics",
+      "difficulty": "applied",
+      "prompt": "Which rules are reasonable for testing on users?",
+      "explanation": "Tests should not expose people to expected harm, and someone must be able to stop them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Do not test a version you believe is harmful"
+        },
+        {
+          "id": "o2",
+          "text": "Release safety fixes without holding them back"
+        },
+        {
+          "id": "o3",
+          "text": "Test on children first, because they adapt"
+        },
+        {
+          "id": "o4",
+          "text": "Hide complaints until the test ends"
+        },
+        {
+          "id": "o5",
+          "text": "Give a named person the power to stop"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W43-Q051",
+      "type": "match",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Match each term to its meaning.",
+      "explanation": "These four words describe most test plans.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Control"
+        },
+        {
+          "id": "l2",
+          "text": "Treatment"
+        },
+        {
+          "id": "l3",
+          "text": "Main metric"
+        },
+        {
+          "id": "l4",
+          "text": "Guardrail"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Decides whether the change helped"
+        },
+        {
+          "id": "r2",
+          "text": "Keeps the current version"
+        },
+        {
+          "id": "r3",
+          "text": "Must not get worse than a limit"
+        },
+        {
+          "id": "r4",
+          "text": "Gets the new version"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W43-Q052",
+      "type": "match",
+      "topic": "Rollout steps",
+      "difficulty": "foundation",
+      "prompt": "Match each step to the question it answers.",
+      "explanation": "Each step exposes more users and answers a question the previous step cannot.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Offline test"
+        },
+        {
+          "id": "l2",
+          "text": "Canary"
+        },
+        {
+          "id": "l3",
+          "text": "A/B test"
+        },
+        {
+          "id": "l4",
+          "text": "Holdback"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Does it break for a few users?"
+        },
+        {
+          "id": "r2",
+          "text": "Does the gain last after launch?"
+        },
+        {
+          "id": "r3",
+          "text": "Is it obviously worse on saved questions?"
+        },
+        {
+          "id": "r4",
+          "text": "Does it help users?"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W43-Q053",
+      "type": "match",
+      "topic": "Reading intervals",
+      "difficulty": "foundation",
+      "prompt": "Match each interval for an improvement test to its reading.",
+      "explanation": "Look at which side of zero the interval sits, and how wide it is.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "+1.1 to +3.6"
+        },
+        {
+          "id": "l2",
+          "text": "-3.2 to -0.7"
+        },
+        {
+          "id": "l3",
+          "text": "-0.7 to +1.7"
+        },
+        {
+          "id": "l4",
+          "text": "-9 to +11"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Unclear, and any gain is small"
+        },
+        {
+          "id": "r2",
+          "text": "It helped"
+        },
+        {
+          "id": "r3",
+          "text": "Far too few users to say"
+        },
+        {
+          "id": "r4",
+          "text": "It did harm"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W43-Q054",
+      "type": "match",
+      "topic": "Planning numbers",
+      "difficulty": "foundation",
+      "prompt": "Match each planning number to its meaning.",
+      "explanation": "Together with the standard deviation, they set the sample size.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Smallest useful effect"
+        },
+        {
+          "id": "l2",
+          "text": "5% level"
+        },
+        {
+          "id": "l3",
+          "text": "80% power"
+        },
+        {
+          "id": "l4",
+          "text": "Sample size"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "How often luck alone may look like an effect"
+        },
+        {
+          "id": "r2",
+          "text": "Users needed in each arm"
+        },
+        {
+          "id": "r3",
+          "text": "The gain you would act on"
+        },
+        {
+          "id": "r4",
+          "text": "The chance of detecting a real effect of that size"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W43-Q055",
+      "type": "match",
+      "topic": "Versions",
+      "difficulty": "foundation",
+      "prompt": "Match each kind of test to what the two arms get.",
+      "explanation": "The comparison decides what the result can tell you.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "A/A test"
+        },
+        {
+          "id": "l2",
+          "text": "A/B test"
+        },
+        {
+          "id": "l3",
+          "text": "Non-inferiority test"
+        },
+        {
+          "id": "l4",
+          "text": "Shadow run"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "The current model and a cheaper one"
+        },
+        {
+          "id": "r2",
+          "text": "The same version in both arms"
+        },
+        {
+          "id": "r3",
+          "text": "Users see only the current version"
+        },
+        {
+          "id": "r4",
+          "text": "The current version and one change"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W43-Q056",
+      "type": "match",
+      "topic": "Lab experiments",
+      "difficulty": "applied",
+      "prompt": "Match each AskPennyfield experiment to its verdict.",
+      "explanation": "The lab applies the same order of rules to each.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "warm-tone"
+        },
+        {
+          "id": "l2",
+          "text": "cite-steps"
+        },
+        {
+          "id": "l3",
+          "text": "new-greeting"
+        },
+        {
+          "id": "l4",
+          "text": "long-context, as first logged"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Ship: resolution clearly up"
+        },
+        {
+          "id": "r2",
+          "text": "Invalid: users are missing"
+        },
+        {
+          "id": "r3",
+          "text": "Do not ship: fewer problems resolved"
+        },
+        {
+          "id": "r4",
+          "text": "Inconclusive: the interval includes zero"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W43-Q057",
+      "type": "match",
+      "topic": "Symptoms",
+      "difficulty": "applied",
+      "prompt": "Match each symptom to its likely cause.",
+      "explanation": "Each symptom points to a different part of the pipeline.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "One arm is 600 users short"
+        },
+        {
+          "id": "l2",
+          "text": "A/A tests win 17% of the time"
+        },
+        {
+          "id": "l3",
+          "text": "Control improves when treatment starts"
+        },
+        {
+          "id": "l4",
+          "text": "The effect changes on one date"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Answers leak through a shared cache"
+        },
+        {
+          "id": "r2",
+          "text": "Failures are not logged"
+        },
+        {
+          "id": "r3",
+          "text": "A model alias was updated"
+        },
+        {
+          "id": "r4",
+          "text": "Requests are counted as independent"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W43-Q058",
+      "type": "match",
+      "topic": "Fixes",
+      "difficulty": "applied",
+      "prompt": "Match each problem to its fix.",
+      "explanation": "Choose the fix that removes the cause, not the symptom.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Impatient daily checks"
+        },
+        {
+          "id": "l2",
+          "text": "Noisy users with a long history"
+        },
+        {
+          "id": "l3",
+          "text": "Only a fifth of users are affected"
+        },
+        {
+          "id": "l4",
+          "text": "Users share one workspace"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "CUPED adjustment"
+        },
+        {
+          "id": "r2",
+          "text": "Split by account"
+        },
+        {
+          "id": "r3",
+          "text": "Always-valid interval"
+        },
+        {
+          "id": "r4",
+          "text": "Triggered analysis"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W43-Q059",
+      "type": "match",
+      "topic": "Metric traps",
+      "difficulty": "applied",
+      "prompt": "Match each metric to the way it can mislead.",
+      "explanation": "A metric can move for a reason that has nothing to do with helping.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Thumbs-up share"
+        },
+        {
+          "id": "l2",
+          "text": "Judge preference"
+        },
+        {
+          "id": "l3",
+          "text": "No repeat question"
+        },
+        {
+          "id": "l4",
+          "text": "Minutes in chat"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "People who give up look satisfied"
+        },
+        {
+          "id": "r2",
+          "text": "Few people choose to vote"
+        },
+        {
+          "id": "r3",
+          "text": "Being stuck looks like interest"
+        },
+        {
+          "id": "r4",
+          "text": "Longer answers score higher"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W43-Q060",
+      "type": "match",
+      "topic": "False alarms",
+      "difficulty": "applied",
+      "prompt": "Match each habit to its false-alarm rate in the lab.",
+      "explanation": "Only the first is close to the 5% that was planned.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Look once, count users"
+        },
+        {
+          "id": "l2",
+          "text": "Count requests as independent"
+        },
+        {
+          "id": "l3",
+          "text": "Stop at the first good day"
+        },
+        {
+          "id": "l4",
+          "text": "Check 12 groups"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "About 17%"
+        },
+        {
+          "id": "r2",
+          "text": "About 49%"
+        },
+        {
+          "id": "r3",
+          "text": "About 5%"
+        },
+        {
+          "id": "r4",
+          "text": "About 22%"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W43-Q061",
+      "type": "match",
+      "topic": "Methods",
+      "difficulty": "applied",
+      "prompt": "Match each method to what it does.",
+      "explanation": "Each solves one problem in the analysis.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Chi-square on arm sizes"
+        },
+        {
+          "id": "l2",
+          "text": "Delta method"
+        },
+        {
+          "id": "l3",
+          "text": "CUPED"
+        },
+        {
+          "id": "l4",
+          "text": "Bonferroni"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Removes differences that existed before the test"
+        },
+        {
+          "id": "r2",
+          "text": "Tests whether users are missing"
+        },
+        {
+          "id": "r3",
+          "text": "Uses a stricter cutoff for many comparisons"
+        },
+        {
+          "id": "r4",
+          "text": "Gives the uncertainty of a ratio over users"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W43-Q062",
+      "type": "match",
+      "topic": "Unit choice",
+      "difficulty": "applied",
+      "prompt": "Match each feature to the unit to split.",
+      "explanation": "Pick the smallest unit whose members do not affect each other.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Personal help assistant"
+        },
+        {
+          "id": "l2",
+          "text": "AI comments in shared documents"
+        },
+        {
+          "id": "l3",
+          "text": "Delivery pricing in one city"
+        },
+        {
+          "id": "l4",
+          "text": "Lessons for a whole class"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Account"
+        },
+        {
+          "id": "r2",
+          "text": "Class"
+        },
+        {
+          "id": "r3",
+          "text": "User"
+        },
+        {
+          "id": "r4",
+          "text": "Block of time"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W43-Q063",
+      "type": "match",
+      "topic": "Rules",
+      "difficulty": "applied",
+      "prompt": "Match each result to the decision. The margin is 2 points for cheaper models.",
+      "explanation": "Improvements must clear zero. Cheaper swaps must clear minus the margin.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Improvement test, +0.4 to +2.2"
+        },
+        {
+          "id": "l2",
+          "text": "Cheaper model, -1.5 to +0.3"
+        },
+        {
+          "id": "l3",
+          "text": "Cheaper model, -5.0 to -2.6"
+        },
+        {
+          "id": "l4",
+          "text": "Cheaper model, -3.0 to +1.0"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Reject the cheaper model"
+        },
+        {
+          "id": "r2",
+          "text": "Ship the improvement"
+        },
+        {
+          "id": "r3",
+          "text": "Collect more data"
+        },
+        {
+          "id": "r4",
+          "text": "Accept the cheaper model"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W43-Q064",
+      "type": "match",
+      "topic": "Evidence",
+      "difficulty": "applied",
+      "prompt": "Match each study or event to its lesson.",
+      "explanation": "Each shows a gap between how something seemed and what it did, or for whom.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "GPT-4o update, April 2025"
+        },
+        {
+          "id": "l2",
+          "text": "METR trial, 2025"
+        },
+        {
+          "id": "l3",
+          "text": "Support-agent study"
+        },
+        {
+          "id": "l4",
+          "text": "Length-controlled AlpacaEval"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "People felt faster and were slower"
+        },
+        {
+          "id": "r2",
+          "text": "A judge can favour long answers"
+        },
+        {
+          "id": "r3",
+          "text": "Good test signals can miss flattery"
+        },
+        {
+          "id": "r4",
+          "text": "The average hid different effects by skill"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W43-Q065",
+      "type": "match",
+      "topic": "Assignment",
+      "difficulty": "applied",
+      "prompt": "Match each part of hashed assignment to its purpose.",
+      "explanation": "bucket = hash(experiment + user id) mod 10,000.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "User id"
+        },
+        {
+          "id": "l2",
+          "text": "Experiment name"
+        },
+        {
+          "id": "l3",
+          "text": "Cutoff"
+        },
+        {
+          "id": "l4",
+          "text": "Raising the cutoff only"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Sets the share that gets the new version"
+        },
+        {
+          "id": "r2",
+          "text": "Keeps a person in the same arm"
+        },
+        {
+          "id": "r3",
+          "text": "Adds users to treatment and removes none"
+        },
+        {
+          "id": "r4",
+          "text": "Makes each test split users afresh"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W43-Q066",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What is the name for the group that keeps the current version?",
+      "explanation": "The control group is the comparison for the change.",
+      "accepted": [
+        "control",
+        "control group",
+        "the control group",
+        "the control"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q067",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What do you call a test in which both arms get the same version? Use the form letter/letter.",
+      "explanation": "An A/A test checks the pipeline and the false-alarm rate.",
+      "accepted": [
+        "a/a",
+        "a/a test",
+        "aa test",
+        "aa"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q068",
+      "type": "short",
+      "topic": "Guardrails",
+      "difficulty": "foundation",
+      "prompt": "What is the one-word name for a metric that must not get worse than a set limit?",
+      "explanation": "Guardrails protect things such as latency and cost.",
+      "accepted": [
+        "guardrail",
+        "guardrails",
+        "guardrail metric"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q069",
+      "type": "short",
+      "topic": "Percentage points",
+      "difficulty": "foundation",
+      "prompt": "Resolution falls from 61% to 59%. By how many percentage points did it fall? Give a number.",
+      "explanation": "Percentage points are a simple subtraction: 61 - 59 = 2.",
+      "accepted": [
+        "2",
+        "two",
+        "2 points",
+        "2 percentage points"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q070",
+      "type": "short",
+      "topic": "SRM",
+      "difficulty": "foundation",
+      "prompt": "What does SRM stand for?",
+      "explanation": "A sample ratio mismatch means the arm sizes do not match the planned split.",
+      "accepted": [
+        "sample ratio mismatch",
+        "sample-ratio mismatch"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q071",
+      "type": "short",
+      "topic": "Sample size",
+      "difficulty": "applied",
+      "prompt": "A 2-point effect needs 6,923 users per arm. To the nearest thousand, how many does a 1-point effect need? Give digits only, without a comma.",
+      "explanation": "Four times 6,923 is about 28,000. The lab gives 27,691.",
+      "accepted": [
+        "28000",
+        "28,000"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q072",
+      "type": "short",
+      "topic": "Rule of thumb",
+      "difficulty": "applied",
+      "prompt": "In the rule users per arm = N x sd^2 / effect^2, for 80% power and a 5% level, what is N?",
+      "explanation": "The exact value is about 15.7, usually rounded to 16.",
+      "accepted": [
+        "16"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q073",
+      "type": "short",
+      "topic": "Dilution",
+      "difficulty": "applied",
+      "prompt": "A 5-point gain reaches 20% of users. What is the gain in points averaged over all users?",
+      "explanation": "Multiply the gain by the share affected: 5 x 0.2 = 1 point.",
+      "accepted": [
+        "1",
+        "one",
+        "1 point",
+        "1.0"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q074",
+      "type": "short",
+      "topic": "CUPED",
+      "difficulty": "applied",
+      "prompt": "Which method uses data from before the test to reduce variance? Give its five-letter name.",
+      "explanation": "CUPED stands for Controlled-experiment Using Pre-Experiment Data.",
+      "accepted": [
+        "cuped"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q075",
+      "type": "short",
+      "topic": "Non-inferiority",
+      "difficulty": "applied",
+      "prompt": "What is the name for the largest loss you agree to accept in a non-inferiority test?",
+      "explanation": "The margin is agreed before the test, from the business trade.",
+      "accepted": [
+        "margin",
+        "the margin",
+        "non-inferiority margin"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q076",
+      "type": "short",
+      "topic": "Bonferroni",
+      "difficulty": "applied",
+      "prompt": "You make 10 deciding comparisons at an overall 5% level. What cutoff does Bonferroni give each? Answer as a decimal.",
+      "explanation": "Divide the overall level by the comparisons: 0.05 / 10 = 0.005.",
+      "accepted": [
+        "0.005",
+        ".005"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q077",
+      "type": "short",
+      "topic": "Salt",
+      "difficulty": "applied",
+      "prompt": "What is the name for the text, such as the experiment name, added before hashing so that each test splits users afresh?",
+      "explanation": "A salt makes the split in one experiment independent of the split in another.",
+      "accepted": [
+        "salt",
+        "a salt",
+        "the salt"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q078",
+      "type": "short",
+      "topic": "Analysis",
+      "difficulty": "applied",
+      "prompt": "Complete the name: comparing everyone as assigned, even if their answer never arrived, is called intention to ____.",
+      "explanation": "Intention to treat keeps the random groups intact.",
+      "accepted": [
+        "treat"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q079",
+      "type": "short",
+      "topic": "Peeking",
+      "difficulty": "applied",
+      "prompt": "What is the common name for checking results repeatedly and stopping when they look good?",
+      "explanation": "Peeking raises the false-alarm rate unless the method allows for it.",
+      "accepted": [
+        "peeking",
+        "optional stopping"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q080",
+      "type": "short",
+      "topic": "Decision line",
+      "difficulty": "applied",
+      "prompt": "For a test that must show an improvement, which number must the whole 95% interval be above?",
+      "explanation": "If the interval is above zero, the data do not fit with no effect or harm.",
+      "accepted": [
+        "0",
+        "zero"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W43-Q081",
+      "type": "code",
+      "topic": "Ratio metric",
+      "difficulty": "foundation",
+      "prompt": "Implement resolved_share(users). users is a list of (resolved, requests), one per user. Return total resolved over total requests, rounded to 3 decimals. Raise ValueError when there are no requests.",
+      "explanation": "The reference implements resolved_share with the standard library. It practises one checkable piece of the Week 43 lab: ratio metric.",
+      "starter": "def resolved_share(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def resolved_share(users):\n    requests = sum(n for _, n in users)\n    if requests == 0:\n        raise ValueError('no requests')\n    return round(sum(r for r, _ in users) / requests, 3)\n",
+      "checks": [
+        {
+          "label": "Totals, not an average of shares",
+          "code": "assert resolved_share([(1,1),(0,9)]) == 0.1"
+        },
+        {
+          "label": "Equal users",
+          "code": "assert resolved_share([(1,2),(1,2)]) == 0.5"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, resolved_share, [])"
+        },
+        {
+          "label": "No requests",
+          "code": "assert raises(ValueError, resolved_share, [(0,0)])"
+        },
+        {
+          "label": "Rounding",
+          "code": "assert resolved_share([(1,3),(1,3)]) == 0.333"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q082",
+      "type": "code",
+      "topic": "Assignment",
+      "difficulty": "foundation",
+      "prompt": "Implement arm(bucket, treatment_share). bucket is a whole number from 0 to 9999. Return 'treatment' when bucket is below treatment_share times 10,000 (rounded to a whole number), otherwise 'control'. Raise ValueError when the share is not between 0 and 1 inclusive.",
+      "explanation": "The reference implements arm with the standard library. It practises one checkable piece of the Week 43 lab: assignment.",
+      "starter": "def arm(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def arm(bucket, treatment_share):\n    if not 0 <= treatment_share <= 1:\n        raise ValueError('share')\n    return 'treatment' if bucket < round(treatment_share * 10000) else 'control'\n",
+      "checks": [
+        {
+          "label": "Even split",
+          "code": "assert (arm(4999,0.5), arm(5000,0.5)) == ('treatment','control')"
+        },
+        {
+          "label": "Nobody at 0%",
+          "code": "assert arm(0, 0) == 'control'"
+        },
+        {
+          "label": "Everyone at 100%",
+          "code": "assert arm(9999, 1) == 'treatment'"
+        },
+        {
+          "label": "Small ramp",
+          "code": "assert (arm(99,0.01), arm(100,0.01)) == ('treatment','control')"
+        },
+        {
+          "label": "Bad share",
+          "code": "assert raises(ValueError, arm, 5, 1.2)"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q083",
+      "type": "code",
+      "topic": "Sample size",
+      "difficulty": "foundation",
+      "prompt": "Implement users_needed(sd, effect). Return 16 * sd**2 / effect**2 rounded to the nearest whole number, as an int. Raise ValueError when sd is not positive or effect is zero. A negative effect needs as many users as a positive one.",
+      "explanation": "The reference implements users_needed with the standard library. It practises one checkable piece of the Week 43 lab: sample size.",
+      "starter": "def users_needed(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def users_needed(sd, effect):\n    if sd <= 0 or effect == 0:\n        raise ValueError('sd and effect')\n    return round(16 * sd ** 2 / effect ** 2)\n",
+      "checks": [
+        {
+          "label": "Two points",
+          "code": "assert users_needed(0.42, 0.02) == 7056"
+        },
+        {
+          "label": "Five points",
+          "code": "assert users_needed(0.5, 0.05) == 1600"
+        },
+        {
+          "label": "A loss",
+          "code": "assert users_needed(0.5, -0.05) == 1600"
+        },
+        {
+          "label": "Zero effect",
+          "code": "assert raises(ValueError, users_needed, 0.4, 0)"
+        },
+        {
+          "label": "Bad sd",
+          "code": "assert raises(ValueError, users_needed, 0, 0.02)"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q084",
+      "type": "code",
+      "topic": "Interval",
+      "difficulty": "foundation",
+      "prompt": "Implement interval(diff, se). Return the 95% interval as a tuple (low, high), using 1.96 standard errors on each side, each rounded to 4 decimals. Raise ValueError when se is negative.",
+      "explanation": "The reference implements interval with the standard library. It practises one checkable piece of the Week 43 lab: interval.",
+      "starter": "def interval(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def interval(diff, se):\n    if se < 0:\n        raise ValueError('se')\n    return round(diff - 1.96 * se, 4), round(diff + 1.96 * se, 4)\n",
+      "checks": [
+        {
+          "label": "A gain",
+          "code": "assert interval(0.02, 0.005) == (0.0102, 0.0298)"
+        },
+        {
+          "label": "Around zero",
+          "code": "assert interval(0, 0.01) == (-0.0196, 0.0196)"
+        },
+        {
+          "label": "A loss",
+          "code": "assert interval(-0.03, 0.01) == (-0.0496, -0.0104)"
+        },
+        {
+          "label": "No spread",
+          "code": "assert interval(0.1, 0) == (0.1, 0.1)"
+        },
+        {
+          "label": "Bad se",
+          "code": "assert raises(ValueError, interval, 0.1, -1)"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q085",
+      "type": "code",
+      "topic": "Assignment log",
+      "difficulty": "foundation",
+      "prompt": "Implement count_arms(log). log is a list of (user_id, arm) and may repeat a user. Return a dict from arm to its number of different users. Raise ValueError when a user appears in more than one arm.",
+      "explanation": "The reference implements count_arms with the standard library. It practises one checkable piece of the Week 43 lab: assignment log.",
+      "starter": "def count_arms(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def count_arms(log):\n    seen = {}\n    for user, arm in log:\n        if seen.setdefault(user, arm) != arm:\n            raise ValueError(user)\n    counts = {}\n    for arm in seen.values():\n        counts[arm] = counts.get(arm, 0) + 1\n    return counts\n",
+      "checks": [
+        {
+          "label": "Counts users once",
+          "code": "assert count_arms([('a','new'),('a','new'),('b','old')]) == {'new':1,'old':1}"
+        },
+        {
+          "label": "Two in one arm",
+          "code": "assert count_arms([('a','new'),('b','new')]) == {'new':2}"
+        },
+        {
+          "label": "Empty",
+          "code": "assert count_arms([]) == {}"
+        },
+        {
+          "label": "Switched arm",
+          "code": "assert raises(ValueError, count_arms, [('a','new'),('a','old')])"
+        },
+        {
+          "label": "Late repeat",
+          "code": "assert count_arms([('a','x'),('b','y'),('a','x')]) == {'x':1,'y':1}"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q086",
+      "type": "code",
+      "topic": "Verdict",
+      "difficulty": "foundation",
+      "prompt": "Implement verdict(low, high). low and high are the ends of the 95% interval for an improvement. Return 'helped' when low is above 0, 'harmed' when high is below 0, otherwise 'unclear'. Raise ValueError when low is greater than high.",
+      "explanation": "The reference implements verdict with the standard library. It practises one checkable piece of the Week 43 lab: verdict.",
+      "starter": "def verdict(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def verdict(low, high):\n    if low > high:\n        raise ValueError('order')\n    if low > 0:\n        return 'helped'\n    return 'harmed' if high < 0 else 'unclear'\n",
+      "checks": [
+        {
+          "label": "Helped",
+          "code": "assert verdict(1.1, 3.6) == 'helped'"
+        },
+        {
+          "label": "Harmed",
+          "code": "assert verdict(-3.2, -0.7) == 'harmed'"
+        },
+        {
+          "label": "Unclear",
+          "code": "assert verdict(-0.7, 1.7) == 'unclear'"
+        },
+        {
+          "label": "Touches zero",
+          "code": "assert verdict(0, 2) == 'unclear'"
+        },
+        {
+          "label": "Wrong order",
+          "code": "assert raises(ValueError, verdict, 2, 1)"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q087",
+      "type": "code",
+      "topic": "Relative change",
+      "difficulty": "foundation",
+      "prompt": "Implement relative_change(control, treatment). Return the change as a percentage of the control value, rounded to 1 decimal. Raise ValueError when control is 0.",
+      "explanation": "The reference implements relative_change with the standard library. It practises one checkable piece of the Week 43 lab: relative change.",
+      "starter": "def relative_change(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def relative_change(control, treatment):\n    if control == 0:\n        raise ValueError('control is zero')\n    return round((treatment - control) / control * 100, 1)\n",
+      "checks": [
+        {
+          "label": "Two points on 50%",
+          "code": "assert relative_change(0.5, 0.52) == 4.0"
+        },
+        {
+          "label": "A fall in cost",
+          "code": "assert relative_change(0.9, 0.36) == -60.0"
+        },
+        {
+          "label": "No change",
+          "code": "assert relative_change(3, 3) == 0.0"
+        },
+        {
+          "label": "Zero control",
+          "code": "assert raises(ValueError, relative_change, 0, 1)"
+        },
+        {
+          "label": "Rounding",
+          "code": "assert relative_change(3, 4) == 33.3"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q088",
+      "type": "code",
+      "topic": "Arm-size check",
+      "difficulty": "applied",
+      "prompt": "Implement srm(control, treatment, share). share is the planned treatment share, strictly between 0 and 1. Return True when the chi-square statistic is above 12.12 (p below 0.0005). The statistic is the sum over both arms of (observed - expected)**2 / expected. Raise ValueError when there are no users or the share is out of range.",
+      "explanation": "The reference implements srm with the standard library. It practises one checkable piece of the Week 43 lab: arm-size check.",
+      "starter": "def srm(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def srm(control, treatment, share):\n    total = control + treatment\n    if total == 0 or not 0 < share < 1:\n        raise ValueError('inputs')\n    want_t = total * share\n    want_c = total - want_t\n    return (treatment - want_t) ** 2 / want_t + (control - want_c) ** 2 / want_c > 12.12\n",
+      "checks": [
+        {
+          "label": "Missing users",
+          "code": "assert srm(7955, 7418, 0.5) is True"
+        },
+        {
+          "label": "Ordinary luck",
+          "code": "assert srm(8007, 7993, 0.5) is False"
+        },
+        {
+          "label": "Small gap, many users",
+          "code": "assert srm(100000, 102000, 0.5) is True"
+        },
+        {
+          "label": "Planned 10%",
+          "code": "assert srm(9000, 1000, 0.1) is False"
+        },
+        {
+          "label": "No users",
+          "code": "assert raises(ValueError, srm, 0, 0, 0.5)"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q089",
+      "type": "code",
+      "topic": "Delta method",
+      "difficulty": "applied",
+      "prompt": "Implement user_pull(users). users is a list of (top, bottom) totals, one per user. With rate = sum(top) / sum(bottom) and size = the mean of bottom, return the list of (top - rate * bottom) / size for each user, rounded to 4 decimals. Raise ValueError when sum(bottom) is not positive.",
+      "explanation": "The reference implements user_pull with the standard library. It practises one checkable piece of the Week 43 lab: delta method.",
+      "starter": "def user_pull(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def user_pull(users):\n    bottom = sum(b for _, b in users)\n    if bottom <= 0:\n        raise ValueError('bottom')\n    rate = sum(t for t, _ in users) / bottom\n    size = bottom / len(users)\n    return [round((t - rate * b) / size, 4) for t, b in users]\n",
+      "checks": [
+        {
+          "label": "One request each",
+          "code": "assert user_pull([(1,1),(0,1)]) == [0.5,-0.5]"
+        },
+        {
+          "label": "A heavy user counts more",
+          "code": "assert user_pull([(3,3),(0,1)]) == [0.375,-0.375]"
+        },
+        {
+          "label": "Sums to zero",
+          "code": "assert abs(sum(user_pull([(2,3),(1,4),(5,5)]))) < 0.001"
+        },
+        {
+          "label": "Same rate",
+          "code": "assert user_pull([(1,2),(2,4)]) == [0.0,0.0]"
+        },
+        {
+          "label": "No requests",
+          "code": "assert raises(ValueError, user_pull, [(0,0)])"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q090",
+      "type": "code",
+      "topic": "Standard error",
+      "difficulty": "applied",
+      "prompt": "Implement ratio_se(pulls_a, pulls_b). Each list holds one number per user. Return the standard error of the difference: the square root of (variance_a / len_a + variance_b / len_b), with sample variances (divide by n - 1), rounded to 4 decimals. Raise ValueError when a list has fewer than 2 values.",
+      "explanation": "The reference implements ratio_se with the standard library. It practises one checkable piece of the Week 43 lab: standard error.",
+      "starter": "def ratio_se(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def ratio_se(pulls_a, pulls_b):\n    total = 0.0\n    for values in (pulls_a, pulls_b):\n        n = len(values)\n        if n < 2:\n            raise ValueError('need two users')\n        mean = sum(values) / n\n        total += sum((v - mean) ** 2 for v in values) / (n - 1) / n\n    return round(total ** 0.5, 4)\n",
+      "checks": [
+        {
+          "label": "Two users each",
+          "code": "assert ratio_se([1,-1],[1,-1]) == 1.4142"
+        },
+        {
+          "label": "Unequal arms",
+          "code": "assert ratio_se([1,-1],[1,-1,1,-1]) == 1.1547"
+        },
+        {
+          "label": "No spread",
+          "code": "assert ratio_se([2,2],[3,3]) == 0.0"
+        },
+        {
+          "label": "Too few",
+          "code": "assert raises(ValueError, ratio_se, [1], [1,2])"
+        },
+        {
+          "label": "Mean removed",
+          "code": "assert ratio_se([11,9],[1,-1]) == 1.4142"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q091",
+      "type": "code",
+      "topic": "Non-inferiority",
+      "difficulty": "applied",
+      "prompt": "Implement cheaper_model(low, high, margin). low and high are the ends of the 95% interval for the change in the main metric, and margin is a positive number. Return 'accept' when low is above -margin, 'reject' when high is below -margin, otherwise 'more data'. Raise ValueError when margin is not positive.",
+      "explanation": "The reference implements cheaper_model with the standard library. It practises one checkable piece of the Week 43 lab: non-inferiority.",
+      "starter": "def cheaper_model(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def cheaper_model(low, high, margin):\n    if margin <= 0:\n        raise ValueError('margin')\n    if low > -margin:\n        return 'accept'\n    return 'reject' if high < -margin else 'more data'\n",
+      "checks": [
+        {
+          "label": "Inside the margin",
+          "code": "assert cheaper_model(-1.8, 0.2, 2) == 'accept'"
+        },
+        {
+          "label": "Small but certain loss",
+          "code": "assert cheaper_model(-1.5, -0.5, 2) == 'accept'"
+        },
+        {
+          "label": "Too imprecise",
+          "code": "assert cheaper_model(-3.1, 2.3, 2) == 'more data'"
+        },
+        {
+          "label": "Clearly worse",
+          "code": "assert cheaper_model(-5, -2.6, 2) == 'reject'"
+        },
+        {
+          "label": "Bad margin",
+          "code": "assert raises(ValueError, cheaper_model, -1, 1, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q092",
+      "type": "code",
+      "topic": "Peeking",
+      "difficulty": "applied",
+      "prompt": "Implement first_stop(p_values, level=0.05). p_values has one value per day, in order. Return the first day (starting from 1) on which p is below level, or None if there is none. This is what a team that stops at the first good day would do.",
+      "explanation": "The reference implements first_stop with the standard library. It practises one checkable piece of the Week 43 lab: peeking.",
+      "starter": "def first_stop(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def first_stop(p_values, level=0.05):\n    for day, p in enumerate(p_values, 1):\n        if p < level:\n            return day\n    return None\n",
+      "checks": [
+        {
+          "label": "Day two",
+          "code": "assert first_stop([0.0502, 0.0044, 0.2]) == 2"
+        },
+        {
+          "label": "Never",
+          "code": "assert first_stop([0.7, 0.6, 0.05]) is None"
+        },
+        {
+          "label": "Stricter level",
+          "code": "assert first_stop([0.04, 0.02, 0.004], 0.005) == 3"
+        },
+        {
+          "label": "Empty",
+          "code": "assert first_stop([]) is None"
+        },
+        {
+          "label": "First day",
+          "code": "assert first_stop([0.01, 0.9]) == 1"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q093",
+      "type": "code",
+      "topic": "Dilution",
+      "difficulty": "applied",
+      "prompt": "Implement diluted(effect, affected, per_arm). effect is the gain for affected users, affected is their share (above 0, at most 1), and per_arm is the number of affected users needed in each arm. Return a dict with 'average_effect' (effect * affected, rounded to 4 decimals), 'everyone' (per_arm / affected**2, rounded) and 'triggered' (per_arm / affected, rounded). Raise ValueError when affected is out of range.",
+      "explanation": "The reference implements diluted with the standard library. It practises one checkable piece of the Week 43 lab: dilution.",
+      "starter": "def diluted(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def diluted(effect, affected, per_arm):\n    if not 0 < affected <= 1:\n        raise ValueError('affected')\n    return {'average_effect': round(effect * affected, 4), 'everyone': round(per_arm / affected ** 2), 'triggered': round(per_arm / affected)}\n",
+      "checks": [
+        {
+          "label": "One in five",
+          "code": "assert diluted(0.02, 0.2, 7000) == {'average_effect':0.004,'everyone':175000,'triggered':35000}"
+        },
+        {
+          "label": "Half",
+          "code": "assert diluted(0.04, 0.5, 100) == {'average_effect':0.02,'everyone':400,'triggered':200}"
+        },
+        {
+          "label": "Everyone affected",
+          "code": "assert diluted(0.02, 1, 50) == {'average_effect':0.02,'everyone':50,'triggered':50}"
+        },
+        {
+          "label": "Nobody",
+          "code": "assert raises(ValueError, diluted, 0.02, 0, 10)"
+        },
+        {
+          "label": "Above one",
+          "code": "assert raises(ValueError, diluted, 0.02, 1.1, 10)"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q094",
+      "type": "code",
+      "topic": "CUPED",
+      "difficulty": "applied",
+      "prompt": "Implement cuped_theta(y, x). y holds outcomes during the test and x holds the same users' values from before it. Return the covariance of x and y divided by the variance of x, rounded to 3 decimals. Return 0.0 when x never varies. Raise ValueError when the lengths differ or there are fewer than 2 users.",
+      "explanation": "The reference implements cuped_theta with the standard library. It practises one checkable piece of the Week 43 lab: cuped.",
+      "starter": "def cuped_theta(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def cuped_theta(y, x):\n    if len(y) != len(x) or len(y) < 2:\n        raise ValueError('lengths')\n    my, mx = sum(y) / len(y), sum(x) / len(x)\n    spread = sum((b - mx) ** 2 for b in x)\n    if spread == 0:\n        return 0.0\n    return round(sum((a - my) * (b - mx) for a, b in zip(y, x)) / spread, 3)\n",
+      "checks": [
+        {
+          "label": "Moves together",
+          "code": "assert cuped_theta([1,2,3],[1,2,3]) == 1.0"
+        },
+        {
+          "label": "Constant shift",
+          "code": "assert cuped_theta([11,12,13],[1,2,3]) == 1.0"
+        },
+        {
+          "label": "Unrelated",
+          "code": "assert cuped_theta([1,0,1],[1,2,3]) == 0.0"
+        },
+        {
+          "label": "No history",
+          "code": "assert cuped_theta([1,2],[5,5]) == 0.0"
+        },
+        {
+          "label": "Lengths differ",
+          "code": "assert raises(ValueError, cuped_theta, [1,2], [1])"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q095",
+      "type": "code",
+      "topic": "Missing answers",
+      "difficulty": "applied",
+      "prompt": "Implement all_assigned(assigned, answers). assigned maps user to arm. answers is a list of (user, resolved) for answers that arrived, where resolved is True or False. Return a dict from arm to the share of assigned users with at least one resolved answer, rounded to 3 decimals. A user with no answers counts as not resolved. Ignore answers from users who were not assigned.",
+      "explanation": "The reference implements all_assigned with the standard library. It practises one checkable piece of the Week 43 lab: missing answers.",
+      "starter": "def all_assigned(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def all_assigned(assigned, answers):\n    solved = {user for user, ok in answers if ok}\n    totals = {}\n    for user, arm in assigned.items():\n        n, good = totals.get(arm, (0, 0))\n        totals[arm] = (n + 1, good + (user in solved))\n    return {arm: round(good / n, 3) for arm, (n, good) in totals.items()}\n",
+      "checks": [
+        {
+          "label": "Missing user counts",
+          "code": "assert all_assigned({'a':'new','b':'new'}, [('a',True)]) == {'new':0.5}"
+        },
+        {
+          "label": "Two arms",
+          "code": "assert all_assigned({'a':'new','b':'old'}, [('a',False),('b',True)]) == {'new':0.0,'old':1.0}"
+        },
+        {
+          "label": "Repeat answers",
+          "code": "assert all_assigned({'a':'new'}, [('a',False),('a',True)]) == {'new':1.0}"
+        },
+        {
+          "label": "Unassigned ignored",
+          "code": "assert all_assigned({'a':'old'}, [('z',True)]) == {'old':0.0}"
+        },
+        {
+          "label": "Nobody assigned",
+          "code": "assert all_assigned({}, []) == {}"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q096",
+      "type": "code",
+      "topic": "Decision order",
+      "difficulty": "applied",
+      "prompt": "Implement decide(sizes_ok, low, high, guardrails_ok). low and high are the ends of the interval for an improvement. Apply these rules in order: 'invalid' when sizes_ok is False; 'do not ship' when high is below 0; 'do not ship' when guardrails_ok is False; 'ship' when low is above 0; otherwise 'inconclusive'.",
+      "explanation": "The reference implements decide with the standard library. It practises one checkable piece of the Week 43 lab: decision order.",
+      "starter": "def decide(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def decide(sizes_ok, low, high, guardrails_ok):\n    if not sizes_ok:\n        return 'invalid'\n    if high < 0 or not guardrails_ok:\n        return 'do not ship'\n    return 'ship' if low > 0 else 'inconclusive'\n",
+      "checks": [
+        {
+          "label": "Broken data comes first",
+          "code": "assert decide(False, 6.7, 9.2, True) == 'invalid'"
+        },
+        {
+          "label": "Harm",
+          "code": "assert decide(True, -3.2, -0.7, True) == 'do not ship'"
+        },
+        {
+          "label": "Guardrail stops a win",
+          "code": "assert decide(True, 1, 3, False) == 'do not ship'"
+        },
+        {
+          "label": "Ship",
+          "code": "assert decide(True, 1.1, 3.6, True) == 'ship'"
+        },
+        {
+          "label": "Unclear",
+          "code": "assert decide(True, -0.7, 1.7, True) == 'inconclusive'"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q097",
+      "type": "code",
+      "topic": "Always-valid test",
+      "difficulty": "applied",
+      "prompt": "Implement evidence(diff, se, scale). With v = se**2 and s = scale**2, return sqrt(v / (v + s)) * exp(s * diff**2 / (2 * v * (v + s))), rounded to 2 decimals. Raise ValueError when se or scale is not positive. A team may stop at any time once this reaches 20.",
+      "explanation": "The reference implements evidence with the standard library. It practises one checkable piece of the Week 43 lab: always-valid test.",
+      "starter": "def evidence(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from math import exp, sqrt\n\ndef evidence(diff, se, scale):\n    if se <= 0 or scale <= 0:\n        raise ValueError('inputs')\n    v, s = se ** 2, scale ** 2\n    return round(sqrt(v / (v + s)) * exp(s * diff ** 2 / (2 * v * (v + s))), 2)\n",
+      "checks": [
+        {
+          "label": "No difference",
+          "code": "assert evidence(0, 1, 1) == 0.71"
+        },
+        {
+          "label": "Same for a loss",
+          "code": "assert evidence(-3, 1, 1) == evidence(3, 1, 1)"
+        },
+        {
+          "label": "Three standard errors",
+          "code": "assert evidence(3, 1, 1) == 6.71"
+        },
+        {
+          "label": "Enough to stop",
+          "code": "assert evidence(4, 1, 1) >= 20"
+        },
+        {
+          "label": "Bad se",
+          "code": "assert raises(ValueError, evidence, 1, 0, 1)"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q098",
+      "type": "code",
+      "topic": "Many comparisons",
+      "difficulty": "applied",
+      "prompt": "Implement lucky_groups(p_values, level=0.05). p_values maps group name to p-value. Return the sorted names of groups that are below level but not below the Bonferroni cutoff, which is level divided by the number of groups. Return [] for an empty dict.",
+      "explanation": "The reference implements lucky_groups with the standard library. It practises one checkable piece of the Week 43 lab: many comparisons.",
+      "starter": "def lucky_groups(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def lucky_groups(p_values, level=0.05):\n    if not p_values:\n        return []\n    cutoff = level / len(p_values)\n    return sorted(g for g, p in p_values.items() if cutoff <= p < level)\n",
+      "checks": [
+        {
+          "label": "One lucky group",
+          "code": "assert lucky_groups({'a':0.03,'b':0.5}) == ['a']"
+        },
+        {
+          "label": "Strong result is kept out",
+          "code": "assert lucky_groups({'a':0.001,'b':0.04}) == ['b']"
+        },
+        {
+          "label": "Empty",
+          "code": "assert lucky_groups({}) == []"
+        },
+        {
+          "label": "Sorted",
+          "code": "assert lucky_groups({'z':0.04,'c':0.03,'d':0.9}) == ['c','z']"
+        },
+        {
+          "label": "One group",
+          "code": "assert lucky_groups({'a':0.03}) == []"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q099",
+      "type": "code",
+      "topic": "Winner's curse",
+      "difficulty": "applied",
+      "prompt": "Implement average_winner(results). results is a list of (diff, se) from repeated small tests. A test wins when diff - 1.96 * se is above 0. Return the average diff among the wins, rounded to 2 decimals, or None when nothing won.",
+      "explanation": "The reference implements average_winner with the standard library. It practises one checkable piece of the Week 43 lab: winner's curse.",
+      "starter": "def average_winner(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def average_winner(results):\n    wins = [d for d, se in results if d - 1.96 * se > 0]\n    return round(sum(wins) / len(wins), 2) if wins else None\n",
+      "checks": [
+        {
+          "label": "Only wins count",
+          "code": "assert average_winner([(5,2),(1,2),(2,2)]) == 5"
+        },
+        {
+          "label": "Two wins",
+          "code": "assert average_winner([(5,2),(6,2),(0,2)]) == 5.5"
+        },
+        {
+          "label": "No wins",
+          "code": "assert average_winner([(1,2),(-6,2)]) is None"
+        },
+        {
+          "label": "Empty",
+          "code": "assert average_winner([]) is None"
+        },
+        {
+          "label": "A small precise win",
+          "code": "assert average_winner([(0.5,0.1),(3,2)]) == 0.5"
+        }
+      ]
+    },
+    {
+      "id": "W43-Q100",
+      "type": "code",
+      "topic": "Version check",
+      "difficulty": "applied",
+      "prompt": "Implement mixed_versions(log). log is a list of (arm, version) in the order answers were given. Return a dict from arm to its list of different versions in first-seen order, only for arms that ran more than one version.",
+      "explanation": "The reference implements mixed_versions with the standard library. It practises one checkable piece of the Week 43 lab: version check.",
+      "starter": "def mixed_versions(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def mixed_versions(log):\n    seen = {}\n    for arm, version in log:\n        versions = seen.setdefault(arm, [])\n        if version not in versions:\n            versions.append(version)\n    return {arm: v for arm, v in seen.items() if len(v) > 1}\n",
+      "checks": [
+        {
+          "label": "One arm changed",
+          "code": "assert mixed_versions([('new','m1'),('old','m0'),('new','m2')]) == {'new':['m1','m2']}"
+        },
+        {
+          "label": "All fixed",
+          "code": "assert mixed_versions([('new','m1'),('old','m0')]) == {}"
+        },
+        {
+          "label": "First-seen order",
+          "code": "assert mixed_versions([('a','v2'),('a','v1'),('a','v3')]) == {'a':['v2','v1','v3']}"
+        },
+        {
+          "label": "Empty",
+          "code": "assert mixed_versions([]) == {}"
+        },
+        {
+          "label": "Repeats collapse",
+          "code": "assert mixed_versions([('a','x'),('a','x')]) == {}"
+        }
+      ]
+    }
+  ]
+}
