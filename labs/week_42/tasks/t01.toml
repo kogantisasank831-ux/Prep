@@ -1,0 +1,45 @@
+id = "t01"
+title = "Stop charging past the daily cap"
+solvable = true
+issue = '''
+Riders who make several trips in a day are charged for every one. A day of
+singles must never cost more than the daily cap of £5.20.
+'''
+
+# Added to the repository before the agent starts. It fails at first.
+target_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class IssueTest(unittest.TestCase):
+    def test_issue(self) -> None:
+        self.assertEqual(fares.day_total([250, 250, 250]), 520)
+'''
+
+# Used only for scoring. The agent never sees it.
+hidden_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class HiddenTest(unittest.TestCase):
+    def test_hidden(self) -> None:
+        self.assertEqual(fares.day_total([]), 0)
+        self.assertEqual(fares.day_total([310, 310]), 520)
+        self.assertEqual(fares.day_total([185, 250]), 435)
+'''
+
+[[drafts]]
+note = "A correct fix."
+
+[[drafts.edits]]
+path = "farebox/fares.py"
+old = '''
+    return sum(fares)
+'''
+new = '''
+    return min(sum(fares), DAY_CAP)
+'''

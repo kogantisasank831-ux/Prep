@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 41-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 42-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1101,4 +1101,20 @@ CI never run them. See [`labs/week_41/README.md`](labs/week_41/README.md).
 python -m pytest tests/test_week41_caching_batching.py tests/test_week41_assessment.py -q
 python -m labs.week_41.demo smoke
 python -m labs.week_41.demo lanes
+```
+
+## Week 42 published curriculum
+
+Week 42 (Phase 8) covers coding agents and computer use: the edit and test
+loop, patches that pass and are still wrong, sandboxes for model-written code,
+driving a user interface by screenshot and accessibility tree, planted
+instructions and approvals. The offline lab in `labs/week_42` runs ten issues
+through four harnesses, ten hostile programs through three sandboxes and eight
+screen tasks through four drivers. Docker, a real browser and a real model are
+optional. See [`labs/week_42/README.md`](labs/week_42/README.md).
+
+```shell
+python -m pytest tests/test_week42_coding_agents.py tests/test_week42_assessment.py -q
+python -m labs.week_42.demo smoke
+python -m labs.week_42.demo probes --backend tidy
 ```

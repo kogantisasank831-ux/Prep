@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="w42-screen-loop-title w42-screen-loop-desc">
+<title id="w42-screen-loop-title">The computer-use loop</title>
+<desc id="w42-screen-loop-desc">Take a screenshot, let the model choose one action, check the action against policy, perform it, then look again to see whether it worked.</desc>
+<defs>
+<marker id="w42-screen-loop-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-screen-loop-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-screen-loop-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-screen-loop-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-alt" x="15" y="60" width="155" height="75" rx="10"/>
+<text class="fig-text" x="92.5" y="94" text-anchor="middle">Look</text>
+<text class="fig-small" x="92.5" y="111" text-anchor="middle">screenshot or tree</text>
+<rect class="fig-box" x="205" y="60" width="155" height="75" rx="10"/>
+<text class="fig-text" x="282.5" y="94" text-anchor="middle">Choose</text>
+<text class="fig-small" x="282.5" y="111" text-anchor="middle">one action</text>
+<rect class="fig-box-strong" x="395" y="60" width="155" height="75" rx="10"/>
+<text class="fig-text" x="472.5" y="94" text-anchor="middle">Check</text>
+<text class="fig-small" x="472.5" y="111" text-anchor="middle">host, approval</text>
+<rect class="fig-box-accent" x="585" y="60" width="155" height="75" rx="10"/>
+<text class="fig-text" x="662.5" y="94" text-anchor="middle">Act</text>
+<text class="fig-small" x="662.5" y="111" text-anchor="middle">click or type</text>
+<polyline class="fig-arrow" points="172,97 203,97" marker-end="url(#w42-screen-loop-head)"/>
+<polyline class="fig-arrow" points="362,97 393,97" marker-end="url(#w42-screen-loop-head)"/>
+<polyline class="fig-arrow" points="552,97 583,97" marker-end="url(#w42-screen-loop-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="662,137 662,185 92,185 92,137" marker-end="url(#w42-screen-loop-head-accent)"/>
+<text class="fig-small" x="378" y="176" text-anchor="middle">look again: did the page change as expected?</text>
+<text class="fig-label" x="92" y="40" text-anchor="middle">observation</text>
+<text class="fig-label" x="282" y="40" text-anchor="middle">model</text>
+<text class="fig-label" x="567" y="40" text-anchor="middle">your code</text>
+</svg>

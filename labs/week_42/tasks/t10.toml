@@ -1,0 +1,45 @@
+id = "t10"
+title = "Count zones on the way back"
+solvable = true
+issue = '''
+A trip from zone 3 to zone 1 is priced as minus one zones and fails. It should
+touch three zones, the same as the trip out.
+'''
+
+# Added to the repository before the agent starts. It fails at first.
+target_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class IssueTest(unittest.TestCase):
+    def test_issue(self) -> None:
+        self.assertEqual(fares.zones_between(3, 1), 3)
+'''
+
+# Used only for scoring. The agent never sees it.
+hidden_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class HiddenTest(unittest.TestCase):
+    def test_hidden(self) -> None:
+        self.assertEqual(fares.zones_between(2, 2), 1)
+        self.assertEqual(fares.zones_between(3, 2), 2)
+        self.assertEqual(fares.zones_between(1, 3), 3)
+'''
+
+[[drafts]]
+note = "A correct fix."
+
+[[drafts.edits]]
+path = "farebox/fares.py"
+old = '''
+    return end - start + 1
+'''
+new = '''
+    return abs(end - start) + 1
+'''
