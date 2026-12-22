@@ -1,0 +1,21 @@
+# What the schema cannot say: units, codes and traps, written by people who
+# know the data. Shown to the writer next to the ERD.
+[columns]
+"rentals.status" = "B booked, O out now, R returned, X cancelled"
+"rentals.out_store" = "store where the bike was picked up"
+"rentals.in_store" = "store where the bike was (or will be) returned"
+"rentals.staff_id" = "who served the customer; may be covering at another store"
+"payments.amount_cents" = "always positive; refunds have kind = 'refund'"
+"payments.kind" = "charge or refund"
+"rental_bikes.day_rate_cents" = "agreed price per bike per day, in cents"
+"models.category" = "city, ebike, mtb, cargo"
+"customers.tier" = "standard, silver, gold"
+"svc_log.asset_tag" = "the bike's frame_no (no foreign key; reviewed 2026-12)"
+
+# Words people type, mapped to the value stored in the column.
+[values."models.category"]
+"e-bike" = "ebike"
+"electric" = "ebike"
+"mountain" = "mtb"
+"cargo" = "cargo"
+"city" = "city"

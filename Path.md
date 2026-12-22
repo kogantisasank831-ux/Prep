@@ -1345,6 +1345,47 @@ Be ready to explain:
 * How you would calibrate a relevance grader and pick its thresholds
 * Why a supported answer can still be wrong, and what stops it
 
+## Week 40 — Text-to-SQL agents: ERDs, join paths and the semantic layer
+
+Week 40 can be taken any time after Week 13; it comes after Week 39 only
+because it was added later. It assumes the SQL and data modelling of Week 2.
+
+### Learn
+
+* Why SQL that runs can still be wrong, and the five decisions behind every query
+* Entity relationship diagrams (ERDs): keys, relationships, cardinality, bridge tables and roles
+* Extracting an ERD from a live database, and finding links nobody declared
+* Join paths, schema linking, and what to do when two paths exist
+* Grain and fan-out: using cardinality to predict double counting
+* Column notes for codes, units and stored values
+* The semantic layer: agreed metrics and dimensions, and how it differs from an ERD
+* Refusing or asking when a question has no safe answer, and the limits of repair loops
+* Running model-written SQL safely: least privilege, row-level security, limits and hidden columns
+* Execution accuracy, and what BIRD and Spider 2.0 do and do not tell you
+
+### Build
+
+Answer managers' questions about a fictional bike-hire company from a nine-table database, five ways:
+
+* From table and column names only
+* With an ERD read from the database, including one inferred link
+* With column notes added
+* Through a semantic layer that declines what it does not define
+* As an agent that tries the semantic layer first, then writes SQL with a grain check
+* Behind a guard that gives each user only their own rows and blocks hostile SQL
+* With a comparison on tuning and held-out questions, and a way to score a real model's SQL
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you would build an agent that answers business questions from a database
+* What an ERD gives the agent, and what a semantic layer adds
+* How you would find foreign keys that were never declared
+* Why a join can double a total, and why SUM(DISTINCT) does not fix it
+* Why a retry loop raises the share of queries that run more than the share that are right
+* How you would stop one tenant from seeing another tenant's rows
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

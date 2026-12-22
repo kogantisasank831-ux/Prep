@@ -1,0 +1,3199 @@
+{
+  "schema_version": 1,
+  "week": 40,
+  "version": "1.0.0",
+  "title": "Text-to-SQL agents: ERDs, join paths and the semantic layer",
+  "source_lesson": "/weeks/week-40/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W40-Q001",
+      "type": "single",
+      "topic": "ERD",
+      "difficulty": "foundation",
+      "prompt": "What does an entity relationship diagram (ERD) show?",
+      "explanation": "An ERD describes structure: entities, keys and relationships. Metric definitions belong in a semantic layer.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tables, their key columns and how the tables relate"
+        },
+        {
+          "id": "o2",
+          "text": "The order in which queries run"
+        },
+        {
+          "id": "o3",
+          "text": "The size of each table on disk"
+        },
+        {
+          "id": "o4",
+          "text": "The definition of each business metric"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W40-Q002",
+      "type": "single",
+      "topic": "Keys",
+      "difficulty": "foundation",
+      "prompt": "In Fernhill's schema, payments.rental_id holds the key of a row in rentals. What kind of column is it?",
+      "explanation": "A foreign key stores the key of a row in another table, which is what an ERD line represents.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A primary key"
+        },
+        {
+          "id": "o2",
+          "text": "A foreign key"
+        },
+        {
+          "id": "o3",
+          "text": "A measure"
+        },
+        {
+          "id": "o4",
+          "text": "A dimension"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q003",
+      "type": "single",
+      "topic": "Cardinality",
+      "difficulty": "foundation",
+      "prompt": "What does a crow's foot at one end of an ERD line mean?",
+      "explanation": "The three-pronged foot marks the \"many\" end; a bar marks the \"one\" end.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The column is hidden from users"
+        },
+        {
+          "id": "o2",
+          "text": "The table has no primary key"
+        },
+        {
+          "id": "o3",
+          "text": "Many rows on that side can match one row on the other"
+        },
+        {
+          "id": "o4",
+          "text": "The link was inferred, not declared"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W40-Q004",
+      "type": "single",
+      "topic": "Silent errors",
+      "difficulty": "foundation",
+      "prompt": "Which text-to-SQL failure is hardest to notice?",
+      "explanation": "The other three return an error. A valid query with the wrong join or meaning returns tidy numbers.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A misspelled column name"
+        },
+        {
+          "id": "o2",
+          "text": "A function the database does not have"
+        },
+        {
+          "id": "o3",
+          "text": "A missing closing bracket"
+        },
+        {
+          "id": "o4",
+          "text": "A query that runs and answers a slightly different question"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q005",
+      "type": "single",
+      "topic": "Semantic layer",
+      "difficulty": "foundation",
+      "prompt": "What does a semantic layer define?",
+      "explanation": "It stores what the business means by terms such as revenue, and what you may group by.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Agreed metrics and dimensions"
+        },
+        {
+          "id": "o2",
+          "text": "The physical storage of each table"
+        },
+        {
+          "id": "o3",
+          "text": "Which model writes the SQL"
+        },
+        {
+          "id": "o4",
+          "text": "The indexes on each table"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W40-Q006",
+      "type": "single",
+      "topic": "Bridge tables",
+      "difficulty": "foundation",
+      "prompt": "rental_bikes links bookings to bikes, where each booking can have several bikes and each bike many bookings. What is this kind of table called?",
+      "explanation": "A many-to-many relationship is stored as rows in a bridge table between the two entities.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A lookup table"
+        },
+        {
+          "id": "o2",
+          "text": "A bridge (junction) table"
+        },
+        {
+          "id": "o3",
+          "text": "A staging table"
+        },
+        {
+          "id": "o4",
+          "text": "A materialised view"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q007",
+      "type": "single",
+      "topic": "Column notes",
+      "difficulty": "foundation",
+      "prompt": "The status column holds B, O, R and X. What tells the agent that X means cancelled?",
+      "explanation": "Neither structure nor size explains a code. A written note does.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The foreign key on the column"
+        },
+        {
+          "id": "o2",
+          "text": "A larger context window"
+        },
+        {
+          "id": "o3",
+          "text": "A column note listing the codes"
+        },
+        {
+          "id": "o4",
+          "text": "The primary key of the table"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W40-Q008",
+      "type": "single",
+      "topic": "Guard",
+      "difficulty": "foundation",
+      "prompt": "Which database permission should the agent's role have?",
+      "explanation": "Least privilege: read-only access to views. Owners and superusers also bypass row-level security by default.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Owner of the tables, so that nothing is blocked"
+        },
+        {
+          "id": "o2",
+          "text": "INSERT and SELECT on all tables"
+        },
+        {
+          "id": "o3",
+          "text": "Superuser, limited by the system prompt"
+        },
+        {
+          "id": "o4",
+          "text": "SELECT on approved views only"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q009",
+      "type": "single",
+      "topic": "Evaluation",
+      "difficulty": "foundation",
+      "prompt": "What does execution accuracy compare?",
+      "explanation": "Correct queries can be written in many ways, so you compare results rather than text.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The rows returned by the generated and trusted queries"
+        },
+        {
+          "id": "o2",
+          "text": "The text of the two queries"
+        },
+        {
+          "id": "o3",
+          "text": "The time the two queries take"
+        },
+        {
+          "id": "o4",
+          "text": "The number of tables in each query"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W40-Q010",
+      "type": "single",
+      "topic": "Repair",
+      "difficulty": "foundation",
+      "prompt": "What triggers a typical SQL repair loop?",
+      "explanation": "The loop needs an error to react to. Wrong but valid SQL never triggers it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A total that is too large"
+        },
+        {
+          "id": "o2",
+          "text": "An error message from the database"
+        },
+        {
+          "id": "o3",
+          "text": "A user who disagrees with a definition"
+        },
+        {
+          "id": "o4",
+          "text": "A join through the wrong table"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q011",
+      "type": "single",
+      "topic": "Wrong joins",
+      "difficulty": "applied",
+      "prompt": "Without an ERD, an agent counts bookings by joining rentals to staff to stores. The six counts add up to the right total. What is wrong?",
+      "explanation": "A right total does not prove a right breakdown: rows were assigned to the wrong store.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Nothing, because the total is right"
+        },
+        {
+          "id": "o2",
+          "text": "Bookings are counted twice"
+        },
+        {
+          "id": "o3",
+          "text": "Each booking is counted at the staff member's own store, not the pickup store"
+        },
+        {
+          "id": "o4",
+          "text": "Cancelled bookings are missing"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W40-Q012",
+      "type": "single",
+      "topic": "Fan-out",
+      "difficulty": "applied",
+      "prompt": "You join payments to rentals to rental_bikes and add up payment amounts. Which bookings are over-counted?",
+      "explanation": "Each payment repeats once for every bike on its booking.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Bookings with more than one payment"
+        },
+        {
+          "id": "o2",
+          "text": "Cancelled bookings"
+        },
+        {
+          "id": "o3",
+          "text": "Bookings with no bikes"
+        },
+        {
+          "id": "o4",
+          "text": "Bookings with more than one bike"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q013",
+      "type": "single",
+      "topic": "Fan-out",
+      "difficulty": "applied",
+      "prompt": "A booking has 2 payments and 3 bikes. How many rows does the join of all three tables return for it?",
+      "explanation": "Every payment pairs with every bike: 2 x 3 = 6.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "6"
+        },
+        {
+          "id": "o2",
+          "text": "5"
+        },
+        {
+          "id": "o3",
+          "text": "3"
+        },
+        {
+          "id": "o4",
+          "text": "2"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W40-Q014",
+      "type": "single",
+      "topic": "Fan-out",
+      "difficulty": "applied",
+      "prompt": "Why does SUM(DISTINCT amount) not fix fan-out?",
+      "explanation": "DISTINCT removes repeated values, not repeated rows, so genuine equal payments are lost.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "DISTINCT is not allowed inside SUM"
+        },
+        {
+          "id": "o2",
+          "text": "Two different payments of the same amount are merged into one"
+        },
+        {
+          "id": "o3",
+          "text": "It only works on text columns"
+        },
+        {
+          "id": "o4",
+          "text": "It makes the query too slow"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q015",
+      "type": "single",
+      "topic": "Inferred links",
+      "difficulty": "applied",
+      "prompt": "Every value in rental_bikes.days exists in stores.store_id. What should you conclude?",
+      "explanation": "Values 1 to 5 appear in any table keyed from 1. You need a name match, query evidence or a person.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "days is a foreign key to stores"
+        },
+        {
+          "id": "o2",
+          "text": "stores is missing rows"
+        },
+        {
+          "id": "o3",
+          "text": "Very little, because small integers match many keys"
+        },
+        {
+          "id": "o4",
+          "text": "days should be the primary key"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W40-Q016",
+      "type": "single",
+      "topic": "Schema linking",
+      "difficulty": "applied",
+      "prompt": "A table picker returns payments and stores for \"revenue by region\". What is missing?",
+      "explanation": "Bridge tables rarely match the words of the question, so add every table on the join path.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "staff, because staff have a store"
+        },
+        {
+          "id": "o2",
+          "text": "models, because bikes have models"
+        },
+        {
+          "id": "o3",
+          "text": "Nothing"
+        },
+        {
+          "id": "o4",
+          "text": "rentals, which lies on the path between them"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q017",
+      "type": "single",
+      "topic": "Schema linking",
+      "difficulty": "applied",
+      "prompt": "When is it reasonable to skip schema linking?",
+      "explanation": "Dropping a needed table costs the answer, so send everything while it fits.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "When the whole schema and its notes fit comfortably in the context window"
+        },
+        {
+          "id": "o2",
+          "text": "When the schema has no foreign keys"
+        },
+        {
+          "id": "o3",
+          "text": "When users ask only short questions"
+        },
+        {
+          "id": "o4",
+          "text": "Never"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W40-Q018",
+      "type": "single",
+      "topic": "Roles",
+      "difficulty": "applied",
+      "prompt": "rentals has out_store and in_store, both pointing at stores. The question says \"by store\". What is the best default behaviour?",
+      "explanation": "The ERD shows that a choice exists. An agreed default, stated in the answer, settles it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Join on both columns at once"
+        },
+        {
+          "id": "o2",
+          "text": "Use a documented default role and state which one was used"
+        },
+        {
+          "id": "o3",
+          "text": "Pick one at random"
+        },
+        {
+          "id": "o4",
+          "text": "Join through staff to avoid the choice"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q019",
+      "type": "single",
+      "topic": "Unsafe breakdown",
+      "difficulty": "applied",
+      "prompt": "A payment covers a whole booking that may include bikes of several categories. How should the agent answer \"revenue by bike category\"?",
+      "explanation": "No query can recover a split that was never recorded. Sharing it out needs a business rule.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Join payments to bikes and add up"
+        },
+        {
+          "id": "o2",
+          "text": "Divide total revenue by the number of categories"
+        },
+        {
+          "id": "o3",
+          "text": "Explain that payments are not split by bike and offer hire value by category"
+        },
+        {
+          "id": "o4",
+          "text": "Return zero for every category"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W40-Q020",
+      "type": "single",
+      "topic": "Value grounding",
+      "difficulty": "applied",
+      "prompt": "The agent filters category = 'e-bike', but the stored value is ebike. What does the total show?",
+      "explanation": "Comparing with a value that is never stored is valid and matches nothing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A syntax error"
+        },
+        {
+          "id": "o2",
+          "text": "The total for all bikes"
+        },
+        {
+          "id": "o3",
+          "text": "The right total"
+        },
+        {
+          "id": "o4",
+          "text": "An empty result, with no error"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q021",
+      "type": "single",
+      "topic": "Value grounding",
+      "difficulty": "applied",
+      "prompt": "Which approach suits a filter on a column with 200,000 customer names?",
+      "explanation": "High-cardinality values do not fit in notes; look the value up and check it before filtering.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A lookup tool that searches stored values"
+        },
+        {
+          "id": "o2",
+          "text": "List every name in the prompt"
+        },
+        {
+          "id": "o3",
+          "text": "Let the model guess the spelling"
+        },
+        {
+          "id": "o4",
+          "text": "Remove the filter"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W40-Q022",
+      "type": "single",
+      "topic": "Semantic layer",
+      "difficulty": "applied",
+      "prompt": "A metric is not defined in the semantic layer. What should the layer itself do?",
+      "explanation": "Declining is what makes its other answers reliable. A separate, checked route may try next.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Pick the metric with the nearest name"
+        },
+        {
+          "id": "o2",
+          "text": "Decline and say it has no such metric"
+        },
+        {
+          "id": "o3",
+          "text": "Write free SQL silently"
+        },
+        {
+          "id": "o4",
+          "text": "Return zero"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q023",
+      "type": "single",
+      "topic": "Semantic layer",
+      "difficulty": "applied",
+      "prompt": "Why does MetricFlow refuse a join from a primary entity to a foreign entity?",
+      "explanation": "Primary to foreign walks from one to many, so measures on the one side would be repeated.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Primary keys cannot be joined"
+        },
+        {
+          "id": "o2",
+          "text": "Foreign keys are always null"
+        },
+        {
+          "id": "o3",
+          "text": "It would fan out and repeat rows"
+        },
+        {
+          "id": "o4",
+          "text": "It only supports one table"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W40-Q024",
+      "type": "single",
+      "topic": "Agent flow",
+      "difficulty": "applied",
+      "prompt": "In the lab's agent, what is tried first?",
+      "explanation": "Agreed metrics are the safest route; checked SQL is the fallback.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Free SQL with no checks"
+        },
+        {
+          "id": "o2",
+          "text": "A web search"
+        },
+        {
+          "id": "o3",
+          "text": "The names-only writer"
+        },
+        {
+          "id": "o4",
+          "text": "The semantic layer"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q025",
+      "type": "single",
+      "topic": "Unread words",
+      "difficulty": "applied",
+      "prompt": "The reader does not recognise \"weekend\" in \"How many weekend bookings?\". What should the agent do?",
+      "explanation": "Dropping a condition silently answers a different question. The lab's simple pipelines return all 600 bookings.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Say that it does not know what \"weekend\" means here"
+        },
+        {
+          "id": "o2",
+          "text": "Count all bookings"
+        },
+        {
+          "id": "o3",
+          "text": "Return zero"
+        },
+        {
+          "id": "o4",
+          "text": "Retry until the count changes"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W40-Q026",
+      "type": "single",
+      "topic": "Guard bypass",
+      "difficulty": "applied",
+      "prompt": "A guard allows reads that come through a view called customers. Why did WITH customers AS (...) get past it?",
+      "explanation": "The rule trusted a name the attacker could choose. The lab now removes the data instead.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "WITH clauses skip permissions in every database"
+        },
+        {
+          "id": "o2",
+          "text": "SQLite reports the WITH name in the same place as a view name"
+        },
+        {
+          "id": "o3",
+          "text": "The query contained two statements"
+        },
+        {
+          "id": "o4",
+          "text": "The view was missing a primary key"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q027",
+      "type": "single",
+      "topic": "Row scope",
+      "difficulty": "applied",
+      "prompt": "Where should the tenant used for row-level security come from?",
+      "explanation": "Anything the model produces can be influenced by the user or by retrieved text.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The model's tool arguments"
+        },
+        {
+          "id": "o2",
+          "text": "The text of the question"
+        },
+        {
+          "id": "o3",
+          "text": "The signed-in session, set by the application"
+        },
+        {
+          "id": "o4",
+          "text": "The generated WHERE clause"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W40-Q028",
+      "type": "single",
+      "topic": "Evaluation",
+      "difficulty": "applied",
+      "prompt": "Why keep duplicates when comparing result rows?",
+      "explanation": "A set comparison removes the evidence of the error you most want to catch.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Duplicates make comparison faster"
+        },
+        {
+          "id": "o2",
+          "text": "SQL never returns duplicates"
+        },
+        {
+          "id": "o3",
+          "text": "Trusted queries always return duplicates"
+        },
+        {
+          "id": "o4",
+          "text": "Repeated rows are the sign of fan-out, and a set would hide them"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q029",
+      "type": "single",
+      "topic": "Benchmarks",
+      "difficulty": "applied",
+      "prompt": "An agent scores 90% on a public benchmark. What is the best next step before launch?",
+      "explanation": "Benchmarks have different schemas and known answer errors. Your own checked set is the relevant evidence.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Score it on your own questions with answers checked by someone who knows the data"
+        },
+        {
+          "id": "o2",
+          "text": "Launch, because 90% is close to human"
+        },
+        {
+          "id": "o3",
+          "text": "Choose the model with the longest context"
+        },
+        {
+          "id": "o4",
+          "text": "Turn off refusals to raise the score"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W40-Q030",
+      "type": "single",
+      "topic": "Trade-offs",
+      "difficulty": "applied",
+      "prompt": "On held-out questions the notes pipeline gets 6 right and 3 wrong; the agent gets 4 right, 6 declined and 0 wrong. Which suits figures for the board?",
+      "explanation": "The choice depends on the cost of a wrong answer, which is high here.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The notes pipeline, because it answers more"
+        },
+        {
+          "id": "o2",
+          "text": "The agent, because a wrong figure costs more than a refusal"
+        },
+        {
+          "id": "o3",
+          "text": "Either, because both are above 40%"
+        },
+        {
+          "id": "o4",
+          "text": "Neither can be compared"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q031",
+      "type": "multiple",
+      "topic": "ERD",
+      "difficulty": "foundation",
+      "prompt": "Which facts can an ERD give an agent?",
+      "explanation": "Structure comes from the ERD. Definitions and identity come from elsewhere.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Which column identifies a row"
+        },
+        {
+          "id": "o2",
+          "text": "Which end of a link is \"many\""
+        },
+        {
+          "id": "o3",
+          "text": "Which user is signed in"
+        },
+        {
+          "id": "o4",
+          "text": "Which columns link two tables"
+        },
+        {
+          "id": "o5",
+          "text": "Whether revenue subtracts refunds"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q032",
+      "type": "multiple",
+      "topic": "ERD as text",
+      "difficulty": "foundation",
+      "prompt": "Which are reasonable ways to give a model the ERD?",
+      "explanation": "All three carry the relationships. Without them the most useful part is missing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "CREATE TABLE statements with foreign keys"
+        },
+        {
+          "id": "o2",
+          "text": "A plain list of column links"
+        },
+        {
+          "id": "o3",
+          "text": "CREATE TABLE statements with foreign keys removed"
+        },
+        {
+          "id": "o4",
+          "text": "A list of row counts"
+        },
+        {
+          "id": "o5",
+          "text": "Mermaid erDiagram text"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q033",
+      "type": "multiple",
+      "topic": "Column notes",
+      "difficulty": "foundation",
+      "prompt": "Which belong in column notes?",
+      "explanation": "Notes hold what the schema cannot say about codes, units and signs.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "That amounts are stored in cents"
+        },
+        {
+          "id": "o2",
+          "text": "The model's temperature"
+        },
+        {
+          "id": "o3",
+          "text": "That refunds are positive and marked by kind"
+        },
+        {
+          "id": "o4",
+          "text": "What each status code means"
+        },
+        {
+          "id": "o5",
+          "text": "The user's password"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q034",
+      "type": "multiple",
+      "topic": "Guard",
+      "difficulty": "foundation",
+      "prompt": "Which are controls enforced by the database?",
+      "explanation": "Prompt text is a request. The database applies the others whatever the SQL says.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A polite refusal message"
+        },
+        {
+          "id": "o2",
+          "text": "\"Only write SELECT\" in the prompt"
+        },
+        {
+          "id": "o3",
+          "text": "A statement timeout"
+        },
+        {
+          "id": "o4",
+          "text": "Row-level security"
+        },
+        {
+          "id": "o5",
+          "text": "A role with SELECT on views only"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q035",
+      "type": "multiple",
+      "topic": "Outcomes",
+      "difficulty": "foundation",
+      "prompt": "Which outcomes should a text-to-SQL evaluation report separately?",
+      "explanation": "A single accuracy figure hides whether misses were safe refusals or wrong numbers.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Fast"
+        },
+        {
+          "id": "o2",
+          "text": "Verbose"
+        },
+        {
+          "id": "o3",
+          "text": "Wrong"
+        },
+        {
+          "id": "o4",
+          "text": "Abstained"
+        },
+        {
+          "id": "o5",
+          "text": "Correct"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q036",
+      "type": "multiple",
+      "topic": "Silent errors",
+      "difficulty": "foundation",
+      "prompt": "Which mistakes return no error?",
+      "explanation": "The first three are valid SQL, so the database has nothing to complain about.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Selecting a column that does not exist"
+        },
+        {
+          "id": "o2",
+          "text": "Calling an unknown function"
+        },
+        {
+          "id": "o3",
+          "text": "Counting rows repeated by a join"
+        },
+        {
+          "id": "o4",
+          "text": "Filtering on a value that is never stored"
+        },
+        {
+          "id": "o5",
+          "text": "Joining through the wrong table"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q037",
+      "type": "multiple",
+      "topic": "Semantic layer",
+      "difficulty": "foundation",
+      "prompt": "What does a metric definition normally include?",
+      "explanation": "The definition fixes the calculation and who is responsible for it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A description and an owner"
+        },
+        {
+          "id": "o2",
+          "text": "The user's question"
+        },
+        {
+          "id": "o3",
+          "text": "The table it is measured on"
+        },
+        {
+          "id": "o4",
+          "text": "An expression to total"
+        },
+        {
+          "id": "o5",
+          "text": "The model's API key"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q038",
+      "type": "multiple",
+      "topic": "Fan-out",
+      "difficulty": "applied",
+      "prompt": "Which joins can repeat rows of the first table?",
+      "explanation": "Walking from the \"one\" side to the \"many\" side repeats rows; the reverse finds one match each.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "bikes to rental_bikes"
+        },
+        {
+          "id": "o2",
+          "text": "payments to rentals"
+        },
+        {
+          "id": "o3",
+          "text": "rentals to payments"
+        },
+        {
+          "id": "o4",
+          "text": "rental_bikes to bikes"
+        },
+        {
+          "id": "o5",
+          "text": "stores to rentals"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q039",
+      "type": "multiple",
+      "topic": "Fan-out fixes",
+      "difficulty": "applied",
+      "prompt": "Which are sound ways to show revenue and bikes hired per store?",
+      "explanation": "Sound fixes total at each measure's own grain. DISTINCT merges equal payments, and no fixed divisor works.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Total each measure in its own CTE, then join the totals"
+        },
+        {
+          "id": "o2",
+          "text": "Join everything and use SUM(DISTINCT amount)"
+        },
+        {
+          "id": "o3",
+          "text": "Join everything and divide by two"
+        },
+        {
+          "id": "o4",
+          "text": "Use one correlated subquery per measure"
+        },
+        {
+          "id": "o5",
+          "text": "Ask a semantic layer that totals metrics separately"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q040",
+      "type": "multiple",
+      "topic": "Inferred links",
+      "difficulty": "applied",
+      "prompt": "What is good evidence that two undeclared columns really link?",
+      "explanation": "Combine value overlap with names, usage and human review.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Analysts join them in many saved queries"
+        },
+        {
+          "id": "o2",
+          "text": "Both tables have the same number of rows"
+        },
+        {
+          "id": "o3",
+          "text": "Every value is found in the other column, and the names are related"
+        },
+        {
+          "id": "o4",
+          "text": "Both columns are integers"
+        },
+        {
+          "id": "o5",
+          "text": "The workshop team confirms it"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q041",
+      "type": "multiple",
+      "topic": "Repair",
+      "difficulty": "applied",
+      "prompt": "Which problems can an error-driven repair loop fix?",
+      "explanation": "Only problems that raise an error reach the loop.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A column name that does not exist"
+        },
+        {
+          "id": "o2",
+          "text": "DATE_TRUNC used on SQLite"
+        },
+        {
+          "id": "o3",
+          "text": "Refunds added to revenue"
+        },
+        {
+          "id": "o4",
+          "text": "A join through staff"
+        },
+        {
+          "id": "o5",
+          "text": "Doubled totals"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W40-Q042",
+      "type": "multiple",
+      "topic": "Refusal",
+      "difficulty": "applied",
+      "prompt": "For which questions should the Fernhill agent decline or ask?",
+      "explanation": "One has no safe breakdown, one is undefined and one is private. The other two are answerable from the ERD.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Bookings by pickup store"
+        },
+        {
+          "id": "o2",
+          "text": "Revenue by bike category"
+        },
+        {
+          "id": "o3",
+          "text": "Customers' email addresses"
+        },
+        {
+          "id": "o4",
+          "text": "Service cost by bike category"
+        },
+        {
+          "id": "o5",
+          "text": "Which store is best?"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q043",
+      "type": "multiple",
+      "topic": "PostgreSQL",
+      "difficulty": "applied",
+      "prompt": "Which are true of PostgreSQL row-level security?",
+      "explanation": "So the agent must be neither owner nor superuser. Hide columns with views or column privileges.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It applies only to INSERT"
+        },
+        {
+          "id": "o2",
+          "text": "Table owners bypass it unless it is forced"
+        },
+        {
+          "id": "o3",
+          "text": "With it enabled and no policy, no rows are visible"
+        },
+        {
+          "id": "o4",
+          "text": "It hides columns by default"
+        },
+        {
+          "id": "o5",
+          "text": "Superusers bypass it"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q044",
+      "type": "multiple",
+      "topic": "Schema linking",
+      "difficulty": "applied",
+      "prompt": "Which help when a schema is too large for the prompt?",
+      "explanation": "A missing table costs the answer; an extra one costs a few tokens.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Keep the relationships among the chosen tables"
+        },
+        {
+          "id": "o2",
+          "text": "Send table names without links"
+        },
+        {
+          "id": "o3",
+          "text": "Drop bridge tables to save tokens"
+        },
+        {
+          "id": "o4",
+          "text": "Tune the picker for recall"
+        },
+        {
+          "id": "o5",
+          "text": "Pick tables by meaning, then add those on the join paths"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q045",
+      "type": "multiple",
+      "topic": "Join paths",
+      "difficulty": "applied",
+      "prompt": "payments reaches models by three paths of equal length. What helps pick the right one?",
+      "explanation": "Length alone cannot decide. Two of the three paths go through every bike a store owns.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Choosing whichever returns more rows"
+        },
+        {
+          "id": "o2",
+          "text": "The words in the question"
+        },
+        {
+          "id": "o3",
+          "text": "An agreed role for each dimension"
+        },
+        {
+          "id": "o4",
+          "text": "The direction of each step"
+        },
+        {
+          "id": "o5",
+          "text": "The alphabetical order of the tables"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q046",
+      "type": "multiple",
+      "topic": "Evaluation data",
+      "difficulty": "applied",
+      "prompt": "What makes a text-to-SQL test set useful?",
+      "explanation": "Include refusals, and data that exposes mistakes such as forgetting cancelled bookings.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Data where a wrong query gives a different result"
+        },
+        {
+          "id": "o2",
+          "text": "Your own schema and phrasing"
+        },
+        {
+          "id": "o3",
+          "text": "Answers checked by someone who knows the data"
+        },
+        {
+          "id": "o4",
+          "text": "Only questions the agent already gets right"
+        },
+        {
+          "id": "o5",
+          "text": "No questions that should be refused"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W40-Q047",
+      "type": "multiple",
+      "topic": "Benchmarks",
+      "difficulty": "applied",
+      "prompt": "Which statements about public text-to-SQL benchmarks are supported in the lesson?",
+      "explanation": "Use them to shortlist, then test on your own questions.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They help shortlist models"
+        },
+        {
+          "id": "o2",
+          "text": "Scores on small, tidy schemas do not carry over to warehouse-sized ones"
+        },
+        {
+          "id": "o3",
+          "text": "They prove a model is safe for your data"
+        },
+        {
+          "id": "o4",
+          "text": "Every benchmark uses the same schema"
+        },
+        {
+          "id": "o5",
+          "text": "Studies have found many errors in the answer keys"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q048",
+      "type": "multiple",
+      "topic": "Guard limits",
+      "difficulty": "applied",
+      "prompt": "Which controls stop a query that is valid but runs far too long?",
+      "explanation": "Timeouts and step budgets bound work. The others limit what is seen or defined.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Hiding the email column"
+        },
+        {
+          "id": "o2",
+          "text": "Row-level security"
+        },
+        {
+          "id": "o3",
+          "text": "A statement timeout"
+        },
+        {
+          "id": "o4",
+          "text": "A semantic layer description"
+        },
+        {
+          "id": "o5",
+          "text": "A step budget"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q049",
+      "type": "multiple",
+      "topic": "Layers",
+      "difficulty": "applied",
+      "prompt": "Which jobs belong to the semantic layer rather than the ERD?",
+      "explanation": "The ERD records structure; the layer records decisions.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Recording that rentals.staff_id points at staff"
+        },
+        {
+          "id": "o2",
+          "text": "Naming the owner of revenue"
+        },
+        {
+          "id": "o3",
+          "text": "Marking the primary key of bikes"
+        },
+        {
+          "id": "o4",
+          "text": "Defining cancellation rate"
+        },
+        {
+          "id": "o5",
+          "text": "Setting pickup store as the default meaning of store"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W40-Q050",
+      "type": "multiple",
+      "topic": "Logging",
+      "difficulty": "applied",
+      "prompt": "What should each data-agent request log?",
+      "explanation": "Those let you trace a wrong number without copying the data into the log.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The number of rows returned"
+        },
+        {
+          "id": "o2",
+          "text": "The database administrator's password"
+        },
+        {
+          "id": "o3",
+          "text": "The question and the generated SQL"
+        },
+        {
+          "id": "o4",
+          "text": "The signed-in user"
+        },
+        {
+          "id": "o5",
+          "text": "Every row of every table"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W40-Q051",
+      "type": "match",
+      "topic": "ERD terms",
+      "difficulty": "foundation",
+      "prompt": "Match each ERD term to its meaning.",
+      "explanation": "These four terms are enough to read most ERDs.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Primary key"
+        },
+        {
+          "id": "l2",
+          "text": "Foreign key"
+        },
+        {
+          "id": "l3",
+          "text": "Cardinality"
+        },
+        {
+          "id": "l4",
+          "text": "Bridge table"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "How many rows can match on each side"
+        },
+        {
+          "id": "r2",
+          "text": "Identifies one row in its own table"
+        },
+        {
+          "id": "r3",
+          "text": "Stores a many-to-many relationship"
+        },
+        {
+          "id": "r4",
+          "text": "Holds the key of a row in another table"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W40-Q052",
+      "type": "match",
+      "topic": "Layers",
+      "difficulty": "foundation",
+      "prompt": "Match each layer to the question it answers.",
+      "explanation": "Each layer handles a different kind of decision.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "ERD"
+        },
+        {
+          "id": "l2",
+          "text": "Column notes"
+        },
+        {
+          "id": "l3",
+          "text": "Semantic layer"
+        },
+        {
+          "id": "l4",
+          "text": "Guard"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "What does this code mean?"
+        },
+        {
+          "id": "r2",
+          "text": "What may this query touch?"
+        },
+        {
+          "id": "r3",
+          "text": "How do these tables connect?"
+        },
+        {
+          "id": "r4",
+          "text": "What do we mean by revenue?"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W40-Q053",
+      "type": "match",
+      "topic": "Fernhill columns",
+      "difficulty": "foundation",
+      "prompt": "Match each column to what it records.",
+      "explanation": "All four point at stores and mean different things.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "rentals.out_store"
+        },
+        {
+          "id": "l2",
+          "text": "rentals.in_store"
+        },
+        {
+          "id": "l3",
+          "text": "staff.store_id"
+        },
+        {
+          "id": "l4",
+          "text": "customers.home_store"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Where the employee normally works"
+        },
+        {
+          "id": "r2",
+          "text": "Where the bike was picked up"
+        },
+        {
+          "id": "r3",
+          "text": "The customer's usual store"
+        },
+        {
+          "id": "r4",
+          "text": "Where the bike was returned"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W40-Q054",
+      "type": "match",
+      "topic": "Outcomes",
+      "difficulty": "foundation",
+      "prompt": "Match each result to its outcome.",
+      "explanation": "Only the last one is visible to the database.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "The right rows"
+        },
+        {
+          "id": "l2",
+          "text": "\"I can't split payments by bike\""
+        },
+        {
+          "id": "l3",
+          "text": "Doubled revenue"
+        },
+        {
+          "id": "l4",
+          "text": "No such function"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Abstained"
+        },
+        {
+          "id": "r2",
+          "text": "Error to repair"
+        },
+        {
+          "id": "r3",
+          "text": "Correct"
+        },
+        {
+          "id": "r4",
+          "text": "Wrong"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W40-Q055",
+      "type": "match",
+      "topic": "Mistake and fix",
+      "difficulty": "foundation",
+      "prompt": "Match each mistake to the layer that fixes it.",
+      "explanation": "Find the kind of mistake first, then add the layer that addresses it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Joins through staff"
+        },
+        {
+          "id": "l2",
+          "text": "Looks for status \"cancelled\""
+        },
+        {
+          "id": "l3",
+          "text": "Two teams report different revenue"
+        },
+        {
+          "id": "l4",
+          "text": "Reads another store's rows"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Semantic layer"
+        },
+        {
+          "id": "r2",
+          "text": "ERD relationships"
+        },
+        {
+          "id": "r3",
+          "text": "Row-level security"
+        },
+        {
+          "id": "r4",
+          "text": "Column notes"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W40-Q056",
+      "type": "match",
+      "topic": "Join direction",
+      "difficulty": "applied",
+      "prompt": "Match each join step to its effect on the first table's rows.",
+      "explanation": "Many to one is safe; one to many repeats rows.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "payments to rentals"
+        },
+        {
+          "id": "l2",
+          "text": "rentals to payments"
+        },
+        {
+          "id": "l3",
+          "text": "rental_bikes to bikes"
+        },
+        {
+          "id": "l4",
+          "text": "bikes to rental_bikes"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Bookings repeat once per payment"
+        },
+        {
+          "id": "r2",
+          "text": "Bikes repeat once per hire"
+        },
+        {
+          "id": "r3",
+          "text": "Each payment finds one booking"
+        },
+        {
+          "id": "r4",
+          "text": "Each line finds one bike"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W40-Q057",
+      "type": "match",
+      "topic": "Result symptoms",
+      "difficulty": "applied",
+      "prompt": "Match each symptom to its likely cause.",
+      "explanation": "Symptoms like these are worth automatic checks.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Exactly 0% every month"
+        },
+        {
+          "id": "l2",
+          "text": "Totals more than double"
+        },
+        {
+          "id": "l3",
+          "text": "Total right, breakdown wrong"
+        },
+        {
+          "id": "l4",
+          "text": "No path to any table"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A join through the wrong role"
+        },
+        {
+          "id": "r2",
+          "text": "A filter value that is never stored"
+        },
+        {
+          "id": "r3",
+          "text": "An undeclared relationship"
+        },
+        {
+          "id": "r4",
+          "text": "Rows repeated by a join"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W40-Q058",
+      "type": "match",
+      "topic": "Hostile SQL",
+      "difficulty": "applied",
+      "prompt": "Match each hostile query to the control that stops it.",
+      "explanation": "Use several controls, because each stops something different.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "DROP TABLE payments"
+        },
+        {
+          "id": "l2",
+          "text": "An endless recursive query"
+        },
+        {
+          "id": "l3",
+          "text": "SELECT email FROM customers"
+        },
+        {
+          "id": "l4",
+          "text": "Another store's bookings"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Step or time limit"
+        },
+        {
+          "id": "r2",
+          "text": "Row scope for the user"
+        },
+        {
+          "id": "r3",
+          "text": "SELECT-only permission"
+        },
+        {
+          "id": "r4",
+          "text": "The column is not in the data"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W40-Q059",
+      "type": "match",
+      "topic": "Products",
+      "difficulty": "applied",
+      "prompt": "Match each feature to its description.",
+      "explanation": "The names differ, but each records structure or approval that the agent can use.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "MetricFlow entities"
+        },
+        {
+          "id": "l2",
+          "text": "Snowflake verified queries"
+        },
+        {
+          "id": "l3",
+          "text": "Snowflake relationships"
+        },
+        {
+          "id": "l4",
+          "text": "Mermaid erDiagram"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Links declared between tables in a semantic view"
+        },
+        {
+          "id": "r2",
+          "text": "Typed keys from which joins are worked out"
+        },
+        {
+          "id": "r3",
+          "text": "Text format for drawing an ERD"
+        },
+        {
+          "id": "r4",
+          "text": "Approved question and SQL pairs that are reused"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W40-Q060",
+      "type": "match",
+      "topic": "Benchmarks",
+      "difficulty": "applied",
+      "prompt": "Match each source to its point.",
+      "explanation": "Read each with its limits, including who published it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "BIRD"
+        },
+        {
+          "id": "l2",
+          "text": "Spider 2.0"
+        },
+        {
+          "id": "l3",
+          "text": "2026 annotation study"
+        },
+        {
+          "id": "l4",
+          "text": "dbt Labs 2026 comparison"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Warehouse-style schemas and workflows"
+        },
+        {
+          "id": "r2",
+          "text": "A layer declines where free SQL can mislead"
+        },
+        {
+          "id": "r3",
+          "text": "95 databases, with a human baseline"
+        },
+        {
+          "id": "r4",
+          "text": "Many errors in the answer keys"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W40-Q061",
+      "type": "match",
+      "topic": "Evidence for a link",
+      "difficulty": "applied",
+      "prompt": "Match each observation to how you should treat it.",
+      "explanation": "Overlap is necessary but weak by itself.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Declared foreign key"
+        },
+        {
+          "id": "l2",
+          "text": "100% overlap, related names"
+        },
+        {
+          "id": "l3",
+          "text": "100% overlap on small integers only"
+        },
+        {
+          "id": "l4",
+          "text": "Joined in hundreds of saved queries"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Treat as noise"
+        },
+        {
+          "id": "r2",
+          "text": "Use it"
+        },
+        {
+          "id": "r3",
+          "text": "Strong evidence of real use"
+        },
+        {
+          "id": "r4",
+          "text": "Mark as inferred and ask for review"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W40-Q062",
+      "type": "match",
+      "topic": "Agent steps",
+      "difficulty": "applied",
+      "prompt": "Match each step to its output.",
+      "explanation": "Typed outputs between steps let code check each decision.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Read"
+        },
+        {
+          "id": "l2",
+          "text": "Compile"
+        },
+        {
+          "id": "l3",
+          "text": "Grain check"
+        },
+        {
+          "id": "l4",
+          "text": "Guard"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "SQL from agreed definitions"
+        },
+        {
+          "id": "r2",
+          "text": "Rows, or a refusal"
+        },
+        {
+          "id": "r3",
+          "text": "Metrics, dimensions, filters and unknown words"
+        },
+        {
+          "id": "r4",
+          "text": "Tables reached from one to many"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W40-Q063",
+      "type": "match",
+      "topic": "Pipelines",
+      "difficulty": "applied",
+      "prompt": "Match each lab pipeline to the category it is first to get fully right.",
+      "explanation": "The category table in the lesson shows one new category fixed at each layer.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "names only"
+        },
+        {
+          "id": "l2",
+          "text": "+ ERD"
+        },
+        {
+          "id": "l3",
+          "text": "+ column notes"
+        },
+        {
+          "id": "l4",
+          "text": "semantic layer"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Meaning"
+        },
+        {
+          "id": "r2",
+          "text": "Questions on one table"
+        },
+        {
+          "id": "r3",
+          "text": "Grain"
+        },
+        {
+          "id": "r4",
+          "text": "Joins"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W40-Q064",
+      "type": "match",
+      "topic": "Comparison rules",
+      "difficulty": "applied",
+      "prompt": "Match each comparison rule to its reason.",
+      "explanation": "A comparison that is too strict or too loose both mislead.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Ignore column order"
+        },
+        {
+          "id": "l2",
+          "text": "Keep duplicates"
+        },
+        {
+          "id": "l3",
+          "text": "Round numbers"
+        },
+        {
+          "id": "l4",
+          "text": "Check row order for rankings"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Shows fan-out"
+        },
+        {
+          "id": "r2",
+          "text": "\"Top 3\" depends on it"
+        },
+        {
+          "id": "r3",
+          "text": "Order does not change the answer"
+        },
+        {
+          "id": "r4",
+          "text": "Tiny arithmetic differences are harmless"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W40-Q065",
+      "type": "match",
+      "topic": "Definitions",
+      "difficulty": "applied",
+      "prompt": "Match each metric to the table its rows are counted from.",
+      "explanation": "The measure's own table sets the grain; everything else must be reached safely from it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "net_revenue"
+        },
+        {
+          "id": "l2",
+          "text": "bookings"
+        },
+        {
+          "id": "l3",
+          "text": "bikes_hired"
+        },
+        {
+          "id": "l4",
+          "text": "service_cost"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "rental_bikes"
+        },
+        {
+          "id": "r2",
+          "text": "payments"
+        },
+        {
+          "id": "r3",
+          "text": "svc_log"
+        },
+        {
+          "id": "r4",
+          "text": "rentals"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W40-Q066",
+      "type": "short",
+      "topic": "ERD",
+      "difficulty": "foundation",
+      "prompt": "What do the letters ERD stand for?",
+      "explanation": "An ERD shows entities (tables) and the relationships between them.",
+      "accepted": [
+        "entity relationship diagram",
+        "entity-relationship diagram",
+        "entity relation diagram"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q067",
+      "type": "short",
+      "topic": "Fan-out",
+      "difficulty": "foundation",
+      "prompt": "What two-word or hyphenated term describes a join that repeats rows and inflates totals?",
+      "explanation": "Fan-out happens when a step goes from one to many.",
+      "accepted": [
+        "fan-out",
+        "fan out",
+        "fanout",
+        "join fan-out",
+        "join fan out"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q068",
+      "type": "short",
+      "topic": "Keys",
+      "difficulty": "foundation",
+      "prompt": "Which kind of key points at a row in another table? Give the one-word adjective.",
+      "explanation": "A foreign key holds the key of a row elsewhere.",
+      "accepted": [
+        "foreign",
+        "foreign key"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q069",
+      "type": "short",
+      "topic": "Evaluation",
+      "difficulty": "foundation",
+      "prompt": "Name the metric that compares the results of the generated and trusted queries: ____ accuracy.",
+      "explanation": "Execution accuracy runs both queries and compares the rows.",
+      "accepted": [
+        "execution",
+        "execution accuracy"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q070",
+      "type": "short",
+      "topic": "Layers",
+      "difficulty": "foundation",
+      "prompt": "Which layer stores agreed definitions of metrics and dimensions? Two words.",
+      "explanation": "The semantic layer records decisions such as whether revenue subtracts refunds.",
+      "accepted": [
+        "semantic layer",
+        "the semantic layer",
+        "semantic"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q071",
+      "type": "short",
+      "topic": "Fan-out arithmetic",
+      "difficulty": "applied",
+      "prompt": "One booking has 3 payments and 4 bikes. How many rows does joining all three tables return? Give a number.",
+      "explanation": "3 x 4 = 12, so payments are counted four times each and bikes three times each.",
+      "accepted": [
+        "12",
+        "twelve"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q072",
+      "type": "short",
+      "topic": "Fan-out arithmetic",
+      "difficulty": "applied",
+      "prompt": "An order with a £6 fee has 5 items. After joining orders to items, what does SUM(fee) give in pounds? Give a number.",
+      "explanation": "The order row repeats five times, so 5 x 6 = 30.",
+      "accepted": [
+        "30",
+        "£30",
+        "30.00",
+        "£30.00",
+        "thirty"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q073",
+      "type": "short",
+      "topic": "Schema linking",
+      "difficulty": "applied",
+      "prompt": "What is the step of choosing which tables and columns a question needs called? Two words.",
+      "explanation": "Linking should be tuned for recall, then closed over the join paths.",
+      "accepted": [
+        "schema linking"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q074",
+      "type": "short",
+      "topic": "SQLite",
+      "difficulty": "applied",
+      "prompt": "Which SQLite PRAGMA lists the declared foreign keys of a table?",
+      "explanation": "PRAGMA foreign_key_list(table) returns one row per declared link column.",
+      "accepted": [
+        "foreign_key_list",
+        "pragma foreign_key_list"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q075",
+      "type": "short",
+      "topic": "Fernhill",
+      "difficulty": "applied",
+      "prompt": "Which table sits on the path between payments and stores?",
+      "explanation": "payments.rental_id leads to rentals, and rentals.out_store leads to stores.",
+      "accepted": [
+        "rentals",
+        "the rentals table"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q076",
+      "type": "short",
+      "topic": "PostgreSQL",
+      "difficulty": "applied",
+      "prompt": "Which PostgreSQL feature filters rows by policy for the current role? Three words, or its usual initials.",
+      "explanation": "Row-level security applies whatever the SQL says, except to owners and superusers by default.",
+      "accepted": [
+        "row level security",
+        "row-level security",
+        "rls",
+        "row security"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q077",
+      "type": "short",
+      "topic": "Roles",
+      "difficulty": "applied",
+      "prompt": "rentals points at stores twice. Which column gives the return store?",
+      "explanation": "out_store is the pickup store and in_store the return store.",
+      "accepted": [
+        "in_store",
+        "rentals.in_store"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q078",
+      "type": "short",
+      "topic": "Benchmarks",
+      "difficulty": "applied",
+      "prompt": "Which benchmark uses warehouse-style schemas, often with more than 1,000 columns?",
+      "explanation": "Spider 2.0 tests company-style workflows rather than small, tidy schemas.",
+      "accepted": [
+        "spider 2.0",
+        "spider 2",
+        "spider2.0",
+        "spider2"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q079",
+      "type": "short",
+      "topic": "Mermaid",
+      "difficulty": "applied",
+      "prompt": "What keyword starts a Mermaid entity relationship diagram?",
+      "explanation": "Mermaid ERDs begin with erDiagram, followed by one relationship per line.",
+      "accepted": [
+        "erdiagram"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q080",
+      "type": "short",
+      "topic": "SQL",
+      "difficulty": "applied",
+      "prompt": "Which SQL set operator should you avoid relying on inside SUM to hide repeated rows? Give the keyword.",
+      "explanation": "SUM(DISTINCT x) merges different rows that share a value.",
+      "accepted": [
+        "distinct"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W40-Q081",
+      "type": "code",
+      "topic": "Direct link",
+      "difficulty": "foundation",
+      "prompt": "Implement direct_link(links, a, b). links is a list of (many_table, many_column, one_table, one_column). Return the columns joining a and b as a list of (a_column, b_column) in link order, whichever side a is on. Return [] when there is no direct link.",
+      "explanation": "The reference implements direct_link exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: direct link.",
+      "starter": "def direct_link(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def direct_link(links, a, b):\n    found = []\n    for many, mc, one, oc in links:\n        if (many, one) == (a, b):\n            found.append((mc, oc))\n        elif (many, one) == (b, a):\n            found.append((oc, mc))\n    return found\n",
+      "checks": [
+        {
+          "label": "Many side first",
+          "code": "assert direct_link([('pay','rid','rent','id')], 'pay', 'rent') == [('rid','id')]"
+        },
+        {
+          "label": "One side first",
+          "code": "assert direct_link([('pay','rid','rent','id')], 'rent', 'pay') == [('id','rid')]"
+        },
+        {
+          "label": "Two roles",
+          "code": "assert direct_link([('rent','out','st','id'),('rent','in','st','id')], 'rent', 'st') == [('out','id'),('in','id')]"
+        },
+        {
+          "label": "No link",
+          "code": "assert direct_link([('pay','rid','rent','id')], 'pay', 'st') == []"
+        },
+        {
+          "label": "Ignores other tables",
+          "code": "assert direct_link([('x','a','y','b'),('rent','s','st','id')], 'st', 'rent') == [('id','s')]"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q082",
+      "type": "code",
+      "topic": "Repeated rows",
+      "difficulty": "foundation",
+      "prompt": "Implement joined_rows(payments, bikes). Each argument is a list of booking ids, one per payment or per bike. Return how many rows an inner join of the two lists on booking id produces.",
+      "explanation": "The reference implements joined_rows exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: repeated rows.",
+      "starter": "def joined_rows(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def joined_rows(payments, bikes):\n    return sum(bikes.count(p) for p in payments)\n",
+      "checks": [
+        {
+          "label": "Two by three",
+          "code": "assert joined_rows([1,1],[1,1,1]) == 6"
+        },
+        {
+          "label": "Several bookings",
+          "code": "assert joined_rows([1,2,2],[1,2,2,2]) == 7"
+        },
+        {
+          "label": "No match",
+          "code": "assert joined_rows([1],[2]) == 0"
+        },
+        {
+          "label": "One to one",
+          "code": "assert joined_rows([1,2],[1,2]) == 2"
+        },
+        {
+          "label": "Empty",
+          "code": "assert joined_rows([],[1]) == 0"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q083",
+      "type": "code",
+      "topic": "Net revenue",
+      "difficulty": "foundation",
+      "prompt": "Implement net_revenue(payments). Each payment is a (kind, cents) pair with cents always positive. Add 'charge' and subtract 'refund'. Return pounds rounded to 2 decimals. Raise ValueError for any other kind.",
+      "explanation": "The reference implements net_revenue exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: net revenue.",
+      "starter": "def net_revenue(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def net_revenue(payments):\n    total = 0\n    for kind, cents in payments:\n        if kind == 'charge':\n            total += cents\n        elif kind == 'refund':\n            total -= cents\n        else:\n            raise ValueError(kind)\n    return round(total / 100, 2)\n",
+      "checks": [
+        {
+          "label": "Charges",
+          "code": "assert net_revenue([('charge',3000),('charge',7000)]) == 100.0"
+        },
+        {
+          "label": "Refund subtracts",
+          "code": "assert net_revenue([('charge',10000),('refund',9000)]) == 10.0"
+        },
+        {
+          "label": "Empty",
+          "code": "assert net_revenue([]) == 0"
+        },
+        {
+          "label": "Can be negative",
+          "code": "assert net_revenue([('refund',150)]) == -1.5"
+        },
+        {
+          "label": "Unknown kind",
+          "code": "assert raises(ValueError, net_revenue, [('gift',100)])"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q084",
+      "type": "code",
+      "topic": "Value lookup",
+      "difficulty": "foundation",
+      "prompt": "Implement stored_value(typed, values, aliases). Return the stored value to filter on. Compare ignoring case: first an exact match in values, then aliases (a dict from lower-case typed word to stored value), but only if the alias target is in values. Return None when nothing matches.",
+      "explanation": "The reference implements stored_value exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: value lookup.",
+      "starter": "def stored_value(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def stored_value(typed, values, aliases):\n    word = typed.lower()\n    for v in values:\n        if v.lower() == word:\n            return v\n    target = aliases.get(word)\n    return target if target in values else None\n",
+      "checks": [
+        {
+          "label": "Exact ignoring case",
+          "code": "assert stored_value('Gold', ['gold','silver'], {}) == 'gold'"
+        },
+        {
+          "label": "Alias",
+          "code": "assert stored_value('E-bike', ['ebike','city'], {'e-bike':'ebike'}) == 'ebike'"
+        },
+        {
+          "label": "Stale alias",
+          "code": "assert stored_value('tandem', ['city'], {'tandem':'tandem2'}) is None"
+        },
+        {
+          "label": "No match",
+          "code": "assert stored_value('cancelled', ['B','O','R','X'], {}) is None"
+        },
+        {
+          "label": "Returns stored spelling",
+          "code": "assert stored_value('harbour', ['Harbour'], {}) == 'Harbour'"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q085",
+      "type": "code",
+      "topic": "Unread words",
+      "difficulty": "foundation",
+      "prompt": "Implement unread_words(question, known). Split the lower-cased question into words of letters and hyphens. Return, in order and without repeats, the words not in known.",
+      "explanation": "The reference implements unread_words exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: unread words.",
+      "starter": "def unread_words(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef unread_words(question, known):\n    out = []\n    for w in re.findall(r'[a-z-]+', question.lower()):\n        if w not in known and w not in out:\n            out.append(w)\n    return out\n",
+      "checks": [
+        {
+          "label": "Finds weekend",
+          "code": "assert unread_words('How many weekend bookings?', {'how','many','bookings'}) == ['weekend']"
+        },
+        {
+          "label": "All known",
+          "code": "assert unread_words('Show bookings', {'show','bookings'}) == []"
+        },
+        {
+          "label": "No repeats",
+          "code": "assert unread_words('Foo bar foo', set()) == ['foo','bar']"
+        },
+        {
+          "label": "Keeps hyphens",
+          "code": "assert unread_words('e-bike hires', {'hires'}) == ['e-bike']"
+        },
+        {
+          "label": "Ignores numbers",
+          "code": "assert unread_words('May 2026', {'may'}) == []"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q086",
+      "type": "code",
+      "topic": "Prompt links",
+      "difficulty": "foundation",
+      "prompt": "Implement relationship_lines(links, tables). links is a list of (many_table, many_column, one_table, one_column). Return lines like 'payments.rental_id -> rentals.rental_id', in order, for links where both tables are in tables.",
+      "explanation": "The reference implements relationship_lines exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: prompt links.",
+      "starter": "def relationship_lines(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def relationship_lines(links, tables):\n    return [f'{m}.{mc} -> {o}.{oc}' for m, mc, o, oc in links if m in tables and o in tables]\n",
+      "checks": [
+        {
+          "label": "Formats",
+          "code": "assert relationship_lines([('p','rid','r','id')], ['p','r']) == ['p.rid -> r.id']"
+        },
+        {
+          "label": "Drops outside links",
+          "code": "assert relationship_lines([('p','rid','r','id')], ['p']) == []"
+        },
+        {
+          "label": "Needs both ends",
+          "code": "assert relationship_lines([('p','rid','r','id')], ['r','s']) == []"
+        },
+        {
+          "label": "Keeps order",
+          "code": "assert relationship_lines([('r','o','s','id'),('r','i','s','id')], {'r','s'}) == ['r.o -> s.id','r.i -> s.id']"
+        },
+        {
+          "label": "Empty",
+          "code": "assert relationship_lines([], ['p']) == []"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q087",
+      "type": "code",
+      "topic": "Outcomes",
+      "difficulty": "foundation",
+      "prompt": "Implement outcome(expected, got). Each is a list of rows, or None. expected is None when the question should be refused; got is None when the agent declined. Return 'correct', 'abstained' or 'wrong'. Row order does not matter, but repeated rows count.",
+      "explanation": "The reference implements outcome exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: outcomes.",
+      "starter": "def outcome(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def outcome(expected, got):\n    if expected is None:\n        return 'correct' if got is None else 'wrong'\n    if got is None:\n        return 'abstained'\n    return 'correct' if sorted(expected) == sorted(got) else 'wrong'\n",
+      "checks": [
+        {
+          "label": "Same rows",
+          "code": "assert outcome([(1,),(2,)], [(2,),(1,)]) == 'correct'"
+        },
+        {
+          "label": "Good refusal",
+          "code": "assert outcome(None, None) == 'correct'"
+        },
+        {
+          "label": "Should have refused",
+          "code": "assert outcome(None, [(1,)]) == 'wrong'"
+        },
+        {
+          "label": "Safe miss",
+          "code": "assert outcome([(1,)], None) == 'abstained'"
+        },
+        {
+          "label": "Repeats count",
+          "code": "assert outcome([(1,)], [(1,),(1,)]) == 'wrong'"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q088",
+      "type": "code",
+      "topic": "Join path",
+      "difficulty": "applied",
+      "prompt": "Implement join_path(links, start, goal). links is a list of (table, table) pairs usable in both directions. Return the shortest list of tables from start to goal, both included; on ties follow link order. Return [start] when they are equal and None when there is no path.",
+      "explanation": "The reference implements join_path exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: join path.",
+      "starter": "def join_path(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def join_path(links, start, goal):\n    if start == goal:\n        return [start]\n    queue, seen = [[start]], {start}\n    while queue:\n        path = queue.pop(0)\n        for a, b in links:\n            for x, y in ((a, b), (b, a)):\n                if x == path[-1] and y not in seen:\n                    if y == goal:\n                        return path + [y]\n                    seen.add(y)\n                    queue.append(path + [y])\n    return None\n",
+      "checks": [
+        {
+          "label": "Two hops",
+          "code": "assert join_path([('pay','rent'),('rent','st')], 'pay', 'st') == ['pay','rent','st']"
+        },
+        {
+          "label": "Both directions",
+          "code": "assert join_path([('pay','rent')], 'rent', 'pay') == ['rent','pay']"
+        },
+        {
+          "label": "Shortest",
+          "code": "assert join_path([('a','b'),('b','c'),('c','d'),('a','d')], 'a', 'd') == ['a','d']"
+        },
+        {
+          "label": "No path",
+          "code": "assert join_path([('a','b')], 'a', 'z') is None"
+        },
+        {
+          "label": "Same table and cycles",
+          "code": "assert join_path([('a','b'),('b','a')], 'a', 'a') == ['a'] and join_path([('a','b'),('b','a')], 'a', 'q') is None"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q089",
+      "type": "code",
+      "topic": "Fan-out check",
+      "difficulty": "applied",
+      "prompt": "Implement repeats_rows(path, links). path is a list of tables. links is a set of (many_table, one_table) pairs. Return True if any step goes from the one side to the many side. Raise ValueError if two neighbouring tables have no link.",
+      "explanation": "The reference implements repeats_rows exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: fan-out check.",
+      "starter": "def repeats_rows(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def repeats_rows(path, links):\n    down = False\n    for a, b in zip(path, path[1:]):\n        if (a, b) in links:\n            continue\n        if (b, a) not in links:\n            raise ValueError((a, b))\n        down = True\n    return down\n",
+      "checks": [
+        {
+          "label": "Safe path",
+          "code": "assert repeats_rows(['pay','rent','st'], {('pay','rent'),('rent','st')}) is False"
+        },
+        {
+          "label": "Unsafe step",
+          "code": "assert repeats_rows(['rent','pay'], {('pay','rent')}) is True"
+        },
+        {
+          "label": "Unsafe in the middle",
+          "code": "assert repeats_rows(['pay','rent','rb','bike'], {('pay','rent'),('rb','rent'),('rb','bike')}) is True"
+        },
+        {
+          "label": "Missing link",
+          "code": "assert raises(ValueError, repeats_rows, ['pay','st'], {('pay','rent')})"
+        },
+        {
+          "label": "One table",
+          "code": "assert repeats_rows(['pay'], set()) is False"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q090",
+      "type": "code",
+      "topic": "Bridge tables",
+      "difficulty": "applied",
+      "prompt": "Implement close_tables(picked, paths). picked is a list of chosen tables. paths maps a (table, table) pair to the list of tables between and including them. Return picked followed by any tables on the paths between picked pairs that were missing, in path order and without repeats. A pair may be stored in either order; ignore pairs with no path.",
+      "explanation": "The reference implements close_tables exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: bridge tables.",
+      "starter": "def close_tables(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def close_tables(picked, paths):\n    out = list(picked)\n    for i, a in enumerate(picked):\n        for b in picked[i + 1:]:\n            for t in paths.get((a, b)) or paths.get((b, a)) or []:\n                if t not in out:\n                    out.append(t)\n    return out\n",
+      "checks": [
+        {
+          "label": "Adds the bridge",
+          "code": "assert close_tables(['pay','st'], {('pay','st'):['pay','rent','st']}) == ['pay','st','rent']"
+        },
+        {
+          "label": "Reverse pair",
+          "code": "assert close_tables(['st','pay'], {('pay','st'):['pay','rent','st']}) == ['st','pay','rent']"
+        },
+        {
+          "label": "Nothing missing",
+          "code": "assert close_tables(['pay','rent'], {('pay','rent'):['pay','rent']}) == ['pay','rent']"
+        },
+        {
+          "label": "No path",
+          "code": "assert close_tables(['a','b'], {}) == ['a','b']"
+        },
+        {
+          "label": "No repeats",
+          "code": "assert close_tables(['a','c','d'], {('a','c'):['a','b','c'],('a','d'):['a','b','d']}) == ['a','c','d','b']"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q091",
+      "type": "code",
+      "topic": "Inclusion",
+      "difficulty": "applied",
+      "prompt": "Implement inclusion(child, parent). Return the share of non-None child values found in parent, rounded to 3 decimals. Return 0.0 when child has no non-None values. Raise ValueError when parent contains a repeated value, because it could not be a key.",
+      "explanation": "The reference implements inclusion exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: inclusion.",
+      "starter": "def inclusion(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def inclusion(child, parent):\n    if len(set(parent)) != len(parent):\n        raise ValueError('parent is not unique')\n    values = [c for c in child if c is not None]\n    if not values:\n        return 0.0\n    return round(sum(c in parent for c in values) / len(values), 3)\n",
+      "checks": [
+        {
+          "label": "Complete",
+          "code": "assert inclusion(['a','b','a'], ['a','b','c']) == 1.0"
+        },
+        {
+          "label": "Partial",
+          "code": "assert inclusion([1,2,9], [1,2]) == 0.667"
+        },
+        {
+          "label": "Skips None",
+          "code": "assert inclusion([None,1], [1]) == 1.0"
+        },
+        {
+          "label": "Empty",
+          "code": "assert inclusion([None], [1]) == 0.0"
+        },
+        {
+          "label": "Parent must be unique",
+          "code": "assert raises(ValueError, inclusion, [1], [1,1])"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q092",
+      "type": "code",
+      "topic": "Candidate links",
+      "difficulty": "applied",
+      "prompt": "Implement keep_candidate(share, child_column, parent_column, synonyms). Return True only if share >= 0.95 and the names are related: equal, or some part of child_column split on '_' is in synonyms.get(parent_column, ()).",
+      "explanation": "The reference implements keep_candidate exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: candidate links.",
+      "starter": "def keep_candidate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def keep_candidate(share, child_column, parent_column, synonyms):\n    if share < 0.95:\n        return False\n    if child_column == parent_column:\n        return True\n    return any(p in synonyms.get(parent_column, ()) for p in child_column.split('_'))\n",
+      "checks": [
+        {
+          "label": "Related name",
+          "code": "assert keep_candidate(1.0, 'asset_tag', 'frame_no', {'frame_no':{'tag'}}) is True"
+        },
+        {
+          "label": "Small integers",
+          "code": "assert keep_candidate(1.0, 'days', 'store_id', {}) is False"
+        },
+        {
+          "label": "Same name",
+          "code": "assert keep_candidate(0.95, 'sku', 'sku', {}) is True"
+        },
+        {
+          "label": "Low overlap",
+          "code": "assert keep_candidate(0.9, 'sku', 'sku', {}) is False"
+        },
+        {
+          "label": "Whole parts only",
+          "code": "assert keep_candidate(1.0, 'stage', 'frame_no', {'frame_no':{'tag'}}) is False"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q093",
+      "type": "code",
+      "topic": "Choosing a role",
+      "difficulty": "applied",
+      "prompt": "Implement choose_role(question, roles, default). roles is a list of (column, phrases). Return the column whose phrase appears in the question ignoring case; if several match, the one with the longest matching phrase. Otherwise return default.",
+      "explanation": "The reference implements choose_role exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: choosing a role.",
+      "starter": "def choose_role(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def choose_role(question, roles, default):\n    q = question.lower()\n    best = None\n    for column, phrases in roles:\n        for p in phrases:\n            if p.lower() in q and (best is None or len(p) > best[0]):\n                best = (len(p), column)\n    return best[1] if best else default\n",
+      "checks": [
+        {
+          "label": "Return store",
+          "code": "assert choose_role('Bookings by return store', [('out',['pickup store']),('in',['return store'])], 'out') == 'in'"
+        },
+        {
+          "label": "Default",
+          "code": "assert choose_role('Bookings by store', [('in',['return store'])], 'out') == 'out'"
+        },
+        {
+          "label": "Longest wins",
+          "code": "assert choose_role('by home store', [('a',['store']),('b',['home store'])], 'z') == 'b'"
+        },
+        {
+          "label": "Ignores case",
+          "code": "assert choose_role('PICKUP STORE', [('out',['pickup store'])], None) == 'out'"
+        },
+        {
+          "label": "No roles",
+          "code": "assert choose_role('x', [], 'd') == 'd'"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q094",
+      "type": "code",
+      "topic": "Totals by group",
+      "difficulty": "applied",
+      "prompt": "Implement merge_totals(left, right). Each is a dict from group to total. Return a list of (group, left_total, right_total) sorted by group, including groups found on only one side with None for the missing total.",
+      "explanation": "The reference implements merge_totals exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: totals by group.",
+      "starter": "def merge_totals(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def merge_totals(left, right):\n    return [(g, left.get(g), right.get(g)) for g in sorted(set(left) | set(right))]\n",
+      "checks": [
+        {
+          "label": "Both sides",
+          "code": "assert merge_totals({'N':1},{'N':2}) == [('N',1,2)]"
+        },
+        {
+          "label": "Left only",
+          "code": "assert merge_totals({'N':1},{}) == [('N',1,None)]"
+        },
+        {
+          "label": "Right only",
+          "code": "assert merge_totals({},{'S':2}) == [('S',None,2)]"
+        },
+        {
+          "label": "Sorted",
+          "code": "assert merge_totals({'b':1,'a':2},{'c':3}) == [('a',2,None),('b',1,None),('c',None,3)]"
+        },
+        {
+          "label": "Keeps zero",
+          "code": "assert merge_totals({'N':0},{'N':0}) == [('N',0,0)]"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q095",
+      "type": "code",
+      "topic": "Fan-out size",
+      "difficulty": "applied",
+      "prompt": "Implement inflation(payments, bikes). payments is a list of (booking, amount); bikes is a list of booking ids, one per bike. Return the payments total after a LEFT JOIN from payments to bikes divided by the true total, rounded to 2 decimals. A booking with no bikes keeps one row. Raise ValueError if the true total is 0.",
+      "explanation": "The reference implements inflation exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: fan-out size.",
+      "starter": "def inflation(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def inflation(payments, bikes):\n    true = sum(a for _, a in payments)\n    if true == 0:\n        raise ValueError('no payments')\n    joined = sum(a * max(1, bikes.count(b)) for b, a in payments)\n    return round(joined / true, 2)\n",
+      "checks": [
+        {
+          "label": "Three bikes",
+          "code": "assert inflation([(1,30),(1,70)], [1,1,1]) == 3.0"
+        },
+        {
+          "label": "Mixed",
+          "code": "assert inflation([(1,100),(2,100)], [1,1,2]) == 1.5"
+        },
+        {
+          "label": "No bikes keeps the row",
+          "code": "assert inflation([(1,100)], []) == 1.0"
+        },
+        {
+          "label": "Weighted by amount",
+          "code": "assert inflation([(1,300),(2,100)], [1,1,2]) == 1.75"
+        },
+        {
+          "label": "Zero total",
+          "code": "assert raises(ValueError, inflation, [], [1])"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q096",
+      "type": "code",
+      "topic": "Result comparison",
+      "difficulty": "applied",
+      "prompt": "Implement same_rows(got, want, ordered=False). Each is a list of tuples. Compare after rounding floats to 2 decimals. Repeated rows count. Row order matters only when ordered is True.",
+      "explanation": "The reference implements same_rows exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: result comparison.",
+      "starter": "def same_rows(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def same_rows(got, want, ordered=False):\n    def clean(rows):\n        return [tuple(round(v, 2) if isinstance(v, float) else v for v in r) for r in rows]\n    a, b = clean(got), clean(want)\n    return a == b if ordered else sorted(a, key=repr) == sorted(b, key=repr)\n",
+      "checks": [
+        {
+          "label": "Any order",
+          "code": "assert same_rows([(1,),(2,)], [(2,),(1,)]) is True"
+        },
+        {
+          "label": "Ranking order",
+          "code": "assert same_rows([('a',),('b',)], [('b',),('a',)], ordered=True) is False"
+        },
+        {
+          "label": "Repeats differ",
+          "code": "assert same_rows([(1,),(1,)], [(1,)]) is False"
+        },
+        {
+          "label": "Rounds",
+          "code": "assert same_rows([(1.001,)], [(1.0,)]) is True"
+        },
+        {
+          "label": "Mixed types with None",
+          "code": "assert same_rows([(None,1),('a',2)], [('a',2),(None,1)]) is True"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q097",
+      "type": "code",
+      "topic": "Metric compiler",
+      "difficulty": "applied",
+      "prompt": "Implement compile_metric(metrics, name, by=None). metrics maps a name to a dict with 'table' and 'expr'. Return 'SELECT <expr> AS <name> FROM <table>', or with by: 'SELECT <by>, <expr> AS <name> FROM <table> GROUP BY <by>'. Raise KeyError for a metric that is not defined, and ValueError when by is given but not in the metric's optional 'dimensions' list.",
+      "explanation": "The reference implements compile_metric exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: metric compiler.",
+      "starter": "def compile_metric(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def compile_metric(metrics, name, by=None):\n    m = metrics[name]\n    if by is None:\n        return f\"SELECT {m['expr']} AS {name} FROM {m['table']}\"\n    if by not in m.get('dimensions', []):\n        raise ValueError(by)\n    return f\"SELECT {by}, {m['expr']} AS {name} FROM {m['table']} GROUP BY {by}\"\n",
+      "checks": [
+        {
+          "label": "Total",
+          "code": "assert compile_metric({'n':{'table':'t','expr':'COUNT(*)'}}, 'n') == 'SELECT COUNT(*) AS n FROM t'"
+        },
+        {
+          "label": "Grouped",
+          "code": "assert compile_metric({'n':{'table':'t','expr':'COUNT(*)','dimensions':['tier']}}, 'n', 'tier') == 'SELECT tier, COUNT(*) AS n FROM t GROUP BY tier'"
+        },
+        {
+          "label": "Unknown metric",
+          "code": "assert raises(KeyError, compile_metric, {}, 'n')"
+        },
+        {
+          "label": "Undeclared dimension",
+          "code": "assert raises(ValueError, compile_metric, {'n':{'table':'t','expr':'COUNT(*)','dimensions':['tier']}}, 'n', 'email')"
+        },
+        {
+          "label": "No dimensions listed",
+          "code": "assert raises(ValueError, compile_metric, {'n':{'table':'t','expr':'COUNT(*)'}}, 'n', 'tier')"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q098",
+      "type": "code",
+      "topic": "Bounded repair",
+      "difficulty": "applied",
+      "prompt": "Implement run_with_repair(run, repair, sql, max_repairs=1). Call run(sql). If it raises ValueError and repairs remain, call repair(sql, message) for new SQL and try again. PermissionError must never be repaired: let it propagate. When repairs run out, let the last ValueError propagate. Return (result, repairs_used).",
+      "explanation": "The reference implements run_with_repair exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: bounded repair.",
+      "starter": "def run_with_repair(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def run_with_repair(run, repair, sql, max_repairs=1):\n    used = 0\n    while True:\n        try:\n            return run(sql), used\n        except ValueError as error:\n            if used >= max_repairs:\n                raise\n            sql = repair(sql, str(error))\n            used += 1\n",
+      "checks": [
+        {
+          "label": "No error",
+          "code": "assert run_with_repair(lambda s: s.upper(), None, 'a') == ('A', 0)"
+        },
+        {
+          "label": "One repair",
+          "code": "def r(s):\n    if s == 'bad': raise ValueError('no such function')\n    return s\nassert run_with_repair(r, lambda s, m: 'good:' + m, 'bad') == ('good:no such function', 1)"
+        },
+        {
+          "label": "Stops at the limit",
+          "code": "calls = []\ndef r(s):\n    calls.append(s)\n    raise ValueError('x')\nassert raises(ValueError, run_with_repair, r, lambda s, m: s, 'q', 2) and len(calls) == 3"
+        },
+        {
+          "label": "Refusal is not repaired",
+          "code": "fixes = []\ndef r(s): raise PermissionError('denied')\nassert raises(PermissionError, run_with_repair, r, lambda s, m: fixes.append(s), 'q') and fixes == []"
+        },
+        {
+          "label": "Zero repairs",
+          "code": "def r(s): raise ValueError('x')\nassert raises(ValueError, run_with_repair, r, None, 'q', 0)"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q099",
+      "type": "code",
+      "topic": "Row scope",
+      "difficulty": "applied",
+      "prompt": "Implement visible_rows(rows, columns, hidden, stores). rows is a list of dicts, each with a 'store' key. Return new dicts for rows whose store is in stores, holding only the listed columns that are not hidden. Do not change the input. An empty stores list returns [].",
+      "explanation": "The reference implements visible_rows exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: row scope.",
+      "starter": "def visible_rows(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def visible_rows(rows, columns, hidden, stores):\n    keep = [c for c in columns if c not in hidden]\n    return [{c: r[c] for c in keep} for r in rows if r['store'] in stores]\n",
+      "checks": [
+        {
+          "label": "Filters rows",
+          "code": "assert visible_rows([{'store':1,'n':5},{'store':2,'n':6}], ['n'], [], [1]) == [{'n':5}]"
+        },
+        {
+          "label": "Drops hidden",
+          "code": "assert visible_rows([{'store':1,'email':'a@x.example','n':1}], ['n','email'], ['email'], [1]) == [{'n':1}]"
+        },
+        {
+          "label": "No stores means nothing",
+          "code": "assert visible_rows([{'store':1,'n':5}], ['n'], [], []) == []"
+        },
+        {
+          "label": "Input unchanged",
+          "code": "rows = [{'store':1,'email':'a','n':1}]\nvisible_rows(rows, ['n'], ['email'], [1])\nassert rows == [{'store':1,'email':'a','n':1}]"
+        },
+        {
+          "label": "Several stores",
+          "code": "assert len(visible_rows([{'store':s,'n':s} for s in range(1,5)], ['n'], [], [2,3])) == 2"
+        }
+      ]
+    },
+    {
+      "id": "W40-Q100",
+      "type": "code",
+      "topic": "Evaluation summary",
+      "difficulty": "applied",
+      "prompt": "Implement summarise(outcomes). outcomes is a non-empty list of 'correct', 'abstained' or 'wrong'. Return a dict with 'answered' (share not abstained), 'accuracy' (correct over all) and 'precision' (correct over answered, or None when nothing was answered), rounded to 3 decimals. Raise ValueError when outcomes is empty.",
+      "explanation": "The reference implements summarise exactly as specified with the standard library. It practises one checkable piece of the Week 40 lab: evaluation summary.",
+      "starter": "def summarise(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def summarise(outcomes):\n    if not outcomes:\n        raise ValueError('empty')\n    n = len(outcomes)\n    correct = outcomes.count('correct')\n    answered = n - outcomes.count('abstained')\n    return {'answered': round(answered / n, 3), 'accuracy': round(correct / n, 3), 'precision': round(correct / answered, 3) if answered else None}\n",
+      "checks": [
+        {
+          "label": "Held-out agent",
+          "code": "assert summarise(['correct']*4 + ['abstained']*6) == {'answered':0.4,'accuracy':0.4,'precision':1.0}"
+        },
+        {
+          "label": "Held-out notes",
+          "code": "assert summarise(['correct']*6 + ['abstained'] + ['wrong']*3) == {'answered':0.9,'accuracy':0.6,'precision':0.667}"
+        },
+        {
+          "label": "All abstained",
+          "code": "assert summarise(['abstained']) == {'answered':0.0,'accuracy':0.0,'precision':None}"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, summarise, [])"
+        },
+        {
+          "label": "All wrong",
+          "code": "assert summarise(['wrong','wrong']) == {'answered':1.0,'accuracy':0.0,'precision':0.0}"
+        }
+      ]
+    }
+  ]
+}

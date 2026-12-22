@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w40-context-ladder-title w40-context-ladder-desc">
+<title id="w40-context-ladder-title">What each layer of context fixes</title>
+<desc id="w40-context-ladder-desc">Four steps from left to right. Table names alone leave the agent guessing joins. An ERD fixes joins. Column notes fix codes, units and signs. Agreed metrics and a grain check fix double counting and refuse questions with no safe answer. Wrong answers on 29 questions fall from 17 to 14 to 7 to 0.</desc>
+<defs>
+<marker id="w40-context-ladder-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-context-ladder-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-context-ladder-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w40-context-ladder-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="10" y="50" width="172" height="88" rx="10"/>
+<text class="fig-text" x="96" y="82" text-anchor="middle">Names only</text>
+<text class="fig-small" x="96" y="99" text-anchor="middle">tables and columns</text>
+<text class="fig-small" x="96" y="116" text-anchor="middle">guesses joins</text>
+<polyline class="fig-arrow" points="183,94 197,94" marker-end="url(#w40-context-ladder-head)"/>
+<text class="fig-text" x="96" y="175" text-anchor="middle">17 wrong</text>
+<rect class="fig-box-alt" x="198" y="50" width="172" height="88" rx="10"/>
+<text class="fig-text" x="284" y="82" text-anchor="middle">+ ERD</text>
+<text class="fig-small" x="284" y="99" text-anchor="middle">keys, links, one or many</text>
+<text class="fig-small" x="284" y="116" text-anchor="middle">right joins</text>
+<polyline class="fig-arrow" points="371,94 385,94" marker-end="url(#w40-context-ladder-head)"/>
+<text class="fig-text" x="284" y="175" text-anchor="middle">14 wrong</text>
+<rect class="fig-box-alt" x="386" y="50" width="172" height="88" rx="10"/>
+<text class="fig-text" x="472" y="82" text-anchor="middle">+ column notes</text>
+<text class="fig-small" x="472" y="99" text-anchor="middle">codes, units, signs</text>
+<text class="fig-small" x="472" y="116" text-anchor="middle">right meaning</text>
+<polyline class="fig-arrow" points="559,94 573,94" marker-end="url(#w40-context-ladder-head)"/>
+<text class="fig-text" x="472" y="175" text-anchor="middle">7 wrong</text>
+<rect class="fig-box-accent" x="574" y="50" width="172" height="88" rx="10"/>
+<text class="fig-text" x="660" y="82" text-anchor="middle">+ metrics and checks</text>
+<text class="fig-small" x="660" y="99" text-anchor="middle">definitions, grain, refusal</text>
+<text class="fig-small" x="660" y="116" text-anchor="middle">right totals</text>
+<text class="fig-text" x="660" y="175" text-anchor="middle">0 wrong</text>
+<text class="fig-label" x="380" y="28" text-anchor="middle">each layer keeps the ones before it</text>
+<text class="fig-small" x="380" y="215" text-anchor="middle">wrong answers on the lab&#x27;s 29 tuning questions</text>
+</svg>

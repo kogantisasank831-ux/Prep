@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 39-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 40-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1055,4 +1055,21 @@ held-out questions. See [`labs/week_39/README.md`](labs/week_39/README.md).
 python -m pytest tests/test_week39_advanced_rag.py tests/test_week39_assessment.py -q
 python -m labs.week_39.demo smoke
 python -m labs.week_39.demo compare --set heldout
+```
+
+## Week 40 published curriculum
+
+Week 40 (Phase 8) covers text-to-SQL agents: reading an entity relationship
+diagram (ERD) out of a database, finding undeclared links, planning joins,
+predicting double counting from cardinality, column notes, the semantic
+layer, and running model-written SQL safely. The offline lab in
+`labs/week_40` answers questions about a fictional bike-hire company with
+five pipelines and compares correct, abstained and wrong answers. It can also
+print prompts for a real model and score the SQL it returns. See
+[`labs/week_40/README.md`](labs/week_40/README.md).
+
+```shell
+python -m pytest tests/test_week40_text_to_sql.py tests/test_week40_assessment.py -q
+python -m labs.week_40.demo smoke
+python -m labs.week_40.demo compare --set heldout
 ```
