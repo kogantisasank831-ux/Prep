@@ -1345,6 +1345,46 @@ Be ready to explain:
 * How you would calibrate a relevance grader and pick its thresholds
 * Why a supported answer can still be wrong, and what stops it
 
+## Week 41 — Live model APIs: prompt caching and batching
+
+Week 41 can be taken any time after Week 33. It assumes that you can already
+build an agent, and changes only how its requests are sent.
+
+### Learn
+
+* How a provider prompt cache matches an exact prefix, and why order matters
+* Breakpoints for the static part and the growing tail of an agent loop, on Claude and OpenAI
+* Cache lifetimes, write surcharges and break-even points
+* Usage fields that differ between providers, and one shape for both
+* Finding the cause of a cache miss from two consecutive requests
+* Batch APIs: half price, a 24-hour window and separate limits
+* Choosing between synchronous and batch, with and without caching
+* Partial failure, meaningful ids, a submission ledger and crash recovery
+* Deadlines, cut-over to live calls, and how cached tokens count toward rate limits
+
+### Build
+
+Cut the bill of a fictional repair company's two AI workloads:
+
+* One 12-call agent run in six prompt layouts, with the cost of each
+* A miss finder that names the first difference between two requests
+* A lifetime table by gap between requests, and a warmed fan-out
+* A lane table for 2,400 nightly labels: synchronous, batch, cached and both
+* A batch pipeline that survives expiry, bad output and a lost reply without paying twice
+* A deadline plan that cuts over from batch to live calls
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you would cut the cost of an agent that resends a long prompt
+* How prompt caching can raise a bill, and how you would notice
+* Why trimming history can cost more than keeping it
+* When a batch API fits, and why an agent loop usually does not
+* When caching inside a batch loses money
+* What happens if your process dies just after it creates a batch
+* How you would promise a result in four hours with a 24-hour API
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

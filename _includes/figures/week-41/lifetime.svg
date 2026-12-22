@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w41-lifetime-title w41-lifetime-desc">
+<title id="w41-lifetime-title">Choose the lifetime from the gap between requests</title>
+<desc id="w41-lifetime-desc">A line of minutes between requests that share a prefix. On Claude, under 5 minutes use the 5 minute lifetime, from 5 to 60 minutes use the 1 hour lifetime, over an hour do not cache. On OpenAI, under 30 minutes use the 30 minute lifetime and up to 12 hours use the 12 hour lifetime.</desc>
+<defs>
+<marker id="w41-lifetime-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-lifetime-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-lifetime-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-lifetime-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-small" x="20" y="28" text-anchor="start">Gap between requests that share the prefix</text>
+<text class="fig-text" x="20" y="75" text-anchor="start">Claude</text>
+<rect class="fig-box-accent" x="110" y="48" width="160" height="46" rx="4"/>
+<text class="fig-text" x="190" y="76" text-anchor="middle">5m, write 1.25×</text>
+<rect class="fig-box-alt" x="270" y="48" width="270" height="46" rx="4"/>
+<text class="fig-text" x="405" y="76" text-anchor="middle">1h, write 2×</text>
+<rect class="fig-box-danger" x="540" y="48" width="200" height="46" rx="4"/>
+<text class="fig-text" x="640" y="76" text-anchor="middle">cold every time</text>
+<text class="fig-small" x="190" y="112" text-anchor="middle">under 5 min</text>
+<text class="fig-small" x="405" y="112" text-anchor="middle">5 to 60 min</text>
+<text class="fig-small" x="640" y="112" text-anchor="middle">over an hour</text>
+<text class="fig-text" x="20" y="175" text-anchor="start">OpenAI</text>
+<rect class="fig-box-accent" x="110" y="148" width="220" height="46" rx="4"/>
+<text class="fig-text" x="220" y="176" text-anchor="middle">30m, write 1.25×</text>
+<rect class="fig-box-alt" x="330" y="148" width="310" height="46" rx="4"/>
+<text class="fig-text" x="485" y="176" text-anchor="middle">12h, write 2.5×</text>
+<rect class="fig-box-danger" x="640" y="148" width="100" height="46" rx="4"/>
+<text class="fig-text" x="690" y="176" text-anchor="middle">cold</text>
+<text class="fig-small" x="220" y="212" text-anchor="middle">under 30 min</text>
+<text class="fig-small" x="485" y="212" text-anchor="middle">30 min to 12 h</text>
+<text class="fig-small" x="690" y="212" text-anchor="middle">over 12 h</text>
+<text class="fig-small" x="20" y="240" text-anchor="start">Not to scale. Every read restarts the short lifetime, so steady traffic keeps it warm.</text>
+</svg>

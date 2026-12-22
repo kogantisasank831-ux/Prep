@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="w41-ledger-title w41-ledger-desc">
+<title id="w41-ledger-title">Every item has a state, and every failure has a way back</title>
+<desc id="w41-ledger-desc">Items go from pending to submitting, which is saved before the network call, to submitted, to done. After a crash, submitting items are matched to a batch that already exists, or go back to pending. Expired items and server errors go back to pending. Invalid requests, truncated output, bad labels and too many attempts go to review.</desc>
+<defs>
+<marker id="w41-ledger-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-ledger-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-ledger-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-ledger-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="60" width="130" height="64" rx="10"/>
+<text class="fig-text" x="85.0" y="88.5" text-anchor="middle">pending</text>
+<text class="fig-small" x="85.0" y="105.5" text-anchor="middle">to be sent</text>
+<rect class="fig-box-strong" x="205" y="60" width="140" height="64" rx="10"/>
+<text class="fig-text" x="275.0" y="88.5" text-anchor="middle">submitting</text>
+<text class="fig-small" x="275.0" y="105.5" text-anchor="middle">saved before the call</text>
+<rect class="fig-box-strong" x="420" y="60" width="140" height="64" rx="10"/>
+<text class="fig-text" x="490.0" y="88.5" text-anchor="middle">submitted</text>
+<text class="fig-small" x="490.0" y="105.5" text-anchor="middle">batch id saved</text>
+<rect class="fig-box-accent" x="620" y="60" width="120" height="64" rx="10"/>
+<text class="fig-text" x="680.0" y="88.5" text-anchor="middle">done</text>
+<text class="fig-small" x="680.0" y="105.5" text-anchor="middle">valid label</text>
+<polyline class="fig-arrow" points="152,92 203,92" marker-end="url(#w41-ledger-head)"/>
+<polyline class="fig-arrow" points="347,92 418,92" marker-end="url(#w41-ledger-head)"/>
+<text class="fig-small" x="382" y="82" text-anchor="middle">create</text>
+<polyline class="fig-arrow fig-arrow-accent" points="562,92 618,92" marker-end="url(#w41-ledger-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="255,126 255,190 85,190 85,128" marker-end="url(#w41-ledger-head-alt)"/>
+<text class="fig-small" x="170" y="182" text-anchor="middle">crash, no batch found</text>
+<polyline class="fig-arrow fig-arrow-alt" points="300,126 300,160 460,160 460,128" marker-end="url(#w41-ledger-head-alt)"/>
+<text class="fig-small" x="380" y="152" text-anchor="middle">crash, batch found</text>
+<polyline class="fig-arrow fig-arrow-alt" points="490,126 490,235 60,235 60,128" marker-end="url(#w41-ledger-head-alt)"/>
+<text class="fig-small" x="275" y="228" text-anchor="middle">expired or server error: send again, at most 3 attempts</text>
+<rect class="fig-box-danger" x="420" y="270" width="320" height="62" rx="10"/>
+<text class="fig-text" x="580.0" y="289.0" text-anchor="middle">review</text>
+<text class="fig-small" x="580.0" y="306.0" text-anchor="middle">invalid request, cut short, bad label,</text>
+<text class="fig-small" x="580.0" y="323.0" text-anchor="middle">or out of attempts</text>
+<polyline class="fig-arrow fig-arrow-danger" points="530,126 530,268" marker-end="url(#w41-ledger-head-danger)"/>
+<text class="fig-small" x="20" y="300" text-anchor="start">A result is applied only if its item is</text>
+<text class="fig-small" x="20" y="318" text-anchor="start">still submitted in that same batch.</text>
+</svg>

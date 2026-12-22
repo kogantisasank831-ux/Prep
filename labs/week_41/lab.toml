@@ -1,0 +1,91 @@
+# Prices are USD per million tokens at standard speed, copied from the two
+# providers' public pricing pages on the date below. They change: recheck
+# before you quote them. Everything else in this file is the lab's own scenario.
+
+checked = "2026-12-22"
+
+[providers.claude]
+model = "claude-sonnet-5-6"
+input = 2.00
+cache_read = 0.10
+output = 10.00
+min_cacheable_tokens = 512
+max_breakpoints = 4
+lookback_positions = 20
+reads_count_toward_tpm = false
+batch_multiplier = 0.5
+batch_max_requests = 100_000
+batch_max_mb = 256
+refreshed_by_reads = ["5m", "1h"]
+
+[providers.claude.write]          # cache-write price by lifetime
+5m = 2.50
+1h = 4.00
+
+[providers.claude.lifetime_minutes]
+5m = 5
+1h = 60
+
+[providers.openai]
+model = "gpt-6.2-sol"
+input = 2.00
+cache_read = 0.10
+output = 10.00
+min_cacheable_tokens = 1024
+max_breakpoints = 4
+lookback_positions = 1_000       # no limit counted in blocks; see LOGIC.md
+reads_count_toward_tpm = true
+batch_multiplier = 0.5
+batch_max_requests = 50_000
+batch_max_mb = 200
+refreshed_by_reads = ["30m"]       # a 12h entry is only kept for 30m past a read
+
+[providers.openai.write]
+30m = 2.50
+12h = 5.00
+
+[providers.openai.lifetime_minutes]
+30m = 30
+12h = 720
+
+# BenchMate: a tool-using repair assistant. Sizes are tokens.
+[agent]
+tools = 2_400
+policy = 3_600
+manual = 8_000
+question = 120
+tool_use = 140
+tool_result = 900
+final_answer = 350
+model_calls = 12
+seconds_between_calls = 20
+keep_last_results = 4             # used by the "trimmed" layout only
+
+# Nightly job: label every service report against one shared rubric.
+[job]
+reports = 2_400
+rubric = 3_200
+report = 450
+output = 120
+hit_rates = [0.3, 0.7, 0.98]
+
+[fanout]
+workers = 20
+prefix = 14_000
+suffix = 200
+output = 300
+first_token_seconds = 1.5
+
+[throughput]
+tokens_per_minute = 2_000_000
+cached = 14_000
+fresh = 1_000
+
+# How much of the batch is finished after each hour, on two kinds of night.
+[deadline]
+hours = 6.0
+sync_requests_per_minute = 60
+cancel_minutes = 10                # time for a cancelled batch to release its results
+[deadline.progress]
+usual = [1.0]
+busy = [0.10, 0.25, 0.40, 0.50, 0.55, 0.60, 0.70, 0.80, 0.90, 1.0]

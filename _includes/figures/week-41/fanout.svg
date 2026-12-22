@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="w41-fanout-title w41-fanout-desc">
+<title id="w41-fanout-title">Warm the cache before you fan out</title>
+<desc id="w41-fanout-desc">Left: twenty workers start together, none can read what the others are still writing, so there are twenty writes and no reads. Right: one worker starts first, its first token arrives, and the other nineteen read the entry it wrote.</desc>
+<defs>
+<marker id="w41-fanout-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-fanout-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-fanout-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w41-fanout-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label fig-label-danger" x="180" y="28" text-anchor="middle">All at once</text>
+<text class="fig-label" x="570" y="28" text-anchor="middle">One first</text>
+<rect class="fig-box-danger" x="60" y="45" width="240" height="38" rx="10"/>
+<text class="fig-text" x="180.0" y="69.0" text-anchor="middle">worker 1: write 14,000</text>
+<rect class="fig-box-danger" x="60" y="93" width="240" height="38" rx="10"/>
+<text class="fig-text" x="180.0" y="117.0" text-anchor="middle">worker 2: write 14,000</text>
+<rect class="fig-box-danger" x="60" y="141" width="240" height="38" rx="10"/>
+<text class="fig-text" x="180.0" y="165.0" text-anchor="middle">worker 3: write 14,000</text>
+<rect class="fig-box-danger" x="60" y="189" width="240" height="38" rx="10"/>
+<text class="fig-text" x="180.0" y="213.0" text-anchor="middle">worker 20: write 14,000</text>
+<text class="fig-text" x="180" y="262" text-anchor="middle">20 writes, 0 reads: $0.708</text>
+<rect class="fig-box-alt" x="400" y="45" width="150" height="38" rx="10"/>
+<text class="fig-text" x="475.0" y="69.0" text-anchor="middle">worker 1: write</text>
+<polyline class="fig-arrow" points="475,85 475,112" marker-end="url(#w41-fanout-head)"/>
+<text class="fig-small" x="485" y="104" text-anchor="start">first token arrives</text>
+<rect class="fig-box-accent" x="480" y="120" width="240" height="34" rx="10"/>
+<text class="fig-text" x="600.0" y="142.0" text-anchor="middle">worker 2: read 14,000</text>
+<rect class="fig-box-accent" x="480" y="162" width="240" height="34" rx="10"/>
+<text class="fig-text" x="600.0" y="184.0" text-anchor="middle">worker 3: read 14,000</text>
+<rect class="fig-box-accent" x="480" y="204" width="240" height="34" rx="10"/>
+<text class="fig-text" x="600.0" y="226.0" text-anchor="middle">worker 20: read 14,000</text>
+<polyline class="fig-arrow fig-arrow-accent" points="440,85 440,221 478,221" marker-end="url(#w41-fanout-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="440,137 478,137" marker-end="url(#w41-fanout-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="440,179 478,179" marker-end="url(#w41-fanout-head-accent)"/>
+<text class="fig-text" x="570" y="262" text-anchor="middle">1 write, 19 reads: $0.070</text>
+<text class="fig-small" x="380" y="295" text-anchor="middle">Same twenty requests, same answers. Input cost falls by about 90%.</text>
+</svg>

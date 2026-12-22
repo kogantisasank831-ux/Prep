@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 39-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 41-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1055,4 +1055,21 @@ held-out questions. See [`labs/week_39/README.md`](labs/week_39/README.md).
 python -m pytest tests/test_week39_advanced_rag.py tests/test_week39_assessment.py -q
 python -m labs.week_39.demo smoke
 python -m labs.week_39.demo compare --set heldout
+```
+
+## Week 41 published curriculum
+
+Week 41 (Phase 8) covers live model APIs: provider prompt caching (prefix
+order, breakpoints, lifetimes, break-even points, usage fields and the causes
+of a miss) and batch APIs (choosing a lane, caching inside a batch, partial
+failure, crash recovery and deadlines) on Claude and OpenAI. The offline lab
+in `labs/week_41` simulates both providers' documented rules for a fictional
+repair company's agent and its nightly labelling job. Optional scripts in
+`labs/week_41/live` call the real APIs with the learner's own key; tests and
+CI never run them. See [`labs/week_41/README.md`](labs/week_41/README.md).
+
+```shell
+python -m pytest tests/test_week41_caching_batching.py tests/test_week41_assessment.py -q
+python -m labs.week_41.demo smoke
+python -m labs.week_41.demo lanes
 ```
