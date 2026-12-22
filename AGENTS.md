@@ -2,7 +2,7 @@
 
 ## Project boundary
 
-Prep is a static GitHub Pages learning site for a 38-week Applied GenAI roadmap. It contains production-depth and beginner lessons, deterministic weekly assessments, runnable labs, role-focused interview preparation, and a 40-sheet interview revision collection.
+Prep is a static GitHub Pages learning site for a 39-week Applied GenAI roadmap. It contains production-depth and beginner lessons, deterministic weekly assessments, runnable labs, role-focused interview preparation, and a 40-sheet interview revision collection.
 
 - Limit work to this repository and the files required by the requested change.
 - Preserve unrelated user changes and existing public URLs.
@@ -12,7 +12,7 @@ Prep is a static GitHub Pages learning site for a 38-week Applied GenAI roadmap.
 
 ## Sources of truth
 
-- `Path.md`: the published 38-week roadmap and week titles.
+- `Path.md`: the published 39-week roadmap and week titles.
 - `content/weeks/`: reviewed lesson sources and publication decisions.
 - `weeks/`: public production-depth and beginner lesson pages.
 - `assessments/`: public assessment pages and 100-question JSON banks.
@@ -30,7 +30,7 @@ There is no authoritative `Design/` directory. Do not invent one or apply requir
 
 ### Weekly curriculum
 
-- The roadmap contains exactly 38 published weeks unless the owner explicitly approves an extension. The owner approved Week 31 (security) and Week 32 (LLMOps) on 2026-12-06 and Week 33 (serving at scale: cost and latency), Week 34 (agent reliability) and Week 35 (fine-tuning methods) on 2026-12-19, Week 36 (multimodal and voice AI), Week 37 (GenAI system design interviews) and Week 38 (Kubernetes for GenAI services) on 2026-12-20; Weeks 23–30 keep their numbers and URLs, so new weeks are appended rather than inserted.
+- The roadmap contains exactly 39 published weeks unless the owner explicitly approves an extension. The owner approved Week 31 (security) and Week 32 (LLMOps) on 2026-12-06 and Week 33 (serving at scale: cost and latency), Week 34 (agent reliability) and Week 35 (fine-tuning methods) on 2026-12-19, Week 36 (multimodal and voice AI), Week 37 (GenAI system design interviews), Week 38 (Kubernetes for GenAI services) and Week 39 (advanced RAG: Self-RAG, corrective RAG and adaptive RAG) on 2026-12-20; Weeks 23–30 keep their numbers and URLs, so new weeks are appended rather than inserted.
 - Each published week keeps both production-depth and beginner lesson links.
 - Extend `PUBLISHED_WEEKS` only after the corresponding public lesson pages are approved.
 - Keep lesson front matter valid under `strict_front_matter: true`, including unique permalinks and accurate review metadata.

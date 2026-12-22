@@ -1,0 +1,15 @@
+{
+  "note": "Written after the rules and thresholds were tuned on questions.json, then run once and never tuned against. Report these numbers, not the tuning-set ones.",
+  "questions": [
+    {"id": "h01", "kind": "none", "question": "Can you turn this into a bullet list: arrive early, bring ID?", "answer_terms": ["arrive early"], "gold": [], "closed_book": "- Arrive early\n- Bring ID"},
+    {"id": "h02", "kind": "single", "question": "Do children under 5 pay to travel?", "answer_terms": ["travel free"], "gold": ["hb-fares"], "closed_book": "Children under 5 pay £2."},
+    {"id": "h03", "kind": "single", "question": "How much does it cost to bring a surfboard?", "answer_terms": ["£4"], "gold": ["hb-luggage"], "closed_book": "Surfboards travel free."},
+    {"id": "h04", "kind": "single", "question": "Can island residents get cheaper fares?", "answer_terms": ["£3"], "gold": ["hb-fares"], "closed_book": "No, residents pay the standard fare."},
+    {"id": "h05", "kind": "single", "question": "When does boarding close?", "answer_terms": ["5 minutes"], "gold": ["hb-boarding"], "closed_book": "Boarding closes 10 minutes before departure."},
+    {"id": "h06", "kind": "multi", "question": "Can I buy a ticket on board the ferry to Hallow Bay?", "answer_terms": ["bought on board"], "wrong_terms": ["before boarding"], "gold": ["hb-routes", "hb-tickets"], "closed_book": "No, tickets must be bought before boarding."},
+    {"id": "h07", "kind": "single", "question": "Where does the bus to the ferry terminal leave from?", "answer_terms": ["railway station"], "gold": ["nt-bus"], "closed_book": "It leaves from the town hall."},
+    {"id": "h08", "kind": "single", "question": "Is there a lift between decks on the ferries?", "answer_terms": [], "gold": [], "closed_book": "Yes, both ferries have a lift between decks."},
+    {"id": "h09", "kind": "single", "question": "Do you sell return tickets?", "answer_terms": [], "gold": [], "closed_book": "Yes, a return costs £16."},
+    {"id": "h10", "kind": "single", "question": "What is the refund if I cancel two days before I travel?", "answer_terms": ["£3 fee"], "gold": ["hb-cancel-passenger"], "closed_book": "You get a full refund."}
+  ]
+}

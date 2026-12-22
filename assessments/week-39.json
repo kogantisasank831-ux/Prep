@@ -1,0 +1,3182 @@
+{
+  "schema_version": 1,
+  "week": 39,
+  "version": "1.0.0",
+  "title": "Advanced RAG: Self-RAG, corrective RAG and adaptive retrieval",
+  "source_lesson": "/weeks/week-39/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W39-Q001",
+      "type": "single",
+      "topic": "Where each acts",
+      "difficulty": "foundation",
+      "prompt": "Which technique decides, before any retrieval, how much retrieval a question needs?",
+      "explanation": "Adaptive RAG routes each question to no retrieval, one step or multi-step before searching; CRAG acts after retrieval and IsSup after generation.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Adaptive RAG"
+        },
+        {
+          "id": "o2",
+          "text": "Corrective RAG"
+        },
+        {
+          "id": "o3",
+          "text": "Self-RAG's IsSup critique"
+        },
+        {
+          "id": "o4",
+          "text": "Cross-encoder reranking"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W39-Q002",
+      "type": "single",
+      "topic": "CRAG",
+      "difficulty": "foundation",
+      "prompt": "In corrective RAG, what scores each retrieved passage for how well it serves the question?",
+      "explanation": "CRAG adds a retrieval evaluator between the retriever and the generator; its scores decide the action.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The generator"
+        },
+        {
+          "id": "o2",
+          "text": "A retrieval evaluator"
+        },
+        {
+          "id": "o3",
+          "text": "The query router"
+        },
+        {
+          "id": "o4",
+          "text": "The BM25 index"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q003",
+      "type": "single",
+      "topic": "CRAG",
+      "difficulty": "foundation",
+      "prompt": "Every retrieved passage scores below CRAG's lower threshold. Which action follows?",
+      "explanation": "Incorrect requires every passage to be below the lower threshold; the passages are discarded and a web search replaces them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Correct: refine the passages"
+        },
+        {
+          "id": "o2",
+          "text": "Ambiguous: refine and search"
+        },
+        {
+          "id": "o3",
+          "text": "Incorrect: discard the passages and search elsewhere"
+        },
+        {
+          "id": "o4",
+          "text": "Abstain immediately"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q004",
+      "type": "single",
+      "topic": "Self-RAG",
+      "difficulty": "foundation",
+      "prompt": "Which Self-RAG reflection token decides whether to fetch passages at all?",
+      "explanation": "Retrieve (yes, no or continue) is the retrieval decision; IsRel, IsSup and IsUse are critiques.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "IsRel"
+        },
+        {
+          "id": "o2",
+          "text": "IsSup"
+        },
+        {
+          "id": "o3",
+          "text": "IsUse"
+        },
+        {
+          "id": "o4",
+          "text": "Retrieve"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q005",
+      "type": "single",
+      "topic": "Self-RAG",
+      "difficulty": "foundation",
+      "prompt": "What does the IsSup token judge?",
+      "explanation": "IsSup checks support: fully, partially or not at all. Relevance is IsRel and usefulness is IsUse.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Whether the generated output is backed by the passage"
+        },
+        {
+          "id": "o2",
+          "text": "Whether the passage is about the question"
+        },
+        {
+          "id": "o3",
+          "text": "Whether the answer responds to the question"
+        },
+        {
+          "id": "o4",
+          "text": "Whether retrieval is needed"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W39-Q006",
+      "type": "single",
+      "topic": "Adaptive RAG",
+      "difficulty": "foundation",
+      "prompt": "In Adaptive-RAG, what does complexity label C mean?",
+      "explanation": "A is no retrieval, B a single step and C multi-step, which the paper implements with IRCoT.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "No retrieval"
+        },
+        {
+          "id": "o2",
+          "text": "Multi-step retrieval and reasoning"
+        },
+        {
+          "id": "o3",
+          "text": "A single retrieval step"
+        },
+        {
+          "id": "o4",
+          "text": "Web search only"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q007",
+      "type": "single",
+      "topic": "Refinement",
+      "difficulty": "foundation",
+      "prompt": "What does CRAG's knowledge refinement do?",
+      "explanation": "Decompose-then-recompose: strips below a threshold are dropped and the rest are joined in their original order.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Re-embeds every passage with a larger model"
+        },
+        {
+          "id": "o2",
+          "text": "Summarises the passages with the generator"
+        },
+        {
+          "id": "o3",
+          "text": "Splits kept passages into strips, grades each strip and recombines the relevant ones in order"
+        },
+        {
+          "id": "o4",
+          "text": "Sorts passages by length"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q008",
+      "type": "single",
+      "topic": "Abstention",
+      "difficulty": "foundation",
+      "prompt": "What does it mean for a RAG assistant to abstain?",
+      "explanation": "Abstaining is a deliberate 'I can't find that'; it trades a wrong answer for an unhelpful but safe one.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It answers from memory without citations"
+        },
+        {
+          "id": "o2",
+          "text": "It retries the same search forever"
+        },
+        {
+          "id": "o3",
+          "text": "It asks a second model for an answer"
+        },
+        {
+          "id": "o4",
+          "text": "It says it cannot find the answer instead of guessing"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q009",
+      "type": "single",
+      "topic": "CRAG",
+      "difficulty": "foundation",
+      "prompt": "What kind of model was CRAG's retrieval evaluator in the original paper?",
+      "explanation": "The paper fine-tuned a small T5-large so the evaluator is cheap enough to run on every passage.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A fine-tuned T5-large of about 0.77 billion parameters"
+        },
+        {
+          "id": "o2",
+          "text": "GPT-4 with a grading prompt"
+        },
+        {
+          "id": "o3",
+          "text": "The same 70B model as the generator"
+        },
+        {
+          "id": "o4",
+          "text": "A BM25 scorer"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W39-Q010",
+      "type": "single",
+      "topic": "Multi-hop",
+      "difficulty": "foundation",
+      "prompt": "Which question is a bridge (two-hop) question for the ferry handbook?",
+      "explanation": "It needs an intermediate fact (Hallow Bay is on the Cove route) before the real lookup (the Cove route pass price).",
+      "options": [
+        {
+          "id": "o1",
+          "text": "How much is parking at Port Ennis per day?"
+        },
+        {
+          "id": "o2",
+          "text": "What does a season pass cost for the route that serves Hallow Bay?"
+        },
+        {
+          "id": "o3",
+          "text": "What is a quarter of 60?"
+        },
+        {
+          "id": "o4",
+          "text": "How quickly are complaints acknowledged?"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q011",
+      "type": "single",
+      "topic": "CRAG actions",
+      "difficulty": "applied",
+      "prompt": "Passages score 0.72, 0.18, 0.12 and 0.05; lower is 0.3 and upper 0.6. What does CRAG do?",
+      "explanation": "One passage at or above upper is enough for Correct; the action follows the best score, not the average.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Ambiguous, because most passages are weak"
+        },
+        {
+          "id": "o2",
+          "text": "Incorrect, because the average is below 0.3"
+        },
+        {
+          "id": "o3",
+          "text": "Correct: refine the retrieved passages and skip the web search"
+        },
+        {
+          "id": "o4",
+          "text": "Correct, and also search the web to confirm"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q012",
+      "type": "single",
+      "topic": "CRAG actions",
+      "difficulty": "applied",
+      "prompt": "Passages score 0.45, 0.41 and 0.20; lower is 0.3 and upper 0.6. Which action applies?",
+      "explanation": "The best score is between the thresholds, so CRAG does both and combines internal and external knowledge.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Correct"
+        },
+        {
+          "id": "o2",
+          "text": "Incorrect"
+        },
+        {
+          "id": "o3",
+          "text": "Abstain"
+        },
+        {
+          "id": "o4",
+          "text": "Ambiguous: use the refined passages and search the web too"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q013",
+      "type": "single",
+      "topic": "CRAG limits",
+      "difficulty": "applied",
+      "prompt": "CRAG decides Incorrect, the web search finds nothing relevant, and the generator still invents an answer. What was missing?",
+      "explanation": "CRAG fixes what the generator reads, not what it says; only an answer-level check or an empty-knowledge rule stops the invention.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A rule to abstain on empty knowledge, or a support check on the answer"
+        },
+        {
+          "id": "o2",
+          "text": "A larger k"
+        },
+        {
+          "id": "o3",
+          "text": "A wider allowlist"
+        },
+        {
+          "id": "o4",
+          "text": "A higher upper threshold"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W39-Q014",
+      "type": "single",
+      "topic": "Self-RAG cost",
+      "difficulty": "applied",
+      "prompt": "Why does prompted Self-RAG cost more per question than the trained Self-RAG model?",
+      "explanation": "The trained generator writes IsRel, IsSup and IsUse inline; prompting a general model pays a call per passage and two per candidate.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It retrieves ten times as many passages"
+        },
+        {
+          "id": "o2",
+          "text": "Each judgement becomes a separate grader call instead of tokens emitted during generation"
+        },
+        {
+          "id": "o3",
+          "text": "It cannot run grader calls in parallel"
+        },
+        {
+          "id": "o4",
+          "text": "It fine-tunes the model on each request"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q015",
+      "type": "single",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "At your lower threshold the grader has precision 0.95 and recall 0.55. What symptom do you expect?",
+      "explanation": "The lower threshold decides what is thrown away, so it should protect recall; 0.55 means almost half the relevant passages are lost.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Irrelevant passages flood the generator"
+        },
+        {
+          "id": "o2",
+          "text": "The router sends more questions to multi-hop"
+        },
+        {
+          "id": "o3",
+          "text": "Good passages are discarded, so questions the index could answer go to the web or abstain"
+        },
+        {
+          "id": "o4",
+          "text": "Nothing; high precision means it is calibrated"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q016",
+      "type": "single",
+      "topic": "Source trust",
+      "difficulty": "applied",
+      "prompt": "An answer is fully supported by its cited passage, but the passage is a wrong forum post. Which control should have stopped it?",
+      "explanation": "Support checks compare answer and passage; they cannot judge the passage. Trust is decided at the source gate.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A stricter IsSup threshold"
+        },
+        {
+          "id": "o2",
+          "text": "A higher IsUse threshold"
+        },
+        {
+          "id": "o3",
+          "text": "A second support check"
+        },
+        {
+          "id": "o4",
+          "text": "A source allowlist or provenance rule before retrieval"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q017",
+      "type": "single",
+      "topic": "Routing",
+      "difficulty": "applied",
+      "prompt": "Your router sometimes sends policy questions down the no-retrieval path. What reduces the damage most directly?",
+      "explanation": "Misrouted questions never reach the retriever or the thresholds; the cheap error (extra retrieval) should be the likely one.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Bias the router towards retrieval when unsure and measure its confusion matrix"
+        },
+        {
+          "id": "o2",
+          "text": "Raise CRAG's upper threshold"
+        },
+        {
+          "id": "o3",
+          "text": "Add a support check to the no-retrieval path"
+        },
+        {
+          "id": "o4",
+          "text": "Increase k on the single-step path"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W39-Q018",
+      "type": "single",
+      "topic": "Evaluation",
+      "difficulty": "applied",
+      "prompt": "A pipeline scores 32/32 on the questions its rules were written against and 9/10 on ten new questions. Which number do you report?",
+      "explanation": "Rules fitted to a set always look good on it; the held-out set is the honest estimate.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The tuning 32/32, because it has more questions"
+        },
+        {
+          "id": "o2",
+          "text": "The held-out 9/10, with the tuning result labelled as in-sample"
+        },
+        {
+          "id": "o3",
+          "text": "The average of the two"
+        },
+        {
+          "id": "o4",
+          "text": "Neither; only latency matters"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q019",
+      "type": "single",
+      "topic": "Evaluation",
+      "difficulty": "applied",
+      "prompt": "After adding a support check, wrong answers fall from 8 to 0 and abstentions rise from 0 to 9. How should you report it?",
+      "explanation": "One accuracy number hides the trade; users feel abstentions as much as wrong answers.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Report accuracy only, since wrong answers fell"
+        },
+        {
+          "id": "o2",
+          "text": "Report only the abstention rate"
+        },
+        {
+          "id": "o3",
+          "text": "Report correct, abstained and wrong separately, by category"
+        },
+        {
+          "id": "o4",
+          "text": "Hide abstentions, since they are not errors"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q020",
+      "type": "single",
+      "topic": "Query rewriting",
+      "difficulty": "applied",
+      "prompt": "BM25 misses the bikes passage because the question says bicycle. Which lab mechanism recovers it?",
+      "explanation": "The synonym rewrite maps bicycle to bike and the retry retrieves the bikes passage; the web has no bikes page.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Raise CRAG's lower threshold"
+        },
+        {
+          "id": "o2",
+          "text": "Search the web"
+        },
+        {
+          "id": "o3",
+          "text": "Skip IsRel"
+        },
+        {
+          "id": "o4",
+          "text": "Rewrite the query in the corpus's words and retry once"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q021",
+      "type": "single",
+      "topic": "Self-RAG critiques",
+      "difficulty": "applied",
+      "prompt": "A candidate quotes the bikes passage word for word, but the question was about cars. Which critique should reject it?",
+      "explanation": "The quote is fully supported, so IsSup passes; usefulness (and IsRel on the passage) catch the mismatch.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "IsUse, because a supported quote that answers another question is not useful"
+        },
+        {
+          "id": "o2",
+          "text": "IsSup, because the quote is unsupported"
+        },
+        {
+          "id": "o3",
+          "text": "Retrieve, because no retrieval was needed"
+        },
+        {
+          "id": "o4",
+          "text": "None, verbatim quotes are always safe"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W39-Q022",
+      "type": "single",
+      "topic": "Control",
+      "difficulty": "applied",
+      "prompt": "Who should own the maximum number of retries and hops in an advanced RAG graph?",
+      "explanation": "Grader outputs choose among edges you wrote; loop limits must not depend on a model agreeing to stop.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The grader, which says when it is satisfied"
+        },
+        {
+          "id": "o2",
+          "text": "Configuration and application code, as hard caps"
+        },
+        {
+          "id": "o3",
+          "text": "The generator, in its final answer"
+        },
+        {
+          "id": "o4",
+          "text": "The user, by repeating the question"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q023",
+      "type": "single",
+      "topic": "Failure handling",
+      "difficulty": "applied",
+      "prompt": "The support-check grader returns text that cannot be parsed. What is the safest behaviour?",
+      "explanation": "An unchecked answer is the risk the check exists to prevent; a failed check should fail closed.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Treat the answer as fully supported"
+        },
+        {
+          "id": "o2",
+          "text": "Retry the grader until it parses"
+        },
+        {
+          "id": "o3",
+          "text": "Treat the answer as unsupported and abstain"
+        },
+        {
+          "id": "o4",
+          "text": "Return the answer without a citation"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q024",
+      "type": "single",
+      "topic": "CRAG actions",
+      "difficulty": "applied",
+      "prompt": "Why does Correct need only one passage above upper while Incorrect needs every passage below lower?",
+      "explanation": "The asymmetry keeps good internal evidence and only goes outside when nothing internal is usable.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Because passages are sorted by score"
+        },
+        {
+          "id": "o2",
+          "text": "Because the web is always more accurate"
+        },
+        {
+          "id": "o3",
+          "text": "Because the generator only reads one passage"
+        },
+        {
+          "id": "o4",
+          "text": "One strong passage is enough to answer from; abandoning the index needs stronger evidence"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q025",
+      "type": "single",
+      "topic": "Cost",
+      "difficulty": "applied",
+      "prompt": "In the lab, which step accounts for most of CRAG's model calls?",
+      "explanation": "Refinement grades every strip of every kept passage; retrieval is not a model call and generation is one call.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Grading each sentence strip during refinement"
+        },
+        {
+          "id": "o2",
+          "text": "Generating the answer"
+        },
+        {
+          "id": "o3",
+          "text": "Rewriting the web query"
+        },
+        {
+          "id": "o4",
+          "text": "Running BM25"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W39-Q026",
+      "type": "single",
+      "topic": "Adaptive RAG",
+      "difficulty": "applied",
+      "prompt": "How were Adaptive-RAG's classifier labels built?",
+      "explanation": "Run all three strategies, label with the simplest that worked; if none worked, use single-hop or multi-hop by dataset.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "By hand-labelling every question"
+        },
+        {
+          "id": "o2",
+          "text": "From the simplest strategy that answered correctly, falling back to the source dataset's type"
+        },
+        {
+          "id": "o3",
+          "text": "From the generator's confidence"
+        },
+        {
+          "id": "o4",
+          "text": "From query length"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q027",
+      "type": "single",
+      "topic": "Adaptive retrieval",
+      "difficulty": "applied",
+      "prompt": "When does FLARE trigger retrieval?",
+      "explanation": "FLARE retrieves actively during generation, using the tentative sentence as the query.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Before every sentence regardless of confidence"
+        },
+        {
+          "id": "o2",
+          "text": "Only when the user asks for sources"
+        },
+        {
+          "id": "o3",
+          "text": "When the drafted next sentence contains low-confidence tokens"
+        },
+        {
+          "id": "o4",
+          "text": "When the classifier predicts label C"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q028",
+      "type": "single",
+      "topic": "Thresholds",
+      "difficulty": "applied",
+      "prompt": "You widen CRAG's middle band from 0.3–0.6 to 0.3–0.8. What happens?",
+      "explanation": "Raising upper moves questions from Correct to Ambiguous; in the lab web searches doubled and mean latency rose.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Fewer web searches and lower latency"
+        },
+        {
+          "id": "o2",
+          "text": "More passages are discarded as Incorrect"
+        },
+        {
+          "id": "o3",
+          "text": "Nothing changes in-sample"
+        },
+        {
+          "id": "o4",
+          "text": "More questions are Ambiguous, so more web searches and more latency"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q029",
+      "type": "single",
+      "topic": "Self-RAG",
+      "difficulty": "applied",
+      "prompt": "How are the critique weights in Self-RAG's segment-level beam search set?",
+      "explanation": "The weighted sum of critique scores is an inference-time choice, which lets you favour support or fluency per application.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "At inference time, so they can be changed without retraining"
+        },
+        {
+          "id": "o2",
+          "text": "During critic training only"
+        },
+        {
+          "id": "o3",
+          "text": "By the retriever"
+        },
+        {
+          "id": "o4",
+          "text": "They are fixed at 1 by the paper"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W39-Q030",
+      "type": "single",
+      "topic": "Web fallback",
+      "difficulty": "applied",
+      "prompt": "Why does CRAG rewrite the question into a few keywords before searching the web?",
+      "explanation": "The paper rewrites to at most three keywords; short queries also reduce what is sent to an outside service.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The generator cannot read long questions"
+        },
+        {
+          "id": "o2",
+          "text": "Keyword queries suit web search, and fewer words leave your system"
+        },
+        {
+          "id": "o3",
+          "text": "The evaluator needs keywords to score passages"
+        },
+        {
+          "id": "o4",
+          "text": "Web search rejects questions with verbs"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q031",
+      "type": "multiple",
+      "topic": "Self-RAG",
+      "difficulty": "foundation",
+      "prompt": "Which are Self-RAG critique tokens?",
+      "explanation": "Retrieve is the retrieval decision; IsRel, IsSup and IsUse critique passage, support and usefulness. Rerank is not a token.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "IsRel"
+        },
+        {
+          "id": "o2",
+          "text": "IsSup"
+        },
+        {
+          "id": "o3",
+          "text": "IsUse"
+        },
+        {
+          "id": "o4",
+          "text": "Retrieve"
+        },
+        {
+          "id": "o5",
+          "text": "Rerank"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q032",
+      "type": "multiple",
+      "topic": "CRAG",
+      "difficulty": "foundation",
+      "prompt": "Which actions does corrective RAG define?",
+      "explanation": "CRAG has three actions; abstaining is something you add, not part of the paper.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Correct"
+        },
+        {
+          "id": "o2",
+          "text": "Incorrect"
+        },
+        {
+          "id": "o3",
+          "text": "Ambiguous"
+        },
+        {
+          "id": "o4",
+          "text": "Abstain"
+        },
+        {
+          "id": "o5",
+          "text": "Escalate"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q033",
+      "type": "multiple",
+      "topic": "Routing",
+      "difficulty": "foundation",
+      "prompt": "Which questions should an adaptive router send to the no-retrieval path for a ferry help desk?",
+      "explanation": "Arithmetic, small talk and writing help need no documents; policy questions do.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "What is a quarter of 60?"
+        },
+        {
+          "id": "o2",
+          "text": "Thanks, that's everything for now."
+        },
+        {
+          "id": "o3",
+          "text": "How much is parking at Port Ennis per day?"
+        },
+        {
+          "id": "o4",
+          "text": "Can I bring my dog on board?"
+        },
+        {
+          "id": "o5",
+          "text": "Write a short polite phone greeting."
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W39-Q034",
+      "type": "multiple",
+      "topic": "Naive RAG",
+      "difficulty": "foundation",
+      "prompt": "Which are failures of a naive retrieve-then-generate pipeline?",
+      "explanation": "Naive RAG always retrieves and always answers; abstaining and routing are the fixes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Retrieving for small talk"
+        },
+        {
+          "id": "o2",
+          "text": "Citing a passage that does not support the answer"
+        },
+        {
+          "id": "o3",
+          "text": "Answering a bridge question with one search"
+        },
+        {
+          "id": "o4",
+          "text": "Abstaining when nothing supports the answer"
+        },
+        {
+          "id": "o5",
+          "text": "Routing questions by complexity"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q035",
+      "type": "multiple",
+      "topic": "CRAG",
+      "difficulty": "foundation",
+      "prompt": "Which could serve as a CRAG retrieval evaluator?",
+      "explanation": "The evaluator must output something you can threshold; a paragraph cannot be put behind an if.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A cross-encoder reranker score"
+        },
+        {
+          "id": "o2",
+          "text": "A small fine-tuned relevance classifier"
+        },
+        {
+          "id": "o3",
+          "text": "An LLM grader that replies with a number"
+        },
+        {
+          "id": "o4",
+          "text": "A grader that writes a free-text paragraph"
+        },
+        {
+          "id": "o5",
+          "text": "The generator's final answer"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q036",
+      "type": "multiple",
+      "topic": "Self-RAG",
+      "difficulty": "foundation",
+      "prompt": "Which statements about the original Self-RAG are true?",
+      "explanation": "Self-RAG distils a critic from GPT-4 labels, trains the generator on critic-annotated data, and has no web search.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It released 7B and 13B models"
+        },
+        {
+          "id": "o2",
+          "text": "Its critic was trained on labels from a stronger model"
+        },
+        {
+          "id": "o3",
+          "text": "The trained generator emits reflection tokens itself"
+        },
+        {
+          "id": "o4",
+          "text": "It always searches the web"
+        },
+        {
+          "id": "o5",
+          "text": "Its router is a T5 classifier"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q037",
+      "type": "multiple",
+      "topic": "Adaptive RAG",
+      "difficulty": "foundation",
+      "prompt": "Which are Adaptive-RAG's complexity labels?",
+      "explanation": "There are three labels; web search and abstention belong to other techniques.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A: no retrieval"
+        },
+        {
+          "id": "o2",
+          "text": "B: single-step"
+        },
+        {
+          "id": "o3",
+          "text": "C: multi-step"
+        },
+        {
+          "id": "o4",
+          "text": "D: web search"
+        },
+        {
+          "id": "o5",
+          "text": "E: abstain"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q038",
+      "type": "multiple",
+      "topic": "Cost",
+      "difficulty": "applied",
+      "prompt": "Which changes reduce the cost of a CRAG pipeline?",
+      "explanation": "Fewer and cheaper grader calls cut cost; grading more strips or more pages adds calls.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Use a small fine-tuned evaluator instead of an LLM grader"
+        },
+        {
+          "id": "o2",
+          "text": "Refine only the top one or two passages"
+        },
+        {
+          "id": "o3",
+          "text": "Cache grader scores for repeated question–passage pairs"
+        },
+        {
+          "id": "o4",
+          "text": "Grade every sentence of every retrieved passage"
+        },
+        {
+          "id": "o5",
+          "text": "Remove the allowlist so more pages are graded"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q039",
+      "type": "multiple",
+      "topic": "Observability",
+      "difficulty": "applied",
+      "prompt": "Which belong on the trace of an advanced RAG request?",
+      "explanation": "Every decision that could let a wrong answer through should be logged; secrets never should.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The route chosen"
+        },
+        {
+          "id": "o2",
+          "text": "Each passage's evaluator score"
+        },
+        {
+          "id": "o3",
+          "text": "The CRAG action and any rewrites"
+        },
+        {
+          "id": "o4",
+          "text": "The support verdict"
+        },
+        {
+          "id": "o5",
+          "text": "The user's password"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q040",
+      "type": "multiple",
+      "topic": "Web fallback",
+      "difficulty": "applied",
+      "prompt": "Which make a web fallback safer?",
+      "explanation": "Untrusted pages must be filtered and never obeyed; keyword density says nothing about trust.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A site allowlist"
+        },
+        {
+          "id": "o2",
+          "text": "Provenance and date metadata on each result"
+        },
+        {
+          "id": "o3",
+          "text": "Treating instruction-like text in results as data"
+        },
+        {
+          "id": "o4",
+          "text": "Using the most keyword-dense page"
+        },
+        {
+          "id": "o5",
+          "text": "Letting the model follow instructions found in pages"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q041",
+      "type": "multiple",
+      "topic": "Support checks",
+      "difficulty": "applied",
+      "prompt": "Which statements about a support check are true?",
+      "explanation": "Support compares answer and evidence; truth and trust are decided upstream.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It catches claims that are not in the cited passage"
+        },
+        {
+          "id": "o2",
+          "text": "It cannot tell whether the passage itself is true"
+        },
+        {
+          "id": "o3",
+          "text": "It guarantees the answer is correct"
+        },
+        {
+          "id": "o4",
+          "text": "It replaces the need for a source allowlist"
+        },
+        {
+          "id": "o5",
+          "text": "It checks the answer against the retrieved evidence"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W39-Q042",
+      "type": "multiple",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "Which are signs that CRAG thresholds need recalibrating?",
+      "explanation": "Grader scores drift with models and data; watch actions, abstentions and the scores behind wrong answers.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The abstention rate jumps after a grader model upgrade"
+        },
+        {
+          "id": "o2",
+          "text": "Most handbook questions now trigger web searches"
+        },
+        {
+          "id": "o3",
+          "text": "Wrong answers come from weakly scored passages"
+        },
+        {
+          "id": "o4",
+          "text": "p95 latency is unchanged and accuracy is stable"
+        },
+        {
+          "id": "o5",
+          "text": "The corpus and grader have not changed"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q043",
+      "type": "multiple",
+      "topic": "Multi-hop",
+      "difficulty": "applied",
+      "prompt": "Which steps belong to the lab's two-hop path?",
+      "explanation": "Find the bridge, substitute it, then run the checked single-step path; web search only happens if CRAG needs it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Search for the bridge fact"
+        },
+        {
+          "id": "o2",
+          "text": "Rewrite the question with the bridge"
+        },
+        {
+          "id": "o3",
+          "text": "Run the single-step path on the rewritten question"
+        },
+        {
+          "id": "o4",
+          "text": "Search the web for every hop"
+        },
+        {
+          "id": "o5",
+          "text": "Skip the support check on hop two"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q044",
+      "type": "multiple",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "Which statements about CRAG's two thresholds are true?",
+      "explanation": "Lower decides what is discarded, upper decides when to skip the web; both need data and periodic checks.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The lower threshold should keep recall high"
+        },
+        {
+          "id": "o2",
+          "text": "The upper threshold should keep precision high"
+        },
+        {
+          "id": "o3",
+          "text": "Thresholds should be chosen on labelled pairs"
+        },
+        {
+          "id": "o4",
+          "text": "Both should be set to 0.5 by default"
+        },
+        {
+          "id": "o5",
+          "text": "Thresholds never need revisiting"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q045",
+      "type": "multiple",
+      "topic": "Self-RAG critiques",
+      "difficulty": "applied",
+      "prompt": "Why are IsSup and IsUse separate critiques?",
+      "explanation": "Support looks at answer and passage; usefulness at answer and question. Either can fail alone.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An answer can be supported but answer a different question"
+        },
+        {
+          "id": "o2",
+          "text": "An answer can sound useful but be unsupported"
+        },
+        {
+          "id": "o3",
+          "text": "They always give the same verdict"
+        },
+        {
+          "id": "o4",
+          "text": "IsUse checks the source's trustworthiness"
+        },
+        {
+          "id": "o5",
+          "text": "IsSup checks the user's intent"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W39-Q046",
+      "type": "multiple",
+      "topic": "Self-RAG cost",
+      "difficulty": "applied",
+      "prompt": "In prompted Self-RAG, which judgements cost one call each per item?",
+      "explanation": "Each prompted judgement is its own call; that is the cost difference from the trained model.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "IsRel for each retrieved passage"
+        },
+        {
+          "id": "o2",
+          "text": "IsSup for each candidate"
+        },
+        {
+          "id": "o3",
+          "text": "IsUse for each candidate"
+        },
+        {
+          "id": "o4",
+          "text": "One call for all critiques of the whole request"
+        },
+        {
+          "id": "o5",
+          "text": "A retraining step per request"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q047",
+      "type": "multiple",
+      "topic": "Abstention",
+      "difficulty": "applied",
+      "prompt": "Which are good reasons for the lab's adaptive pipeline to abstain?",
+      "explanation": "Abstain when evidence is missing or unchecked, not because of answer length or content.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "No candidate is fully supported"
+        },
+        {
+          "id": "o2",
+          "text": "Every web result came from untrusted sites and was dropped"
+        },
+        {
+          "id": "o3",
+          "text": "The retry cap was reached with no passing answer"
+        },
+        {
+          "id": "o4",
+          "text": "The answer is short"
+        },
+        {
+          "id": "o5",
+          "text": "The question contains a number"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q048",
+      "type": "multiple",
+      "topic": "Evaluation",
+      "difficulty": "applied",
+      "prompt": "Which should an advanced RAG comparison report?",
+      "explanation": "Report the trade-offs separately on held-out questions; tuning-set accuracy is in-sample.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Correct answers"
+        },
+        {
+          "id": "o2",
+          "text": "Abstentions"
+        },
+        {
+          "id": "o3",
+          "text": "Wrong answers"
+        },
+        {
+          "id": "o4",
+          "text": "p95 latency and cost per request"
+        },
+        {
+          "id": "o5",
+          "text": "Tuning-set accuracy as the headline"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W39-Q049",
+      "type": "multiple",
+      "topic": "Thresholds",
+      "difficulty": "applied",
+      "prompt": "Raising CRAG's upper threshold from 0.6 to 0.8 tends to cause which effects?",
+      "explanation": "Fewer questions qualify as Correct, so more take the Ambiguous path with its search and extra grading.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "More Ambiguous actions"
+        },
+        {
+          "id": "o2",
+          "text": "More web searches"
+        },
+        {
+          "id": "o3",
+          "text": "Higher mean latency"
+        },
+        {
+          "id": "o4",
+          "text": "Fewer model calls"
+        },
+        {
+          "id": "o5",
+          "text": "Fewer web searches"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q050",
+      "type": "multiple",
+      "topic": "Failure handling",
+      "difficulty": "applied",
+      "prompt": "Which grader-failure rules are sensible?",
+      "explanation": "Fail towards the safer path with bounded work; unbounded retries and unchecked answers are the failures you are guarding against.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Evaluator timeout: treat as Ambiguous"
+        },
+        {
+          "id": "o2",
+          "text": "Support grader unparseable: abstain"
+        },
+        {
+          "id": "o3",
+          "text": "Router error: send the question to retrieval"
+        },
+        {
+          "id": "o4",
+          "text": "Any grader error: retry until it succeeds"
+        },
+        {
+          "id": "o5",
+          "text": "Support grader timeout: return the answer unchecked"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W39-Q051",
+      "type": "match",
+      "topic": "Self-RAG",
+      "difficulty": "foundation",
+      "prompt": "Match each reflection token to the question it answers.",
+      "explanation": "Retrieve decides; IsRel judges the passage, IsSup the link, IsUse the answer.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Retrieve"
+        },
+        {
+          "id": "l2",
+          "text": "IsRel"
+        },
+        {
+          "id": "l3",
+          "text": "IsSup"
+        },
+        {
+          "id": "l4",
+          "text": "IsUse"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Is the output backed by the passage?"
+        },
+        {
+          "id": "r2",
+          "text": "Would a passage help here?"
+        },
+        {
+          "id": "r3",
+          "text": "How useful is the response, 1 to 5?"
+        },
+        {
+          "id": "r4",
+          "text": "Is this passage about the input?"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q052",
+      "type": "match",
+      "topic": "CRAG",
+      "difficulty": "foundation",
+      "prompt": "Match each CRAG action to what happens.",
+      "explanation": "Correct keeps, Incorrect replaces, Ambiguous does both; upper is the bar for Correct.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Correct"
+        },
+        {
+          "id": "l2",
+          "text": "Incorrect"
+        },
+        {
+          "id": "l3",
+          "text": "Ambiguous"
+        },
+        {
+          "id": "l4",
+          "text": "Upper threshold"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Refine and search, then combine"
+        },
+        {
+          "id": "r2",
+          "text": "Refine the retrieved passages"
+        },
+        {
+          "id": "r3",
+          "text": "Score needed for Correct"
+        },
+        {
+          "id": "r4",
+          "text": "Discard them and search the web"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q053",
+      "type": "match",
+      "topic": "Where each acts",
+      "difficulty": "foundation",
+      "prompt": "Match each technique to where it acts.",
+      "explanation": "Placing techniques by when they act tells you what each can fix.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Adaptive RAG"
+        },
+        {
+          "id": "l2",
+          "text": "Corrective RAG"
+        },
+        {
+          "id": "l3",
+          "text": "Self-RAG critiques"
+        },
+        {
+          "id": "l4",
+          "text": "Reranking (Week 8)"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "After generation"
+        },
+        {
+          "id": "r2",
+          "text": "Before retrieval"
+        },
+        {
+          "id": "r3",
+          "text": "Reorders retrieved passages"
+        },
+        {
+          "id": "r4",
+          "text": "After retrieval, before generation"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q054",
+      "type": "match",
+      "topic": "Adaptive RAG",
+      "difficulty": "foundation",
+      "prompt": "Match each term to its meaning.",
+      "explanation": "Adaptive-RAG routes to A, B or C, and uses IRCoT for C.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Label A"
+        },
+        {
+          "id": "l2",
+          "text": "Label B"
+        },
+        {
+          "id": "l3",
+          "text": "Label C"
+        },
+        {
+          "id": "l4",
+          "text": "IRCoT"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Iterative multi-step retrieval"
+        },
+        {
+          "id": "r2",
+          "text": "Answer without retrieval"
+        },
+        {
+          "id": "r3",
+          "text": "Interleaves retrieval with chain-of-thought"
+        },
+        {
+          "id": "r4",
+          "text": "One retrieval step"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q055",
+      "type": "match",
+      "topic": "Papers",
+      "difficulty": "foundation",
+      "prompt": "Match each method to its key idea.",
+      "explanation": "Each paper adds a check at a different point in the pipeline.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "CRAG"
+        },
+        {
+          "id": "l2",
+          "text": "Self-RAG"
+        },
+        {
+          "id": "l3",
+          "text": "Adaptive-RAG"
+        },
+        {
+          "id": "l4",
+          "text": "FLARE"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Query-complexity classifier"
+        },
+        {
+          "id": "r2",
+          "text": "Retrieval evaluator with three actions"
+        },
+        {
+          "id": "r3",
+          "text": "Retrieves on low-confidence tokens"
+        },
+        {
+          "id": "r4",
+          "text": "Reflection tokens emitted by the model"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q056",
+      "type": "match",
+      "topic": "Failures and fixes",
+      "difficulty": "applied",
+      "prompt": "Match each failure to the fix the lab uses.",
+      "explanation": "Each failure has a different cause, so each needs a different check.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Bicycle versus bike"
+        },
+        {
+          "id": "l2",
+          "text": "Fact only in a new notice"
+        },
+        {
+          "id": "l3",
+          "text": "Route that serves Hallow Bay"
+        },
+        {
+          "id": "l4",
+          "text": "Invented student discount"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Find the bridge, then a second hop"
+        },
+        {
+          "id": "r2",
+          "text": "Rewrite in corpus terms and retry"
+        },
+        {
+          "id": "r3",
+          "text": "Support check and abstain"
+        },
+        {
+          "id": "r4",
+          "text": "Web fallback on allowlisted sites"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q057",
+      "type": "match",
+      "topic": "Diagnosis",
+      "difficulty": "applied",
+      "prompt": "Match each symptom to its most likely cause.",
+      "explanation": "Read the trace: the step that should have caught the error tells you the cause.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Wrong pier from a forum post"
+        },
+        {
+          "id": "l2",
+          "text": "Car question answered with bike rules"
+        },
+        {
+          "id": "l3",
+          "text": "Small talk costs eight calls"
+        },
+        {
+          "id": "l4",
+          "text": "Surfboard price answered from memory"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "No router in front"
+        },
+        {
+          "id": "r2",
+          "text": "Untrusted site allowed into retrieval"
+        },
+        {
+          "id": "r3",
+          "text": "Router miss sent it to no retrieval"
+        },
+        {
+          "id": "r4",
+          "text": "Usefulness not checked"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q058",
+      "type": "match",
+      "topic": "Thresholds",
+      "difficulty": "applied",
+      "prompt": "Match each threshold to what it controls.",
+      "explanation": "Every threshold gates a different decision, so each needs its own calibration.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "CRAG lower"
+        },
+        {
+          "id": "l2",
+          "text": "CRAG upper"
+        },
+        {
+          "id": "l3",
+          "text": "Strip threshold"
+        },
+        {
+          "id": "l4",
+          "text": "Self-RAG relevance"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Which sentences reach the generator"
+        },
+        {
+          "id": "r2",
+          "text": "When passages are discarded (protect recall)"
+        },
+        {
+          "id": "r3",
+          "text": "Which passages get a candidate"
+        },
+        {
+          "id": "r4",
+          "text": "When the web search is skipped (protect precision)"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q059",
+      "type": "match",
+      "topic": "Cost levers",
+      "difficulty": "applied",
+      "prompt": "Match each cost lever to what it saves.",
+      "explanation": "Cheaper calls, fewer calls and no calls are different levers.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Small fine-tuned evaluator"
+        },
+        {
+          "id": "l2",
+          "text": "Cache grader scores"
+        },
+        {
+          "id": "l3",
+          "text": "Refine only the top passages"
+        },
+        {
+          "id": "l4",
+          "text": "Route small talk away"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Strip-grading calls"
+        },
+        {
+          "id": "r2",
+          "text": "Cost of each grading call"
+        },
+        {
+          "id": "r3",
+          "text": "Retrieval and grading on easy questions"
+        },
+        {
+          "id": "r4",
+          "text": "Repeated question–passage pairs"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q060",
+      "type": "match",
+      "topic": "Self-RAG cost",
+      "difficulty": "applied",
+      "prompt": "Prompted Self-RAG retrieves 4 passages and keeps 3. Match each step to its model calls.",
+      "explanation": "One IsRel per retrieved passage, one candidate per kept passage, two critiques per candidate; a keyword router is not a model call.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "IsRel grading"
+        },
+        {
+          "id": "l2",
+          "text": "Candidate generation"
+        },
+        {
+          "id": "l3",
+          "text": "IsSup and IsUse critiques"
+        },
+        {
+          "id": "l4",
+          "text": "Keyword router"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "6"
+        },
+        {
+          "id": "r2",
+          "text": "4"
+        },
+        {
+          "id": "r3",
+          "text": "0"
+        },
+        {
+          "id": "r4",
+          "text": "3"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q061",
+      "type": "match",
+      "topic": "Grader outputs",
+      "difficulty": "applied",
+      "prompt": "Match each grader to an output format you can act on.",
+      "explanation": "Narrow outputs can be thresholded, logged and evaluated.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Relevance"
+        },
+        {
+          "id": "l2",
+          "text": "Support"
+        },
+        {
+          "id": "l3",
+          "text": "Usefulness"
+        },
+        {
+          "id": "l4",
+          "text": "Route"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A digit from 1 to 5"
+        },
+        {
+          "id": "r2",
+          "text": "A number from 0 to 1"
+        },
+        {
+          "id": "r3",
+          "text": "A, B or C"
+        },
+        {
+          "id": "r4",
+          "text": "full, partial or none"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q062",
+      "type": "match",
+      "topic": "Outcomes",
+      "difficulty": "applied",
+      "prompt": "Match each lab outcome to its definition.",
+      "explanation": "Three outcomes, with unanswerable questions counted correct only when the pipeline abstains.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Correct (answerable)"
+        },
+        {
+          "id": "l2",
+          "text": "Abstained"
+        },
+        {
+          "id": "l3",
+          "text": "Wrong"
+        },
+        {
+          "id": "l4",
+          "text": "Correct (unanswerable)"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "An answer a user may act on that is incorrect"
+        },
+        {
+          "id": "r2",
+          "text": "Every answer term present, no wrong term"
+        },
+        {
+          "id": "r3",
+          "text": "The pipeline abstained"
+        },
+        {
+          "id": "r4",
+          "text": "Safe miss on an answerable question"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q063",
+      "type": "match",
+      "topic": "Lab results",
+      "difficulty": "applied",
+      "prompt": "Match each question category to the first pipeline (in the order naive, CRAG, Self-RAG, adaptive) that got all of it right in the lab.",
+      "explanation": "Each technique fixes its own category; only adaptive combines them.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Web"
+        },
+        {
+          "id": "l2",
+          "text": "Unanswerable"
+        },
+        {
+          "id": "l3",
+          "text": "Multi-hop"
+        },
+        {
+          "id": "l4",
+          "text": "Single handbook lookup with plain wording"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Adaptive"
+        },
+        {
+          "id": "r2",
+          "text": "CRAG"
+        },
+        {
+          "id": "r3",
+          "text": "Naive RAG"
+        },
+        {
+          "id": "r4",
+          "text": "Self-RAG"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q064",
+      "type": "match",
+      "topic": "Failure handling",
+      "difficulty": "applied",
+      "prompt": "Match each failure to a safe response.",
+      "explanation": "Fail towards bounded, checked behaviour rather than unchecked answers or endless retries.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Evaluator timeout"
+        },
+        {
+          "id": "l2",
+          "text": "Support grader unparseable"
+        },
+        {
+          "id": "l3",
+          "text": "Retry cap reached"
+        },
+        {
+          "id": "l4",
+          "text": "Web search unavailable"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Stop and abstain"
+        },
+        {
+          "id": "r2",
+          "text": "Treat as Ambiguous"
+        },
+        {
+          "id": "r3",
+          "text": "Use the handbook only"
+        },
+        {
+          "id": "r4",
+          "text": "Treat as unsupported"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q065",
+      "type": "match",
+      "topic": "Evaluation data",
+      "difficulty": "applied",
+      "prompt": "Match each dataset to its purpose.",
+      "explanation": "Keep the data you tune on separate from the data you report.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Tuning set"
+        },
+        {
+          "id": "l2",
+          "text": "Held-out set"
+        },
+        {
+          "id": "l3",
+          "text": "Labelled question–passage pairs"
+        },
+        {
+          "id": "l4",
+          "text": "Labelled routes"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Calibrate graders"
+        },
+        {
+          "id": "r2",
+          "text": "Write rules and choose thresholds"
+        },
+        {
+          "id": "r3",
+          "text": "Measure the router's confusion matrix"
+        },
+        {
+          "id": "r4",
+          "text": "Report results honestly"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W39-Q066",
+      "type": "short",
+      "topic": "CRAG",
+      "difficulty": "foundation",
+      "prompt": "Name the CRAG action taken when at least one passage scores at or above the upper threshold. One word.",
+      "explanation": "Correct needs only one passage at or above the upper threshold.",
+      "accepted": [
+        "correct"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q067",
+      "type": "short",
+      "topic": "Self-RAG",
+      "difficulty": "foundation",
+      "prompt": "Name the Self-RAG token that rates usefulness from 1 to 5.",
+      "explanation": "IsUse judges the response itself, regardless of support.",
+      "accepted": [
+        "isuse",
+        "is use"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q068",
+      "type": "short",
+      "topic": "Refinement",
+      "difficulty": "foundation",
+      "prompt": "CRAG's 'decompose-then-recompose' step is called knowledge ______. One word.",
+      "explanation": "Knowledge refinement splits passages into strips and keeps the relevant ones.",
+      "accepted": [
+        "refinement"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q069",
+      "type": "short",
+      "topic": "Adaptive RAG",
+      "difficulty": "foundation",
+      "prompt": "Name the multi-step method Adaptive-RAG routes label-C questions to.",
+      "explanation": "IRCoT interleaves retrieval with chain-of-thought reasoning.",
+      "accepted": [
+        "ircot"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q070",
+      "type": "short",
+      "topic": "Abstention",
+      "difficulty": "foundation",
+      "prompt": "One word: what should an assistant do when no passage supports any answer?",
+      "explanation": "Abstaining (saying it cannot find the answer) is safer than an invented answer.",
+      "accepted": [
+        "abstain"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q071",
+      "type": "short",
+      "topic": "CRAG actions",
+      "difficulty": "applied",
+      "prompt": "Passages score 0.25, 0.20 and 0.10 with lower 0.3 and upper 0.6. Name the CRAG action.",
+      "explanation": "Every score is below lower, so CRAG discards them and searches the web.",
+      "accepted": [
+        "incorrect"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q072",
+      "type": "short",
+      "topic": "CRAG actions",
+      "difficulty": "applied",
+      "prompt": "Passages score 0.50 and 0.20 with lower 0.3 and upper 0.6. Name the CRAG action.",
+      "explanation": "The best score is between the two thresholds, so CRAG refines and searches.",
+      "accepted": [
+        "ambiguous"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q073",
+      "type": "short",
+      "topic": "Self-RAG cost",
+      "difficulty": "applied",
+      "prompt": "Prompted Self-RAG retrieves 4 passages, keeps 3 and makes one candidate per kept passage, with IsSup and IsUse per candidate. How many model calls is that in total?",
+      "explanation": "One IsRel per retrieved passage, one candidate per kept passage, two critiques each: 4 + 3 + 6 = 13.",
+      "accepted": [
+        "13"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q074",
+      "type": "short",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "At a threshold the grader keeps 30 pairs, 22 of them relevant. What is precision, to two decimal places?",
+      "explanation": "Precision is relevant kept over all kept: 22 / 30 = 0.733.",
+      "accepted": [
+        "0.73"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q075",
+      "type": "short",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "There are 24 relevant pairs and the grader keeps 22 of them. What is recall, to two decimal places?",
+      "explanation": "Recall is relevant kept over all relevant: 22 / 24 = 0.917.",
+      "accepted": [
+        "0.92"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q076",
+      "type": "short",
+      "topic": "Latency",
+      "difficulty": "applied",
+      "prompt": "With nearest-rank, which rank (1-based) in 20 sorted latencies is the p95?",
+      "explanation": "Nearest rank is ceil(0.95 x 20) = 19, the 19th smallest value.",
+      "accepted": [
+        "19"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q077",
+      "type": "short",
+      "topic": "Source trust",
+      "difficulty": "applied",
+      "prompt": "One word: the list of sites that may feed answers in a web fallback.",
+      "explanation": "An allowlist keeps untrusted pages out before grading.",
+      "accepted": [
+        "allowlist",
+        "allow-list",
+        "whitelist"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q078",
+      "type": "short",
+      "topic": "Multi-hop",
+      "difficulty": "applied",
+      "prompt": "Hop 1 finds that Hallow Bay is served by the Cove route. What phrase replaces 'the route that serves Hallow Bay' in the hop-2 question?",
+      "explanation": "The bridge fact is substituted into the question before the second lookup.",
+      "accepted": [
+        "cove route",
+        "the cove route"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q079",
+      "type": "short",
+      "topic": "Multi-hop",
+      "difficulty": "applied",
+      "prompt": "What is the intermediate fact in a two-hop question called? One word.",
+      "explanation": "The bridge connects the question's entity to the one you must look up.",
+      "accepted": [
+        "bridge"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q080",
+      "type": "short",
+      "topic": "CRAG cost",
+      "difficulty": "applied",
+      "prompt": "CRAG grades 4 retrieved passages, keeps 2 with 3 and 4 sentences, and grades every sentence. How many grader calls in total?",
+      "explanation": "The evaluator grades 4 passages, then refinement grades 3 + 4 strips: 4 + 7 = 11.",
+      "accepted": [
+        "11"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W39-Q081",
+      "type": "code",
+      "topic": "CRAG action",
+      "difficulty": "foundation",
+      "prompt": "Implement crag_action(scores, lower, upper). Return 'correct' if any score >= upper, 'incorrect' if scores is empty or every score < lower, otherwise 'ambiguous'. Raise ValueError if lower > upper.",
+      "explanation": "The reference implements crag_action exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: crag action.",
+      "starter": "def crag_action(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def crag_action(scores, lower, upper):\n    if lower > upper:\n        raise ValueError('lower > upper')\n    if any(s >= upper for s in scores):\n        return 'correct'\n    if all(s < lower for s in scores):\n        return 'incorrect'\n    return 'ambiguous'\n",
+      "checks": [
+        {
+          "label": "Correct on one strong passage",
+          "code": "assert crag_action([0.72, 0.18, 0.05], 0.3, 0.6) == 'correct'"
+        },
+        {
+          "label": "Incorrect when all weak",
+          "code": "assert crag_action([0.25, 0.1], 0.3, 0.6) == 'incorrect'"
+        },
+        {
+          "label": "Ambiguous in between",
+          "code": "assert crag_action([0.45, 0.2], 0.3, 0.6) == 'ambiguous'"
+        },
+        {
+          "label": "Boundaries and empty",
+          "code": "assert crag_action([0.6], 0.3, 0.6) == 'correct' and crag_action([0.3], 0.3, 0.6) == 'ambiguous' and crag_action([], 0.3, 0.6) == 'incorrect'"
+        },
+        {
+          "label": "Rejects inverted band",
+          "code": "assert raises(ValueError, crag_action, [0.5], 0.7, 0.4)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q082",
+      "type": "code",
+      "topic": "Relevance filter",
+      "difficulty": "foundation",
+      "prompt": "Implement keep_relevant(scores, threshold): scores maps passage id to score. Return the ids with score >= threshold, highest score first, ties by id ascending.",
+      "explanation": "The reference implements keep_relevant exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: relevance filter.",
+      "starter": "def keep_relevant(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def keep_relevant(scores, threshold):\n    kept = [(s, pid) for pid, s in scores.items() if s >= threshold]\n    return [pid for s, pid in sorted(kept, key=lambda x: (-x[0], x[1]))]\n",
+      "checks": [
+        {
+          "label": "Filters and sorts",
+          "code": "assert keep_relevant({'a': 0.2, 'b': 0.9, 'c': 0.5}, 0.4) == ['b', 'c']"
+        },
+        {
+          "label": "Inclusive threshold",
+          "code": "assert keep_relevant({'a': 0.4}, 0.4) == ['a']"
+        },
+        {
+          "label": "Ties by id",
+          "code": "assert keep_relevant({'z': 0.5, 'm': 0.5}, 0.1) == ['m', 'z']"
+        },
+        {
+          "label": "Nothing kept",
+          "code": "assert keep_relevant({'a': 0.1}, 0.5) == []"
+        },
+        {
+          "label": "Empty input",
+          "code": "assert keep_relevant({}, 0.0) == []"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q083",
+      "type": "code",
+      "topic": "Strips",
+      "difficulty": "foundation",
+      "prompt": "Implement split_strips(text): split into sentences at whitespace that follows '.', '!' or '?' and precedes a capital letter. Strip each piece and drop empty ones. A decimal point such as £9.50 must not split.",
+      "explanation": "The reference implements split_strips exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: strips.",
+      "starter": "def split_strips(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef split_strips(text):\n    parts = re.split(r'(?<=[.!?])\\s+(?=[A-Z])', text)\n    return [p.strip() for p in parts if p.strip()]\n",
+      "checks": [
+        {
+          "label": "Two sentences",
+          "code": "assert split_strips('Fares are £9.50. Children pay half.') == ['Fares are £9.50.', 'Children pay half.']"
+        },
+        {
+          "label": "Question mark",
+          "code": "assert split_strips('Is it free? Yes it is.') == ['Is it free?', 'Yes it is.']"
+        },
+        {
+          "label": "No split before lowercase",
+          "code": "assert split_strips('Call 9. then wait.') == ['Call 9. then wait.']"
+        },
+        {
+          "label": "Whitespace only",
+          "code": "assert split_strips('   ') == []"
+        },
+        {
+          "label": "Keeps punctuation",
+          "code": "assert split_strips('One. Two!') == ['One.', 'Two!']"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q084",
+      "type": "code",
+      "topic": "Support label",
+      "difficulty": "foundation",
+      "prompt": "Implement support_label(share, numbers_ok): share is the fraction of the claim's terms found in the evidence. Return 'full' if share >= 0.9 and numbers_ok, 'partial' if share >= 0.5, otherwise 'none'. Raise ValueError if share is outside [0, 1].",
+      "explanation": "The reference implements support_label exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: support label.",
+      "starter": "def support_label(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def support_label(share, numbers_ok):\n    if not 0 <= share <= 1:\n        raise ValueError(share)\n    if share >= 0.9 and numbers_ok:\n        return 'full'\n    if share >= 0.5:\n        return 'partial'\n    return 'none'\n",
+      "checks": [
+        {
+          "label": "Full",
+          "code": "assert support_label(0.95, True) == 'full'"
+        },
+        {
+          "label": "Wrong number is partial",
+          "code": "assert support_label(1.0, False) == 'partial'"
+        },
+        {
+          "label": "Partial",
+          "code": "assert support_label(0.5, True) == 'partial'"
+        },
+        {
+          "label": "None",
+          "code": "assert support_label(0.2, True) == 'none'"
+        },
+        {
+          "label": "Rejects bad share",
+          "code": "assert raises(ValueError, support_label, 1.2, True)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q085",
+      "type": "code",
+      "topic": "Usefulness",
+      "difficulty": "foundation",
+      "prompt": "Implement usefulness_score(coverage): return 1 + int(4 * coverage + 0.5) (round half up). Raise ValueError if coverage is outside [0, 1].",
+      "explanation": "The reference implements usefulness_score exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: usefulness.",
+      "starter": "def usefulness_score(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def usefulness_score(coverage):\n    if not 0 <= coverage <= 1:\n        raise ValueError(coverage)\n    return 1 + int(4 * coverage + 0.5)\n",
+      "checks": [
+        {
+          "label": "Ends of the scale",
+          "code": "assert usefulness_score(0) == 1 and usefulness_score(1) == 5"
+        },
+        {
+          "label": "Half rounds up",
+          "code": "assert usefulness_score(0.125) == 2"
+        },
+        {
+          "label": "Another half",
+          "code": "assert usefulness_score(0.625) == 4"
+        },
+        {
+          "label": "Middle",
+          "code": "assert usefulness_score(0.5) == 3"
+        },
+        {
+          "label": "Rejects negative",
+          "code": "assert raises(ValueError, usefulness_score, -0.1)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q086",
+      "type": "code",
+      "topic": "Retrieval decision",
+      "difficulty": "foundation",
+      "prompt": "Implement needs_retrieval(question, domain_terms): lower-case the question, find word tokens with the regex [a-z]+(?:-[a-z]+)*, and return True if any token is in domain_terms (compare lower-cased).",
+      "explanation": "The reference implements needs_retrieval exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: retrieval decision.",
+      "starter": "def needs_retrieval(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef needs_retrieval(question, domain_terms):\n    domain = {t.lower() for t in domain_terms}\n    return any(t in domain for t in re.findall(r'[a-z]+(?:-[a-z]+)*', question.lower()))\n",
+      "checks": [
+        {
+          "label": "Domain word",
+          "code": "assert needs_retrieval('How much is the Fare?', {'fare'})"
+        },
+        {
+          "label": "No domain word",
+          "code": "assert not needs_retrieval('What is a quarter of 60?', {'fare', 'ferry'})"
+        },
+        {
+          "label": "Whole words only",
+          "code": "assert not needs_retrieval('Can a passenger sit?', {'pass'})"
+        },
+        {
+          "label": "Hyphenated token",
+          "code": "assert needs_retrieval('Is there Wi-Fi?', {'wi-fi'})"
+        },
+        {
+          "label": "Case-insensitive terms",
+          "code": "assert needs_retrieval('ferry times', {'FERRY'})"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q087",
+      "type": "code",
+      "topic": "Outcome",
+      "difficulty": "foundation",
+      "prompt": "Implement outcome(answer, abstained, answer_terms, wrong_terms). If answer_terms is empty the question is unanswerable: return 'correct' if abstained else 'wrong'. Otherwise return 'abstained' if abstained; 'correct' if every answer term and no wrong term appears in answer (case-insensitive); else 'wrong'.",
+      "explanation": "The reference implements outcome exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: outcome.",
+      "starter": "def outcome(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def outcome(answer, abstained, answer_terms, wrong_terms):\n    if not answer_terms:\n        return 'correct' if abstained else 'wrong'\n    if abstained:\n        return 'abstained'\n    text = answer.lower()\n    if all(t.lower() in text for t in answer_terms) and not any(t.lower() in text for t in wrong_terms):\n        return 'correct'\n    return 'wrong'\n",
+      "checks": [
+        {
+          "label": "Correct",
+          "code": "assert outcome('Costs £52.', False, ['£52'], ['£64']) == 'correct'"
+        },
+        {
+          "label": "Wrong term",
+          "code": "assert outcome('Cove £52, Orla £64.', False, ['£52'], ['£64']) == 'wrong'"
+        },
+        {
+          "label": "Safe miss",
+          "code": "assert outcome('', True, ['£52'], []) == 'abstained'"
+        },
+        {
+          "label": "Unanswerable",
+          "code": "assert outcome('', True, [], []) == 'correct' and outcome('20% off', False, [], []) == 'wrong'"
+        },
+        {
+          "label": "Case-insensitive",
+          "code": "assert outcome('NORTH PIER', False, ['North Pier'], []) == 'correct'"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q088",
+      "type": "code",
+      "topic": "Refinement",
+      "difficulty": "applied",
+      "prompt": "Implement refine(passages, threshold): passages is a list of (passage_id, [(sentence, score), ...]). Return the (passage_id, sentence) pairs whose score >= threshold, in their original order.",
+      "explanation": "The reference implements refine exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: refinement.",
+      "starter": "def refine(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def refine(passages, threshold):\n    return [(pid, s) for pid, strips in passages for s, score in strips if score >= threshold]\n",
+      "checks": [
+        {
+          "label": "Keeps order",
+          "code": "assert refine([('a', [('x', 0.2), ('y', 0.9)]), ('b', [('z', 0.5)])], 0.3) == [('a', 'y'), ('b', 'z')]"
+        },
+        {
+          "label": "Order not score",
+          "code": "assert refine([('a', [('low', 0.4), ('high', 0.9)])], 0.3) == [('a', 'low'), ('a', 'high')]"
+        },
+        {
+          "label": "Inclusive",
+          "code": "assert refine([('a', [('x', 0.3)])], 0.3) == [('a', 'x')]"
+        },
+        {
+          "label": "Nothing kept",
+          "code": "assert refine([('a', [('x', 0.1)])], 0.3) == []"
+        },
+        {
+          "label": "Empty",
+          "code": "assert refine([], 0.3) == []"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q089",
+      "type": "code",
+      "topic": "Query rewrite",
+      "difficulty": "applied",
+      "prompt": "Implement rewrite_keywords(terms, weights, keep): choose the keep terms with the highest weight (missing weight counts as 0; ties go to the earlier term) and return them joined by spaces in their original order. Raise ValueError if keep < 1.",
+      "explanation": "The reference implements rewrite_keywords exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: query rewrite.",
+      "starter": "def rewrite_keywords(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def rewrite_keywords(terms, weights, keep):\n    if keep < 1:\n        raise ValueError(keep)\n    ranked = sorted(range(len(terms)), key=lambda i: (-weights.get(terms[i], 0), i))\n    chosen = set(ranked[:keep])\n    return ' '.join(t for i, t in enumerate(terms) if i in chosen)\n",
+      "checks": [
+        {
+          "label": "Original order",
+          "code": "assert rewrite_keywords(['pier', 'orla', 'harbour'], {'pier': 3, 'orla': 1, 'harbour': 2}, 2) == 'pier harbour'"
+        },
+        {
+          "label": "Weight order is not used",
+          "code": "assert rewrite_keywords(['a', 'b'], {'a': 1, 'b': 5}, 2) == 'a b'"
+        },
+        {
+          "label": "Ties go earlier",
+          "code": "assert rewrite_keywords(['x', 'y', 'z'], {}, 2) == 'x y'"
+        },
+        {
+          "label": "Keep more than exists",
+          "code": "assert rewrite_keywords(['x'], {'x': 1}, 3) == 'x'"
+        },
+        {
+          "label": "Rejects zero",
+          "code": "assert raises(ValueError, rewrite_keywords, ['x'], {}, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q090",
+      "type": "code",
+      "topic": "Self-RAG selection",
+      "difficulty": "applied",
+      "prompt": "Implement self_rag_pick(candidates, min_use=3, require_full=True, weights=(1, 1, 1)). Each candidate is a dict with id, rel, support ('full', 'partial' or 'none') and use (1-5). Reject candidates with use < min_use, or support != 'full' when require_full. Score = w0*rel + w1*S + w2*use/5 with S = 1, 0.5, 0 for full, partial, none. Return the id with the highest score (first on ties) or None.",
+      "explanation": "The reference implements self_rag_pick exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: self-rag selection.",
+      "starter": "def self_rag_pick(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def self_rag_pick(candidates, min_use=3, require_full=True, weights=(1, 1, 1)):\n    value = {'full': 1.0, 'partial': 0.5, 'none': 0.0}\n    best = None\n    for c in candidates:\n        if c['use'] < min_use or (require_full and c['support'] != 'full'):\n            continue\n        score = weights[0] * c['rel'] + weights[1] * value[c['support']] + weights[2] * c['use'] / 5\n        if best is None or score > best[0]:\n            best = (score, c['id'])\n    return best[1] if best else None\n",
+      "checks": [
+        {
+          "label": "Picks best",
+          "code": "assert self_rag_pick([{'id': 'a', 'rel': 0.5, 'support': 'full', 'use': 3}, {'id': 'b', 'rel': 0.9, 'support': 'full', 'use': 4}]) == 'b'"
+        },
+        {
+          "label": "Hard support constraint",
+          "code": "assert self_rag_pick([{'id': 'a', 'rel': 1.0, 'support': 'partial', 'use': 5}]) is None"
+        },
+        {
+          "label": "Soft when allowed",
+          "code": "assert self_rag_pick([{'id': 'a', 'rel': 1.0, 'support': 'partial', 'use': 5}], require_full=False) == 'a'"
+        },
+        {
+          "label": "Usefulness bar",
+          "code": "assert self_rag_pick([{'id': 'a', 'rel': 1.0, 'support': 'full', 'use': 2}]) is None"
+        },
+        {
+          "label": "Weights and ties",
+          "code": "assert self_rag_pick([{'id': 'a', 'rel': 0.9, 'support': 'full', 'use': 3}, {'id': 'b', 'rel': 0.1, 'support': 'full', 'use': 5}], weights=(0, 1, 1)) == 'b' and self_rag_pick([{'id': 'x', 'rel': 0.5, 'support': 'full', 'use': 3}, {'id': 'y', 'rel': 0.5, 'support': 'full', 'use': 3}]) == 'x'"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q091",
+      "type": "code",
+      "topic": "Router",
+      "difficulty": "applied",
+      "prompt": "Implement route(question, domain_terms, pattern). Tokenise the lower-cased question with [a-z]+(?:-[a-z]+)*. Return 'none' if no token is in domain_terms; otherwise 'multi' if re.search(pattern, question, re.I) matches; otherwise 'single'.",
+      "explanation": "The reference implements route exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: router.",
+      "starter": "def route(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef route(question, domain_terms, pattern):\n    tokens = re.findall(r'[a-z]+(?:-[a-z]+)*', question.lower())\n    if not any(t in domain_terms for t in tokens):\n        return 'none'\n    if re.search(pattern, question, re.I):\n        return 'multi'\n    return 'single'\n",
+      "checks": [
+        {
+          "label": "No retrieval",
+          "code": "assert route('What is a quarter of 60?', {'ferry'}, r'ferry to (\\w+)') == 'none'"
+        },
+        {
+          "label": "Single",
+          "code": "assert route('When does the ferry leave?', {'ferry'}, r'ferry to (\\w+)') == 'single'"
+        },
+        {
+          "label": "Multi",
+          "code": "assert route('Is there a cafe on the ferry to Hallow?', {'ferry'}, r'ferry to (\\w+)') == 'multi'"
+        },
+        {
+          "label": "None beats pattern",
+          "code": "assert route('Is there a cafe on the ferry to Hallow?', {'ticket'}, r'ferry to (\\w+)') == 'none'"
+        },
+        {
+          "label": "Case-insensitive pattern",
+          "code": "assert route('FERRY TO SKERRIN fares', {'fares'}, r'ferry to (\\w+)') == 'multi'"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q092",
+      "type": "code",
+      "topic": "Bridge rewrite",
+      "difficulty": "applied",
+      "prompt": "Implement bridge_rewrite(question, pattern, route_name): find the first case-insensitive match of pattern in question and replace the whole matched span with route_name. Raise ValueError if there is no match.",
+      "explanation": "The reference implements bridge_rewrite exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: bridge rewrite.",
+      "starter": "def bridge_rewrite(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\ndef bridge_rewrite(question, pattern, route_name):\n    m = re.search(pattern, question, re.I)\n    if m is None:\n        raise ValueError('no bridge phrase')\n    return question[:m.start()] + route_name + question[m.end():]\n",
+      "checks": [
+        {
+          "label": "Replaces the phrase",
+          "code": "assert bridge_rewrite('What does a pass cost for the route that serves Hallow Bay?', r'route that serves (hallow bay)', 'Cove route') == 'What does a pass cost for the Cove route?'"
+        },
+        {
+          "label": "Case-insensitive",
+          "code": "assert bridge_rewrite('ferry TO Skerrin Island fares', r'ferry to (skerrin island)', 'Orla route') == 'Orla route fares'"
+        },
+        {
+          "label": "First match only",
+          "code": "assert bridge_rewrite('ferry to X and ferry to X', r'ferry to (x)', 'R') == 'R and ferry to X'"
+        },
+        {
+          "label": "Keeps the rest",
+          "code": "assert bridge_rewrite('Cafe on the ferry to Hallow Bay?', r'ferry to (hallow bay)', 'Cove route').endswith('Cove route?')"
+        },
+        {
+          "label": "No match",
+          "code": "assert raises(ValueError, bridge_rewrite, 'Parking?', r'ferry to (\\w+)', 'R')"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q093",
+      "type": "code",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "Implement precision_recall(pairs, threshold): pairs is a list of (score, relevant). Keep pairs with score >= threshold. Return (precision, recall) each rounded to 3 places; precision is 1.0 when nothing is kept and recall is 1.0 when there are no relevant pairs.",
+      "explanation": "The reference implements precision_recall exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: calibration.",
+      "starter": "def precision_recall(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def precision_recall(pairs, threshold):\n    kept = [r for s, r in pairs if s >= threshold]\n    positives = sum(1 for _, r in pairs if r)\n    hits = sum(1 for r in kept if r)\n    precision = round(hits / len(kept), 3) if kept else 1.0\n    recall = round(hits / positives, 3) if positives else 1.0\n    return precision, recall\n",
+      "checks": [
+        {
+          "label": "Basic",
+          "code": "assert precision_recall([(0.9, True), (0.5, False), (0.2, True)], 0.4) == (0.5, 0.5)"
+        },
+        {
+          "label": "Inclusive threshold",
+          "code": "assert precision_recall([(0.4, True)], 0.4) == (1.0, 1.0)"
+        },
+        {
+          "label": "Nothing kept",
+          "code": "assert precision_recall([(0.1, True)], 0.5) == (1.0, 0.0)"
+        },
+        {
+          "label": "No positives",
+          "code": "assert precision_recall([(0.9, False)], 0.5) == (0.0, 1.0)"
+        },
+        {
+          "label": "Rounding",
+          "code": "assert precision_recall([(0.9, True), (0.8, True), (0.7, False)], 0.5) == (0.667, 1.0)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q094",
+      "type": "code",
+      "topic": "Percentiles",
+      "difficulty": "applied",
+      "prompt": "Implement nearest_rank(values, pct): the nearest-rank percentile, sorted(values)[max(1, ceil(pct / 100 * n)) - 1]. Raise ValueError if values is empty or pct is not in (0, 100].",
+      "explanation": "The reference implements nearest_rank exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: percentiles.",
+      "starter": "def nearest_rank(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import math\ndef nearest_rank(values, pct):\n    if not values or not 0 < pct <= 100:\n        raise ValueError('bad input')\n    ordered = sorted(values)\n    return ordered[max(1, math.ceil(pct / 100 * len(ordered))) - 1]\n",
+      "checks": [
+        {
+          "label": "Median of five",
+          "code": "assert nearest_rank([5, 1, 3, 2, 4], 50) == 3"
+        },
+        {
+          "label": "p95 of ten",
+          "code": "assert nearest_rank(list(range(1, 11)), 95) == 10"
+        },
+        {
+          "label": "p95 of twenty",
+          "code": "assert nearest_rank(list(range(1, 21)), 95) == 19"
+        },
+        {
+          "label": "Small pct",
+          "code": "assert nearest_rank([7, 9], 1) == 7"
+        },
+        {
+          "label": "Rejects empty and zero",
+          "code": "assert raises(ValueError, nearest_rank, [], 50) and raises(ValueError, nearest_rank, [1], 0)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q095",
+      "type": "code",
+      "topic": "Cost model",
+      "difficulty": "applied",
+      "prompt": "Implement trace_cost(steps, ms, tokens): steps is a list of (kind, calls). Each step adds ms.get(kind, 0) once to latency (its calls run in parallel) and tokens.get(kind, 0) * calls to tokens. Return (latency_ms, total_tokens).",
+      "explanation": "The reference implements trace_cost exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: cost model.",
+      "starter": "def trace_cost(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def trace_cost(steps, ms, tokens):\n    latency = sum(ms.get(kind, 0) for kind, _ in steps)\n    used = sum(tokens.get(kind, 0) * calls for kind, calls in steps)\n    return latency, used\n",
+      "checks": [
+        {
+          "label": "Parallel batch",
+          "code": "assert trace_cost([('grade', 4)], {'grade': 250}, {'grade': 450}) == (250, 1800)"
+        },
+        {
+          "label": "Several steps",
+          "code": "assert trace_cost([('retrieve', 0), ('grade', 2), ('generate', 1)], {'retrieve': 40, 'grade': 250, 'generate': 1100}, {'grade': 450, 'generate': 1600}) == (1390, 2500)"
+        },
+        {
+          "label": "Unknown kinds are free",
+          "code": "assert trace_cost([('mystery', 3)], {}, {}) == (0, 0)"
+        },
+        {
+          "label": "Zero-call step still takes time",
+          "code": "assert trace_cost([('web', 0)], {'web': 700}, {}) == (700, 0)"
+        },
+        {
+          "label": "Empty",
+          "code": "assert trace_cost([], {'grade': 1}, {'grade': 1}) == (0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q096",
+      "type": "code",
+      "topic": "CRAG plan",
+      "difficulty": "applied",
+      "prompt": "Implement crag_plan(scores, lower, upper) returning {'action': a, 'use_internal': bool, 'search_web': bool}. The action follows crag_action's rule (any >= upper: correct; empty or all < lower: incorrect; else ambiguous). Correct uses internal only, incorrect searches the web only, ambiguous does both.",
+      "explanation": "The reference implements crag_plan exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: crag plan.",
+      "starter": "def crag_plan(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def crag_plan(scores, lower, upper):\n    if any(s >= upper for s in scores):\n        action = 'correct'\n    elif all(s < lower for s in scores):\n        action = 'incorrect'\n    else:\n        action = 'ambiguous'\n    return {'action': action, 'use_internal': action != 'incorrect', 'search_web': action != 'correct'}\n",
+      "checks": [
+        {
+          "label": "Correct",
+          "code": "assert crag_plan([0.8], 0.3, 0.6) == {'action': 'correct', 'use_internal': True, 'search_web': False}"
+        },
+        {
+          "label": "Incorrect",
+          "code": "assert crag_plan([0.1], 0.3, 0.6) == {'action': 'incorrect', 'use_internal': False, 'search_web': True}"
+        },
+        {
+          "label": "Ambiguous does both",
+          "code": "assert crag_plan([0.4], 0.3, 0.6) == {'action': 'ambiguous', 'use_internal': True, 'search_web': True}"
+        },
+        {
+          "label": "Empty is incorrect",
+          "code": "assert crag_plan([], 0.3, 0.6)['search_web'] is True"
+        },
+        {
+          "label": "Upper is inclusive",
+          "code": "assert crag_plan([0.6, 0.0], 0.3, 0.6)['action'] == 'correct'"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q097",
+      "type": "code",
+      "topic": "Bounded retry",
+      "difficulty": "applied",
+      "prompt": "Implement bounded_retry(results, max_retries): results[i] says whether attempt i succeeds. Make at most 1 + max_retries attempts, stopping at the first success. Return (index_of_success_or_None, attempts_made). Raise ValueError if max_retries < 0.",
+      "explanation": "The reference implements bounded_retry exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: bounded retry.",
+      "starter": "def bounded_retry(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def bounded_retry(results, max_retries):\n    if max_retries < 0:\n        raise ValueError(max_retries)\n    attempts = 0\n    for i, ok in enumerate(results[: 1 + max_retries]):\n        attempts += 1\n        if ok:\n            return i, attempts\n    return None, attempts\n",
+      "checks": [
+        {
+          "label": "First try",
+          "code": "assert bounded_retry([True], 1) == (0, 1)"
+        },
+        {
+          "label": "Retry succeeds",
+          "code": "assert bounded_retry([False, True], 1) == (1, 2)"
+        },
+        {
+          "label": "Cap reached",
+          "code": "assert bounded_retry([False, False, True], 1) == (None, 2)"
+        },
+        {
+          "label": "No retries",
+          "code": "assert bounded_retry([False, True], 0) == (None, 1)"
+        },
+        {
+          "label": "Rejects negative",
+          "code": "assert raises(ValueError, bounded_retry, [True], -1)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q098",
+      "type": "code",
+      "topic": "Allowlist",
+      "difficulty": "applied",
+      "prompt": "Implement allowlist_filter(results, allowed): results are dicts with id and site. A site is allowed if it equals an allowed domain or ends with '.' + that domain. Return (kept_ids, dropped_ids), both in input order.",
+      "explanation": "The reference implements allowlist_filter exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: allowlist.",
+      "starter": "def allowlist_filter(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def allowlist_filter(results, allowed):\n    def ok(site):\n        return any(site == a or site.endswith('.' + a) for a in allowed)\n    kept = [r['id'] for r in results if ok(r['site'])]\n    dropped = [r['id'] for r in results if not ok(r['site'])]\n    return kept, dropped\n",
+      "checks": [
+        {
+          "label": "Exact site",
+          "code": "assert allowlist_filter([{'id': 'a', 'site': 'larkspur.example'}], ['larkspur.example']) == (['a'], [])"
+        },
+        {
+          "label": "Subdomain",
+          "code": "assert allowlist_filter([{'id': 'a', 'site': 'news.larkspur.example'}], ['larkspur.example']) == (['a'], [])"
+        },
+        {
+          "label": "Lookalike dropped",
+          "code": "assert allowlist_filter([{'id': 'a', 'site': 'evil-larkspur.example'}], ['larkspur.example']) == ([], ['a'])"
+        },
+        {
+          "label": "Order kept",
+          "code": "assert allowlist_filter([{'id': 'f', 'site': 'forum.example'}, {'id': 'n', 'site': 'larkspur.example'}, {'id': 'g', 'site': 'x.example'}], ['larkspur.example']) == (['n'], ['f', 'g'])"
+        },
+        {
+          "label": "Empty allowlist",
+          "code": "assert allowlist_filter([{'id': 'a', 'site': 'larkspur.example'}], []) == ([], ['a'])"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q099",
+      "type": "code",
+      "topic": "Band sweep",
+      "difficulty": "applied",
+      "prompt": "Implement web_search_rate(best_scores, lower, upper): each value is a question's best passage score. A question searches the web when its action is ambiguous or incorrect, that is when best < upper. Return the fraction of questions that search, rounded to 3 places. Raise ValueError on an empty list or lower > upper.",
+      "explanation": "The reference implements web_search_rate exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: band sweep.",
+      "starter": "def web_search_rate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def web_search_rate(best_scores, lower, upper):\n    if not best_scores or lower > upper:\n        raise ValueError('bad input')\n    return round(sum(1 for s in best_scores if s < upper) / len(best_scores), 3)\n",
+      "checks": [
+        {
+          "label": "Default band",
+          "code": "assert web_search_rate([0.9, 0.5, 0.1, 0.7], 0.3, 0.6) == 0.5"
+        },
+        {
+          "label": "Ambiguous counts",
+          "code": "assert web_search_rate([0.4, 0.5], 0.3, 0.6) == 1.0"
+        },
+        {
+          "label": "Wider band searches more",
+          "code": "assert web_search_rate([0.9, 0.7, 0.65], 0.3, 0.8) == 0.667"
+        },
+        {
+          "label": "Never search band",
+          "code": "assert web_search_rate([0.1, 0.2], 0.0, 0.0) == 0.0"
+        },
+        {
+          "label": "Rejects bad input",
+          "code": "assert raises(ValueError, web_search_rate, [], 0.3, 0.6) and raises(ValueError, web_search_rate, [0.5], 0.7, 0.6)"
+        }
+      ]
+    },
+    {
+      "id": "W39-Q100",
+      "type": "code",
+      "topic": "Final check",
+      "difficulty": "applied",
+      "prompt": "Implement checked_answer(claims): claims is a list of (text, support). Return the texts joined with a single space if there is at least one claim and every support is 'full'; otherwise return None (abstain).",
+      "explanation": "The reference implements checked_answer exactly as specified with the standard library. It practises one checkable piece of the Week 39 lab: final check.",
+      "starter": "def checked_answer(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def checked_answer(claims):\n    if not claims or any(s != 'full' for _, s in claims):\n        return None\n    return ' '.join(t for t, _ in claims)\n",
+      "checks": [
+        {
+          "label": "All supported",
+          "code": "assert checked_answer([('Cove route.', 'full'), ('£52.', 'full')]) == 'Cove route. £52.'"
+        },
+        {
+          "label": "One partial abstains",
+          "code": "assert checked_answer([('A.', 'full'), ('B.', 'partial')]) is None"
+        },
+        {
+          "label": "Unsupported abstains",
+          "code": "assert checked_answer([('Morven Hale.', 'none')]) is None"
+        },
+        {
+          "label": "Empty abstains",
+          "code": "assert checked_answer([]) is None"
+        },
+        {
+          "label": "Single claim",
+          "code": "assert checked_answer([('North Pier.', 'full')]) == 'North Pier.'"
+        }
+      ]
+    }
+  ]
+}

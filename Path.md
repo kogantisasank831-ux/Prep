@@ -1305,6 +1305,46 @@ Be ready to explain:
 * How you would autoscale a GPU model server and cover its cold start
 * How you would roll out a new model version and drain a GPU node safely
 
+## Week 39 — Advanced RAG: Self-RAG, corrective RAG and adaptive retrieval
+
+Week 39 can be taken any time after Week 15; it comes after Week 38 only
+because it was added later. It assumes the RAG phase (Weeks 5 to 12) and
+the bounded graphs of Weeks 14 and 15.
+
+### Learn
+
+* Where naive retrieve-then-generate fails, and where in the pipeline each fix acts
+* Corrective RAG: the retrieval evaluator, Correct, Ambiguous and Incorrect, and the two thresholds
+* Knowledge refinement (decompose, filter, recompose) and a web fallback with query rewriting
+* Self-RAG: the Retrieve, IsRel, IsSup and IsUse reflection tokens, critic and generator training, and segment-level beam search
+* Prompted Self-RAG in production, its extra calls, and abstention as a feature
+* Adaptive RAG: routing by query complexity, multi-hop and bridge questions, and active retrieval (FLARE)
+* Grader calibration on labelled pairs, and choosing thresholds from the cost of each error
+* Why a support check cannot catch a bad source, and source allowlists
+* The cost and latency of every check, and evaluation on held-out questions
+
+### Build
+
+Answer front-desk questions for a fictional ferry operator five ways over the same questions:
+
+* Closed-book and naive RAG baselines
+* Corrective RAG with an evaluator, three actions, strip refinement and an allowlisted web fallback
+* Prompted Self-RAG with relevance, support and usefulness critiques, one rewrite-and-retry and abstention
+* Adaptive RAG with a route classifier, a two-hop path and a final support check
+* A comparison of correct, abstained and wrong answers, model calls, latency and cost on tuning and held-out sets
+* Grader precision and recall by threshold, and a sweep of CRAG bands
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you would make a working RAG assistant more reliable, failure by failure
+* CRAG's three actions, and why Correct needs only one good passage
+* The four Self-RAG tokens, and why IsSup and IsUse are separate
+* Why prompted Self-RAG costs more than the trained model
+* How you would calibrate a relevance grader and pick its thresholds
+* Why a supported answer can still be wrong, and what stops it
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

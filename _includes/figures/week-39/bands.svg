@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="w39-bands-title w39-bands-desc">
+<title id="w39-bands-title">Two thresholds make three actions</title>
+<desc id="w39-bands-desc">The best passage score falls on a line from 0 to 1. Below the lower threshold the action is Incorrect, at or above the upper threshold it is Correct, and in between it is Ambiguous. Widening the middle band sends more questions to web search.</desc>
+<defs>
+<marker id="w39-bands-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-bands-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-bands-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-bands-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-danger" x="40" y="70" width="204" height="50" rx="6"/>
+<rect class="fig-box-alt" x="244" y="70" width="204" height="50" rx="6"/>
+<rect class="fig-box-accent" x="448" y="70" width="272" height="50" rx="6"/>
+<text class="fig-text" x="142" y="101" text-anchor="middle">Incorrect: web only</text>
+<text class="fig-text" x="346" y="101" text-anchor="middle">Ambiguous: both</text>
+<text class="fig-text" x="584" y="101" text-anchor="middle">Correct: handbook only</text>
+<polyline class="fig-arrow" points="40,60 40,130"/>
+<text class="fig-small" x="40" y="152" text-anchor="middle">0</text>
+<polyline class="fig-arrow" points="244,60 244,130"/>
+<text class="fig-small" x="244" y="152" text-anchor="middle">lower 0.3</text>
+<polyline class="fig-arrow" points="448,60 448,130"/>
+<text class="fig-small" x="448" y="152" text-anchor="middle">upper 0.6</text>
+<polyline class="fig-arrow" points="720,60 720,130"/>
+<text class="fig-small" x="720" y="152" text-anchor="middle">1</text>
+<text class="fig-small" x="380" y="40" text-anchor="middle">best evaluator score among the retrieved passages</text>
+<text class="fig-small" x="380" y="195" text-anchor="middle">wider middle band: more web searches, more latency, fewer missed facts</text>
+</svg>

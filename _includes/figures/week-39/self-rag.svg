@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="w39-self-rag-title w39-self-rag-desc">
+<title id="w39-self-rag-title">Self-reflective RAG</title>
+<desc id="w39-self-rag-desc">First decide whether to retrieve. If not, answer directly. If so, retrieve passages and keep those judged relevant. Generate one candidate answer per kept passage, then critique each for support and usefulness. Return the best candidate that passes. If none passes, rewrite the query and retry once, then abstain.</desc>
+<defs>
+<marker id="w39-self-rag-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-self-rag-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-self-rag-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w39-self-rag-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-strong" x="20" y="40" width="150" height="64" rx="10"/>
+<text class="fig-text" x="95" y="68.5" text-anchor="middle">Retrieve?</text>
+<text class="fig-small" x="95" y="85.5" text-anchor="middle">Retrieve token</text>
+<rect class="fig-box" x="20" y="300" width="150" height="64" rx="10"/>
+<text class="fig-text" x="95" y="328.5" text-anchor="middle">Answer directly</text>
+<text class="fig-small" x="95" y="345.5" text-anchor="middle">no passages</text>
+<polyline class="fig-arrow" points="95,106 95,298" marker-end="url(#w39-self-rag-head)"/>
+<text class="fig-small" x="105" y="205" text-anchor="start">no</text>
+<rect class="fig-box" x="215" y="40" width="140" height="64" rx="10"/>
+<text class="fig-text" x="285" y="68.5" text-anchor="middle">Retrieve</text>
+<text class="fig-small" x="285" y="85.5" text-anchor="middle">top k</text>
+<polyline class="fig-arrow" points="172,72 213,72" marker-end="url(#w39-self-rag-head)"/>
+<text class="fig-small" x="192" y="62" text-anchor="middle">yes</text>
+<rect class="fig-box-alt" x="400" y="40" width="150" height="64" rx="10"/>
+<text class="fig-text" x="475" y="68.5" text-anchor="middle">IsRel</text>
+<text class="fig-small" x="475" y="85.5" text-anchor="middle">drop irrelevant</text>
+<polyline class="fig-arrow" points="357,72 398,72" marker-end="url(#w39-self-rag-head)"/>
+<rect class="fig-box" x="595" y="40" width="145" height="64" rx="10"/>
+<text class="fig-text" x="667.5" y="68.5" text-anchor="middle">Candidates</text>
+<text class="fig-small" x="667.5" y="85.5" text-anchor="middle">one per passage</text>
+<polyline class="fig-arrow" points="552,72 593,72" marker-end="url(#w39-self-rag-head)"/>
+<rect class="fig-box-alt" x="595" y="170" width="145" height="64" rx="10"/>
+<text class="fig-text" x="667.5" y="198.5" text-anchor="middle">IsSup + IsUse</text>
+<text class="fig-small" x="667.5" y="215.5" text-anchor="middle">critique each</text>
+<polyline class="fig-arrow" points="667,106 667,168" marker-end="url(#w39-self-rag-head)"/>
+<rect class="fig-box-accent" x="595" y="300" width="145" height="64" rx="10"/>
+<text class="fig-text" x="667.5" y="328.5" text-anchor="middle">Best that passes</text>
+<text class="fig-small" x="667.5" y="345.5" text-anchor="middle">weighted score</text>
+<polyline class="fig-arrow fig-arrow-accent" points="667,236 667,298" marker-end="url(#w39-self-rag-head-accent)"/>
+<text class="fig-small" x="677" y="272" text-anchor="start">pass</text>
+<rect class="fig-box" x="370" y="170" width="170" height="64" rx="10"/>
+<text class="fig-text" x="455" y="198.5" text-anchor="middle">Rewrite query</text>
+<text class="fig-small" x="455" y="215.5" text-anchor="middle">at most once</text>
+<polyline class="fig-arrow" points="593,202 542,202" marker-end="url(#w39-self-rag-head)"/>
+<text class="fig-small" x="567" y="190" text-anchor="middle">none pass</text>
+<polyline class="fig-arrow" points="455,168 455,130 285,130 285,106" marker-end="url(#w39-self-rag-head)"/>
+<rect class="fig-box-danger" x="370" y="300" width="170" height="64" rx="10"/>
+<text class="fig-text" x="455" y="328.5" text-anchor="middle">Abstain</text>
+<text class="fig-small" x="455" y="345.5" text-anchor="middle">say what is missing</text>
+<polyline class="fig-arrow fig-arrow-danger" points="455,236 455,298" marker-end="url(#w39-self-rag-head-danger)"/>
+<text class="fig-small" x="465" y="272" text-anchor="start">still none</text>
+</svg>
