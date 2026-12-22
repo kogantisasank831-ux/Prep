@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="w44-router-title w44-router-desc">
+<title id="w44-router-title">Sending each question to the right tool</title>
+<desc id="w44-router-desc">A router sends counts to a table, relationship questions to graph search plus vector search and everything else to vector search. All three pass evidence to the generator. The tuned embedding model serves both the vector search and entity linking.</desc>
+<defs>
+<marker id="w44-router-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-router-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-router-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-router-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-strong" x="15" y="125" width="120" height="60" rx="10"/>
+<text class="fig-text" x="75" y="151.5" text-anchor="middle">Question</text>
+<text class="fig-small" x="75" y="168.5" text-anchor="middle">read its shape</text>
+<rect class="fig-box-alt" x="215" y="30" width="215" height="60" rx="10"/>
+<text class="fig-text" x="322.5" y="56.5" text-anchor="middle">Table and a query</text>
+<text class="fig-small" x="322.5" y="73.5" text-anchor="middle">how many, most often</text>
+<rect class="fig-box-accent" x="215" y="125" width="215" height="60" rx="10"/>
+<text class="fig-text" x="322.5" y="151.5" text-anchor="middle">Graph and vectors</text>
+<text class="fig-small" x="322.5" y="168.5" text-anchor="middle">which, who, across documents</text>
+<rect class="fig-box" x="215" y="220" width="215" height="60" rx="10"/>
+<text class="fig-text" x="322.5" y="246.5" text-anchor="middle">Vector search</text>
+<text class="fig-small" x="322.5" y="263.5" text-anchor="middle">one passage answers it</text>
+<polyline class="fig-arrow fig-arrow-alt" points="137,145 175,145 175,60 213,60" marker-end="url(#w44-router-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="137,155 213,155" marker-end="url(#w44-router-head-accent)"/>
+<polyline class="fig-arrow" points="137,165 175,165 175,250 213,250" marker-end="url(#w44-router-head)"/>
+<rect class="fig-box-strong" x="600" y="125" width="145" height="60" rx="10"/>
+<text class="fig-text" x="672.5" y="151.5" text-anchor="middle">Generator</text>
+<text class="fig-small" x="672.5" y="168.5" text-anchor="middle">with sources</text>
+<polyline class="fig-arrow fig-arrow-alt" points="432,60 560,60 560,145 598,145" marker-end="url(#w44-router-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="432,155 598,155" marker-end="url(#w44-router-head-accent)"/>
+<polyline class="fig-arrow" points="432,250 560,250 560,165 598,165" marker-end="url(#w44-router-head)"/>
+<text class="fig-small" x="380" y="308" text-anchor="middle">The tuned embedding model helps the lower two: it finds passages and links slang to entities.</text>
+</svg>

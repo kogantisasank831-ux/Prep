@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w44-resolve-title w44-resolve-desc">
+<title id="w44-resolve-title">Two ways to get names wrong</title>
+<desc id="w44-resolve-desc">Merging too little leaves seal wear as three nodes with counts of 5, 1 and 1 instead of one node with 7. Merging too much turns the site Kestrel Ridge and the company Kestrel Hydraulics into one node, which invents links.</desc>
+<defs>
+<marker id="w44-resolve-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-resolve-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-resolve-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-resolve-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label fig-label-danger" x="190" y="24" text-anchor="middle">merged too little</text>
+<text class="fig-label fig-label-danger" x="570" y="24" text-anchor="middle">merged too much</text>
+<rect class="fig-box-danger" x="20" y="45" width="140" height="50" rx="10"/>
+<text class="fig-text" x="90" y="66.5" text-anchor="middle">seal wear</text>
+<text class="fig-small" x="90" y="83.5" text-anchor="middle">5 stoppages</text>
+<rect class="fig-box-danger" x="20" y="110" width="140" height="50" rx="10"/>
+<text class="fig-text" x="90" y="131.5" text-anchor="middle">worn seal</text>
+<text class="fig-small" x="90" y="148.5" text-anchor="middle">1 stoppage</text>
+<rect class="fig-box-danger" x="20" y="175" width="140" height="50" rx="10"/>
+<text class="fig-text" x="90" y="196.5" text-anchor="middle">failed seal</text>
+<text class="fig-small" x="90" y="213.5" text-anchor="middle">1 stoppage</text>
+<rect class="fig-box-accent" x="240" y="105" width="125" height="60" rx="10"/>
+<text class="fig-text" x="302.5" y="131.5" text-anchor="middle">seal wear</text>
+<text class="fig-small" x="302.5" y="148.5" text-anchor="middle">7 stoppages</text>
+<polyline class="fig-arrow fig-arrow-accent" points="162,70 200,70 200,135 238,135" marker-end="url(#w44-resolve-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="162,135 200,135 200,135 238,135" marker-end="url(#w44-resolve-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="162,200 200,200 200,135 238,135" marker-end="url(#w44-resolve-head-accent)"/>
+<rect class="fig-box" x="410" y="50" width="150" height="54" rx="10"/>
+<text class="fig-text" x="485" y="73.5" text-anchor="middle">Kestrel Ridge</text>
+<text class="fig-small" x="485" y="90.5" text-anchor="middle">a site</text>
+<rect class="fig-box" x="410" y="170" width="150" height="54" rx="10"/>
+<text class="fig-text" x="485" y="193.5" text-anchor="middle">Kestrel Hyd.</text>
+<text class="fig-small" x="485" y="210.5" text-anchor="middle">a company</text>
+<rect class="fig-box-danger" x="620" y="107" width="125" height="60" rx="10"/>
+<text class="fig-text" x="682.5" y="133.5" text-anchor="middle">Kestrel</text>
+<text class="fig-small" x="682.5" y="150.5" text-anchor="middle">a site? a firm?</text>
+<polyline class="fig-arrow fig-arrow-danger" points="562,77 590,77 590,130 618,130" marker-end="url(#w44-resolve-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="562,197 590,197 590,144 618,144" marker-end="url(#w44-resolve-head-danger)"/>
+<text class="fig-small" x="190" y="254" text-anchor="middle">Counts are split, so the total looks small.</text>
+<text class="fig-small" x="570" y="254" text-anchor="middle">Unrelated facts share a node, so paths lie.</text>
+</svg>

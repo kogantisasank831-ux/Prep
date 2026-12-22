@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 43-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 44-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1133,4 +1133,20 @@ effect beside each result. See
 python -m pytest tests/test_week43_ab_testing.py tests/test_week43_assessment.py -q
 python -m labs.week_43.demo smoke
 python -m labs.week_43.demo compare
+```
+
+## Week 44 published curriculum
+
+Week 44 (Phase 8) covers GraphRAG and fine-tuning embedding models: extracting
+a knowledge graph, merging names, local and global search, when a table is the
+better tool, updates and access control, training pairs, the ranking loss, hard
+negatives, evaluation by group, shorter vectors and safe model releases. The
+offline lab in `labs/week_44` compares six pipelines on a fictional wind farm
+company's documents. An optional script tunes a real embedding model on a CPU.
+See [`labs/week_44/README.md`](labs/week_44/README.md).
+
+```shell
+python -m pytest tests/test_week44_graphrag.py tests/test_week44_assessment.py -q
+python -m labs.week_44.demo smoke
+python -m labs.week_44.demo compare --set heldout
 ```

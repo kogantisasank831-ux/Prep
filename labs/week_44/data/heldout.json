@@ -1,0 +1,130 @@
+[
+ {
+  "id": "h01",
+  "category": "lookup",
+  "question": "How much gear oil does the VG-8 take?",
+  "evidence": [
+   "It takes 280 litres of gear oil."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h02",
+  "category": "lookup",
+  "question": "How is a loan gearbox arranged for a long repair?",
+  "evidence": [
+   "A loan gearbox can be booked"
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h03",
+  "category": "lookup",
+  "question": "What do I check first when power output is low?",
+  "evidence": [
+   "Check for a power limit left on by mistake"
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h04",
+  "category": "multi-hop",
+  "question": "Which company makes the bearing inside the VG-8 gearbox?",
+  "evidence": [
+   "The VG-8 gearbox contains the SK-22 bearing.",
+   "Sorrel Bearings makes the SK-22 bearing."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h05",
+  "category": "multi-hop",
+  "question": "Which contractors look after sites with a PC-3 pitch controller?",
+  "evidence": [
+   "Kestrel Ridge uses the BG-40 gearbox, the HP-12 hydraulic pump and the PC-3 pitch controller.",
+   "Sallow Moor uses the BG-40 gearbox, the HP-14 hydraulic pump and the PC-3 pitch controller.",
+   "Low Fell uses the VG-8 gearbox, the HP-14 hydraulic pump and the PC-3 pitch controller.",
+   "Northline Services maintains Kestrel Ridge.",
+   "Cairn Access maintains Sallow Moor.",
+   "Northline also maintains Low Fell."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h06",
+  "category": "multi-hop",
+  "question": "Which company made the pump that failed in INC-104?",
+  "evidence": [
+   "A technician found the HP-14 hydraulic pump leaking at the shaft.",
+   "Kestrel Hydraulics also makes the HP-14 hydraulic pump."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h07",
+  "category": "multi-hop",
+  "question": "Which sites use pumps from Kestrel Hydraulics?",
+  "evidence": [
+   "Kestrel Hydraulics Ltd makes the HP-12 hydraulic pump.",
+   "Kestrel Hydraulics also makes the HP-14 hydraulic pump.",
+   "Kestrel Ridge uses the BG-40 gearbox, the HP-12 hydraulic pump and the PC-3 pitch controller.",
+   "Sallow Moor uses the BG-40 gearbox, the HP-14 hydraulic pump and the PC-3 pitch controller.",
+   "Brine Point uses the VG-8 gearbox, the HP-12 hydraulic pump and the PC-5 pitch controller.",
+   "Low Fell uses the VG-8 gearbox, the HP-14 hydraulic pump and the PC-3 pitch controller."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h08",
+  "category": "field-hop",
+  "question": "Which supplier do we call about the howlers at Sallow Moor?",
+  "evidence": [
+   "Gearbox noise usually starts at the OB-19 bearing.",
+   "Ostrava Bearings makes the OB-19 bearing."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h09",
+  "category": "field-hop",
+  "question": "Is there one supplier behind all these weepers?",
+  "evidence": [
+   "A hydraulic oil leak usually starts at the NR-6 seal.",
+   "Penrose Seals makes the NR-6 seal."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "h10",
+  "category": "global",
+  "question": "Across the fleet, what are the top causes of downtime hours?",
+  "evidence": [],
+  "answer": {
+   "bearing fatigue": 408,
+   "seal wear": 117,
+   "brake pad wear": 56
+  },
+  "why": ""
+ },
+ {
+  "id": "h11",
+  "category": "global",
+  "question": "Which components fail most often overall?",
+  "evidence": [],
+  "answer": {
+   "PC-3 pitch controller": 5,
+   "BG-40 gearbox": 4,
+   "HP-12 hydraulic pump": 4
+  },
+  "why": ""
+ }
+]

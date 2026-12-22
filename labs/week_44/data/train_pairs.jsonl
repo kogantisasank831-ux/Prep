@@ -1,0 +1,96 @@
+{"query": "T05 is a weeper, what do I do first?", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "Weeper on the platform, which part do I swap?", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "How do I stop a weeping pump?", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "We have another weeper at Brine Point", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "Steps for a weeper", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "T09 has been weeping since Monday", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "Is a weeper safe to refill straight away?", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "oil on the tower wall and pressure dropping", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "How do I repair a hydraulic oil leak?", "positive": "proc-01", "topic": "hydraulic-leak"}
+{"query": "T08 is a howler again", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "What should I check on a howler?", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "Can a howler keep running at full power?", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "Howling from the drivetrain when the wind picks up", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "New howler at Sallow Moor, what sample do I take?", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "Is howling a reason to limit power?", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "Steps for a howler", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "loud whine that rises with rotor speed", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "How do I deal with gearbox noise?", "positive": "proc-02", "topic": "gear-noise"}
+{"query": "T16 is a grumbler", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "At what level do I stop a grumbler?", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "Grumbling through the floor at low wind", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "Do grumblers need grease?", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "Steps for a grumbler", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "What do I record on a grumbler?", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "The new turbine has started grumbling", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "low rumble felt in the nacelle", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "How do I check main shaft vibration?", "positive": "proc-03", "topic": "bearing-vibration"}
+{"query": "T10 has flatlined", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "How do I bring back a flatliner?", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "Flatliner after the restart, what now?", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "Three flatliners this week", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "Steps for a flatliner", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "Which log do I read on a flatliner?", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "Turbine flatlined with plenty of wind", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "rotor parked at ninety degrees and making nothing", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "blades are stuck in feather, what do I test?", "positive": "proc-04", "topic": "pitch-stuck"}
+{"query": "T15 is dithering", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "What do I measure on a ditherer?", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "Dithering all night in light wind", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "Steps for a ditherer", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "Is dithering a brake problem?", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "The nacelle is dithering again at Brine Point", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "Our worst ditherer needs a visit", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "nacelle keeps turning left and right", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "How do I fix yaw oscillation?", "positive": "proc-05", "topic": "yaw-oscillation"}
+{"query": "T19 is a snowcone", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "Can we drive up to a snowcone?", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "When can I restart a snowcone?", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "Two snowcones on the ridge this morning", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "Steps for a snowcone", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "Who closes the track for a snowcone?", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "The whole row are snowcones", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "ice falling from the blade tips", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "What do we do about blade icing?", "positive": "proc-06", "topic": "blade-ice"}
+{"query": "T16 got stung last night", "positive": "proc-07", "topic": "lightning"}
+{"query": "What do I inspect after a turbine is stung?", "positive": "proc-07", "topic": "lightning"}
+{"query": "Stung blade, which readings do I take?", "positive": "proc-07", "topic": "lightning"}
+{"query": "Three turbines stung in one storm", "positive": "proc-07", "topic": "lightning"}
+{"query": "Steps for a stung turbine", "positive": "proc-07", "topic": "lightning"}
+{"query": "Has T02 been stung before?", "positive": "proc-07", "topic": "lightning"}
+{"query": "Photos needed for a stung blade", "positive": "proc-07", "topic": "lightning"}
+{"query": "scorch marks near the blade tip", "positive": "proc-07", "topic": "lightning"}
+{"query": "How do I check for lightning damage?", "positive": "proc-07", "topic": "lightning"}
+{"query": "T13 is a sleeper", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "How do I wake a sleeper?", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "Is a sleeper still running?", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "Sleeper at Brine Point since breakfast", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "Steps for a sleeper", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "Do I climb for a sleeper?", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "Two turbines have gone asleep on the screen", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "control room cannot see the turbine", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "What do I do about lost communications?", "positive": "proc-08", "topic": "comms-loss"}
+{"query": "anemometer disagrees with the turbine next door", "positive": "proc-09", "topic": "wind-sensor"}
+{"query": "How do I deal with wrong wind readings?", "positive": "proc-09", "topic": "wind-sensor"}
+{"query": "turbine starts at the wrong wind speed", "positive": "proc-09", "topic": "wind-sensor"}
+{"query": "winding temperature trip", "positive": "proc-10", "topic": "generator-heat"}
+{"query": "How do I handle generator overheating?", "positive": "proc-10", "topic": "generator-heat"}
+{"query": "cooling fan and filters on the generator", "positive": "proc-10", "topic": "generator-heat"}
+{"query": "pitting on the front of the blade", "positive": "proc-11", "topic": "blade-erosion"}
+{"query": "How do I grade leading edge erosion?", "positive": "proc-11", "topic": "blade-erosion"}
+{"query": "when does a blade need a coating repair?", "positive": "proc-11", "topic": "blade-erosion"}
+{"query": "turbine is making less energy than the power curve", "positive": "proc-12", "topic": "low-output"}
+{"query": "How do I investigate low power output?", "positive": "proc-12", "topic": "low-output"}
+{"query": "dirty blades and lost energy", "positive": "proc-12", "topic": "low-output"}
+{"query": "Who makes the BG-40 gearbox?", "positive": "sup-brandt", "topic": null}
+{"query": "What is inside the BG-40 gearbox?", "positive": "part-bg40", "topic": null}
+{"query": "Which seal is in the HP-12 pump?", "positive": "part-hp12", "topic": null}
+{"query": "Which seal is in the HP-14 pump?", "positive": "part-hp14", "topic": null}
+{"query": "Who looks after Kestrel Ridge?", "positive": "con-northline", "topic": null}
+{"query": "Who maintains Brine Point?", "positive": "con-harbour", "topic": null}
+{"query": "Which turbines are at Sallow Moor?", "positive": "site-sallow", "topic": null}
+{"query": "Which gearbox does Low Fell use?", "positive": "site-lowfell", "topic": null}
+{"query": "How long do spare gear sets take to arrive?", "positive": "sup-brandt", "topic": null}
+{"query": "Who supplies the PC-3 pitch controller?", "positive": "sup-lumen", "topic": null}
+{"query": "What pressure does the HP-14 run at?", "positive": "part-hp14", "topic": null}
+{"query": "Who makes the SK-22 bearing?", "positive": "sup-sorrel", "topic": null}

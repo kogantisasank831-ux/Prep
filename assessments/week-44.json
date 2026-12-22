@@ -1,0 +1,3196 @@
+{
+ "schema_version": 1,
+ "week": 44,
+ "version": "1.0.0",
+ "title": "GraphRAG and fine-tuning embedding models",
+ "source_lesson": "/weeks/week-44/",
+ "code_language": "python",
+ "paper_policy": {
+  "questions": 10,
+  "per_type": 2,
+  "points_each": 10,
+  "difficulty_per_type": {
+   "single": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "multiple": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "match": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "short": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "code": {
+    "foundation": 1,
+    "applied": 1
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "W44-Q001",
+   "type": "single",
+   "topic": "Graph parts",
+   "difficulty": "foundation",
+   "prompt": "In a knowledge graph built from documents, what is an edge?",
+   "explanation": "Nodes are entities and edges are relationships, each ideally kept with the sentence it came from.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A user's question"
+    },
+    {
+     "id": "o2",
+     "text": "A stated relationship between two entities"
+    },
+    {
+     "id": "o3",
+     "text": "A chunk of source text"
+    },
+    {
+     "id": "o4",
+     "text": "The similarity score between two document vectors"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W44-Q002",
+   "type": "single",
+   "topic": "Entity resolution",
+   "difficulty": "foundation",
+   "prompt": "What does entity resolution do?",
+   "explanation": "Northline and Northline Services are one company, so they should be one node.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Removes entities with only one mention"
+    },
+    {
+     "id": "o2",
+     "text": "Writes a summary of each community"
+    },
+    {
+     "id": "o3",
+     "text": "Finds the shortest path between two entities in the graph"
+    },
+    {
+     "id": "o4",
+     "text": "Decides which names refer to the same real thing"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q003",
+   "type": "single",
+   "topic": "Communities",
+   "difficulty": "foundation",
+   "prompt": "What is a community in GraphRAG?",
+   "explanation": "Community detection groups nodes using the pattern of links alone.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A group of entities more linked to each other than to the rest"
+    },
+    {
+     "id": "o2",
+     "text": "The top results for a question"
+    },
+    {
+     "id": "o3",
+     "text": "All documents from one site"
+    },
+    {
+     "id": "o4",
+     "text": "A set of users who share the same access rights to the documents"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W44-Q004",
+   "type": "single",
+   "topic": "Community reports",
+   "difficulty": "foundation",
+   "prompt": "When are community reports written?",
+   "explanation": "They are precomputed, which is why they cost money up front and go stale.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "At question time, but only when vector search finds nothing useful"
+    },
+    {
+     "id": "o2",
+     "text": "After the generator has answered"
+    },
+    {
+     "id": "o3",
+     "text": "At indexing time, before any question arrives"
+    },
+    {
+     "id": "o4",
+     "text": "While the user waits for an answer"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q005",
+   "type": "single",
+   "topic": "Search modes",
+   "difficulty": "foundation",
+   "prompt": "Which GraphRAG search mode starts from entities linked to the question?",
+   "explanation": "Local search links the question to entities and gathers their neighbourhood.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Basic vector search"
+    },
+    {
+     "id": "o2",
+     "text": "Local search"
+    },
+    {
+     "id": "o3",
+     "text": "Batch search"
+    },
+    {
+     "id": "o4",
+     "text": "Global search"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W44-Q006",
+   "type": "single",
+   "topic": "Fine-tuning",
+   "difficulty": "foundation",
+   "prompt": "What does fine-tuning an embedding model change?",
+   "explanation": "Training moves queries towards the documents that answer them.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The wording of the documents that are stored in the index"
+    },
+    {
+     "id": "o2",
+     "text": "The generator's writing style"
+    },
+    {
+     "id": "o3",
+     "text": "How many documents are stored"
+    },
+    {
+     "id": "o4",
+     "text": "Which texts the model places close together"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q007",
+   "type": "single",
+   "topic": "Training data",
+   "difficulty": "foundation",
+   "prompt": "What is the least you need to train with the multiple-negatives ranking loss?",
+   "explanation": "The other passages in the batch act as negatives, so positive pairs are enough.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Pairs of a query and a passage that answers it"
+    },
+    {
+     "id": "o2",
+     "text": "A similarity score between 0 and 1 for every pair of passages"
+    },
+    {
+     "id": "o3",
+     "text": "A ranked list of ten passages for each query"
+    },
+    {
+     "id": "o4",
+     "text": "A written answer for each query"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W44-Q008",
+   "type": "single",
+   "topic": "Hard negatives",
+   "difficulty": "foundation",
+   "prompt": "What is a hard negative?",
+   "explanation": "Close but wrong passages teach finer distinctions than random ones.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A passage with offensive language"
+    },
+    {
+     "id": "o2",
+     "text": "A passage picked at random from another collection"
+    },
+    {
+     "id": "o3",
+     "text": "A wrong passage that looks close to the query"
+    },
+    {
+     "id": "o4",
+     "text": "A right answer written badly"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q009",
+   "type": "single",
+   "topic": "Metrics",
+   "difficulty": "foundation",
+   "prompt": "The first right passage is third in the list. What does this query add to the MRR sum?",
+   "explanation": "Reciprocal rank is one divided by the position of the first right result.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "3"
+    },
+    {
+     "id": "o2",
+     "text": "1/3"
+    },
+    {
+     "id": "o3",
+     "text": "2/3"
+    },
+    {
+     "id": "o4",
+     "text": "1/2"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W44-Q010",
+   "type": "single",
+   "topic": "Re-indexing",
+   "difficulty": "foundation",
+   "prompt": "After you change the embedding model, what must happen to the stored document vectors?",
+   "explanation": "Vectors from two models are not in the same space, so scores between them are unreliable.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Nothing, because the text is unchanged"
+    },
+    {
+     "id": "o2",
+     "text": "Only documents added after the change need the new model"
+    },
+    {
+     "id": "o3",
+     "text": "They must be sorted by date"
+    },
+    {
+     "id": "o4",
+     "text": "They must all be made again with the new model"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q011",
+   "type": "single",
+   "topic": "Choosing",
+   "difficulty": "applied",
+   "prompt": "Managers ask 'Which sites depend on parts from this supplier?' and the link runs through two parts lists. What helps most?",
+   "explanation": "No single passage states the link, so the relationships must be followed.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Following relationships from the supplier to the sites"
+    },
+    {
+     "id": "o2",
+     "text": "Smaller chunks of the same documents"
+    },
+    {
+     "id": "o3",
+     "text": "Fine-tuning the embedding model on more supplier names"
+    },
+    {
+     "id": "o4",
+     "text": "A lower generator temperature"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W44-Q012",
+   "type": "single",
+   "topic": "Choosing",
+   "difficulty": "applied",
+   "prompt": "Users say 'howler' and the documents say 'gearbox noise'. The right document exists and is never retrieved. What is the most direct fix?",
+   "explanation": "This is a vocabulary gap in retrieval, not a missing relationship.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Build community reports"
+    },
+    {
+     "id": "o2",
+     "text": "Add a support check that runs after the answer has been generated"
+    },
+    {
+     "id": "o3",
+     "text": "Teach the retriever the vocabulary, by a glossary or by fine-tuning"
+    },
+    {
+     "id": "o4",
+     "text": "Raise the generator's token limit"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q013",
+   "type": "single",
+   "topic": "Choosing",
+   "difficulty": "applied",
+   "prompt": "'How many stoppages did seal wear cause last quarter?' Every incident report states its cause. What should answer it?",
+   "explanation": "Counts need every row and exact filters, which a query gives.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The community report that mentions seal wear most often"
+    },
+    {
+     "id": "o2",
+     "text": "A count over a table of extracted incidents"
+    },
+    {
+     "id": "o3",
+     "text": "The most similar four reports"
+    },
+    {
+     "id": "o4",
+     "text": "A tuned embedding model"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W44-Q014",
+   "type": "single",
+   "topic": "Entity resolution",
+   "difficulty": "applied",
+   "prompt": "A graph merges 'Kestrel Ridge' (a site) with 'Kestrel Hydraulics' (a company). What rule would have prevented it?",
+   "explanation": "The names look alike, but their types differ.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Never store aliases"
+    },
+    {
+     "id": "o2",
+     "text": "Merge after building communities"
+    },
+    {
+     "id": "o3",
+     "text": "Only merge names that share a first word and a source document"
+    },
+    {
+     "id": "o4",
+     "text": "Only merge names of the same entity type"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q015",
+   "type": "single",
+   "topic": "Entity resolution",
+   "difficulty": "applied",
+   "prompt": "'worn seal' and 'seal wear' stay as two nodes. What is the likely symptom?",
+   "explanation": "Failing to merge splits evidence. Merging too much invents links.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Counts for that cause are split and look too small"
+    },
+    {
+     "id": "o2",
+     "text": "Vector search returns no results"
+    },
+    {
+     "id": "o3",
+     "text": "Paths appear between sites that have nothing in common"
+    },
+    {
+     "id": "o4",
+     "text": "Reports include restricted text"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W44-Q016",
+   "type": "single",
+   "topic": "Graph search",
+   "difficulty": "applied",
+   "prompt": "Why does the lab never walk through incident nodes when it looks for paths?",
+   "explanation": "A path through an incident is coincidence, not a supply relationship.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Incident reports have no source text"
+    },
+    {
+     "id": "o2",
+     "text": "Incident nodes have too few edges to be reached"
+    },
+    {
+     "id": "o3",
+     "text": "Two parts that both broke would look related"
+    },
+    {
+     "id": "o4",
+     "text": "Incidents are not stored in the graph"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q017",
+   "type": "single",
+   "topic": "Graph search",
+   "difficulty": "applied",
+   "prompt": "A held-out question asks for all contractors for sites with one part. One contractor covers two sites and only one is returned. Why?",
+   "explanation": "Once a node is reached, a second route to it is dropped, so evidence is lost.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The site was in another community"
+    },
+    {
+     "id": "o2",
+     "text": "The search keeps a single shortest path to each node"
+    },
+    {
+     "id": "o3",
+     "text": "The embedding model had not been tuned on contractor names"
+    },
+    {
+     "id": "o4",
+     "text": "The contractor's name was not extracted"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W44-Q018",
+   "type": "single",
+   "topic": "Community reports",
+   "difficulty": "applied",
+   "prompt": "A global question asks about one site. Reports group incidents by part. What goes wrong?",
+   "explanation": "A summary can only answer slices it was written to keep.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The reports contain too few words for the model to embed them well"
+    },
+    {
+     "id": "o2",
+     "text": "The site has no node in the graph"
+    },
+    {
+     "id": "o3",
+     "text": "The reports cannot be read in parallel"
+    },
+    {
+     "id": "o4",
+     "text": "The reports cannot separate that site's share of each cause"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q019",
+   "type": "single",
+   "topic": "Staleness",
+   "difficulty": "applied",
+   "prompt": "One new incident joins the lab's graph. Why do all seven coarse reports need rewriting?",
+   "explanation": "Clustering is global: one new edge can move nodes between groups.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Clusters shift, so membership or totals change"
+    },
+    {
+     "id": "o2",
+     "text": "Reports expire after a fixed time"
+    },
+    {
+     "id": "o3",
+     "text": "Every document in the collection must be extracted again"
+    },
+    {
+     "id": "o4",
+     "text": "The embedding model changes version"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W44-Q020",
+   "type": "single",
+   "topic": "Access",
+   "difficulty": "applied",
+   "prompt": "A graph is built from all documents, and restricted documents are filtered out of the final results. What can still leak?",
+   "explanation": "Edges, descriptions and reports carry the content onwards.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Nothing, because the restricted documents never reach the generator"
+    },
+    {
+     "id": "o2",
+     "text": "Only the vector scores"
+    },
+    {
+     "id": "o3",
+     "text": "Facts and summaries derived from the restricted documents"
+    },
+    {
+     "id": "o4",
+     "text": "Only the document titles"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q021",
+   "type": "single",
+   "topic": "Cost",
+   "difficulty": "applied",
+   "prompt": "Which part of a standard GraphRAG index needs a language model for every chunk?",
+   "explanation": "Extraction reads every chunk, and Microsoft estimates it at about three quarters of indexing cost.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Clustering the graph into communities at every level"
+    },
+    {
+     "id": "o2",
+     "text": "Extraction of entities and relationships"
+    },
+    {
+     "id": "o3",
+     "text": "Storing the source text"
+    },
+    {
+     "id": "o4",
+     "text": "Computing modularity for the groups"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W44-Q022",
+   "type": "single",
+   "topic": "Fast indexing",
+   "difficulty": "applied",
+   "prompt": "What does FastGraphRAG use instead of a language model to find entities?",
+   "explanation": "It links noun phrases that occur together. That is cheaper and noisier.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The users' questions"
+    },
+    {
+     "id": "o2",
+     "text": "A list of names that a person wrote by hand"
+    },
+    {
+     "id": "o3",
+     "text": "A fine-tuned embedding model"
+    },
+    {
+     "id": "o4",
+     "text": "Noun phrases found by classic language tools"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q023",
+   "type": "single",
+   "topic": "Batches",
+   "difficulty": "applied",
+   "prompt": "A batch holds two queries whose right answer is the same passage. What goes wrong with in-batch negatives?",
+   "explanation": "Use a sampler that avoids duplicates in one batch.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The passage is treated as wrong for a query it answers"
+    },
+    {
+     "id": "o2",
+     "text": "The loss becomes negative"
+    },
+    {
+     "id": "o3",
+     "text": "The batch needs twice as much memory as it should"
+    },
+    {
+     "id": "o4",
+     "text": "The passage is embedded twice as long"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W44-Q024",
+   "type": "single",
+   "topic": "False negatives",
+   "difficulty": "applied",
+   "prompt": "You mine the closest passages as negatives. A quarter of them actually answer the query. What does training then do?",
+   "explanation": "Filter by known relations, a score margin or a reranker before training.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Treats them as extra positives"
+    },
+    {
+     "id": "o2",
+     "text": "Stops early"
+    },
+    {
+     "id": "o3",
+     "text": "Pushes right answers away from the query"
+    },
+    {
+     "id": "o4",
+     "text": "Ignores them, because their scores are already close"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q025",
+   "type": "single",
+   "topic": "Evaluation",
+   "difficulty": "applied",
+   "prompt": "Retrieval on slang that was in training rises from 0.19 to 0.97 MRR. Slang that was not in training stays near 0.1. What does this show?",
+   "explanation": "Each new term needs examples, a glossary entry or both.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The test set is broken"
+    },
+    {
+     "id": "o2",
+     "text": "The model learned the taught words, not slang in general"
+    },
+    {
+     "id": "o3",
+     "text": "The learning rate was too low for the model to learn anything"
+    },
+    {
+     "id": "o4",
+     "text": "The model forgot plain questions"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W44-Q026",
+   "type": "single",
+   "topic": "Evaluation",
+   "difficulty": "applied",
+   "prompt": "Why keep a group of plain questions in the test set when you train on slang?",
+   "explanation": "Fine-tuning can trade general skill for the new skill.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Because the loss needs them"
+    },
+    {
+     "id": "o2",
+     "text": "To make the average score look higher than it is"
+    },
+    {
+     "id": "o3",
+     "text": "To choose the vector size"
+    },
+    {
+     "id": "o4",
+     "text": "To see whether training harmed what already worked"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q027",
+   "type": "single",
+   "topic": "Vector size",
+   "difficulty": "applied",
+   "prompt": "You train with a Matryoshka loss and keep the first 128 of 384 values. What must you do before comparing by dot product?",
+   "explanation": "Cutting a unit vector makes it shorter than 1, by a different amount each time.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Scale each shortened vector back to length 1"
+    },
+    {
+     "id": "o2",
+     "text": "Pad each vector with zeros until it has 384 values again"
+    },
+    {
+     "id": "o3",
+     "text": "Train a second model for queries"
+    },
+    {
+     "id": "o4",
+     "text": "Sort the values by size"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W44-Q028",
+   "type": "single",
+   "topic": "Rollout",
+   "difficulty": "applied",
+   "prompt": "How should you release a newly tuned embedding model?",
+   "explanation": "Queries and documents must come from the same model version, with a way back.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Switch the query model first, then rebuild the index during the week"
+    },
+    {
+     "id": "o2",
+     "text": "Overwrite the old vectors in place, one by one"
+    },
+    {
+     "id": "o3",
+     "text": "Build a second index with it, compare, then switch both together"
+    },
+    {
+     "id": "o4",
+     "text": "Re-embed only the most popular documents"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q029",
+   "type": "single",
+   "topic": "Entity linking",
+   "difficulty": "applied",
+   "prompt": "How can tuning the embedding model improve graph search?",
+   "explanation": "Local search needs a way in. 'Weepers' only reaches the graph if it links to the leak.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The graph gains new edges"
+    },
+    {
+     "id": "o2",
+     "text": "The question can be linked to the right entity by meaning"
+    },
+    {
+     "id": "o3",
+     "text": "Communities become larger"
+    },
+    {
+     "id": "o4",
+     "text": "Extraction makes fewer calls, so more documents fit in the graph"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W44-Q030",
+   "type": "single",
+   "topic": "Evidence",
+   "difficulty": "applied",
+   "prompt": "A study reports that a language-model judge changed its verdict when two answers were swapped. How do you guard against that?",
+   "explanation": "Position bias can decide a close comparison.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Use longer answers"
+    },
+    {
+     "id": "o2",
+     "text": "Always show your own system first"
+    },
+    {
+     "id": "o3",
+     "text": "Ask the judge how confident it is and keep the confident verdicts"
+    },
+    {
+     "id": "o4",
+     "text": "Judge both orders and count only consistent wins"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q031",
+   "type": "multiple",
+   "topic": "Graph parts",
+   "difficulty": "foundation",
+   "prompt": "Which should be stored with each relationship in the graph?",
+   "explanation": "Evidence on the edge lets you cite it, check it and remove it.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The two entities"
+    },
+    {
+     "id": "o2",
+     "text": "The sentence or document it came from"
+    },
+    {
+     "id": "o3",
+     "text": "The temperature setting of the generator"
+    },
+    {
+     "id": "o4",
+     "text": "The name of the user who asked the question"
+    },
+    {
+     "id": "o5",
+     "text": "The kind of relationship"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q032",
+   "type": "multiple",
+   "topic": "Index steps",
+   "difficulty": "foundation",
+   "prompt": "Which steps belong to building a GraphRAG index?",
+   "explanation": "The other two happen when a question arrives.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Writing community reports"
+    },
+    {
+     "id": "o2",
+     "text": "Reranking results for a question"
+    },
+    {
+     "id": "o3",
+     "text": "Merging names for the same thing"
+    },
+    {
+     "id": "o4",
+     "text": "Extracting entities and relationships"
+    },
+    {
+     "id": "o5",
+     "text": "Generating the final answer"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q033",
+   "type": "multiple",
+   "topic": "Search modes",
+   "difficulty": "foundation",
+   "prompt": "Which statements about global search are true?",
+   "explanation": "Global search covers the collection through its reports.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "It starts from one named entity"
+    },
+    {
+     "id": "o2",
+     "text": "It needs no indexing work before the question arrives"
+    },
+    {
+     "id": "o3",
+     "text": "It reads only the four closest chunks"
+    },
+    {
+     "id": "o4",
+     "text": "It works in a map step and a reduce step"
+    },
+    {
+     "id": "o5",
+     "text": "It reads community reports"
+    }
+   ],
+   "correct": [
+    "o4",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q034",
+   "type": "multiple",
+   "topic": "Fine-tuning",
+   "difficulty": "foundation",
+   "prompt": "Which are signs that an embedding model may need tuning?",
+   "explanation": "The last three are problems tuning cannot fix.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Questions ask for totals"
+    },
+    {
+     "id": "o2",
+     "text": "Users and documents use different words for one thing"
+    },
+    {
+     "id": "o3",
+     "text": "The answer is in no document"
+    },
+    {
+     "id": "o4",
+     "text": "The right passage exists but ranks low on real queries"
+    },
+    {
+     "id": "o5",
+     "text": "The generator ignores the passages it is given"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q035",
+   "type": "multiple",
+   "topic": "Training data",
+   "difficulty": "foundation",
+   "prompt": "Which are good sources of query and passage pairs?",
+   "explanation": "Training on the test set hides the truth.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Questions a model writes from a passage, then checked"
+    },
+    {
+     "id": "o2",
+     "text": "Random pairs of passages from the collection"
+    },
+    {
+     "id": "o3",
+     "text": "Search logs with the document that solved the case"
+    },
+    {
+     "id": "o4",
+     "text": "Questions copied from the test set, with their answers"
+    },
+    {
+     "id": "o5",
+     "text": "Support tickets linked to an article"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q036",
+   "type": "multiple",
+   "topic": "Evaluation",
+   "difficulty": "foundation",
+   "prompt": "Which belong in a retrieval test for a tuned model?",
+   "explanation": "Three groups show what was learned, what was not and what was harmed.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Plain queries that worked before"
+    },
+    {
+     "id": "o2",
+     "text": "Queries copied from the training pairs"
+    },
+    {
+     "id": "o3",
+     "text": "Queries with terms that were not taught"
+    },
+    {
+     "id": "o4",
+     "text": "Queries with taught terms"
+    },
+    {
+     "id": "o5",
+     "text": "Queries with no known answer, scored as hits"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q037",
+   "type": "multiple",
+   "topic": "Cheaper options",
+   "difficulty": "foundation",
+   "prompt": "Which could close a vocabulary gap without training?",
+   "explanation": "Try these first: they are easier to change and explain.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Adding the slang to the documents as metadata"
+    },
+    {
+     "id": "o2",
+     "text": "A larger context window for the generator"
+    },
+    {
+     "id": "o3",
+     "text": "A glossary that expands the query"
+    },
+    {
+     "id": "o4",
+     "text": "Community reports"
+    },
+    {
+     "id": "o5",
+     "text": "A lower vector size"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q038",
+   "type": "multiple",
+   "topic": "Resolution errors",
+   "difficulty": "applied",
+   "prompt": "Which are results of merging too many names?",
+   "explanation": "Too little merging splits evidence. Too much invents links.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "More nodes than real things"
+    },
+    {
+     "id": "o2",
+     "text": "Missing source sentences"
+    },
+    {
+     "id": "o3",
+     "text": "Counts split over several nodes"
+    },
+    {
+     "id": "o4",
+     "text": "Paths between things that are not related"
+    },
+    {
+     "id": "o5",
+     "text": "One node with facts about two companies"
+    }
+   ],
+   "correct": [
+    "o4",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q039",
+   "type": "multiple",
+   "topic": "Choosing",
+   "difficulty": "applied",
+   "prompt": "For which questions is graph search a sensible first choice?",
+   "explanation": "These follow stated relationships across documents.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Who maintains the sites that use this gearbox?"
+    },
+    {
+     "id": "o2",
+     "text": "How many stoppages were there in May?"
+    },
+    {
+     "id": "o3",
+     "text": "What is a quarter of 60?"
+    },
+    {
+     "id": "o4",
+     "text": "What pressure does the pump run at?"
+    },
+    {
+     "id": "o5",
+     "text": "Which sites depend on a supplier two steps away?"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q040",
+   "type": "multiple",
+   "topic": "Costs",
+   "difficulty": "applied",
+   "prompt": "Which costs does a standard GraphRAG index add over a vector index?",
+   "explanation": "A vector index also stores text and needs an embedding model.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A model call for each community report"
+    },
+    {
+     "id": "o2",
+     "text": "Storage for the full text of the source documents"
+    },
+    {
+     "id": "o3",
+     "text": "A model call for each chunk at extraction"
+    },
+    {
+     "id": "o4",
+     "text": "Rewriting reports when the graph changes"
+    },
+    {
+     "id": "o5",
+     "text": "A larger embedding model for the text chunks"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q041",
+   "type": "multiple",
+   "topic": "Updates",
+   "difficulty": "applied",
+   "prompt": "A new document arrives. Which work can the graph index need?",
+   "explanation": "Old extractions can be kept. Clusters and reports depend on the whole graph.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Retraining the embedding model"
+    },
+    {
+     "id": "o2",
+     "text": "Extracting every old document again"
+    },
+    {
+     "id": "o3",
+     "text": "Clustering again"
+    },
+    {
+     "id": "o4",
+     "text": "Rewriting changed reports"
+    },
+    {
+     "id": "o5",
+     "text": "Extracting the new document"
+    }
+   ],
+   "correct": [
+    "o3",
+    "o4",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q042",
+   "type": "multiple",
+   "topic": "Access",
+   "difficulty": "applied",
+   "prompt": "Which designs keep restricted facts away from readers who may not see them?",
+   "explanation": "The filter must cover everything derived from the documents.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Hide the graph view from the user interface"
+    },
+    {
+     "id": "o2",
+     "text": "Tag every edge and report with its sources' access and filter before use"
+    },
+    {
+     "id": "o3",
+     "text": "Ask the generator not to mention them"
+    },
+    {
+     "id": "o4",
+     "text": "Filter only the cited documents after search"
+    },
+    {
+     "id": "o5",
+     "text": "Build a separate graph and reports for each access group"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q043",
+   "type": "multiple",
+   "topic": "Hard negatives",
+   "difficulty": "applied",
+   "prompt": "Which reduce false negatives when mining?",
+   "explanation": "The closest candidate is the one most likely to be right.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Train for more epochs on the same mined negatives"
+    },
+    {
+     "id": "o2",
+     "text": "Always take the closest candidate the model finds"
+    },
+    {
+     "id": "o3",
+     "text": "Require a margin below the positive's score"
+    },
+    {
+     "id": "o4",
+     "text": "Check candidates with a reranker"
+    },
+    {
+     "id": "o5",
+     "text": "Skip candidates known to be about the same topic"
+    }
+   ],
+   "correct": [
+    "o3",
+    "o4",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q044",
+   "type": "multiple",
+   "topic": "Loss",
+   "difficulty": "applied",
+   "prompt": "Which statements about the multiple-negatives ranking loss are true?",
+   "explanation": "The label for each query is simply its own passage.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Each query is compared with every passage in the batch"
+    },
+    {
+     "id": "o2",
+     "text": "It needs a score from 0 to 1 for each pair"
+    },
+    {
+     "id": "o3",
+     "text": "A larger batch gives more negatives"
+    },
+    {
+     "id": "o4",
+     "text": "Order within the batch changes the labels"
+    },
+    {
+     "id": "o5",
+     "text": "It cannot use hard negatives"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q045",
+   "type": "multiple",
+   "topic": "Overtraining",
+   "difficulty": "applied",
+   "prompt": "What would make you suspect that tuning went too far?",
+   "explanation": "Falling loss is expected and untaught words were never shown.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Untaught slang did not improve"
+    },
+    {
+     "id": "o2",
+     "text": "The model file kept its size"
+    },
+    {
+     "id": "o3",
+     "text": "Results differ a lot between random seeds"
+    },
+    {
+     "id": "o4",
+     "text": "Training loss fell"
+    },
+    {
+     "id": "o5",
+     "text": "Plain queries got worse while taught queries improved"
+    }
+   ],
+   "correct": [
+    "o3",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q046",
+   "type": "multiple",
+   "topic": "Vector size",
+   "difficulty": "applied",
+   "prompt": "Which are true of vectors trained with a Matryoshka loss?",
+   "explanation": "The loss is applied at several prefix lengths.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Any 128 values work equally well"
+    },
+    {
+     "id": "o2",
+     "text": "They need no scaling after cutting"
+    },
+    {
+     "id": "o3",
+     "text": "The first values carry the most useful information"
+    },
+    {
+     "id": "o4",
+     "text": "The loss is applied only to the shortest size"
+    },
+    {
+     "id": "o5",
+     "text": "Shortened vectors save memory in the index"
+    }
+   ],
+   "correct": [
+    "o3",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q047",
+   "type": "multiple",
+   "topic": "Rollout",
+   "difficulty": "applied",
+   "prompt": "Which belong in a safe release of a new embedding model?",
+   "explanation": "The version stamp turns a silent quality drop into an error.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Deleting the old index first"
+    },
+    {
+     "id": "o2",
+     "text": "A version stamp on every index"
+    },
+    {
+     "id": "o3",
+     "text": "A comparison on your own test queries"
+    },
+    {
+     "id": "o4",
+     "text": "The old index kept until the switch is proven"
+    },
+    {
+     "id": "o5",
+     "text": "Mixing old and new vectors during the switch"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W44-Q048",
+   "type": "multiple",
+   "topic": "Evidence",
+   "difficulty": "applied",
+   "prompt": "Which weaken a claim that one RAG design beats another?",
+   "explanation": "The last two make a comparison fairer.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Only one order of answers was judged"
+    },
+    {
+     "id": "o2",
+     "text": "Both systems used the same generator"
+    },
+    {
+     "id": "o3",
+     "text": "Results were split by question type"
+    },
+    {
+     "id": "o4",
+     "text": "The test questions were made by the same model that judged them"
+    },
+    {
+     "id": "o5",
+     "text": "Token costs were not reported"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o4",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q049",
+   "type": "multiple",
+   "topic": "Entity linking",
+   "difficulty": "applied",
+   "prompt": "A graph search returns nothing for 'Who makes the part behind the weepers?' Which could be the cause?",
+   "explanation": "With no starting entity there is nothing to walk from.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The vector index used cosine similarity"
+    },
+    {
+     "id": "o2",
+     "text": "The reports were too long"
+    },
+    {
+     "id": "o3",
+     "text": "The generator refused"
+    },
+    {
+     "id": "o4",
+     "text": "The question was not linked to any entity"
+    },
+    {
+     "id": "o5",
+     "text": "The similarity to the right symptom fell below the threshold"
+    }
+   ],
+   "correct": [
+    "o4",
+    "o5"
+   ]
+  },
+  {
+   "id": "W44-Q050",
+   "type": "multiple",
+   "topic": "Limits",
+   "difficulty": "applied",
+   "prompt": "Which can community reports NOT give you reliably?",
+   "explanation": "Summaries drop detail on purpose.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A broad view of the themes in a collection"
+    },
+    {
+     "id": "o2",
+     "text": "A breakdown the reports did not record"
+    },
+    {
+     "id": "o3",
+     "text": "Exact totals when each report lists only its top items"
+    },
+    {
+     "id": "o4",
+     "text": "Text that was prepared before the question"
+    },
+    {
+     "id": "o5",
+     "text": "A smaller input than reading all the documents"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3"
+   ]
+  },
+  {
+   "id": "W44-Q051",
+   "type": "match",
+   "topic": "Graph terms",
+   "difficulty": "foundation",
+   "prompt": "Match each term to its meaning.",
+   "explanation": "These four are the parts of a GraphRAG index.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Entity"
+    },
+    {
+     "id": "l2",
+     "text": "Relationship"
+    },
+    {
+     "id": "l3",
+     "text": "Community"
+    },
+    {
+     "id": "l4",
+     "text": "Report"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "A closely linked group"
+    },
+    {
+     "id": "r2",
+     "text": "A thing with a name, such as a site or a part"
+    },
+    {
+     "id": "r3",
+     "text": "A summary of one group"
+    },
+    {
+     "id": "r4",
+     "text": "A stated link between two things"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r4",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W44-Q052",
+   "type": "match",
+   "topic": "Search modes",
+   "difficulty": "foundation",
+   "prompt": "Match each search mode to what it reads.",
+   "explanation": "Each mode suits a different kind of question.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Basic"
+    },
+    {
+     "id": "l2",
+     "text": "Local"
+    },
+    {
+     "id": "l3",
+     "text": "Global"
+    },
+    {
+     "id": "l4",
+     "text": "DRIFT"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "An entity's neighbours and their sources"
+    },
+    {
+     "id": "r2",
+     "text": "Reports first, then follow-up local searches"
+    },
+    {
+     "id": "r3",
+     "text": "The closest text chunks"
+    },
+    {
+     "id": "r4",
+     "text": "All community reports at one level"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W44-Q053",
+   "type": "match",
+   "topic": "Training terms",
+   "difficulty": "foundation",
+   "prompt": "Match each training term to its meaning.",
+   "explanation": "A training row is an anchor, a positive and optional negatives.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Anchor"
+    },
+    {
+     "id": "l2",
+     "text": "Positive"
+    },
+    {
+     "id": "l3",
+     "text": "In-batch negative"
+    },
+    {
+     "id": "l4",
+     "text": "Hard negative"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Another query's passage"
+    },
+    {
+     "id": "r2",
+     "text": "The query"
+    },
+    {
+     "id": "r3",
+     "text": "A mined passage that is close but wrong"
+    },
+    {
+     "id": "r4",
+     "text": "A passage that answers it"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r4",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W44-Q054",
+   "type": "match",
+   "topic": "Metrics",
+   "difficulty": "foundation",
+   "prompt": "Match each metric to what it measures.",
+   "explanation": "Hit rates and MRR look at the first right result. Recall looks at all of them.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Hit@1"
+    },
+    {
+     "id": "l2",
+     "text": "Hit@3"
+    },
+    {
+     "id": "l3",
+     "text": "MRR"
+    },
+    {
+     "id": "l4",
+     "text": "Recall@k"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Is a right result in the first three?"
+    },
+    {
+     "id": "r2",
+     "text": "What share of all right results is in the first k?"
+    },
+    {
+     "id": "r3",
+     "text": "Is the first result right?"
+    },
+    {
+     "id": "r4",
+     "text": "How high is the first right result, on average?"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W44-Q055",
+   "type": "match",
+   "topic": "Tools",
+   "difficulty": "foundation",
+   "prompt": "Match each need to the tool.",
+   "explanation": "Start from the question, not the tool.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Exact totals"
+    },
+    {
+     "id": "l2",
+     "text": "Links across documents"
+    },
+    {
+     "id": "l3",
+     "text": "One passage"
+    },
+    {
+     "id": "l4",
+     "text": "Users' own words"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Vector search"
+    },
+    {
+     "id": "r2",
+     "text": "A table and a query"
+    },
+    {
+     "id": "r3",
+     "text": "A tuned embedding model"
+    },
+    {
+     "id": "r4",
+     "text": "Graph search"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r4",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W44-Q056",
+   "type": "match",
+   "topic": "Failures",
+   "difficulty": "applied",
+   "prompt": "Match each symptom to its cause.",
+   "explanation": "Each failure sits at a different step.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Totals split over two names"
+    },
+    {
+     "id": "l2",
+     "text": "A path between unrelated sites"
+    },
+    {
+     "id": "l3",
+     "text": "No starting entity"
+    },
+    {
+     "id": "l4",
+     "text": "Old totals in an answer"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Names merged wrongly"
+    },
+    {
+     "id": "r2",
+     "text": "Reports not rewritten"
+    },
+    {
+     "id": "r3",
+     "text": "Names not merged"
+    },
+    {
+     "id": "r4",
+     "text": "Slang not linked"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W44-Q057",
+   "type": "match",
+   "topic": "Index steps",
+   "difficulty": "applied",
+   "prompt": "Match each index step to its output.",
+   "explanation": "The output of each step is the input to the next.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Extraction"
+    },
+    {
+     "id": "l2",
+     "text": "Resolution"
+    },
+    {
+     "id": "l3",
+     "text": "Clustering"
+    },
+    {
+     "id": "l4",
+     "text": "Summarising"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Levels of groups"
+    },
+    {
+     "id": "r2",
+     "text": "Entities, relationships and source sentences"
+    },
+    {
+     "id": "r3",
+     "text": "Reports"
+    },
+    {
+     "id": "r4",
+     "text": "One node for each real thing"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r4",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W44-Q058",
+   "type": "match",
+   "topic": "Methods",
+   "difficulty": "applied",
+   "prompt": "Match each method to how it finds structure.",
+   "explanation": "They differ in when, and on what, the model is used.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Standard GraphRAG"
+    },
+    {
+     "id": "l2",
+     "text": "FastGraphRAG"
+    },
+    {
+     "id": "l3",
+     "text": "LazyGraphRAG"
+    },
+    {
+     "id": "l4",
+     "text": "Table extraction"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Noun phrases that occur together"
+    },
+    {
+     "id": "r2",
+     "text": "Fixed fields for each document"
+    },
+    {
+     "id": "r3",
+     "text": "A language model extracts entities and descriptions"
+    },
+    {
+     "id": "r4",
+     "text": "Noun phrases, with model work left until a question"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W44-Q059",
+   "type": "match",
+   "topic": "Tuning fixes",
+   "difficulty": "applied",
+   "prompt": "Match each tuning problem to a fix.",
+   "explanation": "Look at which test group failed before changing anything.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Same passage twice in a batch"
+    },
+    {
+     "id": "l2",
+     "text": "Mined negatives that are right"
+    },
+    {
+     "id": "l3",
+     "text": "Plain queries got worse"
+    },
+    {
+     "id": "l4",
+     "text": "Unknown slang still fails"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Lower learning rate or fewer epochs"
+    },
+    {
+     "id": "r2",
+     "text": "A no-duplicates sampler"
+    },
+    {
+     "id": "r3",
+     "text": "More examples or a glossary"
+    },
+    {
+     "id": "r4",
+     "text": "A topic or margin filter"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r4",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W44-Q060",
+   "type": "match",
+   "topic": "Versions",
+   "difficulty": "applied",
+   "prompt": "Match each action to its effect on retrieval.",
+   "explanation": "A silent drop is the worst of these.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "New model, all vectors rebuilt"
+    },
+    {
+     "id": "l2",
+     "text": "New query model, old vectors"
+    },
+    {
+     "id": "l3",
+     "text": "Version check on the index"
+    },
+    {
+     "id": "l4",
+     "text": "Old index kept"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Quality drops with no error"
+    },
+    {
+     "id": "r2",
+     "text": "A quick way back"
+    },
+    {
+     "id": "r3",
+     "text": "Works as tested"
+    },
+    {
+     "id": "r4",
+     "text": "A mismatch is refused"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W44-Q061",
+   "type": "match",
+   "topic": "Loss parts",
+   "difficulty": "applied",
+   "prompt": "Match each part of the loss to its role.",
+   "explanation": "Together they make a classification over the batch.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Cosine similarity"
+    },
+    {
+     "id": "l2",
+     "text": "Scale of 20"
+    },
+    {
+     "id": "l3",
+     "text": "Softmax"
+    },
+    {
+     "id": "l4",
+     "text": "Cross-entropy"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Turns a row of scores into shares"
+    },
+    {
+     "id": "r2",
+     "text": "Compares directions of two vectors"
+    },
+    {
+     "id": "r3",
+     "text": "Penalises a low share for the right passage"
+    },
+    {
+     "id": "r4",
+     "text": "Sharpens differences between scores"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r4",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W44-Q062",
+   "type": "match",
+   "topic": "Lab pipelines",
+   "difficulty": "applied",
+   "prompt": "Match each lab pipeline to where it does best.",
+   "explanation": "The routed pipeline sends each question to the part that suits it.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "vector"
+    },
+    {
+     "id": "l2",
+     "text": "graph"
+    },
+    {
+     "id": "l3",
+     "text": "table"
+    },
+    {
+     "id": "l4",
+     "text": "routed"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Links across documents"
+    },
+    {
+     "id": "r2",
+     "text": "A mixture of question types"
+    },
+    {
+     "id": "r3",
+     "text": "Lookups in one document"
+    },
+    {
+     "id": "r4",
+     "text": "Counts with filters"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W44-Q063",
+   "type": "match",
+   "topic": "Access",
+   "difficulty": "applied",
+   "prompt": "Match each stored item to how it can reveal a restricted document.",
+   "explanation": "Everything derived needs the same access rule as the source.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Edge sentence"
+    },
+    {
+     "id": "l2",
+     "text": "Community report"
+    },
+    {
+     "id": "l3",
+     "text": "Entity description"
+    },
+    {
+     "id": "l4",
+     "text": "Total count"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Merges its details into one text"
+    },
+    {
+     "id": "r2",
+     "text": "Quotes it directly"
+    },
+    {
+     "id": "r3",
+     "text": "Includes its row"
+    },
+    {
+     "id": "r4",
+     "text": "Summarises it with others"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r4",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W44-Q064",
+   "type": "match",
+   "topic": "Papers",
+   "difficulty": "applied",
+   "prompt": "Match each finding to its source.",
+   "explanation": "Read results by question type, not as one ranking.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Community summaries for whole-collection questions"
+    },
+    {
+     "id": "l2",
+     "text": "Plain RAG matches or beats graphs on simple facts"
+    },
+    {
+     "id": "l3",
+     "text": "Position of an answer can flip a judge"
+    },
+    {
+     "id": "l4",
+     "text": "Skip mined negatives that score near the positive"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "When to use Graphs in RAG"
+    },
+    {
+     "id": "r2",
+     "text": "NV-Retriever"
+    },
+    {
+     "id": "r3",
+     "text": "From Local to Global"
+    },
+    {
+     "id": "r4",
+     "text": "RAG vs. GraphRAG"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W44-Q065",
+   "type": "match",
+   "topic": "Decisions",
+   "difficulty": "applied",
+   "prompt": "Match each observation to the next step.",
+   "explanation": "Find the failing step first, then choose a fix for that step.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "The right document ranks tenth"
+    },
+    {
+     "id": "l2",
+     "text": "The right document is first, the answer is wrong"
+    },
+    {
+     "id": "l3",
+     "text": "The fact spans three documents"
+    },
+    {
+     "id": "l4",
+     "text": "No document has the fact"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Follow relationships"
+    },
+    {
+     "id": "r2",
+     "text": "Improve retrieval"
+    },
+    {
+     "id": "r3",
+     "text": "Abstain or add a source"
+    },
+    {
+     "id": "r4",
+     "text": "Look at generation"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r4",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W44-Q066",
+   "type": "short",
+   "topic": "Graph terms",
+   "difficulty": "foundation",
+   "prompt": "In a knowledge graph, what is the usual one-word name for a point that represents an entity?",
+   "explanation": "A node represents an entity and an edge a relationship.",
+   "accepted": [
+    "node",
+    "vertex",
+    "a node",
+    "nodes"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q067",
+   "type": "short",
+   "topic": "Search modes",
+   "difficulty": "foundation",
+   "prompt": "Name the GraphRAG search mode that reads community reports to answer questions about the whole collection.",
+   "explanation": "Global search maps over reports, then reduces.",
+   "accepted": [
+    "global",
+    "global search"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q068",
+   "type": "short",
+   "topic": "Metrics",
+   "difficulty": "foundation",
+   "prompt": "What does MRR stand for?",
+   "explanation": "It averages 1 divided by the rank of the first right result.",
+   "accepted": [
+    "mean reciprocal rank"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q069",
+   "type": "short",
+   "topic": "Training data",
+   "difficulty": "foundation",
+   "prompt": "In a training pair, what is the usual one-word name for the passage that answers the query?",
+   "explanation": "The query is the anchor and its answer is the positive.",
+   "accepted": [
+    "positive",
+    "the positive",
+    "positives"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q070",
+   "type": "short",
+   "topic": "Similarity",
+   "difficulty": "foundation",
+   "prompt": "Which similarity is the dot product of two vectors of length 1?",
+   "explanation": "For unit vectors, dot product and cosine similarity are equal.",
+   "accepted": [
+    "cosine",
+    "cosine similarity"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q071",
+   "type": "short",
+   "topic": "Communities",
+   "difficulty": "applied",
+   "prompt": "Name the clustering algorithm used by Microsoft's GraphRAG.",
+   "explanation": "Leiden improves on Louvain by keeping communities connected.",
+   "accepted": [
+    "leiden",
+    "leiden algorithm",
+    "the leiden algorithm",
+    "hierarchical leiden"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q072",
+   "type": "short",
+   "topic": "Paths",
+   "difficulty": "applied",
+   "prompt": "Penrose makes a seal, the seal is in a pump, and the pump is used at a site. How many hops are there from Penrose to the site?",
+   "explanation": "Penrose to seal, seal to pump, pump to site.",
+   "accepted": [
+    "3",
+    "three",
+    "3 hops",
+    "three hops"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q073",
+   "type": "short",
+   "topic": "Metrics",
+   "difficulty": "applied",
+   "prompt": "The first right results for four queries are at ranks 1, 2, 4 and 4. What is the MRR? Give a decimal.",
+   "explanation": "(1 + 0.5 + 0.25 + 0.25) / 4 = 0.5.",
+   "accepted": [
+    "0.5",
+    "0.50",
+    ".5"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q074",
+   "type": "short",
+   "topic": "Batches",
+   "difficulty": "applied",
+   "prompt": "A batch has 16 query and passage pairs and no hard negatives. How many negatives does each query see?",
+   "explanation": "Every other pair's passage is a negative: 16 minus 1.",
+   "accepted": [
+    "15",
+    "fifteen"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q075",
+   "type": "short",
+   "topic": "Batches",
+   "difficulty": "applied",
+   "prompt": "A batch has 16 pairs and one mined hard negative for each pair. How many negatives does each query see in total?",
+   "explanation": "32 passages are in the batch, and one of them is the query's own positive.",
+   "accepted": [
+    "31",
+    "thirty-one",
+    "thirty one"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q076",
+   "type": "short",
+   "topic": "Vector size",
+   "difficulty": "applied",
+   "prompt": "Name the loss, called after nested dolls, that trains vectors to work when cut short.",
+   "explanation": "The loss is applied to several prefix lengths at once.",
+   "accepted": [
+    "matryoshka",
+    "matryoshka loss",
+    "matryoshkaloss",
+    "matryoshka representation learning"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q077",
+   "type": "short",
+   "topic": "Vector storage",
+   "difficulty": "applied",
+   "prompt": "How many bytes does one 384-value vector of 32-bit floats take?",
+   "explanation": "384 values at 4 bytes each is 1,536 bytes for one vector.",
+   "accepted": [
+    "1536",
+    "1,536",
+    "1536 bytes",
+    "1,536 bytes"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q078",
+   "type": "short",
+   "topic": "Global search",
+   "difficulty": "applied",
+   "prompt": "Global search answers from each batch of reports, then combines the partial answers. Name this two-step pattern.",
+   "explanation": "Map over the reports, then reduce to one answer.",
+   "accepted": [
+    "map-reduce",
+    "map reduce",
+    "mapreduce",
+    "map and reduce"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q079",
+   "type": "short",
+   "topic": "Command line",
+   "difficulty": "applied",
+   "prompt": "Complete the command that builds a GraphRAG index with cheaper noun-phrase extraction: graphrag index --method ____",
+   "explanation": "The default method is standard.",
+   "accepted": [
+    "fast"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q080",
+   "type": "short",
+   "topic": "Overlap",
+   "difficulty": "applied",
+   "prompt": "Two mined negatives in eight are really right answers. What percentage of the mined negatives are false negatives?",
+   "explanation": "Two of the eight mined negatives are right, and 2 divided by 8 is 25%.",
+   "accepted": [
+    "25",
+    "25%",
+    "25 percent",
+    "25 per cent"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W44-Q081",
+   "type": "code",
+   "topic": "Neighbours",
+   "difficulty": "foundation",
+   "prompt": "Implement neighbours(edges, node). edges is a list of (source, target) pairs. Links work in both directions. Return the sorted list of distinct nodes linked to node, without node itself.",
+   "explanation": "The reference implements neighbours exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: neighbours.",
+   "starter": "def neighbours(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def neighbours(edges, node):\n    out = {b for a, b in edges if a == node} | {a for a, b in edges if b == node}\n    return sorted(out - {node})\n",
+   "checks": [
+    {
+     "label": "Outgoing",
+     "code": "assert neighbours([('a','b'),('a','c')], 'a') == ['b','c']"
+    },
+    {
+     "label": "Incoming",
+     "code": "assert neighbours([('a','b')], 'b') == ['a']"
+    },
+    {
+     "label": "No repeats",
+     "code": "assert neighbours([('a','b'),('b','a')], 'a') == ['b']"
+    },
+    {
+     "label": "No self link",
+     "code": "assert neighbours([('a','a'),('c','a')], 'a') == ['c']"
+    },
+    {
+     "label": "Unknown node",
+     "code": "assert neighbours([('a','b')], 'z') == []"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q082",
+   "type": "code",
+   "topic": "Name cleaning",
+   "difficulty": "foundation",
+   "prompt": "Implement clean_name(name, aliases). Remove a final ' GmbH' or ' Ltd', then return aliases[name] if the shortened name is in aliases, otherwise the shortened name.",
+   "explanation": "The reference implements clean_name exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: name cleaning.",
+   "starter": "def clean_name(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def clean_name(name, aliases):\n    for suffix in (' GmbH', ' Ltd'):\n        if name.endswith(suffix):\n            name = name[:-len(suffix)]\n    return aliases.get(name, name)\n",
+   "checks": [
+    {
+     "label": "Suffix",
+     "code": "assert clean_name('Brandt GmbH', {}) == 'Brandt'"
+    },
+    {
+     "label": "Other suffix",
+     "code": "assert clean_name('Kestrel Hydraulics Ltd', {}) == 'Kestrel Hydraulics'"
+    },
+    {
+     "label": "Alias",
+     "code": "assert clean_name('Northline', {'Northline': 'Northline Services'}) == 'Northline Services'"
+    },
+    {
+     "label": "Suffix then alias",
+     "code": "assert clean_name('Northline Ltd', {'Northline': 'Northline Services'}) == 'Northline Services'"
+    },
+    {
+     "label": "Only at the end",
+     "code": "assert clean_name('Ltd Parts', {}) == 'Ltd Parts'"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q083",
+   "type": "code",
+   "topic": "Cosine",
+   "difficulty": "foundation",
+   "prompt": "Implement cosine(a, b) for two lists of numbers of equal length. Return the cosine similarity rounded to 3 decimals, or 0.0 if either vector is all zeros.",
+   "explanation": "The reference implements cosine exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: cosine.",
+   "starter": "def cosine(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import math\n\ndef cosine(a, b):\n    size = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))\n    if size == 0:\n        return 0.0\n    return round(sum(x * y for x, y in zip(a, b)) / size, 3)\n",
+   "checks": [
+    {
+     "label": "Same direction",
+     "code": "assert cosine([1,2],[2,4]) == 1.0"
+    },
+    {
+     "label": "Right angle",
+     "code": "assert cosine([1,0],[0,5]) == 0.0"
+    },
+    {
+     "label": "Opposite",
+     "code": "assert cosine([1,0],[-3,0]) == -1.0"
+    },
+    {
+     "label": "Zero vector",
+     "code": "assert cosine([0,0],[1,1]) == 0.0"
+    },
+    {
+     "label": "In between",
+     "code": "assert cosine([1,0],[1,1]) == 0.707"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q084",
+   "type": "code",
+   "topic": "MRR",
+   "difficulty": "foundation",
+   "prompt": "Implement mrr(ranked, relevant). ranked is a list of result lists and relevant is the one right id for each query. Return the mean reciprocal rank rounded to 3 decimals. A right id that is missing counts as 0. No queries gives 0.0.",
+   "explanation": "The reference implements mrr exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: mrr.",
+   "starter": "def mrr(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def mrr(ranked, relevant):\n    if not relevant:\n        return 0.0\n    total = 0.0\n    for results, right in zip(ranked, relevant):\n        if right in results:\n            total += 1 / (results.index(right) + 1)\n    return round(total / len(relevant), 3)\n",
+   "checks": [
+    {
+     "label": "First place",
+     "code": "assert mrr([['a','b']], ['a']) == 1.0"
+    },
+    {
+     "label": "Mixed ranks",
+     "code": "assert mrr([['a','b'],['a','b']], ['a','b']) == 0.75"
+    },
+    {
+     "label": "Missing",
+     "code": "assert mrr([['a'],['b']], ['a','z']) == 0.5"
+    },
+    {
+     "label": "Third",
+     "code": "assert mrr([['x','y','z']], ['z']) == 0.333"
+    },
+    {
+     "label": "No queries",
+     "code": "assert mrr([], []) == 0.0"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q085",
+   "type": "code",
+   "topic": "Counting",
+   "difficulty": "foundation",
+   "prompt": "Implement top_causes(incidents, n, site=None). incidents is a list of (site, cause). Count causes, for one site only when site is given. Return the n most frequent as (cause, count), highest first, ties in alphabetical order.",
+   "explanation": "The reference implements top_causes exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: counting.",
+   "starter": "def top_causes(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def top_causes(incidents, n, site=None):\n    counts = {}\n    for where, cause in incidents:\n        if site is None or where == site:\n            counts[cause] = counts.get(cause, 0) + 1\n    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:n]\n",
+   "checks": [
+    {
+     "label": "Counts",
+     "code": "assert top_causes([('A','x'),('B','x'),('A','y')], 1) == [('x',2)]"
+    },
+    {
+     "label": "Ties",
+     "code": "assert top_causes([('A','y'),('A','x')], 2) == [('x',1),('y',1)]"
+    },
+    {
+     "label": "One site",
+     "code": "assert top_causes([('A','x'),('B','x'),('A','y'),('A','y')], 2, 'A') == [('y',2),('x',1)]"
+    },
+    {
+     "label": "Fewer than n",
+     "code": "assert top_causes([('A','x')], 3) == [('x',1)]"
+    },
+    {
+     "label": "No match",
+     "code": "assert top_causes([('A','x')], 3, 'Z') == []"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q086",
+   "type": "code",
+   "topic": "Glossary",
+   "difficulty": "foundation",
+   "prompt": "Implement expand(query, glossary). glossary maps a slang word stem to plain words. For each stem, in glossary order, that appears anywhere in the lower-cased query, append a space and its plain words to the query. Return the result.",
+   "explanation": "The reference implements expand exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: glossary.",
+   "starter": "def expand(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def expand(query, glossary):\n    out = query\n    for stem, plain in glossary.items():\n        if stem in query.lower():\n            out += ' ' + plain\n    return out\n",
+   "checks": [
+    {
+     "label": "Expands",
+     "code": "assert expand('T05 is a weeper', {'weep':'oil leak'}) == 'T05 is a weeper oil leak'"
+    },
+    {
+     "label": "Capital letters",
+     "code": "assert expand('Howler here', {'howl':'gearbox noise'}) == 'Howler here gearbox noise'"
+    },
+    {
+     "label": "No match",
+     "code": "assert expand('pump noise', {'weep':'oil leak'}) == 'pump noise'"
+    },
+    {
+     "label": "Two terms",
+     "code": "assert expand('weeper and howler', {'weep':'leak','howl':'noise'}) == 'weeper and howler leak noise'"
+    },
+    {
+     "label": "Matches the query, not added words",
+     "code": "assert expand('weeper', {'weep':'oil leak','leak':'water'}) == 'weeper oil leak'"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q087",
+   "type": "code",
+   "topic": "Version check",
+   "difficulty": "foundation",
+   "prompt": "Implement search_index(index, model_version, scores, k). index is a dict with 'version' and 'ids'. scores holds one number per id. Raise ValueError if the versions differ. Otherwise return the k ids with the highest scores, ties by id.",
+   "explanation": "The reference implements search_index exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: version check.",
+   "starter": "def search_index(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def search_index(index, model_version, scores, k):\n    if index['version'] != model_version:\n        raise ValueError('index and query model differ')\n    ranked = sorted(zip(index['ids'], scores), key=lambda item: (-item[1], item[0]))\n    return [name for name, _ in ranked[:k]]\n",
+   "checks": [
+    {
+     "label": "Top two",
+     "code": "assert search_index({'version':'v2','ids':['a','b','c']}, 'v2', [0.1,0.9,0.5], 2) == ['b','c']"
+    },
+    {
+     "label": "Ties",
+     "code": "assert search_index({'version':'v1','ids':['b','a']}, 'v1', [0.5,0.5], 2) == ['a','b']"
+    },
+    {
+     "label": "Mismatch",
+     "code": "try:\n    search_index({'version':'v1','ids':['a']}, 'v2', [1.0], 1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('expected ValueError')"
+    },
+    {
+     "label": "k too large",
+     "code": "assert search_index({'version':'v1','ids':['a']}, 'v1', [0.2], 5) == ['a']"
+    },
+    {
+     "label": "Negative scores",
+     "code": "assert search_index({'version':'v1','ids':['a','b']}, 'v1', [-0.5,-0.1], 1) == ['b']"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q088",
+   "type": "code",
+   "topic": "Shortest path",
+   "difficulty": "applied",
+   "prompt": "Implement shortest_path(edges, start, goal). edges is a list of (a, b) links that work both ways. Return the shortest list of nodes from start to goal, trying neighbours in alphabetical order, or None if there is no path. start == goal returns [start].",
+   "explanation": "The reference implements shortest_path exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: shortest path.",
+   "starter": "def shortest_path(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def shortest_path(edges, start, goal):\n    links = {}\n    for a, b in edges:\n        links.setdefault(a, set()).add(b)\n        links.setdefault(b, set()).add(a)\n    queue, seen = [[start]], {start}\n    while queue:\n        path = queue.pop(0)\n        if path[-1] == goal:\n            return path\n        for node in sorted(links.get(path[-1], ())):\n            if node not in seen:\n                seen.add(node)\n                queue.append(path + [node])\n    return None\n",
+   "checks": [
+    {
+     "label": "Three hops",
+     "code": "assert shortest_path([('co','seal'),('pump','seal'),('site','pump')], 'co', 'site') == ['co','seal','pump','site']"
+    },
+    {
+     "label": "Prefers short",
+     "code": "assert shortest_path([('a','b'),('b','c'),('c','d'),('a','d')], 'a', 'd') == ['a','d']"
+    },
+    {
+     "label": "No path",
+     "code": "assert shortest_path([('a','b')], 'a', 'z') is None"
+    },
+    {
+     "label": "Same node",
+     "code": "assert shortest_path([], 'a', 'a') == ['a']"
+    },
+    {
+     "label": "Survives a loop",
+     "code": "assert shortest_path([('a','b'),('b','a'),('b','c')], 'a', 'c') == ['a','b','c']"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q089",
+   "type": "code",
+   "topic": "Safe merging",
+   "difficulty": "applied",
+   "prompt": "Implement merge_names(mentions). mentions is a list of (name, type). Within one type, a name that is another name plus extra words at the end is the same thing. Return a dict that maps each (name, type) to the longest such name of the same type, or to itself.",
+   "explanation": "The reference implements merge_names exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: safe merging.",
+   "starter": "def merge_names(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def merge_names(mentions):\n    out = {}\n    for name, kind in mentions:\n        same = [n for n, k in mentions if k == kind and (n == name or n.startswith(name + ' '))]\n        out[name, kind] = max(same, key=len)\n    return out\n",
+   "checks": [
+    {
+     "label": "Short form",
+     "code": "assert merge_names([('Northline','company'),('Northline Services','company')]) == {('Northline','company'):'Northline Services',('Northline Services','company'):'Northline Services'}"
+    },
+    {
+     "label": "Types differ",
+     "code": "assert merge_names([('Kestrel','site'),('Kestrel Hydraulics','company')])[('Kestrel','site')] == 'Kestrel'"
+    },
+    {
+     "label": "Whole words only",
+     "code": "assert merge_names([('North','company'),('Northline','company')])[('North','company')] == 'North'"
+    },
+    {
+     "label": "Alone",
+     "code": "assert merge_names([('Brandt','company')]) == {('Brandt','company'):'Brandt'}"
+    },
+    {
+     "label": "Shared first word",
+     "code": "assert merge_names([('Kestrel Ridge','site'),('Kestrel Point','site')])[('Kestrel Ridge','site')] == 'Kestrel Ridge'"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q090",
+   "type": "code",
+   "topic": "Wanted type",
+   "difficulty": "applied",
+   "prompt": "Implement nearest_of_type(distances, types, wanted, extra=0). distances maps node to hops from the start. Return the sorted nodes of the wanted type whose distance is above 0 and at most the nearest such distance plus extra. Return [] if there are none.",
+   "explanation": "The reference implements nearest_of_type exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: wanted type.",
+   "starter": "def nearest_of_type(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def nearest_of_type(distances, types, wanted, extra=0):\n    found = {n: d for n, d in distances.items() if d > 0 and types.get(n) == wanted}\n    if not found:\n        return []\n    limit = min(found.values()) + extra\n    return sorted(n for n, d in found.items() if d <= limit)\n",
+   "checks": [
+    {
+     "label": "Nearest",
+     "code": "assert nearest_of_type({'s':0,'a':1,'b':3}, {'s':'part','a':'co','b':'co'}, 'co') == ['a']"
+    },
+    {
+     "label": "Extra hop",
+     "code": "assert nearest_of_type({'a':1,'b':2,'c':3}, {'a':'co','b':'co','c':'co'}, 'co', 1) == ['a','b']"
+    },
+    {
+     "label": "Skips the start",
+     "code": "assert nearest_of_type({'s':0,'t':2}, {'s':'site','t':'site'}, 'site') == ['t']"
+    },
+    {
+     "label": "None",
+     "code": "assert nearest_of_type({'a':1}, {'a':'part'}, 'site') == []"
+    },
+    {
+     "label": "Ties",
+     "code": "assert nearest_of_type({'b':2,'a':2}, {'a':'site','b':'site'}, 'site') == ['a','b']"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q091",
+   "type": "code",
+   "topic": "Map and reduce",
+   "difficulty": "applied",
+   "prompt": "Implement reduce_reports(reports, n). Each report is a dict of theme to count. Add the counts across reports and return the n largest as (theme, total), highest first, ties in alphabetical order. Do not change the reports.",
+   "explanation": "The reference implements reduce_reports exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: map and reduce.",
+   "starter": "def reduce_reports(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def reduce_reports(reports, n):\n    totals = {}\n    for report in reports:\n        for theme, count in report.items():\n            totals[theme] = totals.get(theme, 0) + count\n    return sorted(totals.items(), key=lambda item: (-item[1], item[0]))[:n]\n",
+   "checks": [
+    {
+     "label": "Adds across",
+     "code": "assert reduce_reports([{'seal':4},{'seal':3,'ice':5}], 2) == [('seal',7),('ice',5)]"
+    },
+    {
+     "label": "Small parts can win",
+     "code": "assert reduce_reports([{'a':3},{'b':2},{'b':2}], 1) == [('b',4)]"
+    },
+    {
+     "label": "Ties",
+     "code": "assert reduce_reports([{'b':1,'a':1}], 2) == [('a',1),('b',1)]"
+    },
+    {
+     "label": "Empty",
+     "code": "assert reduce_reports([], 3) == []"
+    },
+    {
+     "label": "Input kept",
+     "code": "r=[{'a':1},{'a':2}]; reduce_reports(r, 1); assert r == [{'a':1},{'a':2}]"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q092",
+   "type": "code",
+   "topic": "Stale reports",
+   "difficulty": "applied",
+   "prompt": "Implement stale(before, after). Each argument maps a community id to a set of members. Ids can change between runs. Return how many communities in after have a member set that no community in before had.",
+   "explanation": "The reference implements stale exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: stale reports.",
+   "starter": "def stale(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def stale(before, after):\n    known = [frozenset(m) for m in before.values()]\n    return sum(frozenset(m) not in known for m in after.values())\n",
+   "checks": [
+    {
+     "label": "Nothing changed",
+     "code": "assert stale({1:{'a','b'}}, {1:{'a','b'}}) == 0"
+    },
+    {
+     "label": "Ids renamed",
+     "code": "assert stale({1:{'a'},2:{'b'}}, {7:{'b'},8:{'a'}}) == 0"
+    },
+    {
+     "label": "One grew",
+     "code": "assert stale({1:{'a'},2:{'b'}}, {1:{'a','c'},2:{'b'}}) == 1"
+    },
+    {
+     "label": "Node moved",
+     "code": "assert stale({1:{'a','b'},2:{'c'}}, {1:{'a'},2:{'b','c'}}) == 2"
+    },
+    {
+     "label": "All new",
+     "code": "assert stale({}, {1:{'a'},2:{'b'}}) == 2"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q093",
+   "type": "code",
+   "topic": "Access",
+   "difficulty": "applied",
+   "prompt": "Implement visible_edges(edges, groups). Each edge is a dict with 'fact' and 'sources', a list of access groups, one for each document that states the fact. A reader may see a fact if at least one source is in their groups. Return the visible facts in order.",
+   "explanation": "The reference implements visible_edges exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: access.",
+   "starter": "def visible_edges(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def visible_edges(edges, groups):\n    return [e['fact'] for e in edges if any(s in groups for s in e['sources'])]\n",
+   "checks": [
+    {
+     "label": "Allowed",
+     "code": "assert visible_edges([{'fact':'f','sources':['staff']}], {'staff'}) == ['f']"
+    },
+    {
+     "label": "Restricted",
+     "code": "assert visible_edges([{'fact':'f','sources':['commercial']}], {'staff'}) == []"
+    },
+    {
+     "label": "One open source is enough",
+     "code": "assert visible_edges([{'fact':'f','sources':['commercial','staff']}], {'staff'}) == ['f']"
+    },
+    {
+     "label": "No source means hidden",
+     "code": "assert visible_edges([{'fact':'f','sources':[]}], {'staff'}) == []"
+    },
+    {
+     "label": "Order kept",
+     "code": "assert visible_edges([{'fact':'b','sources':['x']},{'fact':'a','sources':['y']}], {'x','y'}) == ['b','a']"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q094",
+   "type": "code",
+   "topic": "Ranking loss",
+   "difficulty": "applied",
+   "prompt": "Implement ranking_loss(scores, scale=20.0). scores[i][j] is the cosine similarity of query i and passage j, and passage i is right for query i. There may be more passages than queries. Return the mean of -log(softmax(scale * row)[i]), rounded to 3 decimals.",
+   "explanation": "The reference implements ranking_loss exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: ranking loss.",
+   "starter": "def ranking_loss(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import math\n\ndef ranking_loss(scores, scale=20.0):\n    total = 0.0\n    for i, row in enumerate(scores):\n        top = max(row)\n        exps = [math.exp(scale * (s - top)) for s in row]\n        total -= math.log(exps[i] / sum(exps))\n    return round(total / len(scores), 3)\n",
+   "checks": [
+    {
+     "label": "All equal",
+     "code": "assert ranking_loss([[0.5,0.5],[0.5,0.5]]) == 0.693"
+    },
+    {
+     "label": "Right and clear",
+     "code": "assert ranking_loss([[1.0,0.0],[0.0,1.0]]) == 0.0"
+    },
+    {
+     "label": "Wrong way round",
+     "code": "assert ranking_loss([[0.0,1.0],[1.0,0.0]]) == 20.0"
+    },
+    {
+     "label": "Extra negatives",
+     "code": "assert ranking_loss([[0.0,0.0,0.0,0.0]]) == 1.386"
+    },
+    {
+     "label": "Scale",
+     "code": "assert ranking_loss([[0.1,0.0],[0.0,0.1]], 1.0) == 0.644"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q095",
+   "type": "code",
+   "topic": "Batches",
+   "difficulty": "applied",
+   "prompt": "Implement no_duplicate_batches(pairs, size). pairs is a list of (query, passage). Go through the pairs in order and put each in the first batch that has fewer than size pairs and does not already contain its passage. Start a new batch if none fits. Return the batches.",
+   "explanation": "The reference implements no_duplicate_batches exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: batches.",
+   "starter": "def no_duplicate_batches(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def no_duplicate_batches(pairs, size):\n    out = []\n    for pair in pairs:\n        for batch in out:\n            if len(batch) < size and pair[1] not in [p for _, p in batch]:\n                batch.append(pair)\n                break\n        else:\n            out.append([pair])\n    return out\n",
+   "checks": [
+    {
+     "label": "Fills",
+     "code": "assert no_duplicate_batches([('q1','a'),('q2','b'),('q3','c')], 2) == [[('q1','a'),('q2','b')],[('q3','c')]]"
+    },
+    {
+     "label": "Separates",
+     "code": "assert no_duplicate_batches([('q1','a'),('q2','a')], 4) == [[('q1','a')],[('q2','a')]]"
+    },
+    {
+     "label": "Goes back",
+     "code": "assert no_duplicate_batches([('q1','a'),('q2','a'),('q3','b')], 2) == [[('q1','a'),('q3','b')],[('q2','a')]]"
+    },
+    {
+     "label": "Empty",
+     "code": "assert no_duplicate_batches([], 3) == []"
+    },
+    {
+     "label": "Size one",
+     "code": "assert no_duplicate_batches([('q1','a'),('q2','b')], 1) == [[('q1','a')],[('q2','b')]]"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q096",
+   "type": "code",
+   "topic": "Mining",
+   "difficulty": "applied",
+   "prompt": "Implement hard_negatives(scored, positive, margin, n). scored is a list of (id, score) for one query and includes the positive. Keep candidates that score at least margin below the positive. Return the ids of the n highest, ties by id. Never return the positive.",
+   "explanation": "The reference implements hard_negatives exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: mining.",
+   "starter": "def hard_negatives(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def hard_negatives(scored, positive, margin, n):\n    limit = dict(scored)[positive] - margin\n    kept = [(i, s) for i, s in scored if i != positive and s <= limit]\n    return [i for i, _ in sorted(kept, key=lambda item: (-item[1], item[0]))[:n]]\n",
+   "checks": [
+    {
+     "label": "Skips near ones",
+     "code": "assert hard_negatives([('p',0.75),('a',0.7),('b',0.5)], 'p', 0.125, 1) == ['b']"
+    },
+    {
+     "label": "Skips higher ones",
+     "code": "assert hard_negatives([('p',0.5),('a',0.9),('b',0.25)], 'p', 0.125, 2) == ['b']"
+    },
+    {
+     "label": "Order",
+     "code": "assert hard_negatives([('p',1.0),('a',0.25),('b',0.5)], 'p', 0.125, 2) == ['b','a']"
+    },
+    {
+     "label": "Zero margin",
+     "code": "assert hard_negatives([('p',0.5),('a',0.5)], 'p', 0.0, 3) == ['a']"
+    },
+    {
+     "label": "None left",
+     "code": "assert hard_negatives([('p',0.5),('a',0.75)], 'p', 0.125, 1) == []"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q097",
+   "type": "code",
+   "topic": "Shorter vectors",
+   "difficulty": "applied",
+   "prompt": "Implement shorten(vector, size). Keep the first size values and scale them to length 1. Return a list rounded to 3 decimals. If the kept values are all zero, return them unchanged. Raise ValueError if size is below 1 or above the vector's length.",
+   "explanation": "The reference implements shorten exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: shorter vectors.",
+   "starter": "def shorten(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "import math\n\ndef shorten(vector, size):\n    if not 1 <= size <= len(vector):\n        raise ValueError('size')\n    cut = list(vector[:size])\n    length = math.sqrt(sum(x * x for x in cut))\n    return [round(x / length, 3) for x in cut] if length else cut\n",
+   "checks": [
+    {
+     "label": "Rescales",
+     "code": "assert shorten([3,4,12], 2) == [0.6,0.8]"
+    },
+    {
+     "label": "Full size",
+     "code": "assert shorten([0.6,0.8], 2) == [0.6,0.8]"
+    },
+    {
+     "label": "One value",
+     "code": "assert shorten([-0.2,0.9], 1) == [-1.0]"
+    },
+    {
+     "label": "Zeros",
+     "code": "assert shorten([0,0,1], 2) == [0,0]"
+    },
+    {
+     "label": "Too long",
+     "code": "try:\n    shorten([1,2], 3)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('expected ValueError')"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q098",
+   "type": "code",
+   "topic": "Routing",
+   "difficulty": "applied",
+   "prompt": "Implement route(question). Compare in lower case. Return 'table' if it contains 'how many' or 'most often'. Otherwise return 'graph' if it contains 'which sites', 'who makes' or 'who maintains'. Otherwise return 'vector'.",
+   "explanation": "The reference implements route exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: routing.",
+   "starter": "def route(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def route(question):\n    text = question.lower()\n    if 'how many' in text or 'most often' in text:\n        return 'table'\n    if any(p in text for p in ('which sites', 'who makes', 'who maintains')):\n        return 'graph'\n    return 'vector'\n",
+   "checks": [
+    {
+     "label": "Count",
+     "code": "assert route('How many stoppages in May?') == 'table'"
+    },
+    {
+     "label": "Link",
+     "code": "assert route('Who makes the seal in the HP-12?') == 'graph'"
+    },
+    {
+     "label": "Lookup",
+     "code": "assert route('What pressure does the pump run at?') == 'vector'"
+    },
+    {
+     "label": "Count comes first",
+     "code": "assert route('Which sites stop most often?') == 'table'"
+    },
+    {
+     "label": "Capital letters",
+     "code": "assert route('WHO MAINTAINS Low Fell?') == 'graph'"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q099",
+   "type": "code",
+   "topic": "Release gate",
+   "difficulty": "applied",
+   "prompt": "Implement may_release(before, after, target, max_drop). before and after map a query group to its MRR. Return True only if the target group improved and no other group in before fell by more than max_drop. A group missing from after counts as 0. Round differences to 6 decimals.",
+   "explanation": "The reference implements may_release exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: release gate.",
+   "starter": "def may_release(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def may_release(before, after, target, max_drop):\n    if after.get(target, 0) <= before[target]:\n        return False\n    drops = [round(before[g] - after.get(g, 0), 6) for g in before if g != target]\n    return all(d <= max_drop for d in drops)\n",
+   "checks": [
+    {
+     "label": "Good release",
+     "code": "assert may_release({'slang':0.2,'plain':0.8}, {'slang':0.9,'plain':0.79}, 'slang', 0.02) is True"
+    },
+    {
+     "label": "Plain got worse",
+     "code": "assert may_release({'slang':0.2,'plain':0.8}, {'slang':0.9,'plain':0.7}, 'slang', 0.02) is False"
+    },
+    {
+     "label": "No gain",
+     "code": "assert may_release({'slang':0.2,'plain':0.8}, {'slang':0.2,'plain':0.9}, 'slang', 0.02) is False"
+    },
+    {
+     "label": "Missing group",
+     "code": "assert may_release({'slang':0.2,'plain':0.8}, {'slang':0.9}, 'slang', 0.02) is False"
+    },
+    {
+     "label": "Exactly the limit",
+     "code": "assert may_release({'slang':0.2,'plain':0.8}, {'slang':0.3,'plain':0.78}, 'slang', 0.02) is True"
+    }
+   ]
+  },
+  {
+   "id": "W44-Q100",
+   "type": "code",
+   "topic": "Hub nodes",
+   "difficulty": "applied",
+   "prompt": "Implement hubs(edges, limit). edges is a list of (a, b) links between different nodes. Repeated links between the same two nodes, in either order, count once. Return the sorted nodes linked to more than limit distinct nodes.",
+   "explanation": "The reference implements hubs exactly as specified with the standard library. It practises one checkable piece of the Week 44 lab: hub nodes.",
+   "starter": "def hubs(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def hubs(edges, limit):\n    links = {}\n    for a, b in edges:\n        links.setdefault(a, set()).add(b)\n        links.setdefault(b, set()).add(a)\n    return sorted(n for n, others in links.items() if len(others) > limit)\n",
+   "checks": [
+    {
+     "label": "One hub",
+     "code": "assert hubs([('s','a'),('s','b'),('s','c')], 2) == ['s']"
+    },
+    {
+     "label": "Repeats count once",
+     "code": "assert hubs([('s','a'),('a','s'),('s','a')], 1) == []"
+    },
+    {
+     "label": "Both ends count",
+     "code": "assert hubs([('a','s'),('b','s')], 1) == ['s']"
+    },
+    {
+     "label": "At the limit",
+     "code": "assert hubs([('s','a'),('s','b')], 2) == []"
+    },
+    {
+     "label": "Sorted",
+     "code": "assert hubs([('z','a'),('z','b'),('y','a'),('y','b')], 1) == ['a','b','y','z']"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{"id": "r01", "group": "taught", "query": "T20 has turned into a weeper overnight", "relevant": "proc-01"}
+{"id": "r02", "group": "taught", "query": "Got a weeper here, do I isolate anything?", "relevant": "proc-01"}
+{"id": "r03", "group": "taught", "query": "Howler on T12, how worried should I be?", "relevant": "proc-02"}
+{"id": "r04", "group": "taught", "query": "Do I need an oil sample from the howler?", "relevant": "proc-02"}
+{"id": "r05", "group": "taught", "query": "There's a grumbler on the sea wall", "relevant": "proc-03"}
+{"id": "r06", "group": "taught", "query": "Should the grumbler be switched off?", "relevant": "proc-03"}
+{"id": "r07", "group": "taught", "query": "T21 flatlined after lunch", "relevant": "proc-04"}
+{"id": "r08", "group": "taught", "query": "Any quick fix for a flatliner?", "relevant": "proc-04"}
+{"id": "r09", "group": "taught", "query": "T18 won't stop dithering", "relevant": "proc-05"}
+{"id": "r10", "group": "taught", "query": "The ditherer on the sea wall is back", "relevant": "proc-05"}
+{"id": "r11", "group": "taught", "query": "We have a snowcone by the forest", "relevant": "proc-06"}
+{"id": "r12", "group": "taught", "query": "Is it safe to walk past a snowcone?", "relevant": "proc-06"}
+{"id": "r13", "group": "taught", "query": "T04 was stung on Sunday", "relevant": "proc-07"}
+{"id": "r14", "group": "taught", "query": "What do I photograph when one gets stung?", "relevant": "proc-07"}
+{"id": "r15", "group": "taught", "query": "T22 is a sleeper", "relevant": "proc-08"}
+{"id": "r16", "group": "taught", "query": "Do we send a crew out to a sleeper?", "relevant": "proc-08"}
+{"id": "r17", "group": "untaught", "query": "T22 is a liar", "relevant": "proc-09"}
+{"id": "r18", "group": "untaught", "query": "How do I prove a turbine is a liar?", "relevant": "proc-09"}
+{"id": "r19", "group": "untaught", "query": "T14 is a kettle", "relevant": "proc-10"}
+{"id": "r20", "group": "untaught", "query": "How long do I leave a kettle before restarting?", "relevant": "proc-10"}
+{"id": "r21", "group": "untaught", "query": "T06 is a peeler", "relevant": "proc-11"}
+{"id": "r22", "group": "untaught", "query": "When do I book a repair for a peeler?", "relevant": "proc-11"}
+{"id": "r23", "group": "untaught", "query": "T11 is a dimmer", "relevant": "proc-12"}
+{"id": "r24", "group": "untaught", "query": "What is the first check on a dimmer?", "relevant": "proc-12"}
+{"id": "r25", "group": "plain", "query": "The pump is leaking oil, how do I fix it?", "relevant": "proc-01"}
+{"id": "r26", "group": "plain", "query": "The gearbox is making a loud noise", "relevant": "proc-02"}
+{"id": "r27", "group": "plain", "query": "What vibration level means I must stop the turbine?", "relevant": "proc-03"}
+{"id": "r28", "group": "plain", "query": "The blades will not come out of feather", "relevant": "proc-04"}
+{"id": "r29", "group": "plain", "query": "How thick should the yaw brake pads be?", "relevant": "proc-05"}
+{"id": "r30", "group": "plain", "query": "When is it safe to restart after ice?", "relevant": "proc-06"}
+{"id": "r31", "group": "plain", "query": "Which resistance do I measure after a lightning strike?", "relevant": "proc-07"}
+{"id": "r32", "group": "plain", "query": "The network link to a turbine is down", "relevant": "proc-08"}
+{"id": "r33", "group": "plain", "query": "When do I swap an anemometer?", "relevant": "proc-09"}
+{"id": "r34", "group": "plain", "query": "The generator is too hot", "relevant": "proc-10"}
+{"id": "r35", "group": "plain", "query": "Rain has damaged the front edge of the blade", "relevant": "proc-11"}
+{"id": "r36", "group": "plain", "query": "Output is below the power curve", "relevant": "proc-12"}
+{"id": "r37", "group": "plain", "query": "Can we borrow a gearbox during a long repair?", "relevant": "sup-volmer"}
+{"id": "r38", "group": "plain", "query": "How long should the NR-6 seal last?", "relevant": "sup-penrose"}
+{"id": "r39", "group": "plain", "query": "Who does the corrosion inspections?", "relevant": "con-harbour"}
+{"id": "r40", "group": "plain", "query": "Where is tree felling planned?", "relevant": "site-lowfell"}

@@ -1,0 +1,217 @@
+[
+ {
+  "id": "q01",
+  "category": "lookup",
+  "question": "How long do spare gear sets take to arrive?",
+  "evidence": [
+   "arrive in nine working days"
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q02",
+  "category": "lookup",
+  "question": "What pressure does the HP-12 pump run at?",
+  "evidence": [
+   "The pump runs at 210 bar."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q03",
+  "category": "lookup",
+  "question": "Who maintains Brine Point?",
+  "evidence": [
+   "Harbour Field Services maintains Brine Point."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q04",
+  "category": "lookup",
+  "question": "How should I repair a hydraulic oil leak?",
+  "evidence": [
+   "replace the seal before refilling"
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q05",
+  "category": "lookup",
+  "question": "When do I need to stop a turbine for main shaft vibration?",
+  "evidence": [
+   "stop the turbine if the level passes seven millimetres per second"
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q06",
+  "category": "lookup",
+  "question": "Which turbines are at Low Fell?",
+  "evidence": [
+   "T19 to T22"
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q07",
+  "category": "multi-hop",
+  "question": "Which company makes the bearing inside the BG-40 gearbox?",
+  "evidence": [
+   "The BG-40 gearbox contains the OB-19 bearing.",
+   "Ostrava Bearings makes the OB-19 bearing."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q08",
+  "category": "multi-hop",
+  "question": "Which sites depend on parts from Penrose Seals?",
+  "evidence": [
+   "Penrose Seals makes the NR-6 seal.",
+   "The HP-12 hydraulic pump contains the NR-6 seal.",
+   "The HP-14 hydraulic pump contains the NR-6 seal.",
+   "Kestrel Ridge uses the BG-40 gearbox, the HP-12 hydraulic pump and the PC-3 pitch controller.",
+   "Sallow Moor uses the BG-40 gearbox, the HP-14 hydraulic pump and the PC-3 pitch controller.",
+   "Brine Point uses the VG-8 gearbox, the HP-12 hydraulic pump and the PC-5 pitch controller.",
+   "Low Fell uses the VG-8 gearbox, the HP-14 hydraulic pump and the PC-3 pitch controller."
+  ],
+  "answer": null,
+  "why": "supplier to seal to pump to site, four hops"
+ },
+ {
+  "id": "q09",
+  "category": "multi-hop",
+  "question": "Who maintains the sites that use the VG-8 gearbox?",
+  "evidence": [
+   "Brine Point uses the VG-8 gearbox, the HP-12 hydraulic pump and the PC-5 pitch controller.",
+   "Low Fell uses the VG-8 gearbox, the HP-14 hydraulic pump and the PC-3 pitch controller.",
+   "Harbour Field Services maintains Brine Point.",
+   "Northline also maintains Low Fell."
+  ],
+  "answer": null,
+  "why": "needs the alias Northline"
+ },
+ {
+  "id": "q10",
+  "category": "multi-hop",
+  "question": "Which company makes the seal in the HP-14 hydraulic pump?",
+  "evidence": [
+   "The HP-14 hydraulic pump contains the NR-6 seal.",
+   "Penrose Seals makes the NR-6 seal."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q11",
+  "category": "multi-hop",
+  "question": "Which sites would be affected if Ostrava Bearings stopped shipping?",
+  "evidence": [
+   "Ostrava Bearings makes the OB-19 bearing.",
+   "The BG-40 gearbox contains the OB-19 bearing.",
+   "Kestrel Ridge uses the BG-40 gearbox, the HP-12 hydraulic pump and the PC-3 pitch controller.",
+   "Sallow Moor uses the BG-40 gearbox, the HP-14 hydraulic pump and the PC-3 pitch controller."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q12",
+  "category": "multi-hop",
+  "question": "Which company made the gearbox used at Brine Point?",
+  "evidence": [
+   "Brine Point uses the VG-8 gearbox, the HP-12 hydraulic pump and the PC-5 pitch controller.",
+   "Volmer Drives makes the VG-8 gearbox."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q13",
+  "category": "field-hop",
+  "question": "Which company makes the part behind the weepers?",
+  "evidence": [
+   "A hydraulic oil leak usually starts at the NR-6 seal.",
+   "Penrose Seals makes the NR-6 seal."
+  ],
+  "answer": null,
+  "why": "slang, then two hops"
+ },
+ {
+  "id": "q14",
+  "category": "field-hop",
+  "question": "Whose bearing is behind the howlers?",
+  "evidence": [
+   "Gearbox noise usually starts at the OB-19 bearing.",
+   "Ostrava Bearings makes the OB-19 bearing."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q15",
+  "category": "field-hop",
+  "question": "Who supplies the part that causes flatliners?",
+  "evidence": [
+   "Blades stuck in feather usually start at the PC-3 pitch controller.",
+   "Lumen Controls makes the PC-3 pitch controller."
+  ],
+  "answer": null,
+  "why": ""
+ },
+ {
+  "id": "q16",
+  "category": "global",
+  "question": "What are the main causes of stoppages across the fleet?",
+  "evidence": [],
+  "answer": {
+   "seal wear": 7,
+   "controller fault": 5,
+   "bearing fatigue": 4
+  },
+  "why": ""
+ },
+ {
+  "id": "q17",
+  "category": "global",
+  "question": "Overall, which components stop turbines most often?",
+  "evidence": [],
+  "answer": {
+   "PC-3 pitch controller": 5,
+   "BG-40 gearbox": 4,
+   "HP-12 hydraulic pump": 4
+  },
+  "why": ""
+ },
+ {
+  "id": "q18",
+  "category": "global",
+  "question": "What are the main causes of lost hours across all sites?",
+  "evidence": [],
+  "answer": {
+   "bearing fatigue": 408,
+   "seal wear": 117,
+   "brake pad wear": 56
+  },
+  "why": ""
+ },
+ {
+  "id": "q19",
+  "category": "global",
+  "question": "What are the main causes of stoppages at Brine Point?",
+  "evidence": [],
+  "answer": {
+   "seal wear": 2,
+   "brake pad wear": 2
+  },
+  "why": "a slice the communities were not built for"
+ }
+]

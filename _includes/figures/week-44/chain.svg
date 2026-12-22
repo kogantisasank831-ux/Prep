@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w44-chain-title w44-chain-desc">
+<title id="w44-chain-title">A question whose answer is spread over seven documents</title>
+<desc id="w44-chain-desc">Penrose Seals makes the NR-6 seal. The seal is inside the HP-12 and HP-14 pumps. Kestrel Ridge and Brine Point use the HP-12. Sallow Moor and Low Fell use the HP-14. Each link is stated in a different document.</desc>
+<defs>
+<marker id="w44-chain-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-chain-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-chain-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-chain-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="380" y="24" text-anchor="middle">which sites depend on parts from Penrose Seals?</text>
+<rect class="fig-box-strong" x="20" y="125" width="130" height="54" rx="10"/>
+<text class="fig-text" x="85" y="148.5" text-anchor="middle">Penrose Seals</text>
+<text class="fig-small" x="85" y="165.5" text-anchor="middle">company</text>
+<rect class="fig-box" x="210" y="125" width="120" height="54" rx="10"/>
+<text class="fig-text" x="270" y="148.5" text-anchor="middle">NR-6 seal</text>
+<text class="fig-small" x="270" y="165.5" text-anchor="middle">part</text>
+<rect class="fig-box" x="400" y="65" width="130" height="54" rx="10"/>
+<text class="fig-text" x="465" y="88.5" text-anchor="middle">HP-12 pump</text>
+<text class="fig-small" x="465" y="105.5" text-anchor="middle">part</text>
+<rect class="fig-box" x="400" y="185" width="130" height="54" rx="10"/>
+<text class="fig-text" x="465" y="208.5" text-anchor="middle">HP-14 pump</text>
+<text class="fig-small" x="465" y="225.5" text-anchor="middle">part</text>
+<rect class="fig-box-accent" x="610" y="45" width="130" height="46" rx="10"/>
+<text class="fig-text" x="675" y="64.5" text-anchor="middle">Kestrel Ridge</text>
+<text class="fig-small" x="675" y="81.5" text-anchor="middle">site</text>
+<rect class="fig-box-accent" x="610" y="105" width="130" height="46" rx="10"/>
+<text class="fig-text" x="675" y="124.5" text-anchor="middle">Brine Point</text>
+<text class="fig-small" x="675" y="141.5" text-anchor="middle">site</text>
+<rect class="fig-box-accent" x="610" y="165" width="130" height="46" rx="10"/>
+<text class="fig-text" x="675" y="184.5" text-anchor="middle">Sallow Moor</text>
+<text class="fig-small" x="675" y="201.5" text-anchor="middle">site</text>
+<rect class="fig-box-accent" x="610" y="225" width="130" height="46" rx="10"/>
+<text class="fig-text" x="675" y="244.5" text-anchor="middle">Low Fell</text>
+<text class="fig-small" x="675" y="261.5" text-anchor="middle">site</text>
+<polyline class="fig-arrow fig-arrow-accent" points="152,152 208,152" marker-end="url(#w44-chain-head-accent)"/>
+<text class="fig-small" x="180" y="143" text-anchor="middle">makes</text>
+<polyline class="fig-arrow fig-arrow-accent" points="398,92 365,92 365,145 332,145" marker-end="url(#w44-chain-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="398,212 365,212 365,159 332,159" marker-end="url(#w44-chain-head-accent)"/>
+<text class="fig-small" x="352" y="84" text-anchor="end">contains</text>
+<text class="fig-small" x="352" y="228" text-anchor="end">contains</text>
+<polyline class="fig-arrow fig-arrow-accent" points="608,68 570,68 570,85 532,85" marker-end="url(#w44-chain-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="608,128 570,128 570,99 532,99" marker-end="url(#w44-chain-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="608,188 570,188 570,205 532,205" marker-end="url(#w44-chain-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="608,248 570,248 570,219 532,219" marker-end="url(#w44-chain-head-accent)"/>
+<text class="fig-small" x="572" y="58" text-anchor="end">uses</text>
+<text class="fig-small" x="380" y="288" text-anchor="middle">One supplier, one seal, two pumps, four sites. No document says so.</text>
+</svg>
