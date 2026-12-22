@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="tb-model-gateway-title tb-model-gateway-desc">
+<title id="tb-model-gateway-title">How the rules nest</title>
+<desc id="tb-model-gateway-desc">The budget reservation wraps the deadline, which wraps the choice of provider, which wraps the attempts, which wrap the slot. The slot is held only while a call runs.</desc>
+<defs><marker id="tb-model-gateway-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fig-box-alt" x="15.0" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="77.6" y="60.0" text-anchor="middle">Reserve</text>
+<text class="fig-small" x="77.6" y="80.0" text-anchor="middle">check and take</text>
+<text class="fig-small" x="77.6" y="97.0" text-anchor="middle">max_tokens</text>
+<rect class="fig-box-alt" x="166.2" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="228.8" y="60.0" text-anchor="middle">Deadline</text>
+<text class="fig-small" x="228.8" y="80.0" text-anchor="middle">queue, calls</text>
+<text class="fig-small" x="228.8" y="97.0" text-anchor="middle">and waits</text>
+<polyline class="fig-arrow fig-arrow-accent" points="143.2,74 163.2,74" marker-end="url(#tb-model-gateway-head)"/>
+<rect class="fig-box" x="317.4" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="380.0" y="60.0" text-anchor="middle">Provider</text>
+<text class="fig-small" x="380.0" y="80.0" text-anchor="middle">next when out</text>
+<text class="fig-small" x="380.0" y="97.0" text-anchor="middle">of attempts</text>
+<polyline class="fig-arrow fig-arrow-accent" points="294.4,74 314.4,74" marker-end="url(#tb-model-gateway-head)"/>
+<rect class="fig-box" x="468.6" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="531.2" y="60.0" text-anchor="middle">Attempt</text>
+<text class="fig-small" x="531.2" y="80.0" text-anchor="middle">back off</text>
+<text class="fig-small" x="531.2" y="97.0" text-anchor="middle">between tries</text>
+<polyline class="fig-arrow fig-arrow-accent" points="445.6,74 465.6,74" marker-end="url(#tb-model-gateway-head)"/>
+<rect class="fig-box-accent" x="619.8" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="682.4" y="60.0" text-anchor="middle">Slot</text>
+<text class="fig-small" x="682.4" y="80.0" text-anchor="middle">held only while</text>
+<text class="fig-small" x="682.4" y="97.0" text-anchor="middle">a call runs</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.8,74 616.8,74" marker-end="url(#tb-model-gateway-head)"/>
+<text class="fig-small" x="380" y="163" text-anchor="middle">Each layer cleans up after everything inside it, including when the request is cancelled</text>
+</svg>

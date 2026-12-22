@@ -50,6 +50,15 @@ jobs:
           tests/test_week07_hybrid.py tests/test_week08_assistant.py tests/test_week09_evaluation.py tests/test_week10_tracing.py tests/test_week11_security.py tests/test_week12_service.py tests/test_week13_tools.py tests/test_week14_workflows.py tests/test_week15_langgraph.py tests/test_week16_memory.py tests/test_week17_multi_agent.py tests/test_week18_agent_evaluation.py tests/test_week19_agent_safety.py tests/test_week20_reliability.py tests/test_week21_optimization.py tests/test_week22_mcp.py tests/test_week23_system_design.py tests/test_week24_storytelling.py tests/test_week25_training.py tests/test_week26_data_pipeline.py tests/test_week27_lora.py tests/test_week28_instruction.py tests/test_week29_evaluation.py tests/test_week30_serving.py tests/test_week31_security_lab.py tests/test_week32_llmops.py tests/test_week33_serving.py tests/test_week34_agent_reliability.py tests/test_week35_finetuning.py tests/test_week36_voice.py tests/test_week37_interview_lab.py tests/test_week38_kubernetes.py tests/test_week39_advanced_rag.py tests/test_week40_text_to_sql.py tests/test_week41_caching_batching.py tests/test_api.py tests/test_models.py
           tests/test_interview_prep.py tests/test_readers.py tests/test_service.py -q
 
+      - name: Timed interview builds lint, types, tests and CLI smoke
+        run: |
+          python -m ruff check labs/timed_builds tests/test_timed_builds.py
+          python -m ruff format --check labs/timed_builds tests/test_timed_builds.py
+          python -m mypy --strict --explicit-package-bases labs/timed_builds tests/test_timed_builds.py
+          node --test tests/test_build_timer.mjs
+          python -m pytest tests/test_timed_builds.py -q
+          python -m labs.timed_builds.demo smoke
+
       - name: Week 13 runnable CLI smoke over actual SQLite
         run: python -m labs.week_13.demo smoke
 

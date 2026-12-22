@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="tb-looping-agent-title tb-looping-agent-desc">
+<title id="tb-looping-agent-title">One step, and the three places it leaked</title>
+<desc id="tb-looping-agent-desc">A step runs from policy to tool to messages to the stop checks. In the starter a failure skipped the message and the count, retries had no limit and new keys, and the window dropped the task.</desc>
+<defs><marker id="tb-looping-agent-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fig-box" x="15.0" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="77.6" y="60.0" text-anchor="middle">Policy picks</text>
+<text class="fig-small" x="77.6" y="80.0" text-anchor="middle">sees task and</text>
+<text class="fig-small" x="77.6" y="97.0" text-anchor="middle">latest messages</text>
+<rect class="fig-box-danger" x="166.2" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="228.8" y="60.0" text-anchor="middle">Call the tool</text>
+<text class="fig-small" x="228.8" y="80.0" text-anchor="middle">no retry limit</text>
+<text class="fig-small" x="228.8" y="97.0" text-anchor="middle">new key each time</text>
+<polyline class="fig-arrow fig-arrow-accent" points="143.2,74 163.2,74" marker-end="url(#tb-looping-agent-head)"/>
+<rect class="fig-box-danger" x="317.4" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="380.0" y="69.0" text-anchor="middle">Add a message</text>
+<text class="fig-small" x="380.0" y="89.0" text-anchor="middle">skipped on error</text>
+<polyline class="fig-arrow fig-arrow-accent" points="294.4,74 314.4,74" marker-end="url(#tb-looping-agent-head)"/>
+<rect class="fig-box-danger" x="468.6" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="531.2" y="69.0" text-anchor="middle">Count the step</text>
+<text class="fig-small" x="531.2" y="89.0" text-anchor="middle">skipped on error</text>
+<polyline class="fig-arrow fig-arrow-accent" points="445.6,74 465.6,74" marker-end="url(#tb-looping-agent-head)"/>
+<rect class="fig-box-accent" x="619.8" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="682.4" y="60.0" text-anchor="middle">Stop?</text>
+<text class="fig-small" x="682.4" y="80.0" text-anchor="middle">done, stuck,</text>
+<text class="fig-small" x="682.4" y="97.0" text-anchor="middle">or step limit</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.8,74 616.8,74" marker-end="url(#tb-looping-agent-head)"/>
+<text class="fig-small" x="380" y="163" text-anchor="middle">A failing tool skipped two boxes, so the policy saw nothing new and the limit never came closer</text>
+</svg>

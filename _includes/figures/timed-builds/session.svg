@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="tb-session-title tb-session-desc">
+<title id="tb-session-title">One practice session</title>
+<desc id="tb-session-desc">Read the brief, start the clock, build with visible checks, stop and grade, then review and repeat a week later.</desc>
+<defs><marker id="tb-session-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fig-box" x="15.0" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="77.6" y="60.0" text-anchor="middle">Brief</text>
+<text class="fig-small" x="77.6" y="80.0" text-anchor="middle">read it once,</text>
+<text class="fig-small" x="77.6" y="97.0" text-anchor="middle">ask questions</text>
+<rect class="fig-box-alt" x="166.2" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="228.8" y="60.0" text-anchor="middle">Build</text>
+<text class="fig-small" x="228.8" y="80.0" text-anchor="middle">clock on,</text>
+<text class="fig-small" x="228.8" y="97.0" text-anchor="middle">talk aloud</text>
+<polyline class="fig-arrow fig-arrow-accent" points="143.2,74 163.2,74" marker-end="url(#tb-session-head)"/>
+<rect class="fig-box-alt" x="317.4" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="380.0" y="60.0" text-anchor="middle">Grade once</text>
+<text class="fig-small" x="380.0" y="80.0" text-anchor="middle">hidden checks,</text>
+<text class="fig-small" x="380.0" y="97.0" text-anchor="middle">70 points</text>
+<polyline class="fig-arrow fig-arrow-accent" points="294.4,74 314.4,74" marker-end="url(#tb-session-head)"/>
+<rect class="fig-box-accent" x="468.6" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="531.2" y="60.0" text-anchor="middle">Review</text>
+<text class="fig-small" x="531.2" y="80.0" text-anchor="middle">your 30 points,</text>
+<text class="fig-small" x="531.2" y="97.0" text-anchor="middle">the solution</text>
+<polyline class="fig-arrow fig-arrow-accent" points="445.6,74 465.6,74" marker-end="url(#tb-session-head)"/>
+<rect class="fig-box" x="619.8" y="20" width="125.2" height="108" rx="10"/>
+<text class="fig-text" x="682.4" y="60.0" text-anchor="middle">Repeat</text>
+<text class="fig-small" x="682.4" y="80.0" text-anchor="middle">a week later,</text>
+<text class="fig-small" x="682.4" y="97.0" text-anchor="middle">from the starter</text>
+<polyline class="fig-arrow fig-arrow-accent" points="596.8,74 616.8,74" marker-end="url(#tb-session-head)"/>
+<text class="fig-small" x="380" y="163" text-anchor="middle">Grade once, at the end: checks you have seen stop being a test</text>
+</svg>

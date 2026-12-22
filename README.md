@@ -106,6 +106,18 @@ regression tests, so a stale deck fails the build. The external
 `deepankarkotnala/interview_prep` library is linked only as attributed further
 practice; its question text is not republished.
 
+## Timed interview builds
+
+[`interview-prep/timed-builds/`](interview-prep/timed-builds/) holds six longer
+coding exercises of 45 to 90 minutes, two of them for rounds where AI is allowed.
+The starters, checks and model solutions are in
+[`labs/timed_builds/`](labs/timed_builds/) and use only the standard library:
+
+```powershell
+python -m labs.timed_builds.demo list
+python -m labs.timed_builds.demo start looping-agent
+```
+
 ## Run locally
 
 The site loads `Path.md` with `fetch`, so it must be served over HTTP rather than
