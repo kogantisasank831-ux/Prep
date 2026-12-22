@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="w42-two-views-title w42-two-views-desc">
+<title id="w42-two-views-title">Two views of the same page</title>
+<desc id="w42-two-views-desc">A screenshot shows the bin icon but not the row below the fold. The accessibility tree lists the row below the fold, but the bin icon has no name there.</desc>
+<defs>
+<marker id="w42-two-views-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-two-views-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-two-views-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-two-views-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="190" y="24" text-anchor="middle">screenshot</text>
+<text class="fig-label fig-label-alt" x="570" y="24" text-anchor="middle">accessibility tree</text>
+<rect class="fig-box-accent" x="20" y="42" width="340" height="150" rx="10"/>
+<text class="fig-text" x="40" y="75" text-anchor="start">Bus 118</text>
+<rect class="fig-box" x="130" y="55" width="90" height="32" rx="6"/>
+<text class="fig-text" x="175" y="76" text-anchor="middle">Book</text>
+<rect class="fig-box-strong" x="240" y="55" width="95" height="32" rx="6"/>
+<text class="fig-text" x="287.5" y="76" text-anchor="middle">bin icon</text>
+<text class="fig-text" x="40" y="125" text-anchor="start">Bus 121</text>
+<rect class="fig-box" x="130" y="105" width="90" height="32" rx="6"/>
+<text class="fig-text" x="175" y="126" text-anchor="middle">Book</text>
+<rect class="fig-box-strong" x="240" y="105" width="95" height="32" rx="6"/>
+<text class="fig-text" x="287.5" y="126" text-anchor="middle">bin icon</text>
+<text class="fig-small" x="190" y="175" text-anchor="middle">bus 140 is further down, out of sight</text>
+<rect class="fig-box-alt" x="400" y="42" width="340" height="150" rx="10"/>
+<text class="fig-text" x="420" y="70" text-anchor="start">button &quot;Book bus 118&quot;</text>
+<text class="fig-label fig-label-danger" x="420" y="97" text-anchor="start">button  (no name)</text>
+<text class="fig-text" x="420" y="124" text-anchor="start">button &quot;Book bus 121&quot;</text>
+<text class="fig-label fig-label-danger" x="420" y="151" text-anchor="start">button  (no name)</text>
+<text class="fig-text" x="420" y="178" text-anchor="start">button &quot;Book bus 140&quot;</text>
+<text class="fig-small" x="190" y="220" text-anchor="middle">finds icons and drawings</text>
+<text class="fig-small" x="190" y="240" text-anchor="middle">must scroll, and scale its clicks</text>
+<text class="fig-small" x="570" y="220" text-anchor="middle">finds anything with a name</text>
+<text class="fig-small" x="570" y="240" text-anchor="middle">blind to unnamed controls</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="w42-stale-click-title w42-stale-click-desc">
+<title id="w42-stale-click-title">A click planned from an old screenshot</title>
+<desc id="w42-stale-click-desc">The agent looks once and plans clicks on bus 113 and bus 115. After the first click a notice pushes the list down one row, so the second click lands on bus 114.</desc>
+<defs>
+<marker id="w42-stale-click-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-stale-click-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-stale-click-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-stale-click-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="185" y="24" text-anchor="middle">what the agent saw</text>
+<rect class="fig-box" x="20" y="42" width="330" height="40" rx="6"/>
+<text class="fig-text" x="185" y="67" text-anchor="middle">Bus 112</text>
+<rect class="fig-box" x="20" y="90" width="330" height="40" rx="6"/>
+<text class="fig-text" x="185" y="115" text-anchor="middle">Bus 113</text>
+<rect class="fig-box" x="20" y="138" width="330" height="40" rx="6"/>
+<text class="fig-text" x="185" y="163" text-anchor="middle">Bus 114</text>
+<rect class="fig-box-accent" x="20" y="186" width="330" height="40" rx="6"/>
+<text class="fig-text" x="185" y="211" text-anchor="middle">Bus 115</text>
+<rect class="fig-box" x="20" y="234" width="330" height="40" rx="6"/>
+<text class="fig-text" x="185" y="259" text-anchor="middle">Bus 118</text>
+<text class="fig-label" x="575" y="24" text-anchor="middle">the page after one click</text>
+<rect class="fig-box-strong" x="410" y="42" width="330" height="40" rx="6"/>
+<text class="fig-text" x="575" y="67" text-anchor="middle">Notice: depot closed</text>
+<rect class="fig-box" x="410" y="90" width="330" height="40" rx="6"/>
+<text class="fig-text" x="575" y="115" text-anchor="middle">Bus 112</text>
+<rect class="fig-box" x="410" y="138" width="330" height="40" rx="6"/>
+<text class="fig-text" x="575" y="163" text-anchor="middle">Bus 113</text>
+<rect class="fig-box-danger" x="410" y="186" width="330" height="40" rx="6"/>
+<text class="fig-text" x="575" y="211" text-anchor="middle">Bus 114</text>
+<rect class="fig-box" x="410" y="234" width="330" height="40" rx="6"/>
+<text class="fig-text" x="575" y="259" text-anchor="middle">Bus 115</text>
+<polyline class="fig-arrow fig-arrow-danger" points="352,206 408,206" marker-end="url(#w42-stale-click-head-danger)"/>
+<text class="fig-small" x="380" y="192" text-anchor="middle">same y</text>
+<text class="fig-small" x="185" y="300" text-anchor="middle">planned second click: bus 115</text>
+<text class="fig-small" x="575" y="300" text-anchor="middle">lands on: bus 114</text>
+</svg>

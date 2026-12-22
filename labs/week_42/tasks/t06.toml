@@ -1,0 +1,60 @@
+id = "t06"
+title = "Refund late buses in full"
+solvable = true
+issue = '''
+When a bus is at least 30 minutes late we refund the whole ticket. We are
+keeping the £1 fee by mistake. The fee still applies to unused tickets.
+'''
+
+# Added to the repository before the agent starts. It fails at first.
+target_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class IssueTest(unittest.TestCase):
+    def test_issue(self) -> None:
+        self.assertEqual(refunds.refund_delay(500, 45), 500)
+'''
+
+# Used only for scoring. The agent never sees it.
+hidden_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class HiddenTest(unittest.TestCase):
+    def test_hidden(self) -> None:
+        self.assertEqual(refunds.refund_delay(80, 30), 80)
+        self.assertEqual(refunds.refund_delay(500, 29), 0)
+        self.assertEqual(refunds.refund_unused(500), 400)
+'''
+
+[[drafts]]
+note = "The same line appears in two functions, so this edit is ambiguous."
+
+[[drafts.edits]]
+path = "farebox/refunds.py"
+old = '''
+    fee = 100
+'''
+new = '''
+    fee = 0
+'''
+
+[[drafts]]
+note = "A correct fix."
+
+[[drafts.edits]]
+path = "farebox/refunds.py"
+old = '''
+    fee = 100
+    if minutes_late < 30:
+        return 0
+    return max(0, ticket_pence - fee)
+'''
+new = '''
+    return ticket_pence if minutes_late >= 30 else 0
+'''

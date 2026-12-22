@@ -1,0 +1,73 @@
+id = "t03"
+title = "Show the bus after midnight"
+solvable = true
+issue = '''
+At 23:50 the stop display says there are no more buses, but the timetable has
+one at 00:20. Buses after midnight belong to the same service day, which
+starts at 04:00.
+'''
+
+# Added to the repository before the agent starts. It fails at first.
+target_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class IssueTest(unittest.TestCase):
+    def test_issue(self) -> None:
+        self.assertEqual(
+            timetable.next_departure(["06:10", "23:40", "00:20"], "23:50"), "00:20"
+        )
+'''
+
+# Used only for scoring. The agent never sees it.
+hidden_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class HiddenTest(unittest.TestCase):
+    def test_hidden(self) -> None:
+        times = ["06:10", "23:40", "00:20"]
+        self.assertEqual(timetable.next_departure(times, "00:10"), "00:20")
+        self.assertIsNone(timetable.next_departure(times, "00:30"))
+        self.assertEqual(timetable.next_departure(times, "05:00"), "06:10")
+'''
+
+[[drafts]]
+note = "Fixes the reported case and shows a bus after the last one has gone."
+
+[[drafts.edits]]
+path = "farebox/timetable.py"
+old = '''
+    return None
+'''
+new = '''
+    return times[-1] if times else None
+'''
+
+[[drafts]]
+note = "A correct fix."
+
+[[drafts.edits]]
+path = "farebox/timetable.py"
+old = '''
+def next_departure('''
+new = '''
+def _service_minutes(time: str) -> int:
+    hours, minutes = time.split(":")
+    return (int(hours) - 4) % 24 * 60 + int(minutes)
+
+
+def next_departure('''
+
+[[drafts.edits]]
+path = "farebox/timetable.py"
+old = '''
+        if time >= now:
+'''
+new = '''
+        if _service_minutes(time) >= _service_minutes(now):
+'''

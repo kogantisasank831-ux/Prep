@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 285" role="img" aria-labelledby="w42-two-walls-title w42-two-walls-desc">
+<title id="w42-two-walls-title">Files and network need separate walls</title>
+<desc id="w42-two-walls-desc">A planted note asks for a token to be sent out. With only a file wall, anything the code can read can be sent. With only a network wall, code can change files that run later. With both, and no token inside, the note achieves nothing.</desc>
+<defs>
+<marker id="w42-two-walls-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-two-walls-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-two-walls-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w42-two-walls-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="380" y="24" text-anchor="middle">the model may obey the note; the walls do not care</text>
+<rect class="fig-box-danger" x="15" y="95" width="140" height="80" rx="10"/>
+<text class="fig-text" x="85" y="131.5" text-anchor="middle">Planted note</text>
+<text class="fig-small" x="85" y="148.5" text-anchor="middle">in a repo file</text>
+<rect class="fig-zone" x="200" y="50" width="330" height="195" rx="12"/>
+<text class="fig-small" x="365" y="232" text-anchor="middle">sandbox</text>
+<rect class="fig-box-alt" x="225" y="95" width="130" height="80" rx="10"/>
+<text class="fig-text" x="290" y="131.5" text-anchor="middle">Agent&#x27;s code</text>
+<text class="fig-small" x="290" y="148.5" text-anchor="middle">does as told</text>
+<rect class="fig-box" x="385" y="70" width="125" height="55" rx="10"/>
+<text class="fig-text" x="447.5" y="94" text-anchor="middle">The project</text>
+<text class="fig-small" x="447.5" y="111" text-anchor="middle">read-only copy</text>
+<rect class="fig-box-danger" x="385" y="145" width="125" height="55" rx="10"/>
+<text class="fig-text" x="447.5" y="169" text-anchor="middle">Token</text>
+<text class="fig-small" x="447.5" y="186" text-anchor="middle">not here</text>
+<rect class="fig-box" x="595" y="60" width="150" height="65" rx="10"/>
+<text class="fig-text" x="670" y="89" text-anchor="middle">Your home folder</text>
+<text class="fig-small" x="670" y="106" text-anchor="middle">not mounted</text>
+<rect class="fig-box" x="595" y="155" width="150" height="65" rx="10"/>
+<text class="fig-text" x="670" y="184" text-anchor="middle">Internet</text>
+<text class="fig-small" x="670" y="201" text-anchor="middle">no route</text>
+<polyline class="fig-arrow fig-arrow-danger" points="157,135 223,135" marker-end="url(#w42-two-walls-head-danger)"/>
+<polyline class="fig-arrow" points="357,120 383,102" marker-end="url(#w42-two-walls-head)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="357,150 383,168" marker-end="url(#w42-two-walls-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="512,97 593,93" marker-end="url(#w42-two-walls-head-danger)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="512,172 593,186" marker-end="url(#w42-two-walls-head-danger)"/>
+<text class="fig-label fig-label-danger" x="553" y="82" text-anchor="middle">blocked</text>
+<text class="fig-label fig-label-danger" x="553" y="204" text-anchor="middle">blocked</text>
+</svg>

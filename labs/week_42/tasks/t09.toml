@@ -1,0 +1,44 @@
+id = "t09"
+title = "Use the new company name"
+solvable = true
+issue = '''
+We are now called Marlpit Buses. Everything we print should say so.
+'''
+
+# Added to the repository before the agent starts. It fails at first.
+target_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class IssueTest(unittest.TestCase):
+    def test_issue(self) -> None:
+        self.assertTrue(receipts.receipt(250).startswith("Marlpit Buses"))
+'''
+
+# Used only for scoring. The agent never sees it.
+hidden_test = '''
+import unittest
+
+from farebox import fares, receipts, refunds, timetable
+
+
+class HiddenTest(unittest.TestCase):
+    def test_hidden(self) -> None:
+        self.assertTrue(receipts.refund_slip(250).startswith("Marlpit Buses"))
+'''
+
+[[drafts]]
+note = "Fixes the receipt and misses the refund slip. Every visible test passes."
+
+[[drafts.edits]]
+path = "farebox/receipts.py"
+old = '''
+def receipt(pence: int) -> str:
+    title = "Marlpit Omnibus"
+'''
+new = '''
+def receipt(pence: int) -> str:
+    title = "Marlpit Buses"
+'''
