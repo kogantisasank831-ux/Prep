@@ -29,6 +29,10 @@ Each role bank now contains 200 guided questions across Batches 1–10, with str
 
 The complete 40-topic revision collection now has its own [Cheat Sheets hub]({{ '/cheat-sheets/' | relative_url }}), grouped into 10 batches from core foundations through specialized modeling and AI platform engineering.
 
+## Follow a study plan
+
+Short on time? The [12-week interview study plan]({{ '/interview-prep/study-plan/' | relative_url }}) covers data scientist, agentic AI engineer and forward deployed engineer interviews in 4 to 6 hours a week, and says what to skip.
+
 ## Timed interview builds
 
 [Timed interview builds]({{ '/interview-prep/timed-builds/' | relative_url }}) are six longer coding exercises of 45 to 90 minutes, such as building a Q&A system with its own eval set or fixing an agent that loops forever. Each has a starter, hidden checks, a model solution and follow-up questions. Two are for rounds where AI is allowed.

@@ -14,6 +14,8 @@ ROLE_BANKS = {
     "SDS": ROOT / "interview-prep/roles/senior-data-scientist.md",
 }
 
+STUDY_PLAN = ROOT / "interview-prep/study-plan.md"
+
 BATCH_ONE_CHEAT_SHEETS = (
     ROOT / "interview-prep/cheat-sheets/python.md",
     ROOT / "interview-prep/cheat-sheets/sql.md",
@@ -167,6 +169,7 @@ def test_public_pages_have_required_front_matter() -> None:
     approved_pages = (
         ROOT / "interview-prep/master-index.md",
         ROOT / "interview-prep/index.md",
+        STUDY_PLAN,
         ROOT / "cheat-sheets/index.md",
         ROOT / "interview-room/index.md",
         *ALL_CHEAT_SHEETS,
@@ -382,3 +385,33 @@ def test_interview_room_deck_matches_the_role_banks() -> None:
             for link in question["links"]
         )
         assert (ROOT / question["source"]).exists()
+
+
+def test_study_plan_fits_its_hours_and_has_no_dead_links() -> None:
+    plan = read(STUDY_PLAN)
+    assert "/interview-prep/study-plan/" in read(ROOT / "interview-prep/index.md")
+
+    steps = re.split(r"^### Step \d+: ", plan, flags=re.MULTILINE)[1:]
+    assert len(steps) == 12
+    for step in steps:
+        table = step.split("**Done when**")[0]
+        minutes = [int(m) for m in re.findall(r"\| (\d+) \|$", table, re.MULTILINE)]
+        assert minutes[-1] == 60, "daily review"
+        assert sum(minutes[:-1]) == 180
+        assert table.count("| +120 |") == 1
+
+    permalinks = {
+        match.group(1)
+        for folder in ("content/weeks", "interview-prep", "interview-room")
+        for page in (ROOT / folder).rglob("*.md")
+        if (match := re.search(r'^permalink: "?([^"\n]+)', read(page), re.MULTILINE))
+    }
+    links = re.findall(r"\{\{ '([^'#]+)(?:#[^']*)?' \| relative_url \}\}", plan)
+    assert links
+    for link in links:
+        if link.startswith("/assessments/"):
+            assert (ROOT / f"{link.strip('/')}.html").exists(), link
+        else:
+            assert link in permalinks, link
+    for folder in re.findall(r"/tree/main/(labs/[\w-]+)", plan):
+        assert (ROOT / folder).is_dir(), folder
