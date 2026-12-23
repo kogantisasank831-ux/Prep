@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="w35-loop-title w35-loop-desc">
+<title id="w35-loop-title">The RLHF loop</title>
+<desc id="w35-loop-desc">The SFT model writes pairs of answers and people pick the better one. Those choices train a reward model. A policy, copied from the SFT model, then writes answers, gets scores from the reward model minus a penalty for distance from the frozen copy, and is updated with clipped steps, many times. In the next round people compare the new policy's answers and the reward model is retrained.</desc>
+<defs>
+<marker id="w35-loop-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w35-loop-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="15" y="60" width="150" height="60" rx="10"/>
+<text class="fig-text" x="90.0" y="87.0" text-anchor="middle">SFT model</text>
+<text class="fig-small" x="90.0" y="106.0" text-anchor="middle">writes two answers</text>
+<rect class="fig-box-alt" x="15" y="190" width="150" height="60" rx="10"/>
+<text class="fig-text" x="90.0" y="217.0" text-anchor="middle">People</text>
+<text class="fig-small" x="90.0" y="236.0" text-anchor="middle">pick the better one</text>
+<rect class="fig-box-accent" x="225" y="190" width="170" height="60" rx="10"/>
+<text class="fig-text" x="310.0" y="217.0" text-anchor="middle">Reward model</text>
+<text class="fig-small" x="310.0" y="236.0" text-anchor="middle">learns to score</text>
+<rect class="fig-zone" x="425" y="14" width="320" height="250" rx="14"/>
+<text class="fig-label" x="440" y="36">PPO loop, many steps</text>
+<rect class="fig-box-strong" x="450" y="60" width="130" height="60" rx="10"/>
+<text class="fig-text" x="515.0" y="87.0" text-anchor="middle">Policy</text>
+<text class="fig-small" x="515.0" y="106.0" text-anchor="middle">writes answers</text>
+<rect class="fig-box" x="450" y="190" width="130" height="60" rx="10"/>
+<text class="fig-text" x="515.0" y="217.0" text-anchor="middle">Score</text>
+<text class="fig-small" x="515.0" y="236.0" text-anchor="middle">from reward model</text>
+<rect class="fig-box" x="620" y="125" width="110" height="60" rx="10"/>
+<text class="fig-text" x="675.0" y="152.0" text-anchor="middle">Update</text>
+<text class="fig-small" x="675.0" y="171.0" text-anchor="middle">clipped step</text>
+<path class="fig-arrow" d="M90,120 V188" marker-end="url(#w35-loop-head)"/>
+<path class="fig-arrow" d="M165,220 H223" marker-end="url(#w35-loop-head)"/>
+<path class="fig-arrow" d="M395,220 H448" marker-end="url(#w35-loop-head)"/>
+<path class="fig-arrow" d="M165,90 H448" marker-end="url(#w35-loop-head)"/>
+<text class="fig-small" x="295" y="82" text-anchor="middle">copy, and keep one frozen</text>
+<path class="fig-arrow" d="M515,120 V188" marker-end="url(#w35-loop-head)"/>
+<path class="fig-arrow" d="M580,220 H675 V187" marker-end="url(#w35-loop-head)"/>
+<path class="fig-arrow" d="M675,125 V90 H582" marker-end="url(#w35-loop-head)"/>
+<path class="fig-arrow fig-arrow-accent" d="M515,60 V48 H410 V295 H90 V252" marker-end="url(#w35-loop-head-accent)"/>
+<text class="fig-small" x="250" y="315" text-anchor="middle">next round: people compare the new policy’s answers</text>
+<text class="fig-small" x="585" y="287" text-anchor="middle">score minus beta × distance from the frozen copy</text>
+</svg>

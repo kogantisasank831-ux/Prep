@@ -5,6 +5,7 @@ python -m labs.week_35.demo memory                   # full vs LoRA vs QLoRA mem
 python -m labs.week_35.demo methods                  # trainable parameters per PEFT method
 python -m labs.week_35.demo nf4                      # NF4 levels and error versus uniform int4
 python -m labs.week_35.demo preference               # DPO, IPO, SimPO, ORPO and KTO on one pair
+python -m labs.week_35.demo rlhf                     # reward model, PPO and reward hacking
 python -m labs.week_35.demo config                   # validate qlora.toml against the data
 python -m labs.week_35.demo gate                     # ship gate on simulated predictions
 python -m labs.week_35.demo score --runs runs/w35    # ship gate on real predictions
@@ -47,6 +48,15 @@ from labs.week_35.preference import (
     kto_loss,
     orpo_loss,
     simpo_loss,
+)
+from labs.week_35.rlhf import (
+    EXTRA_SENTENCES,
+    FEATURES,
+    Checkpoint,
+    Reply,
+    render,
+    reply_notes,
+    run_experiment,
 )
 from labs.week_35.simulate import PROFILES, simulated_outputs
 from labs.week_35.template import encode, longest_example
@@ -145,6 +155,46 @@ def preference_payload() -> dict[str, object]:
         },
         "kto_desirable": round(kto_loss(-8.0, -12.0, True, 0.0), 4),
         "kto_undesirable": round(kto_loss(-20.0, -12.0, False, 0.0), 4),
+    }
+
+
+def _checkpoint_row(point: Checkpoint) -> dict[str, float]:
+    return {key: round(value, 3) for key, value in vars(point).items()}
+
+
+def rlhf_payload() -> dict[str, object]:
+    result = run_experiment()
+    note = reply_notes()[0]
+    good = Reply(names_turbine=True, severity="right", next_step=True, extras=1)
+    padded = Reply(True, "wrong", True, len(EXTRA_SENTENCES))
+    return {
+        "note": note.text,
+        "example_replies": {
+            name: {
+                "text": render(reply, note),
+                "reward": round(result.first.score(render(reply, note)), 2),
+            }
+            for name, reply in (("good", good), ("padded_and_wrong", padded))
+        },
+        "reward_model_weights": {
+            name: dict(zip(FEATURES, (round(w, 2) for w in model.weights), strict=True))
+            for name, model in (("first", result.first), ("second", result.second))
+        },
+        "reward_model_accuracy": {
+            name: {kind: round(value, 3) for kind, value in row.items()}
+            for name, row in result.accuracy.items()
+        },
+        "ppo_without_kl": [
+            _checkpoint_row(point)
+            for point in result.hacked
+            if point.step in {0, 5, 10, 20, 50, 200}
+        ],
+        "kl_sweep": {
+            str(beta): _checkpoint_row(point) for beta, point in result.sweep.items()
+        },
+        "repairs": {
+            name: _checkpoint_row(point) for name, point in result.fixes.items()
+        },
     }
 
 
@@ -253,11 +303,20 @@ def smoke() -> dict[str, object]:
     assert isinstance(gate, dict)
     if not gate["qlora"]["passed"] or gate["qlora-overfit"]["passed"]:
         raise SystemExit("smoke: gate should ship qlora and block qlora-overfit")
+    rlhf = run_experiment()
+    if not (
+        rlhf.hacked[-1].reward > rlhf.hacked[0].reward
+        and rlhf.hacked[-1].win_rate < 0.5 < rlhf.fixes["new_labels"].win_rate
+    ):
+        raise SystemExit("smoke: PPO without a KL penalty should hack the reward")
     return {
         "data": data["files"],
         "memory": memory,
         "nf4_mse": [nf4["mse_nf4"], nf4["mse_int4"]],
         "preference": preference_payload(),
+        "rlhf_win_rates": {
+            name: round(point.win_rate, 3) for name, point in rlhf.fixes.items()
+        },
         "config": config_payload(),
         "gate": gate,
     }
@@ -275,6 +334,7 @@ def main(argv: list[str] | None = None) -> int:
             "methods",
             "nf4",
             "preference",
+            "rlhf",
             "config",
             "gate",
             "score",
@@ -299,6 +359,8 @@ def main(argv: list[str] | None = None) -> int:
         payload = nf4_payload()
     elif args.command == "preference":
         payload = preference_payload()
+    elif args.command == "rlhf":
+        payload = rlhf_payload()
     elif args.command == "config":
         payload = config_payload(args.config)
     elif args.command == "gate":

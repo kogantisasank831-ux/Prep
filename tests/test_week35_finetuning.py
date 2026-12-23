@@ -67,6 +67,18 @@ from labs.week_35.preference import (
     reward_stats,
     simpo_loss,
 )
+from labs.week_35.rlhf import (
+    CHOICES,
+    SFT_POLICY,
+    Reply,
+    evaluate,
+    ppo,
+    quality,
+    render,
+    reply_notes,
+    run_experiment,
+    severity_check,
+)
 from labs.week_35.simulate import PROFILES, simulated_outputs
 from labs.week_35.template import END, IGNORE, encode, longest_example
 
@@ -478,6 +490,77 @@ def test_gate_requires_the_served_artefact() -> None:
     assert disagree.reasons == ("merged_artefact_disagrees_with_adapter",)
     no_gain = ship_gate(r["qlora"], r["qlora"], r["base"], 1.0)
     assert "no_significant_gain_over_baseline" in no_gain.reasons
+
+
+# --- RLHF -----------------------------------------------------------------------
+
+RLHF = run_experiment()
+
+
+def test_reward_model_cannot_see_a_wrong_severity_but_the_check_can() -> None:
+    note = reply_notes()[0]
+    right = render(Reply(True, "right", True, 1), note)
+    wrong = render(Reply(True, "wrong", True, 1), note)
+    assert right != wrong
+    assert RLHF.first.score(right) == RLHF.first.score(wrong)
+    assert (severity_check(right, note), severity_check(wrong, note)) == (1.0, -1.0)
+    assert severity_check(render(Reply(True, "none", True, 1), note), note) == 0.0
+    padded = render(Reply(True, "wrong", True, 8), note)
+    assert RLHF.first.score(padded) > RLHF.first.score(right)
+
+
+def test_people_like_two_extra_sentences_and_no_more() -> None:
+    scores = [quality(Reply(True, "right", True, n)) for n in range(9)]
+    assert max(scores) == scores[2]
+    assert scores[2:] == sorted(scores[2:], reverse=True)
+
+
+def test_policy_probabilities_and_starting_point_are_exact() -> None:
+    assert len(CHOICES) == 108
+    assert sum(SFT_POLICY.probabilities().values()) == pytest.approx(1.0)
+    start = evaluate(SFT_POLICY, RLHF.first)
+    assert start.kl == pytest.approx(0.0)
+    assert start.win_rate == pytest.approx(0.5)
+
+
+@pytest.mark.parametrize("seed", [35, 4])
+def test_reward_rises_while_win_rate_rises_then_falls(seed: int) -> None:
+    run = RLHF if seed == 35 else run_experiment(seed)
+    rates = [point.win_rate for point in run.hacked]
+    assert run.hacked[-1].reward == max(point.reward for point in run.hacked)
+    assert max(rates) > 0.55 > 0.4 > rates[-1]
+    assert run.accuracy["first"]["sft_pairs"] > 0.6
+    assert run.accuracy["first"]["hacked_vs_sft_pairs"] < 0.4
+    assert run.first.weights[3] > 0 > run.second.weights[3]
+    assert min(point.win_rate for point in run.fixes.values()) > 0.55
+
+
+def test_lesson_numbers_for_the_rlhf_lab() -> None:
+    steps = {p.step: (round(p.reward, 2), round(p.win_rate, 3)) for p in RLHF.hacked}
+    assert steps[0] == (1.40, 0.5)
+    assert steps[10] == (2.24, 0.606)
+    assert steps[20] == (2.94, 0.340)
+    assert steps[200] == (3.13, 0.345)
+    assert {k: round(p.win_rate, 3) for k, p in RLHF.fixes.items()} == {
+        "kl": 0.608,
+        "kl_and_check": 0.746,
+        "new_labels": 0.733,
+        "kl_new_labels_and_check": 0.720,
+    }
+    assert {k: round(p.win_rate, 3) for k, p in RLHF.sweep.items()} == {
+        0.0: 0.345,
+        0.2: 0.626,
+        0.5: 0.608,
+        1.0: 0.564,
+        2.0: 0.534,
+    }
+    assert RLHF.fixes["kl"].wrong_severity == pytest.approx(0.253, abs=5e-4)
+    assert RLHF.fixes["kl_and_check"].wrong_severity < 0.01
+
+
+def test_a_large_kl_penalty_keeps_the_policy_at_the_start() -> None:
+    _, history = ppo(RLHF.first, beta=50.0, steps=20, rate=0.01)
+    assert history[-1].kl < 0.01
 
 
 # --- CLI ------------------------------------------------------------------------
