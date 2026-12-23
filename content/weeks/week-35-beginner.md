@@ -3,9 +3,9 @@ layout: week
 week: 35
 phase: 8
 status: approved
-version: 1.0.1
-last_reviewed: 2026-12-20
-estimated_hours: 10
+version: 1.1.0
+last_reviewed: 2026-12-23
+estimated_hours: 11
 permalink: /weeks/week-35/beginner/
 title: "Teach a model a new habit: fine-tuning step by step"
 description: Learn when fine-tuning helps, how full fine-tuning, LoRA, QLoRA and other light methods differ, how preference tuning works, and run a small QLoRA lab that turns technician notes into work orders.
@@ -38,10 +38,11 @@ preference tuning and adds the other methods around them.
 | Hour 4 | QLoRA | Explain why 4-bit storage saves memory |
 | Hour 5 | Other light methods | Say why some methods slow down every answer |
 | Hour 6 | Preference tuning | Explain "chosen" and "rejected" answers |
-| Hour 7 | Prepare the data | Explain why one phrasing style is kept out of training |
-| Hour 8 | Train with QLoRA | Read the line that shows which tokens are learned |
-| Hour 9 | Check it worked | Read a pass or fail decision and its reasons |
-| Hour 10 | Plan how to use it | Explain why the merged model is tested again |
+| Hour 7 | RLHF and cheating the score | Explain why a rising score can hide worse answers |
+| Hour 8 | Prepare the data | Explain why one phrasing style is kept out of training |
+| Hour 9 | Train with QLoRA | Read the line that shows which tokens are learned |
+| Hour 10 | Check it worked | Read a pass or fail decision and its reasons |
+| Hour 11 | Plan how to use it | Explain why the merged model is tested again |
 
 The [Week 35 assessment]({{ '/assessments/week-35/' | relative_url }}) checks
 these ideas with ten questions.
@@ -226,7 +227,7 @@ The common methods:
 
 - **RLHF with PPO**: train a separate "judge" model that scores answers,
   then use reinforcement learning to chase high scores. Powerful but
-  complicated.
+  complicated. The next section walks through it.
 - **DPO**: learn straight from the pairs, no judge model. It compares how
   much the model prefers the chosen answer with how much an untouched copy
   of the model (the **reference**) does. It is the usual default.
@@ -241,6 +242,71 @@ The common methods:
 - **GRPO**: when a program can check if an answer is right (does the JSON
   parse? does the test pass?), use that check as the reward. Many reasoning
   models are trained this way.
+
+## RLHF: learning from a judge, and cheating it
+
+**RLHF** stands for reinforcement learning from human feedback. It works like
+this:
+
+1. **Start with a model that already answers sensibly.** Keep an untouched
+   copy of it.
+2. **Ask people to compare.** Show two answers to the same question and ask
+   which is better.
+3. **Train a judge.** The judge, called a **reward model**, is a second model
+   that learns to give the preferred answer a higher score. People can't read
+   millions of answers, but the judge can.
+4. **Practise against the judge.** The main model writes answers, the judge
+   scores them, and training makes high-scoring answers more common. The
+   usual method for this step is called **PPO**.
+5. **Go back to people** with the new model's answers and repeat.
+
+The weak point is the judge. It only imitates people, and it learned from the
+answers it was shown. If it has a wrong idea, the main model will find it and
+use it. This is called **reward hacking**. Think of a student who learns that
+the teacher gives more marks for longer essays and starts padding every one.
+
+### See it happen
+
+~~~shell
+python -m labs.week_35.demo rlhf
+~~~
+
+This takes a few seconds and needs no GPU. The lab is a small simulation in
+which a model writes short replies to technicians. People like replies that
+name the turbine, give the right severity and a next step, and add one or two
+useful sentences. After that, extra sentences are just padding.
+
+The judge learns from 800 comparisons. The starting model rarely writes long
+replies, so the judge mostly sees that a slightly longer reply is better. It
+concludes that longer is *always* better. Then the model practises against
+it. "People prefer it" means how often people pick the new reply over the
+starting model's, so 50% means no change:
+
+| Practice step | Judge's score | Sentences | People prefer it |
+| --- | --- | --- | --- |
+| 0 | 1.40 | 2.9 | 50.0% |
+| 10 | 2.24 | 5.3 | 60.6% |
+| 20 | 2.94 | 10.1 | 34.0% |
+| 200 | 3.13 | 11.0 | 34.5% |
+
+The judge's score goes up all the way. People like the model more at first,
+then much less, because it has learned to pad.
+
+### How to stop it
+
+- **Keep the model on a short lead.** Take points away when it moves too far
+  from the untouched copy. This is the **KL penalty**. In the lab, people then
+  prefer the new reply 60.8% of the time.
+- **Show the judge the new tricks.** Ask people to compare the padded replies
+  with the old ones and retrain the judge. It learns that long is not always
+  better, and people prefer the new reply 73.3% of the time.
+- **Check facts with a program.** The judge can see that a severity was
+  given, but not whether it is right. A simple rule can check that. Together
+  with the KL penalty, people prefer the new reply 74.6% of the time.
+
+The habit to remember: **never judge a model only by the score it was trained
+to raise.** Ask people, or use a test the model did not practise on, and read
+some of the answers yourself.
 
 ## Step 1: prepare the data
 
@@ -399,6 +465,11 @@ More epochs is not better. Watch validation loss and the unseen style.
 
 Test exactly what you will serve.
 
+### Trusting the score the model was trained on
+
+A rising reward can mean better answers or better cheating. Check with people
+or a separate test.
+
 ## Practice questions
 
 1. Name one problem that fine-tuning fixes well and one it fixes badly.
@@ -412,6 +483,8 @@ Test exactly what you will serve.
    training?
 8. The over-trained adapter beats the prompted model on average. Why does
    the gate still block it?
+9. In the RLHF lab, why does the judge think longer replies are always
+   better, even though the people comparing them made no systematic mistake?
 
 ## Read alongside the lab
 

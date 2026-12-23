@@ -991,7 +991,8 @@ Week 35 (Phase 8) is the fine-tuning reference week. It covers when to
 fine-tune instead of prompting or using RAG, full fine-tuning, LoRA and its
 variants, QLoRA internals (NF4, double quantisation, paged optimisers), other
 PEFT methods (adapters, prefix and prompt tuning, IA3, BitFit) and preference
-objectives (DPO, IPO, KTO, ORPO, SimPO, GRPO). The offline lab runs in CI;
+objectives (RLHF with PPO, DPO, IPO, KTO, ORPO, SimPO, GRPO), with a small
+simulation of reward hacking. The offline lab runs in CI;
 `labs/week_35/gpu/qlora.py` trains, predicts and merges a real QLoRA adapter
 on a GPU. See [`labs/week_35/README.md`](labs/week_35/README.md).
 
@@ -999,6 +1000,7 @@ on a GPU. See [`labs/week_35/README.md`](labs/week_35/README.md).
 python -m pytest tests/test_week35_finetuning.py tests/test_week35_assessment.py -q
 python -m labs.week_35.demo smoke
 python -m labs.week_35.demo gate
+python -m labs.week_35.demo rlhf
 ```
 
 ## Week 36 published curriculum
