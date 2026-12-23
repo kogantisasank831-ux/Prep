@@ -1,0 +1,3196 @@
+{
+  "schema_version": 1,
+  "week": 45,
+  "version": "1.0.0",
+  "title": "AI coding tools: code graphs, token budgets and commands",
+  "source_lesson": "/weeks/week-45/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W45-Q001",
+      "type": "single",
+      "topic": "Tokens",
+      "difficulty": "foundation",
+      "prompt": "Why does a file read early in a coding session cost more than one read at the end?",
+      "explanation": "The whole conversation is resent each time, so size is multiplied by the requests that follow.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is sent again with every later request"
+        },
+        {
+          "id": "o2",
+          "text": "The first request is billed at the output price"
+        },
+        {
+          "id": "o3",
+          "text": "Early reads always use a larger tokenizer than late ones"
+        },
+        {
+          "id": "o4",
+          "text": "Files are compressed only after ten requests"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q002",
+      "type": "single",
+      "topic": "Code graphs",
+      "difficulty": "foundation",
+      "prompt": "What does an arrow between two functions in a call graph mean?",
+      "explanation": "Edges in a call graph are calls. Other graphs may add imports or inheritance.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They have similar names or similar documentation"
+        },
+        {
+          "id": "o2",
+          "text": "They are in the same file"
+        },
+        {
+          "id": "o3",
+          "text": "One of them calls the other"
+        },
+        {
+          "id": "o4",
+          "text": "They were changed in the same commit"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q003",
+      "type": "single",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Which command starts an empty conversation in Claude Code, Codex and Antigravity?",
+      "explanation": "/clear begins again with an empty context in all three.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "/diff"
+        },
+        {
+          "id": "o2",
+          "text": "/permissions"
+        },
+        {
+          "id": "o3",
+          "text": "/clear"
+        },
+        {
+          "id": "o4",
+          "text": "/plan"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q004",
+      "type": "single",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Which character do you type to point at a file in your prompt?",
+      "explanation": "All three tools use @ for file mentions.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "#"
+        },
+        {
+          "id": "o2",
+          "text": "&"
+        },
+        {
+          "id": "o3",
+          "text": "@"
+        },
+        {
+          "id": "o4",
+          "text": "%"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q005",
+      "type": "single",
+      "topic": "Usage",
+      "difficulty": "foundation",
+      "prompt": "Which command shows how much of your plan you have used in Claude Code?",
+      "explanation": "/usage shows plan limits and what counts against them. /cost and /stats are other names for it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "/resume"
+        },
+        {
+          "id": "o2",
+          "text": "/model"
+        },
+        {
+          "id": "o3",
+          "text": "/usage"
+        },
+        {
+          "id": "o4",
+          "text": "/init"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q006",
+      "type": "single",
+      "topic": "Text search",
+      "difficulty": "foundation",
+      "prompt": "What is the main weakness of searching for the word close?",
+      "explanation": "Text search has no idea of meaning, so common names bring noise.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It works only in Python files"
+        },
+        {
+          "id": "o2",
+          "text": "It cannot find names in settings files"
+        },
+        {
+          "id": "o3",
+          "text": "It needs an index that must be rebuilt after each change"
+        },
+        {
+          "id": "o4",
+          "text": "It matches every method and sentence with that word"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q007",
+      "type": "single",
+      "topic": "Language servers",
+      "difficulty": "foundation",
+      "prompt": "What is a language server?",
+      "explanation": "It understands one language’s types and references and answers from the current code.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A model trained on one programming language"
+        },
+        {
+          "id": "o2",
+          "text": "The program behind “go to definition” in an editor"
+        },
+        {
+          "id": "o3",
+          "text": "A database that stores every version of a repository"
+        },
+        {
+          "id": "o4",
+          "text": "A cloud service that translates comments"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W45-Q008",
+      "type": "single",
+      "topic": "Repository maps",
+      "difficulty": "foundation",
+      "prompt": "What does a repository map give the model?",
+      "explanation": "A map shows what exists so that the model knows where to look next.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Names and signatures, without the bodies"
+        },
+        {
+          "id": "o2",
+          "text": "The results of the latest test run"
+        },
+        {
+          "id": "o3",
+          "text": "A list of recent commits and their authors"
+        },
+        {
+          "id": "o4",
+          "text": "The full text of every file"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q009",
+      "type": "single",
+      "topic": "Instructions",
+      "difficulty": "foundation",
+      "prompt": "What is AGENTS.md for?",
+      "explanation": "It holds project rules that an agent could not work out from the code.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The place where secrets for agents are stored"
+        },
+        {
+          "id": "o2",
+          "text": "A log of everything an agent did"
+        },
+        {
+          "id": "o3",
+          "text": "A list of the models that are allowed to run"
+        },
+        {
+          "id": "o4",
+          "text": "Short standing instructions for coding agents"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q010",
+      "type": "single",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Which command asks for a plan before any file is edited?",
+      "explanation": "/plan exists in all three tools. Correcting a plan is cheaper than correcting code.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "/mcp"
+        },
+        {
+          "id": "o2",
+          "text": "/plan"
+        },
+        {
+          "id": "o3",
+          "text": "/usage"
+        },
+        {
+          "id": "o4",
+          "text": "/compact"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W45-Q011",
+      "type": "single",
+      "topic": "Blind spots",
+      "difficulty": "applied",
+      "prompt": "A graph reports no callers for send_ready, but members still get its messages. What is the likely reason?",
+      "explanation": "Calls made from strings at run time leave no link for the graph to follow.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It has no type hints on its return value"
+        },
+        {
+          "id": "o2",
+          "text": "It is called from the same file"
+        },
+        {
+          "id": "o3",
+          "text": "Its body is too short to index"
+        },
+        {
+          "id": "o4",
+          "text": "It is called by a name held in a string"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q012",
+      "type": "single",
+      "topic": "Choosing a tool",
+      "difficulty": "applied",
+      "prompt": "You will rename a setting used in TOML, HTML and Python. Which lookup comes first?",
+      "explanation": "The name is text in several file types, and only text search covers them all.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Text search"
+        },
+        {
+          "id": "o2",
+          "text": "A list of signatures"
+        },
+        {
+          "id": "o3",
+          "text": "A call graph"
+        },
+        {
+          "id": "o4",
+          "text": "A Python language server"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q013",
+      "type": "single",
+      "topic": "Choosing a tool",
+      "difficulty": "applied",
+      "prompt": "Which question suits a call graph best?",
+      "explanation": "Following calls through several files is what a graph does in one step.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Which templates mention this setting?"
+        },
+        {
+          "id": "o2",
+          "text": "What is the wording of the late notice?"
+        },
+        {
+          "id": "o3",
+          "text": "Where is the refund policy explained?"
+        },
+        {
+          "id": "o4",
+          "text": "Which tests can reach this function, through any number of calls?"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q014",
+      "type": "single",
+      "topic": "Freshness",
+      "difficulty": "applied",
+      "prompt": "A colleague adds a new caller, and your index was built yesterday. What happens if nothing updates it?",
+      "explanation": "An index is a copy. Compare hashes or status before you trust it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Only the new caller is returned"
+        },
+        {
+          "id": "o2",
+          "text": "The graph finds it by reading the file name"
+        },
+        {
+          "id": "o3",
+          "text": "The graph returns an error until it is rebuilt"
+        },
+        {
+          "id": "o4",
+          "text": "The new caller is missing from the answer without any warning"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q015",
+      "type": "single",
+      "topic": "Habits",
+      "difficulty": "applied",
+      "prompt": "Four unrelated jobs are done in one conversation. Which free change saves most in the lab?",
+      "explanation": "In the lab it cut tokens sent from about 4.0 million to 1.5 million.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Clearing between jobs"
+        },
+        {
+          "id": "o2",
+          "text": "Shortening the test logs"
+        },
+        {
+          "id": "o3",
+          "text": "Using shorter file names"
+        },
+        {
+          "id": "o4",
+          "text": "Asking for shorter answers"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q016",
+      "type": "single",
+      "topic": "Clear or compact",
+      "difficulty": "applied",
+      "prompt": "You are halfway through a hard bug and the context is nearly full. What fits best?",
+      "explanation": "Compacting keeps the thread of the job. Clearing would lose the findings you need.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Turn off permission prompts"
+        },
+        {
+          "id": "o2",
+          "text": "Open every file again"
+        },
+        {
+          "id": "o3",
+          "text": "Clear, and start the bug again"
+        },
+        {
+          "id": "o4",
+          "text": "Compact, and say what must be kept"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q017",
+      "type": "single",
+      "topic": "File mentions",
+      "difficulty": "applied",
+      "prompt": "In Claude Code, what does @fines.py do that it does not do in Codex or Antigravity?",
+      "explanation": "The other two add the path, and the agent decides what to open.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It runs the file’s tests"
+        },
+        {
+          "id": "o2",
+          "text": "It adds the file’s contents straight away"
+        },
+        {
+          "id": "o3",
+          "text": "It opens the file in your editor"
+        },
+        {
+          "id": "o4",
+          "text": "It locks the file against edits"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W45-Q018",
+      "type": "single",
+      "topic": "Claims",
+      "difficulty": "applied",
+      "prompt": "A vendor compares its index with sending the whole repository on every question. What is wrong?",
+      "explanation": "The baseline sets the percentage. Compare with the agent you really use.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Indexes are always slower than reading files"
+        },
+        {
+          "id": "o2",
+          "text": "Whole repositories cannot be measured in tokens"
+        },
+        {
+          "id": "o3",
+          "text": "Token counts differ between two runs of the same text"
+        },
+        {
+          "id": "o4",
+          "text": "No sensible agent works that way, so the saving is inflated"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q019",
+      "type": "single",
+      "topic": "Evidence",
+      "difficulty": "applied",
+      "prompt": "In the paper Code Isn’t Memory, what changed most when the agent had a structural index?",
+      "explanation": "Solved issues rose from 41.9% to 50.4%, with no significant change in cost per attempt.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Fewer issues were solved, at half the cost"
+        },
+        {
+          "id": "o2",
+          "text": "More issues were solved, at about the same cost per attempt"
+        },
+        {
+          "id": "o3",
+          "text": "Cost fell by 90% and results stayed the same"
+        },
+        {
+          "id": "o4",
+          "text": "Nothing measurable changed"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W45-Q020",
+      "type": "single",
+      "topic": "Evidence",
+      "difficulty": "applied",
+      "prompt": "In a small 2026 study, what did agents do when a language server was offered as a choice for finding code?",
+      "explanation": "Being available is not the same as being used, so check tool calls when you evaluate.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They kept using text search"
+        },
+        {
+          "id": "o2",
+          "text": "They asked the user which to use"
+        },
+        {
+          "id": "o3",
+          "text": "They used it for every question"
+        },
+        {
+          "id": "o4",
+          "text": "They stopped finding the right file"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q021",
+      "type": "single",
+      "topic": "Certainty",
+      "difficulty": "applied",
+      "prompt": "The type of an object is unknown, so a call could go to any of four methods. What should the graph store?",
+      "explanation": "A guess stored as a fact is never checked. Keeping it separate lets the reader decide.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An unsure link that names the possibilities"
+        },
+        {
+          "id": "o2",
+          "text": "Nothing, to keep the graph clean"
+        },
+        {
+          "id": "o3",
+          "text": "Four normal links"
+        },
+        {
+          "id": "o4",
+          "text": "A normal link to the first match"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q022",
+      "type": "single",
+      "topic": "Impact",
+      "difficulty": "applied",
+      "prompt": "You change a date helper. Why follow callers more than one step?",
+      "explanation": "In the lab, the desk test reaches the helper four calls away.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Each step makes the answer smaller"
+        },
+        {
+          "id": "o2",
+          "text": "Direct callers are never tested"
+        },
+        {
+          "id": "o3",
+          "text": "The first step returns only imports"
+        },
+        {
+          "id": "o4",
+          "text": "A test may reach it only through other functions"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q023",
+      "type": "single",
+      "topic": "MCP",
+      "difficulty": "applied",
+      "prompt": "Six MCP servers are connected and you use two. What is the best action?",
+      "explanation": "Unused tools add text and wrong choices. /mcp lists what is connected.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Add a seventh that manages the others"
+        },
+        {
+          "id": "o2",
+          "text": "Clear the conversation after every message"
+        },
+        {
+          "id": "o3",
+          "text": "Move to a model with a larger context window"
+        },
+        {
+          "id": "o4",
+          "text": "Turn off the four you do not use"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q024",
+      "type": "single",
+      "topic": "Instructions",
+      "difficulty": "applied",
+      "prompt": "Which line earns its place in AGENTS.md?",
+      "explanation": "It is specific, short and not visible from following calls.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Handlers are called by name, so search before deleting one"
+        },
+        {
+          "id": "o2",
+          "text": "fines.py contains calculate_fine"
+        },
+        {
+          "id": "o3",
+          "text": "The project is written in Python"
+        },
+        {
+          "id": "o4",
+          "text": "Please write clean, modern and well-tested code at all times"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q025",
+      "type": "single",
+      "topic": "Instructions",
+      "difficulty": "applied",
+      "prompt": "A repository has both CLAUDE.md and AGENTS.md. What does Claude Code read by default?",
+      "explanation": "Put @AGENTS.md in CLAUDE.md to share one file between tools.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Neither, until you run /init"
+        },
+        {
+          "id": "o2",
+          "text": "Whichever was changed last"
+        },
+        {
+          "id": "o3",
+          "text": "Only CLAUDE.md, unless it imports the other"
+        },
+        {
+          "id": "o4",
+          "text": "Only AGENTS.md"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q026",
+      "type": "single",
+      "topic": "Usage",
+      "difficulty": "applied",
+      "prompt": "In Claude Code, what is the money figure in the session part of /usage?",
+      "explanation": "It is worked out from token counts. Billing pages are the authority.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The cost of the whole team this month"
+        },
+        {
+          "id": "o2",
+          "text": "The amount that will be on your invoice"
+        },
+        {
+          "id": "o3",
+          "text": "A local estimate from list prices"
+        },
+        {
+          "id": "o4",
+          "text": "The money left in your plan"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q027",
+      "type": "single",
+      "topic": "Security",
+      "difficulty": "applied",
+      "prompt": "What is the safest way to treat a third-party code index?",
+      "explanation": "It runs as you and holds a copy of your code.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "As safe, if it has many stars"
+        },
+        {
+          "id": "o2",
+          "text": "As safe, because it only reads code"
+        },
+        {
+          "id": "o3",
+          "text": "As unsafe in every case, so never try one"
+        },
+        {
+          "id": "o4",
+          "text": "As a dependency: pin it, read what it changes, and check what it sends"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q028",
+      "type": "single",
+      "topic": "Prompts",
+      "difficulty": "applied",
+      "prompt": "Which request will usually need the fewest file reads?",
+      "explanation": "It names the file, the behaviour and the check.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "In @fines.py, cap fines at £8 and add a test"
+        },
+        {
+          "id": "o2",
+          "text": "Check the whole project for problems with money"
+        },
+        {
+          "id": "o3",
+          "text": "Make the fines better"
+        },
+        {
+          "id": "o4",
+          "text": "Look around and fix what you find"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q029",
+      "type": "single",
+      "topic": "Going wrong",
+      "difficulty": "applied",
+      "prompt": "The agent has started down the wrong path. What costs least?",
+      "explanation": "Stopping early keeps the wrong attempt out of later requests.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Stop it now and go back to before the mistake"
+        },
+        {
+          "id": "o2",
+          "text": "Repeat the request in capital letters"
+        },
+        {
+          "id": "o3",
+          "text": "Add a second agent to correct the first"
+        },
+        {
+          "id": "o4",
+          "text": "Let it finish, then argue"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W45-Q030",
+      "type": "single",
+      "topic": "Prose",
+      "difficulty": "applied",
+      "prompt": "“Late items cost 20p a day” appears in the docs, and the setting is called fine_per_day. How is that line found?",
+      "explanation": "The line shares no name with the code. In the lab every strategy misses it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "By a list of signatures"
+        },
+        {
+          "id": "o2",
+          "text": "By reading, or by a person who knows it is there"
+        },
+        {
+          "id": "o3",
+          "text": "By searching for fine_per_day"
+        },
+        {
+          "id": "o4",
+          "text": "By a call graph"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W45-Q031",
+      "type": "multiple",
+      "topic": "Tokens",
+      "difficulty": "foundation",
+      "prompt": "Which are sent again with each request in a conversation?",
+      "explanation": "Everything already in the conversation, plus the setup text, goes with each request.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Earlier test output"
+        },
+        {
+          "id": "o2",
+          "text": "The standing instructions file"
+        },
+        {
+          "id": "o3",
+          "text": "The vendor’s price list"
+        },
+        {
+          "id": "o4",
+          "text": "Files the agent has read"
+        },
+        {
+          "id": "o5",
+          "text": "Files nobody opened"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q032",
+      "type": "multiple",
+      "topic": "Code graphs",
+      "difficulty": "foundation",
+      "prompt": "Which are usually stored in a code graph?",
+      "explanation": "A code graph holds symbols, locations and links between them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The meaning of a business rule"
+        },
+        {
+          "id": "o2",
+          "text": "Functions and classes"
+        },
+        {
+          "id": "o3",
+          "text": "Which function calls which"
+        },
+        {
+          "id": "o4",
+          "text": "Where each symbol is defined"
+        },
+        {
+          "id": "o5",
+          "text": "What users said in support tickets"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q033",
+      "type": "multiple",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Which commands help you to look at usage or context?",
+      "explanation": "/status shows the context in Codex, and account details in Claude Code.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "/plan"
+        },
+        {
+          "id": "o2",
+          "text": "/status"
+        },
+        {
+          "id": "o3",
+          "text": "/usage"
+        },
+        {
+          "id": "o4",
+          "text": "/init"
+        },
+        {
+          "id": "o5",
+          "text": "/context"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W45-Q034",
+      "type": "multiple",
+      "topic": "Text search",
+      "difficulty": "foundation",
+      "prompt": "What are strengths of plain text search?",
+      "explanation": "It reads the files as they are now, without understanding them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is never out of date"
+        },
+        {
+          "id": "o2",
+          "text": "It follows calls through several files"
+        },
+        {
+          "id": "o3",
+          "text": "It knows which close method you mean"
+        },
+        {
+          "id": "o4",
+          "text": "It needs no index"
+        },
+        {
+          "id": "o5",
+          "text": "It works in any kind of text file"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W45-Q035",
+      "type": "multiple",
+      "topic": "Good requests",
+      "difficulty": "foundation",
+      "prompt": "What does a good request to a coding agent include?",
+      "explanation": "Place, behaviour and check let the agent work with little searching.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "As many files as possible"
+        },
+        {
+          "id": "o2",
+          "text": "How the result can be checked"
+        },
+        {
+          "id": "o3",
+          "text": "What should be true afterwards"
+        },
+        {
+          "id": "o4",
+          "text": "A reminder to be a genius"
+        },
+        {
+          "id": "o5",
+          "text": "Where to look"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W45-Q036",
+      "type": "multiple",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Which commands exist under the same name in all three tools, according to the lesson?",
+      "explanation": "Codex goes back with Esc Esc, and calls its review /review.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "/model"
+        },
+        {
+          "id": "o2",
+          "text": "/clear"
+        },
+        {
+          "id": "o3",
+          "text": "/diff"
+        },
+        {
+          "id": "o4",
+          "text": "/code-review"
+        },
+        {
+          "id": "o5",
+          "text": "/rewind"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q037",
+      "type": "multiple",
+      "topic": "Instructions",
+      "difficulty": "foundation",
+      "prompt": "Which belong in a short AGENTS.md?",
+      "explanation": "Only useful facts that the code does not show. Never secrets.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An API key for the test server"
+        },
+        {
+          "id": "o2",
+          "text": "Money is stored in whole pence"
+        },
+        {
+          "id": "o3",
+          "text": "Every function in the project"
+        },
+        {
+          "id": "o4",
+          "text": "How to run the tests"
+        },
+        {
+          "id": "o5",
+          "text": "The history of the company"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q038",
+      "type": "multiple",
+      "topic": "Blind spots",
+      "difficulty": "applied",
+      "prompt": "Which can hide a real caller from a code graph?",
+      "explanation": "Direct calls and imports are followed. The first three are outside what it reads.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Another repository that imports it"
+        },
+        {
+          "id": "o2",
+          "text": "A template that uses the function"
+        },
+        {
+          "id": "o3",
+          "text": "A function name inside a string"
+        },
+        {
+          "id": "o4",
+          "text": "A call in the next line"
+        },
+        {
+          "id": "o5",
+          "text": "A normal import at the top of the file"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q039",
+      "type": "multiple",
+      "topic": "Before deleting",
+      "difficulty": "applied",
+      "prompt": "A graph shows no callers. What should you do before deleting the function?",
+      "explanation": "In the lab the tests still pass after send_ready is deleted.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Check that the index is up to date"
+        },
+        {
+          "id": "o2",
+          "text": "Search for its name as text"
+        },
+        {
+          "id": "o3",
+          "text": "Rename it to see who complains in production"
+        },
+        {
+          "id": "o4",
+          "text": "Assume that the tests would fail"
+        },
+        {
+          "id": "o5",
+          "text": "Look at the unsure links"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W45-Q040",
+      "type": "multiple",
+      "topic": "Freshness",
+      "difficulty": "applied",
+      "prompt": "Which are reasonable ways to keep an index honest?",
+      "explanation": "An honest index detects changes, updates itself and shows its age.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Hide old answers from the user"
+        },
+        {
+          "id": "o2",
+          "text": "Update it when files change"
+        },
+        {
+          "id": "o3",
+          "text": "Show when it was last updated"
+        },
+        {
+          "id": "o4",
+          "text": "Compare file hashes before answering"
+        },
+        {
+          "id": "o5",
+          "text": "Rebuild it once a year"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q041",
+      "type": "multiple",
+      "topic": "Session cost",
+      "difficulty": "applied",
+      "prompt": "Which changes reduce the tokens sent in a long session?",
+      "explanation": "The first three shrink what is carried forward.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Read every file at the start, to be safe"
+        },
+        {
+          "id": "o2",
+          "text": "Keep only failures from test output"
+        },
+        {
+          "id": "o3",
+          "text": "Read one function and not the whole file"
+        },
+        {
+          "id": "o4",
+          "text": "Clear between unrelated jobs"
+        },
+        {
+          "id": "o5",
+          "text": "Connect every available MCP server"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q042",
+      "type": "multiple",
+      "topic": "Clear or compact",
+      "difficulty": "applied",
+      "prompt": "What is true of compacting a conversation?",
+      "explanation": "It is a summary, so it costs a request and drops detail.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Some detail is lost"
+        },
+        {
+          "id": "o2",
+          "text": "It costs nothing"
+        },
+        {
+          "id": "o3",
+          "text": "It deletes your code changes"
+        },
+        {
+          "id": "o4",
+          "text": "It reads the conversation once to write the summary"
+        },
+        {
+          "id": "o5",
+          "text": "It also clears your plan’s usage"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q043",
+      "type": "multiple",
+      "topic": "Measuring",
+      "difficulty": "applied",
+      "prompt": "You test a code index on your own repository. What should you compare?",
+      "explanation": "A tool that is ignored, or that makes wrong answers cheaper, is no gain.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "How large the graph looks"
+        },
+        {
+          "id": "o2",
+          "text": "Whether the agent used the tool"
+        },
+        {
+          "id": "o3",
+          "text": "The number of stars on GitHub"
+        },
+        {
+          "id": "o4",
+          "text": "Tasks finished correctly"
+        },
+        {
+          "id": "o5",
+          "text": "Total cost, including the tool’s own text"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W45-Q044",
+      "type": "multiple",
+      "topic": "Vendor figures",
+      "difficulty": "applied",
+      "prompt": "Why can two honest tests of the same index give different savings?",
+      "explanation": "62% and 24% were both published for one tool, under different conditions and measures.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Different repositories"
+        },
+        {
+          "id": "o2",
+          "text": "Different agents and models"
+        },
+        {
+          "id": "o3",
+          "text": "Tokens are counted at random"
+        },
+        {
+          "id": "o4",
+          "text": "Different baselines"
+        },
+        {
+          "id": "o5",
+          "text": "Graphs change their answer each time"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q045",
+      "type": "multiple",
+      "topic": "Permissions",
+      "difficulty": "applied",
+      "prompt": "Which are sensible permission habits?",
+      "explanation": "Match freedom to what could be damaged.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Start by being asked"
+        },
+        {
+          "id": "o2",
+          "text": "Allow the test runner once you trust it"
+        },
+        {
+          "id": "o3",
+          "text": "Approve quickly to save time"
+        },
+        {
+          "id": "o4",
+          "text": "Skip all prompts on your main laptop"
+        },
+        {
+          "id": "o5",
+          "text": "Skip all prompts only in a sandbox with nothing to lose"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W45-Q046",
+      "type": "multiple",
+      "topic": "Language servers",
+      "difficulty": "applied",
+      "prompt": "What does a language server add that a stored graph may not have?",
+      "explanation": "It works live, for one language at a time.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Support for every language with one program"
+        },
+        {
+          "id": "o2",
+          "text": "Type errors straight after an edit"
+        },
+        {
+          "id": "o3",
+          "text": "Links to settings files"
+        },
+        {
+          "id": "o4",
+          "text": "Answers from the code as it is now"
+        },
+        {
+          "id": "o5",
+          "text": "Search by meaning"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q047",
+      "type": "multiple",
+      "topic": "Rename safely",
+      "difficulty": "applied",
+      "prompt": "A column is renamed in the database. Where might the old name still be?",
+      "explanation": "None of these three are function calls, so a call graph misses them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An index definition in the schema file"
+        },
+        {
+          "id": "o2",
+          "text": "SQL inside strings"
+        },
+        {
+          "id": "o3",
+          "text": "A template"
+        },
+        {
+          "id": "o4",
+          "text": "The compiled Python version number"
+        },
+        {
+          "id": "o5",
+          "text": "The list of installed packages"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W45-Q048",
+      "type": "multiple",
+      "topic": "Third-party tools",
+      "difficulty": "applied",
+      "prompt": "What should you check before connecting a third-party index to your coding tool?",
+      "explanation": "Treat it like any dependency with access to your code.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The exact version you are installing"
+        },
+        {
+          "id": "o2",
+          "text": "Which settings files the installer changes"
+        },
+        {
+          "id": "o3",
+          "text": "Whether it has the most tools"
+        },
+        {
+          "id": "o4",
+          "text": "Whether anything leaves your machine"
+        },
+        {
+          "id": "o5",
+          "text": "Whether its logo suits the project"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W45-Q049",
+      "type": "multiple",
+      "topic": "Three tools",
+      "difficulty": "applied",
+      "prompt": "Which statements about @ mentions are true?",
+      "explanation": "The same character has different costs.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Only Claude Code supports them"
+        },
+        {
+          "id": "o2",
+          "text": "Codex adds the file’s path"
+        },
+        {
+          "id": "o3",
+          "text": "All three delete the file afterwards"
+        },
+        {
+          "id": "o4",
+          "text": "Antigravity gives the agent the path"
+        },
+        {
+          "id": "o5",
+          "text": "Claude Code adds the file’s contents, up to a limit"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W45-Q050",
+      "type": "multiple",
+      "topic": "Skills",
+      "difficulty": "applied",
+      "prompt": "Why move a long release procedure from AGENTS.md to a skill?",
+      "explanation": "Skills load on demand. The standing file is always present.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Agents ignore AGENTS.md"
+        },
+        {
+          "id": "o2",
+          "text": "Skills are never sent to the model"
+        },
+        {
+          "id": "o3",
+          "text": "A skill cannot contain mistakes"
+        },
+        {
+          "id": "o4",
+          "text": "The instructions sent every time stay short"
+        },
+        {
+          "id": "o5",
+          "text": "It loads only when it is needed"
+        }
+      ],
+      "correct": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W45-Q051",
+      "type": "match",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Match each command to its job.",
+      "explanation": "These four work in all three tools.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "/clear"
+        },
+        {
+          "id": "l2",
+          "text": "/compact"
+        },
+        {
+          "id": "l3",
+          "text": "/diff"
+        },
+        {
+          "id": "l4",
+          "text": "/plan"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "See what changed"
+        },
+        {
+          "id": "r2",
+          "text": "Agree on the steps before editing"
+        },
+        {
+          "id": "r3",
+          "text": "Start with an empty context"
+        },
+        {
+          "id": "r4",
+          "text": "Shorten the conversation and carry on"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W45-Q052",
+      "type": "match",
+      "topic": "Prompt characters",
+      "difficulty": "foundation",
+      "prompt": "Match each character to what it starts.",
+      "explanation": "The first three are shared by all three tools.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "/"
+        },
+        {
+          "id": "l2",
+          "text": "@"
+        },
+        {
+          "id": "l3",
+          "text": "!"
+        },
+        {
+          "id": "l4",
+          "text": "$"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A file mention"
+        },
+        {
+          "id": "r2",
+          "text": "A command"
+        },
+        {
+          "id": "r3",
+          "text": "A skill, in Codex"
+        },
+        {
+          "id": "r4",
+          "text": "A shell command that you run yourself"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W45-Q053",
+      "type": "match",
+      "topic": "Ways to look",
+      "difficulty": "foundation",
+      "prompt": "Match each way of looking to its description.",
+      "explanation": "Each answers a different question.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Text search"
+        },
+        {
+          "id": "l2",
+          "text": "Code graph"
+        },
+        {
+          "id": "l3",
+          "text": "Language server"
+        },
+        {
+          "id": "l4",
+          "text": "Repository map"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Lists signatures at the start"
+        },
+        {
+          "id": "r2",
+          "text": "Stores which function calls which"
+        },
+        {
+          "id": "r3",
+          "text": "Answers from live code for one language"
+        },
+        {
+          "id": "r4",
+          "text": "Finds a word in any file"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W45-Q054",
+      "type": "match",
+      "topic": "Graph words",
+      "difficulty": "foundation",
+      "prompt": "Match each word to its meaning.",
+      "explanation": "Impact follows callers for several steps.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Symbol"
+        },
+        {
+          "id": "l2",
+          "text": "Caller"
+        },
+        {
+          "id": "l3",
+          "text": "Callee"
+        },
+        {
+          "id": "l4",
+          "text": "Impact"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Code that uses this function"
+        },
+        {
+          "id": "r2",
+          "text": "Everything that a change could reach"
+        },
+        {
+          "id": "r3",
+          "text": "Code that this function uses"
+        },
+        {
+          "id": "r4",
+          "text": "A named function, class or method"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W45-Q055",
+      "type": "match",
+      "topic": "Tools and vendors",
+      "difficulty": "foundation",
+      "prompt": "Match each name to what it is.",
+      "explanation": "Serena connects to agents and is not one itself.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Claude Code"
+        },
+        {
+          "id": "l2",
+          "text": "Codex"
+        },
+        {
+          "id": "l3",
+          "text": "Antigravity"
+        },
+        {
+          "id": "l4",
+          "text": "Serena"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "An open-source toolkit that adds symbol search"
+        },
+        {
+          "id": "r2",
+          "text": "Google’s coding agent"
+        },
+        {
+          "id": "r3",
+          "text": "Anthropic’s coding agent"
+        },
+        {
+          "id": "r4",
+          "text": "OpenAI’s coding agent"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W45-Q056",
+      "type": "match",
+      "topic": "Which lookup",
+      "difficulty": "applied",
+      "prompt": "Match each question to the best first lookup.",
+      "explanation": "Structure, text, types and meaning need different tools.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Who calls calculate_fine?"
+        },
+        {
+          "id": "l2",
+          "text": "Where is max_renewals written?"
+        },
+        {
+          "id": "l3",
+          "text": "Did my edit break a type?"
+        },
+        {
+          "id": "l4",
+          "text": "Why do children pay nothing?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Code graph"
+        },
+        {
+          "id": "r2",
+          "text": "Read the rule or ask a person"
+        },
+        {
+          "id": "r3",
+          "text": "Language server"
+        },
+        {
+          "id": "r4",
+          "text": "Text search"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r4",
+        "l3": "r3",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W45-Q057",
+      "type": "match",
+      "topic": "Lab results",
+      "difficulty": "applied",
+      "prompt": "Match each lab strategy to its result.",
+      "explanation": "The graph and one search fail on different jobs.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "graph"
+        },
+        {
+          "id": "l2",
+          "text": "lines"
+        },
+        {
+          "id": "l3",
+          "text": "routed"
+        },
+        {
+          "id": "l4",
+          "text": "files"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "6 of 12, misses aliases and chains of calls"
+        },
+        {
+          "id": "r2",
+          "text": "6 of 12, misses strings and settings"
+        },
+        {
+          "id": "r3",
+          "text": "11 of 12, for about 16,600 tokens"
+        },
+        {
+          "id": "r4",
+          "text": "11 of 12, for about 3,900 tokens"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W45-Q058",
+      "type": "match",
+      "topic": "Why it was missed",
+      "difficulty": "applied",
+      "prompt": "Match each miss to its cause.",
+      "explanation": "Each cause has its own remedy, so find the cause first.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "fine_for(loan, today)"
+        },
+        {
+          "id": "l2",
+          "text": "\"shelfmark.notices:send_ready\""
+        },
+        {
+          "id": "l3",
+          "text": "A caller added this morning"
+        },
+        {
+          "id": "l4",
+          "text": "“20p a day” in the docs"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "An import alias"
+        },
+        {
+          "id": "r2",
+          "text": "A rule in ordinary words"
+        },
+        {
+          "id": "r3",
+          "text": "A name in a string"
+        },
+        {
+          "id": "r4",
+          "text": "An old index"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r3",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W45-Q059",
+      "type": "match",
+      "topic": "Usage questions",
+      "difficulty": "applied",
+      "prompt": "Match each question to where you look.",
+      "explanation": "Plan, context and bill are three different things.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "How much of my plan is left?"
+        },
+        {
+          "id": "l2",
+          "text": "What fills this Claude Code conversation?"
+        },
+        {
+          "id": "l3",
+          "text": "How full is this Codex conversation?"
+        },
+        {
+          "id": "l4",
+          "text": "What will I be charged?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "/context"
+        },
+        {
+          "id": "r2",
+          "text": "/status"
+        },
+        {
+          "id": "r3",
+          "text": "/usage"
+        },
+        {
+          "id": "r4",
+          "text": "The vendor’s billing page"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W45-Q060",
+      "type": "match",
+      "topic": "Run from a script",
+      "difficulty": "applied",
+      "prompt": "Match each tool to its one-off command.",
+      "explanation": "The first three run an agent once. The last queries an index without a model.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Claude Code"
+        },
+        {
+          "id": "l2",
+          "text": "Codex"
+        },
+        {
+          "id": "l3",
+          "text": "Antigravity"
+        },
+        {
+          "id": "l4",
+          "text": "CodeGraph"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "codegraph callers"
+        },
+        {
+          "id": "r2",
+          "text": "agy -p"
+        },
+        {
+          "id": "r3",
+          "text": "claude -p"
+        },
+        {
+          "id": "r4",
+          "text": "codex exec"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W45-Q061",
+      "type": "match",
+      "topic": "Instructions files",
+      "difficulty": "applied",
+      "prompt": "Match each file to its reader.",
+      "explanation": "Claude Code reads AGENTS.md when there is no CLAUDE.md.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "CLAUDE.md"
+        },
+        {
+          "id": "l2",
+          "text": "AGENTS.md"
+        },
+        {
+          "id": "l3",
+          "text": "GEMINI.md"
+        },
+        {
+          "id": "l4",
+          "text": "SKILL.md"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Antigravity"
+        },
+        {
+          "id": "r2",
+          "text": "Loaded only when the task needs it"
+        },
+        {
+          "id": "r3",
+          "text": "All three, with one exception for Claude Code"
+        },
+        {
+          "id": "r4",
+          "text": "Claude Code only"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W45-Q062",
+      "type": "match",
+      "topic": "Fix the habit",
+      "difficulty": "applied",
+      "prompt": "Match each symptom to its remedy.",
+      "explanation": "Find the cause before buying another tool.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Every request is huge after lunch"
+        },
+        {
+          "id": "l2",
+          "text": "The agent reads ten files to find one"
+        },
+        {
+          "id": "l3",
+          "text": "Tests print thousands of lines"
+        },
+        {
+          "id": "l4",
+          "text": "Many tools, few used"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "/clear between jobs"
+        },
+        {
+          "id": "r2",
+          "text": "Turn off servers with /mcp"
+        },
+        {
+          "id": "r3",
+          "text": "Name the file with @"
+        },
+        {
+          "id": "r4",
+          "text": "Keep only the failures"
+        }
+      ],
+      "correct": {
+        "l1": "r1",
+        "l2": "r3",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W45-Q063",
+      "type": "match",
+      "topic": "Evidence",
+      "difficulty": "applied",
+      "prompt": "Match each source to what it can tell you.",
+      "explanation": "All are useful, and only the last is about you.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "A vendor’s README"
+        },
+        {
+          "id": "l2",
+          "text": "A competitor’s benchmark"
+        },
+        {
+          "id": "l3",
+          "text": "A small research paper"
+        },
+        {
+          "id": "l4",
+          "text": "Ten of your own closed tasks"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "What will happen on your code"
+        },
+        {
+          "id": "r2",
+          "text": "The best case, on chosen repositories"
+        },
+        {
+          "id": "r3",
+          "text": "A useful check, with its own interest"
+        },
+        {
+          "id": "r4",
+          "text": "A careful early result"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r3",
+        "l3": "r4",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W45-Q064",
+      "type": "match",
+      "topic": "Certainty",
+      "difficulty": "applied",
+      "prompt": "Match each answer to how you should treat it.",
+      "explanation": "Each kind of answer has its own next step.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Link resolved from an import"
+        },
+        {
+          "id": "l2",
+          "text": "Link marked unsure"
+        },
+        {
+          "id": "l3",
+          "text": "No callers found"
+        },
+        {
+          "id": "l4",
+          "text": "Name not in the index"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Search for the name as text"
+        },
+        {
+          "id": "r2",
+          "text": "Trust it, if the index is fresh"
+        },
+        {
+          "id": "r3",
+          "text": "Open the line and check"
+        },
+        {
+          "id": "r4",
+          "text": "Check which files were indexed"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r4"
+      }
+    },
+    {
+      "id": "W45-Q065",
+      "type": "match",
+      "topic": "Session arithmetic",
+      "difficulty": "applied",
+      "prompt": "A session has 40 requests. Match when a 1,000-token result arrives to the tokens sent again.",
+      "explanation": "The repeat count is 40 minus the request number.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Request 1"
+        },
+        {
+          "id": "l2",
+          "text": "Request 10"
+        },
+        {
+          "id": "l3",
+          "text": "Request 30"
+        },
+        {
+          "id": "l4",
+          "text": "Request 40"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "0"
+        },
+        {
+          "id": "r2",
+          "text": "39,000"
+        },
+        {
+          "id": "r3",
+          "text": "10,000"
+        },
+        {
+          "id": "r4",
+          "text": "30,000"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r3",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W45-Q066",
+      "type": "short",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Which character do you type to mention a file in the prompt?",
+      "explanation": "@ opens file suggestions in all three tools.",
+      "accepted": [
+        "@",
+        "at",
+        "the @ sign",
+        "at sign"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q067",
+      "type": "short",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Type the command that shows your plan’s usage in Claude Code.",
+      "explanation": "/cost and /stats open the same screen.",
+      "accepted": [
+        "/usage",
+        "usage",
+        "/cost",
+        "/stats"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q068",
+      "type": "short",
+      "topic": "Commands",
+      "difficulty": "foundation",
+      "prompt": "Type the command that starts a new, empty conversation.",
+      "explanation": "Codex and Antigravity also accept /new, and Claude Code treats it as another name.",
+      "accepted": [
+        "/clear",
+        "clear",
+        "/new"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q069",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What is the one-word name for the small pieces of text that models count?",
+      "explanation": "A token is often about four letters of English.",
+      "accepted": [
+        "token",
+        "tokens",
+        "a token"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q070",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What is the usual two-word name for a stored map of which code calls which?",
+      "explanation": "A call graph is the part of a code graph that holds calls.",
+      "accepted": [
+        "code graph",
+        "call graph",
+        "a code graph",
+        "a call graph"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q071",
+      "type": "short",
+      "topic": "Arithmetic",
+      "difficulty": "applied",
+      "prompt": "A 2,000-token log arrives in request 5 of 20. How many tokens are sent again because of it? Digits only.",
+      "explanation": "20 − 5 = 15 later requests, and 15 × 2,000 = 30,000.",
+      "accepted": [
+        "30000",
+        "30,000"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q072",
+      "type": "short",
+      "topic": "Arithmetic",
+      "difficulty": "applied",
+      "prompt": "A session has 12 requests. A 4,000-token file arrives in request 2. How many tokens are sent again because of it? Digits only.",
+      "explanation": "12 − 2 = 10 later requests, and 10 × 4,000 = 40,000.",
+      "accepted": [
+        "40000",
+        "40,000"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q073",
+      "type": "short",
+      "topic": "Commands",
+      "difficulty": "applied",
+      "prompt": "Type the Codex command that shows context use for the current session.",
+      "explanation": "In Codex, /status shows the model, approvals and token use.",
+      "accepted": [
+        "/status",
+        "status"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q074",
+      "type": "short",
+      "topic": "Commands",
+      "difficulty": "applied",
+      "prompt": "Type the command that summarises the conversation so that you can carry on.",
+      "explanation": "It frees space and loses some detail.",
+      "accepted": [
+        "/compact",
+        "compact"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q075",
+      "type": "short",
+      "topic": "Commands",
+      "difficulty": "applied",
+      "prompt": "Which command lists connected MCP servers?",
+      "explanation": "It is the same in all three tools.",
+      "accepted": [
+        "/mcp",
+        "mcp"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q076",
+      "type": "short",
+      "topic": "Instructions",
+      "difficulty": "applied",
+      "prompt": "Type the line that makes CLAUDE.md include AGENTS.md from the same folder.",
+      "explanation": "Claude Code expands @path imports in its instructions file.",
+      "accepted": [
+        "@AGENTS.md",
+        "@./AGENTS.md"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q077",
+      "type": "short",
+      "topic": "Tools",
+      "difficulty": "applied",
+      "prompt": "Which Python standard library module turns source code into a tree?",
+      "explanation": "The lab’s graph is built with ast.",
+      "accepted": [
+        "ast",
+        "the ast module"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q078",
+      "type": "short",
+      "topic": "Protocols",
+      "difficulty": "applied",
+      "prompt": "Which three-letter protocol do most code indexes use to connect to coding agents?",
+      "explanation": "MCP servers offer tools that the agent can call.",
+      "accepted": [
+        "MCP",
+        "Model Context Protocol"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q079",
+      "type": "short",
+      "topic": "Protocols",
+      "difficulty": "applied",
+      "prompt": "Which three-letter protocol connects editors to language servers?",
+      "explanation": "LSP gives definitions, references and diagnostics.",
+      "accepted": [
+        "LSP",
+        "Language Server Protocol"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q080",
+      "type": "short",
+      "topic": "Lab",
+      "difficulty": "applied",
+      "prompt": "In the lab, how many of the twelve jobs does the graph complete without help? Digits only.",
+      "explanation": "It misses strings, settings, SQL, prose and one stale answer.",
+      "accepted": [
+        "6",
+        "six"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W45-Q081",
+      "type": "code",
+      "topic": "Token estimate",
+      "difficulty": "foundation",
+      "prompt": "Implement estimate_tokens(text). Return the number of characters divided by four, rounded up. Empty text is 0.",
+      "explanation": "The reference implements estimate_tokens exactly as specified with the standard library. It practises one checkable piece of Week 45: token estimate.",
+      "starter": "def estimate_tokens(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def estimate_tokens(text):\n    return (len(text) + 3) // 4\n",
+      "checks": [
+        {
+          "label": "Exact",
+          "code": "assert estimate_tokens('abcd') == 1"
+        },
+        {
+          "label": "Rounds up",
+          "code": "assert estimate_tokens('abcde') == 2"
+        },
+        {
+          "label": "Empty",
+          "code": "assert estimate_tokens('') == 0"
+        },
+        {
+          "label": "One letter",
+          "code": "assert estimate_tokens('a') == 1"
+        },
+        {
+          "label": "Longer",
+          "code": "assert estimate_tokens('x' * 401) == 101"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q082",
+      "type": "code",
+      "topic": "Tokens sent again",
+      "difficulty": "foundation",
+      "prompt": "Implement resent(size, request, total). A result of size tokens arrives in request number request (counted from 1) of total. Return the tokens sent again in later requests. Raise ValueError if request is not between 1 and total.",
+      "explanation": "The reference implements resent exactly as specified with the standard library. It practises one checkable piece of Week 45: tokens sent again.",
+      "starter": "def resent(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def resent(size, request, total):\n    if not 1 <= request <= total:\n        raise ValueError('request')\n    return size * (total - request)\n",
+      "checks": [
+        {
+          "label": "Early",
+          "code": "assert resent(5000, 3, 40) == 185000"
+        },
+        {
+          "label": "Last",
+          "code": "assert resent(5000, 40, 40) == 0"
+        },
+        {
+          "label": "First of two",
+          "code": "assert resent(10, 1, 2) == 10"
+        },
+        {
+          "label": "Zero",
+          "code": "try:\n    resent(1, 0, 5)\nexcept ValueError:\n    pass\nelse:\n    assert False"
+        },
+        {
+          "label": "Too late",
+          "code": "try:\n    resent(1, 6, 5)\nexcept ValueError:\n    pass\nelse:\n    assert False"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q083",
+      "type": "code",
+      "topic": "Direct callers",
+      "difficulty": "foundation",
+      "prompt": "Implement callers(calls, name). calls is a list of (caller, callee) pairs. Return the sorted list of distinct callers of name.",
+      "explanation": "The reference implements callers exactly as specified with the standard library. It practises one checkable piece of Week 45: direct callers.",
+      "starter": "def callers(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def callers(calls, name):\n    return sorted({a for a, b in calls if b == name})\n",
+      "checks": [
+        {
+          "label": "Two",
+          "code": "assert callers([('b','f'),('a','f')], 'f') == ['a','b']"
+        },
+        {
+          "label": "Repeated",
+          "code": "assert callers([('a','f'),('a','f')], 'f') == ['a']"
+        },
+        {
+          "label": "None",
+          "code": "assert callers([('f','g')], 'f') == []"
+        },
+        {
+          "label": "Itself",
+          "code": "assert callers([('f','f')], 'f') == ['f']"
+        },
+        {
+          "label": "Exact name",
+          "code": "assert callers([('a','ff')], 'f') == []"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q084",
+      "type": "code",
+      "topic": "Whole-word search",
+      "difficulty": "foundation",
+      "prompt": "Implement grep(lines, word). Return the 1-based numbers of lines that contain word as a whole word. Letters, digits and underscores belong to words. word is plain text and not a pattern.",
+      "explanation": "The reference implements grep exactly as specified with the standard library. It practises one checkable piece of Week 45: whole-word search.",
+      "starter": "def grep(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import re\n\ndef grep(lines, word):\n    pattern = re.compile(r'(?<!\\w)' + re.escape(word) + r'(?!\\w)')\n    return [n for n, line in enumerate(lines, 1) if pattern.search(line)]\n",
+      "checks": [
+        {
+          "label": "Finds",
+          "code": "assert grep(['x', 'cap(1)'], 'cap') == [2]"
+        },
+        {
+          "label": "Not inside",
+          "code": "assert grep(['capital', 'recap'], 'cap') == []"
+        },
+        {
+          "label": "Underscore",
+          "code": "assert grep(['cap_it', 'a.cap'], 'cap') == [2]"
+        },
+        {
+          "label": "Plain text",
+          "code": "assert grep(['axb', 'a.b'], 'a.b') == [2]"
+        },
+        {
+          "label": "Several",
+          "code": "assert grep(['cap', '', 'cap cap'], 'cap') == [1, 3]"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q085",
+      "type": "code",
+      "topic": "Definitions",
+      "difficulty": "foundation",
+      "prompt": "Implement function_names(source). Return the names of all functions defined in Python source text, in order of line, including methods and async functions. Use the ast module.",
+      "explanation": "The reference implements function_names exactly as specified with the standard library. It practises one checkable piece of Week 45: definitions.",
+      "starter": "def function_names(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import ast\n\ndef function_names(source):\n    found = [n for n in ast.walk(ast.parse(source)) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]\n    return [n.name for n in sorted(found, key=lambda n: n.lineno)]\n",
+      "checks": [
+        {
+          "label": "One",
+          "code": "assert function_names('def a():\\n    pass\\n') == ['a']"
+        },
+        {
+          "label": "Method",
+          "code": "assert function_names('class C:\\n    def m(self):\\n        pass\\ndef z():\\n    pass\\n') == ['m','z']"
+        },
+        {
+          "label": "Async",
+          "code": "assert function_names('async def go():\\n    pass\\n') == ['go']"
+        },
+        {
+          "label": "In a string",
+          "code": "assert function_names('x = \"def a(): pass\"\\n') == []"
+        },
+        {
+          "label": "Empty",
+          "code": "assert function_names('') == []"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q086",
+      "type": "code",
+      "topic": "File mentions",
+      "difficulty": "foundation",
+      "prompt": "Implement mentions(prompt). Return the paths mentioned with @ in order, without the @. A mention starts at the beginning of the text or after whitespace, and runs to the next whitespace. Remove any trailing characters from .,;:!? and skip a mention that is then empty.",
+      "explanation": "The reference implements mentions exactly as specified with the standard library. It practises one checkable piece of Week 45: file mentions.",
+      "starter": "def mentions(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def mentions(prompt):\n    found = [w[1:].rstrip('.,;:!?') for w in prompt.split() if w.startswith('@')]\n    return [w for w in found if w]\n",
+      "checks": [
+        {
+          "label": "One",
+          "code": "assert mentions('fix @src/fines.py please') == ['src/fines.py']"
+        },
+        {
+          "label": "Full stop",
+          "code": "assert mentions('Look at @a.py.') == ['a.py']"
+        },
+        {
+          "label": "Email",
+          "code": "assert mentions('write to ada@example.org') == []"
+        },
+        {
+          "label": "Two",
+          "code": "assert mentions('@a.py and @b.py') == ['a.py','b.py']"
+        },
+        {
+          "label": "Bare",
+          "code": "assert mentions('meet @ noon') == []"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q087",
+      "type": "code",
+      "topic": "Stale files",
+      "difficulty": "foundation",
+      "prompt": "Implement stale(indexed, current). Both map a path to a hash. Return the sorted paths that were changed, added or removed since indexing.",
+      "explanation": "The reference implements stale exactly as specified with the standard library. It practises one checkable piece of Week 45: stale files.",
+      "starter": "def stale(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def stale(indexed, current):\n    return sorted(p for p in indexed.keys() | current.keys() if indexed.get(p) != current.get(p))\n",
+      "checks": [
+        {
+          "label": "Changed",
+          "code": "assert stale({'a':'1'}, {'a':'2'}) == ['a']"
+        },
+        {
+          "label": "Added",
+          "code": "assert stale({}, {'b':'1'}) == ['b']"
+        },
+        {
+          "label": "Removed",
+          "code": "assert stale({'c':'1'}, {}) == ['c']"
+        },
+        {
+          "label": "Same",
+          "code": "assert stale({'a':'1'}, {'a':'1'}) == []"
+        },
+        {
+          "label": "Sorted",
+          "code": "assert stale({'z':'1','a':'1'}, {'m':'1'}) == ['a','m','z']"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q088",
+      "type": "code",
+      "topic": "Impact",
+      "difficulty": "applied",
+      "prompt": "Implement impact(calls, name, hops). calls is a list of (caller, callee) pairs. Return the sorted names that reach name through at most hops calls, without name itself. Calls may form cycles.",
+      "explanation": "The reference implements impact exactly as specified with the standard library. It practises one checkable piece of Week 45: impact.",
+      "starter": "def impact(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def impact(calls, name, hops):\n    seen, frontier = {name}, {name}\n    for _ in range(hops):\n        frontier = {a for a, b in calls if b in frontier} - seen\n        seen |= frontier\n    return sorted(seen - {name})\n",
+      "checks": [
+        {
+          "label": "One hop",
+          "code": "assert impact([('a','f'),('b','a')], 'f', 1) == ['a']"
+        },
+        {
+          "label": "Two hops",
+          "code": "assert impact([('a','f'),('b','a')], 'f', 2) == ['a','b']"
+        },
+        {
+          "label": "Cycle",
+          "code": "assert impact([('a','f'),('f','a')], 'f', 9) == ['a']"
+        },
+        {
+          "label": "Zero",
+          "code": "assert impact([('a','f')], 'f', 0) == []"
+        },
+        {
+          "label": "Direction",
+          "code": "assert impact([('f','g')], 'f', 3) == []"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q089",
+      "type": "code",
+      "topic": "Affected tests",
+      "difficulty": "applied",
+      "prompt": "Implement affected_tests(calls, changed). calls is a list of (caller, callee) pairs. changed is a list of function names. Return the sorted names that start with test_ and reach any changed function through any number of calls. Include a changed name that is itself a test.",
+      "explanation": "The reference implements affected_tests exactly as specified with the standard library. It practises one checkable piece of Week 45: affected tests.",
+      "starter": "def affected_tests(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def affected_tests(calls, changed):\n    seen, todo = set(changed), list(changed)\n    while todo:\n        now = todo.pop()\n        for a, b in calls:\n            if b == now and a not in seen:\n                seen.add(a)\n                todo.append(a)\n    return sorted(n for n in seen if n.startswith('test_'))\n",
+      "checks": [
+        {
+          "label": "Through another",
+          "code": "assert affected_tests([('lend','due'),('test_desk','lend')], ['due']) == ['test_desk']"
+        },
+        {
+          "label": "Unrelated",
+          "code": "assert affected_tests([('test_a','x')], ['due']) == []"
+        },
+        {
+          "label": "Several",
+          "code": "assert affected_tests([('test_b','x'),('test_a','y')], ['x','y']) == ['test_a','test_b']"
+        },
+        {
+          "label": "A changed test",
+          "code": "assert affected_tests([], ['test_a']) == ['test_a']"
+        },
+        {
+          "label": "Cycle",
+          "code": "assert affected_tests([('a','b'),('b','a'),('test_a','a')], ['b']) == ['test_a']"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q090",
+      "type": "code",
+      "topic": "Import aliases",
+      "difficulty": "applied",
+      "prompt": "Implement resolve_imports(source). Return a dict from each local name to its full name, for every 'from module import name' statement in Python source, with or without 'as'. Ignore plain 'import x' and relative imports. Use the ast module.",
+      "explanation": "The reference implements resolve_imports exactly as specified with the standard library. It practises one checkable piece of Week 45: import aliases.",
+      "starter": "def resolve_imports(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import ast\n\ndef resolve_imports(source):\n    names = {}\n    for node in ast.walk(ast.parse(source)):\n        if isinstance(node, ast.ImportFrom) and node.module and node.level == 0:\n            for alias in node.names:\n                names[alias.asname or alias.name] = node.module + '.' + alias.name\n    return names\n",
+      "checks": [
+        {
+          "label": "Plain",
+          "code": "assert resolve_imports('from a.b import c') == {'c':'a.b.c'}"
+        },
+        {
+          "label": "Alias",
+          "code": "assert resolve_imports('from fines import calculate as fine_for') == {'fine_for':'fines.calculate'}"
+        },
+        {
+          "label": "Several",
+          "code": "assert resolve_imports('from m import a, b as z') == {'a':'m.a','z':'m.b'}"
+        },
+        {
+          "label": "Import ignored",
+          "code": "assert resolve_imports('import os') == {}"
+        },
+        {
+          "label": "Relative ignored",
+          "code": "assert resolve_imports('from .m import a') == {}"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q091",
+      "type": "code",
+      "topic": "Safe to delete",
+      "difficulty": "applied",
+      "prompt": "Implement may_delete(name, callers, files, index_is_fresh). callers is the list from a graph. files maps a path to its text. name is defined in exactly one place, on a line that contains 'def ' + name + '('. Return True only if the index is fresh, callers is empty, and name appears in no other line of any file. A plain substring counts as an appearance.",
+      "explanation": "The reference implements may_delete exactly as specified with the standard library. It practises one checkable piece of Week 45: safe to delete.",
+      "starter": "def may_delete(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def may_delete(name, callers, files, index_is_fresh):\n    if callers or not index_is_fresh:\n        return False\n    lines = [x for text in files.values() for x in text.splitlines()]\n    return not any(name in x and 'def ' + name + '(' not in x for x in lines)\n",
+      "checks": [
+        {
+          "label": "Unused",
+          "code": "assert may_delete('f', [], {'a.py':'def f(x):\\n    pass'}, True) is True"
+        },
+        {
+          "label": "Name in a string",
+          "code": "assert may_delete('send', [], {'a.py':'def send(x):\\n    pass\\nH = {\"r\": \"m:send\"}'}, True) is False"
+        },
+        {
+          "label": "Old index",
+          "code": "assert may_delete('f', [], {'a.py':'def f(x):\\n    pass'}, False) is False"
+        },
+        {
+          "label": "Has a caller",
+          "code": "assert may_delete('f', ['g'], {'a.py':'def f(x):\\n    pass'}, True) is False"
+        },
+        {
+          "label": "In a template",
+          "code": "assert may_delete('fmt', [], {'a.py':'def fmt(x):\\n    pass','t.html':'{{ fmt }}'}, True) is False"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q092",
+      "type": "code",
+      "topic": "Choose a lookup",
+      "difficulty": "applied",
+      "prompt": "Implement choose(question). question is a dict with 'about' ('calls', 'text' or 'meaning') and 'deleting' (True or False). Return a list: for calls, ['graph']; for text, ['search']; for meaning, ['read']. If deleting is True, 'search' must also be in the list, added at the end if it is missing. Raise ValueError for any other 'about'.",
+      "explanation": "The reference implements choose exactly as specified with the standard library. It practises one checkable piece of Week 45: choose a lookup.",
+      "starter": "def choose(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def choose(question):\n    tools = {'calls': 'graph', 'text': 'search', 'meaning': 'read'}\n    if question['about'] not in tools:\n        raise ValueError('about')\n    out = [tools[question['about']]]\n    if question['deleting'] and 'search' not in out:\n        out.append('search')\n    return out\n",
+      "checks": [
+        {
+          "label": "Calls",
+          "code": "assert choose({'about':'calls','deleting':False}) == ['graph']"
+        },
+        {
+          "label": "Deleting",
+          "code": "assert choose({'about':'calls','deleting':True}) == ['graph','search']"
+        },
+        {
+          "label": "No repeat",
+          "code": "assert choose({'about':'text','deleting':True}) == ['search']"
+        },
+        {
+          "label": "Meaning",
+          "code": "assert choose({'about':'meaning','deleting':False}) == ['read']"
+        },
+        {
+          "label": "Unknown",
+          "code": "try:\n    choose({'about':'x','deleting':False})\nexcept ValueError:\n    pass\nelse:\n    assert False"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q093",
+      "type": "code",
+      "topic": "Session total",
+      "difficulty": "applied",
+      "prompt": "Implement session_tokens(setup, results). setup is the size of the text sent with every request. results[i] is the size of what request i adds to the conversation, which is sent only from the next request on. Return the total input tokens over all requests.",
+      "explanation": "The reference implements session_tokens exactly as specified with the standard library. It practises one checkable piece of Week 45: session total.",
+      "starter": "def session_tokens(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def session_tokens(setup, results):\n    total, history = 0, setup\n    for size in results:\n        total += history\n        history += size\n    return total\n",
+      "checks": [
+        {
+          "label": "One request",
+          "code": "assert session_tokens(100, [50]) == 100"
+        },
+        {
+          "label": "Two",
+          "code": "assert session_tokens(100, [50, 0]) == 250"
+        },
+        {
+          "label": "Early is dear",
+          "code": "assert session_tokens(0, [10, 0, 0]) == 20"
+        },
+        {
+          "label": "Late is cheap",
+          "code": "assert session_tokens(0, [0, 0, 10]) == 0"
+        },
+        {
+          "label": "None",
+          "code": "assert session_tokens(100, []) == 0"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q094",
+      "type": "code",
+      "topic": "Cache-weighted cost",
+      "difficulty": "applied",
+      "prompt": "Implement weighted(prefixes, read, write). prefixes lists the input size of each request in one growing conversation. The part that was in the previous request costs read per token, and the rest costs write per token. Nothing is cached for the first request. If a request is smaller than the one before, all of it counts as cached. Return the total, rounded to 2 decimals.",
+      "explanation": "The reference implements weighted exactly as specified with the standard library. It practises one checkable piece of Week 45: cache-weighted cost.",
+      "starter": "def weighted(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def weighted(prefixes, read, write):\n    total, before = 0.0, 0\n    for size in prefixes:\n        cached = min(size, before)\n        total += cached * read + (size - cached) * write\n        before = size\n    return round(total, 2)\n",
+      "checks": [
+        {
+          "label": "First",
+          "code": "assert weighted([100], 0.1, 1.25) == 125.0"
+        },
+        {
+          "label": "Second",
+          "code": "assert weighted([100, 150], 0.1, 1.25) == 197.5"
+        },
+        {
+          "label": "Same size",
+          "code": "assert weighted([100, 100], 0.1, 1.25) == 135.0"
+        },
+        {
+          "label": "Smaller",
+          "code": "assert weighted([100, 50], 0.1, 1.25) == 130.0"
+        },
+        {
+          "label": "Empty",
+          "code": "assert weighted([], 0.1, 1.25) == 0"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q095",
+      "type": "code",
+      "topic": "Trim test output",
+      "difficulty": "applied",
+      "prompt": "Implement failures_only(lines, limit). Keep the lines that contain 'FAILED' or 'Error', in order, at most limit of them. If any were dropped because of the limit, add '... and N more' at the end. If nothing matches, return ['no failures found'].",
+      "explanation": "The reference implements failures_only exactly as specified with the standard library. It practises one checkable piece of Week 45: trim test output.",
+      "starter": "def failures_only(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def failures_only(lines, limit):\n    hits = [x for x in lines if 'FAILED' in x or 'Error' in x]\n    if not hits:\n        return ['no failures found']\n    out = hits[:limit]\n    if len(hits) > limit:\n        out.append(f'... and {len(hits) - limit} more')\n    return out\n",
+      "checks": [
+        {
+          "label": "Keeps failures",
+          "code": "assert failures_only(['ok','FAILED a','ok'], 5) == ['FAILED a']"
+        },
+        {
+          "label": "Says what is missing",
+          "code": "assert failures_only(['FAILED a','FAILED b','ValueError: x'], 1) == ['FAILED a','... and 2 more']"
+        },
+        {
+          "label": "Nothing",
+          "code": "assert failures_only(['ok'], 5) == ['no failures found']"
+        },
+        {
+          "label": "Exactly the limit",
+          "code": "assert failures_only(['Error 1','Error 2'], 2) == ['Error 1','Error 2']"
+        },
+        {
+          "label": "Order",
+          "code": "assert failures_only(['KeyError','FAILED z'], 5) == ['KeyError','FAILED z']"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q096",
+      "type": "code",
+      "topic": "Merge line ranges",
+      "difficulty": "applied",
+      "prompt": "Implement merge_ranges(matches, around, last). matches lists line numbers, in any order. For each, take the lines from match - around to match + around, kept between 1 and last. Join ranges that overlap or touch. Return a sorted list of (start, end) tuples.",
+      "explanation": "The reference implements merge_ranges exactly as specified with the standard library. It practises one checkable piece of Week 45: merge line ranges.",
+      "starter": "def merge_ranges(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def merge_ranges(matches, around, last):\n    out = []\n    for n in sorted(matches):\n        a, b = max(1, n - around), min(last, n + around)\n        if out and a <= out[-1][1] + 1:\n            out[-1] = (out[-1][0], max(out[-1][1], b))\n        else:\n            out.append((a, b))\n    return out\n",
+      "checks": [
+        {
+          "label": "One",
+          "code": "assert merge_ranges([10], 2, 100) == [(8, 12)]"
+        },
+        {
+          "label": "Edges",
+          "code": "assert merge_ranges([1, 100], 5, 100) == [(1, 6), (95, 100)]"
+        },
+        {
+          "label": "Overlap",
+          "code": "assert merge_ranges([10, 12], 2, 100) == [(8, 14)]"
+        },
+        {
+          "label": "Touching",
+          "code": "assert merge_ranges([10, 15], 2, 100) == [(8, 17)]"
+        },
+        {
+          "label": "Any order",
+          "code": "assert merge_ranges([50, 10], 1, 100) == [(9, 11), (49, 51)]"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q097",
+      "type": "code",
+      "topic": "Score a context",
+      "difficulty": "applied",
+      "prompt": "Implement coverage(needed, shown). needed is a list of (path, line). shown maps a path to a list of (start, end) ranges, inclusive. Return a tuple (found, missing), where found is a count and missing keeps the order of needed.",
+      "explanation": "The reference implements coverage exactly as specified with the standard library. It practises one checkable piece of Week 45: score a context.",
+      "starter": "def coverage(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def coverage(needed, shown):\n    missing = [(p, n) for p, n in needed if not any(a <= n <= b for a, b in shown.get(p, []))]\n    return len(needed) - len(missing), missing\n",
+      "checks": [
+        {
+          "label": "Found",
+          "code": "assert coverage([('a',5)], {'a':[(1,9)]}) == (1, [])"
+        },
+        {
+          "label": "Last line counts",
+          "code": "assert coverage([('a',9)], {'a':[(1,9)]}) == (1, [])"
+        },
+        {
+          "label": "Missing file",
+          "code": "assert coverage([('b',1)], {'a':[(1,9)]}) == (0, [('b',1)])"
+        },
+        {
+          "label": "Second range",
+          "code": "assert coverage([('a',20)], {'a':[(1,9),(18,22)]}) == (1, [])"
+        },
+        {
+          "label": "Order",
+          "code": "assert coverage([('z',1),('a',1)], {}) == (0, [('z',1),('a',1)])"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q098",
+      "type": "code",
+      "topic": "Dynamic references",
+      "difficulty": "applied",
+      "prompt": "Implement string_references(source, functions). Return the sorted names from functions that appear in a string of the form 'module:name' in Python source, where name matches the function exactly. Use the ast module, so that comments are ignored.",
+      "explanation": "The reference implements string_references exactly as specified with the standard library. It practises one checkable piece of Week 45: dynamic references.",
+      "starter": "def string_references(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "import ast\n\ndef string_references(source, functions):\n    found = set()\n    for node in ast.walk(ast.parse(source)):\n        if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value.count(':') == 1:\n            name = node.value.split(':')[1]\n            if name in functions:\n                found.add(name)\n    return sorted(found)\n",
+      "checks": [
+        {
+          "label": "Finds",
+          "code": "assert string_references('H = {\"r\": \"app.mail:send\"}', ['send']) == ['send']"
+        },
+        {
+          "label": "Comment",
+          "code": "assert string_references('x = 1  # app.mail:send', ['send']) == []"
+        },
+        {
+          "label": "Exact name",
+          "code": "assert string_references('H = \"app:send_all\"', ['send']) == []"
+        },
+        {
+          "label": "No colon",
+          "code": "assert string_references('H = \"send\"', ['send']) == []"
+        },
+        {
+          "label": "Sorted once",
+          "code": "assert string_references('H = [\"m:b\", \"m:a\", \"m:b\"]', ['a','b']) == ['a','b']"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q099",
+      "type": "code",
+      "topic": "Compare a tool fairly",
+      "difficulty": "applied",
+      "prompt": "Implement cost_per_success(runs). runs is a list of (arm, solved, cost). Return a dict from each arm to its total cost, failed runs included, divided by its solved runs, rounded to 2 decimals. Use None for an arm that solved nothing.",
+      "explanation": "The reference implements cost_per_success exactly as specified with the standard library. It practises one checkable piece of Week 45: compare a tool fairly.",
+      "starter": "def cost_per_success(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def cost_per_success(runs):\n    cost, solved = {}, {}\n    for arm, ok, price in runs:\n        cost[arm] = cost.get(arm, 0) + price\n        solved[arm] = solved.get(arm, 0) + bool(ok)\n    return {a: round(cost[a] / solved[a], 2) if solved[a] else None for a in cost}\n",
+      "checks": [
+        {
+          "label": "All solved",
+          "code": "assert cost_per_success([('a',True,1),('a',True,3)]) == {'a':2.0}"
+        },
+        {
+          "label": "Failures cost",
+          "code": "assert cost_per_success([('a',True,1),('a',False,1)]) == {'a':2.0}"
+        },
+        {
+          "label": "None solved",
+          "code": "assert cost_per_success([('a',False,1)]) == {'a':None}"
+        },
+        {
+          "label": "Two arms",
+          "code": "assert cost_per_success([('a',True,1),('b',True,2)]) == {'a':1.0,'b':2.0}"
+        },
+        {
+          "label": "Rounds",
+          "code": "assert cost_per_success([('a',True,1),('a',True,1),('a',True,2)]) == {'a':1.33}"
+        }
+      ]
+    },
+    {
+      "id": "W45-Q100",
+      "type": "code",
+      "topic": "Rank a repository map",
+      "difficulty": "applied",
+      "prompt": "Implement rank_symbols(calls, sizes, budget). calls is a list of (caller, callee) pairs. sizes maps each symbol to its token size. Order symbols by number of distinct callers, highest first, then by name. Go through that order, adding each symbol that still fits in budget and skipping those that do not. Return the chosen names in order.",
+      "explanation": "The reference implements rank_symbols exactly as specified with the standard library. It practises one checkable piece of Week 45: rank a repository map.",
+      "starter": "def rank_symbols(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def rank_symbols(calls, sizes, budget):\n    count = {s: len({a for a, b in calls if b == s}) for s in sizes}\n    out = []\n    for s in sorted(sizes, key=lambda s: (-count[s], s)):\n        if sizes[s] <= budget:\n            out.append(s)\n            budget -= sizes[s]\n    return out\n",
+      "checks": [
+        {
+          "label": "Most used first",
+          "code": "assert rank_symbols([('a','f'),('b','f'),('a','g')], {'g':1,'f':1}, 5) == ['f','g']"
+        },
+        {
+          "label": "Budget",
+          "code": "assert rank_symbols([('a','f')], {'f':3,'g':3}, 3) == ['f']"
+        },
+        {
+          "label": "Skips and goes on",
+          "code": "assert rank_symbols([('a','f'),('b','f'),('a','g')], {'f':9,'g':2}, 4) == ['g']"
+        },
+        {
+          "label": "Distinct callers",
+          "code": "assert rank_symbols([('a','f'),('a','f'),('a','g'),('b','g')], {'f':1,'g':1}, 1) == ['g']"
+        },
+        {
+          "label": "Ties by name",
+          "code": "assert rank_symbols([], {'b':1,'a':1}, 2) == ['a','b']"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Lending rules for all branches.
+loan_days = 21
+max_renewals = 3
+fine_per_day = 20
+fine_cap = 800
+hold_days = 7
+notice_kinds = ["overdue", "ready", "receipt"]

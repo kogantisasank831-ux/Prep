@@ -1,0 +1,192 @@
+# The same job in three tools. Checked against each vendor's documentation.
+# "-" means that the pages checked do not list a direct equivalent.
+checked = "2026-12-23"
+
+[sources]
+claude_code = "https://code.claude.com/docs/en/commands"
+codex = "https://learn.chatgpt.com/docs/developer-commands"
+antigravity = "https://antigravity.google/docs/cli/reference/"
+
+[[command]]
+group = "prompt"
+want = "point at a file"
+claude_code = "@path"
+codex = "@path"
+antigravity = "@path"
+note = "Claude Code adds the file's contents. Codex and Antigravity add its path."
+
+[[command]]
+group = "prompt"
+want = "run a shell command yourself"
+claude_code = "!command"
+codex = "!command"
+antigravity = "!command"
+note = "Type it at the start of an empty prompt."
+
+[[command]]
+group = "prompt"
+want = "list the commands"
+claude_code = "/"
+codex = "/"
+antigravity = "/"
+note = "Keep typing to filter."
+
+[[command]]
+group = "prompt"
+want = "use a skill by name"
+claude_code = "/skill-name"
+codex = "$skill-name"
+antigravity = "/skill-name"
+note = "/skills lists them in all three."
+
+[[command]]
+group = "usage"
+want = "see how much of your plan you have used"
+claude_code = "/usage"
+codex = "/usage"
+antigravity = "/usage"
+note = "Codex shows token activity by day or week. In the Antigravity app, open Settings, then Usage."
+
+[[command]]
+group = "usage"
+want = "see what fills the context window"
+claude_code = "/context"
+codex = "/status"
+antigravity = "/context"
+note = "In Claude Code, /status shows the version, model and account instead."
+
+[[command]]
+group = "usage"
+want = "keep a usage line on screen"
+claude_code = "/statusline"
+codex = "/statusline"
+antigravity = "/statusline"
+note = "Pick what the footer shows."
+
+[[command]]
+group = "context"
+want = "start again with an empty context"
+claude_code = "/clear"
+codex = "/clear"
+antigravity = "/clear"
+note = "The old conversation is kept, and /resume finds it."
+
+[[command]]
+group = "context"
+want = "shorten the conversation and carry on"
+claude_code = "/compact"
+codex = "/compact"
+antigravity = "/compact"
+note = "In Claude Code you can say what to keep: /compact keep the failing test."
+
+[[command]]
+group = "context"
+want = "go back to an earlier point"
+claude_code = "/rewind"
+codex = "Esc Esc"
+antigravity = "/rewind"
+note = "Claude Code can restore files too. Codex edits the earlier message in a copy of the chat."
+
+[[command]]
+group = "context"
+want = "ask a side question"
+claude_code = "/btw"
+codex = "/btw"
+antigravity = "/btw"
+note = "In Codex it is another name for /side."
+
+[[command]]
+group = "context"
+want = "open an earlier conversation"
+claude_code = "/resume"
+codex = "/resume"
+antigravity = "/resume"
+note = "From the shell: claude -c, codex resume --last, agy -c."
+
+[[command]]
+group = "work"
+want = "plan before editing"
+claude_code = "/plan"
+codex = "/plan"
+antigravity = "/plan"
+note = "Read the plan. It is the cheapest place to fix a mistake."
+
+[[command]]
+group = "work"
+want = "change the model"
+claude_code = "/model"
+codex = "/model"
+antigravity = "/model"
+note = "A new model usually starts with a cold cache."
+
+[[command]]
+group = "work"
+want = "change how hard it thinks"
+claude_code = "/effort"
+codex = "/model"
+antigravity = "/effort"
+note = "In Codex the level is part of the model picker."
+
+[[command]]
+group = "work"
+want = "decide what it may do without asking"
+claude_code = "/permissions"
+codex = "/permissions"
+antigravity = "/permissions"
+note = "Shift+Tab also switches modes in Claude Code and Antigravity."
+
+[[command]]
+group = "work"
+want = "see what changed"
+claude_code = "/diff"
+codex = "/diff"
+antigravity = "/diff"
+note = "In Antigravity this is in the CLI only."
+
+[[command]]
+group = "work"
+want = "review the changes for bugs"
+claude_code = "/code-review"
+codex = "/review"
+antigravity = "-"
+note = "/review also works in Claude Code. In Antigravity, ask for a review in words."
+
+[[command]]
+group = "work"
+want = "see work running in the background"
+claude_code = "/tasks"
+codex = "/ps"
+antigravity = "/tasks"
+note = "/stop ends all background terminals in Codex."
+
+[[command]]
+group = "setup"
+want = "write a first instructions file"
+claude_code = "/init"
+codex = "/init"
+antigravity = "-"
+note = "Claude Code writes CLAUDE.md and Codex writes AGENTS.md. In Antigravity, create AGENTS.md yourself."
+
+[[command]]
+group = "setup"
+want = "see connected MCP servers"
+claude_code = "/mcp"
+codex = "/mcp"
+antigravity = "/mcp"
+note = "Turn off the ones you don't use."
+
+[[command]]
+group = "setup"
+want = "bring settings from another tool"
+claude_code = "/import"
+codex = "/import"
+antigravity = "/migrate-agent-settings"
+note = "Check what it found before you accept."
+
+[[command]]
+group = "setup"
+want = "run once from a script"
+claude_code = "claude -p"
+codex = "codex exec"
+antigravity = "agy -p"
+note = "Useful in CI. Set permissions first, because nobody is there to answer."

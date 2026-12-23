@@ -1,0 +1,15 @@
+# Illustrative sizes in tokens. Replace them with what /context shows you.
+base = 12000        # system prompt, tool list and project instructions
+jobs = 4            # unrelated jobs, one after another
+requests = 12       # requests to the model in each job
+reply = 300         # what the model writes in each request
+reads = 4           # requests in each job that open files
+whole_read = 5000   # reading whole files
+narrow_read = 800   # reading only the part that matters
+test_runs = 3       # requests in each job that run the tests
+full_log = 4000     # everything the test runner prints
+short_log = 200     # only the failures
+
+# Price of each kind of input, relative to normal input. Check your provider.
+cache_read = 0.1
+cache_write = 1.25
