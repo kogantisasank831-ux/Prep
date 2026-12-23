@@ -1,8 +1,8 @@
 ---
 layout: "week"
 status: "approved"
-version: "1.9.0"
-last_reviewed: "2026-12-22"
+version: "1.10.0"
+last_reviewed: "2026-12-23"
 header_context: "Interview preparation"
 back_label: "Interview prep"
 back_url: "/interview-prep/"
@@ -32,6 +32,10 @@ The complete 40-topic revision collection now has its own [Cheat Sheets hub]({{ 
 ## Timed interview builds
 
 [Timed interview builds]({{ '/interview-prep/timed-builds/' | relative_url }}) are six longer coding exercises of 45 to 90 minutes, such as building a Q&A system with its own eval set or fixing an agent that loops forever. Each has a starter, hidden checks, a model solution and follow-up questions. Two are for rounds where AI is allowed.
+
+## Customer-facing roles
+
+Applying as a forward deployed engineer, or for a role that works directly with customers? [Week 48]({{ '/weeks/week-48/' | relative_url }}) covers the open-ended customer case and the role-play, with six cases, six scripted conversations and a lab that plays the customer.
 
 ## Batch 1 cheat sheets
 
