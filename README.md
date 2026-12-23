@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 47-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 49-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1186,4 +1186,33 @@ python -m pytest tests/test_week46_churn.py tests/test_week46_assessment.py -q
 python -m pytest tests/test_week47_fraud.py tests/test_week47_assessment.py -q
 python -m labs.week_46.demo smoke
 python -m labs.week_47.demo smoke
+```
+
+## Week 48 published curriculum
+
+Week 48 (Phase 8) prepares for forward deployed engineer (FDE) interviews: the
+open-ended customer case and the customer role-play. It has a seven-step method,
+six customer cases, six role-plays with scripts, and shorter sections on choosing
+between requests, take-homes and "Why FDE?". The offline lab in `labs/week_48`
+plays the customer, scores a written case answer and checks a written reply. See
+[`labs/week_48/README.md`](labs/week_48/README.md).
+
+```shell
+python -m pytest tests/test_week48_fde_interview.py tests/test_week48_assessment.py -q
+python -m labs.week_48.demo smoke
+python -m labs.week_48.demo interview lift-visits
+```
+
+## Week 49 published curriculum
+
+Week 49 (Phase 8) prepares for the parts of data science interviews that have no
+dataset: metric-drop, success-metric, launch and discount cases, then estimates,
+probability questions and logic puzzles. Time is divided by how often each kind is
+reported. The lab runs offline on the standard library. See
+[`labs/week_49/README.md`](labs/week_49/README.md).
+
+```shell
+python -m pytest tests/test_week49_cases.py tests/test_week49_assessment.py -q
+python -m labs.week_49.demo smoke
+python -m labs.week_49.demo drill --seed 1
 ```

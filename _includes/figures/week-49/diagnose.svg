@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" role="img" aria-labelledby="w49-diagnose-title w49-diagnose-desc">
+<title id="w49-diagnose-title">Six questions for a metric that moved</title>
+<desc id="w49-diagnose-desc">In order: is it real, compared with what, which part moved, who moved, at which step, and what changed at that time. The first three can end the investigation early.</desc>
+<defs>
+<marker id="w49-diagnose-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w49-diagnose-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w49-diagnose-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="30" y="20" width="320" height="50" rx="10"/>
+<text class="fig-text" x="190" y="42" text-anchor="middle">1. Is it real?</text>
+<text class="fig-small" x="190" y="60" text-anchor="middle">ask a second source</text>
+<rect class="fig-box-alt" x="430" y="20" width="300" height="50" rx="10"/>
+<text class="fig-small" x="580" y="50" text-anchor="middle">No: fix the tracking (case 3)</text>
+<polyline class="fig-arrow" points="352,45 428,45" marker-end="url(#w49-diagnose-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="190,71 190,85" marker-end="url(#w49-diagnose-head-accent)"/>
+<rect class="fig-box-accent" x="30" y="86" width="320" height="50" rx="10"/>
+<text class="fig-text" x="190" y="108" text-anchor="middle">2. Compared with what?</text>
+<text class="fig-small" x="190" y="126" text-anchor="middle">an ordinary week, last year</text>
+<rect class="fig-box-alt" x="430" y="86" width="300" height="50" rx="10"/>
+<text class="fig-small" x="580" y="116" text-anchor="middle">Odd week: no problem (case 4)</text>
+<polyline class="fig-arrow" points="352,111 428,111" marker-end="url(#w49-diagnose-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="190,137 190,151" marker-end="url(#w49-diagnose-head-accent)"/>
+<rect class="fig-box-accent" x="30" y="152" width="320" height="50" rx="10"/>
+<text class="fig-text" x="190" y="174" text-anchor="middle">3. Which part moved?</text>
+<text class="fig-small" x="190" y="192" text-anchor="middle">visits × conversion</text>
+<rect class="fig-box-alt" x="430" y="152" width="300" height="50" rx="10"/>
+<text class="fig-small" x="580" y="182" text-anchor="middle">A rate moved: check the mix (case 2)</text>
+<polyline class="fig-arrow" points="352,177 428,177" marker-end="url(#w49-diagnose-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="190,203 190,217" marker-end="url(#w49-diagnose-head-accent)"/>
+<rect class="fig-box-accent" x="30" y="218" width="320" height="50" rx="10"/>
+<text class="fig-text" x="190" y="240" text-anchor="middle">4. Who moved?</text>
+<text class="fig-small" x="190" y="258" text-anchor="middle">city, platform, new or returning</text>
+<rect class="fig-box" x="430" y="218" width="300" height="50" rx="10"/>
+<text class="fig-small" x="580" y="248" text-anchor="middle">Everyone: look for a shared cause</text>
+<polyline class="fig-arrow" points="352,243 428,243" marker-end="url(#w49-diagnose-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="190,269 190,283" marker-end="url(#w49-diagnose-head-accent)"/>
+<rect class="fig-box-accent" x="30" y="284" width="320" height="50" rx="10"/>
+<text class="fig-text" x="190" y="306" text-anchor="middle">5. At which step?</text>
+<text class="fig-small" x="190" y="324" text-anchor="middle">visit, cart, checkout, payment</text>
+<rect class="fig-box" x="430" y="284" width="300" height="50" rx="10"/>
+<text class="fig-small" x="580" y="314" text-anchor="middle">One step: ask who owns it</text>
+<polyline class="fig-arrow" points="352,309 428,309" marker-end="url(#w49-diagnose-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="190,335 190,349" marker-end="url(#w49-diagnose-head-accent)"/>
+<rect class="fig-box-accent" x="30" y="350" width="320" height="50" rx="10"/>
+<text class="fig-text" x="190" y="372" text-anchor="middle">6. What changed then?</text>
+<text class="fig-small" x="190" y="390" text-anchor="middle">releases, prices, rivals, weather</text>
+<rect class="fig-box" x="430" y="350" width="300" height="50" rx="10"/>
+<text class="fig-small" x="580" y="380" text-anchor="middle">Fits 4 and 5: likely cause (case 1)</text>
+<polyline class="fig-arrow" points="352,375 428,375" marker-end="url(#w49-diagnose-head)"/>
+</svg>

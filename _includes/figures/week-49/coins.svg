@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" role="img" aria-labelledby="w49-coins-title w49-coins-desc">
+<title id="w49-coins-title">Counting imaginary tries</title>
+<desc id="w49-coins-desc">Of 80 tries, 8 use the odd coin and all 8 show three heads. 72 use fair coins and 9 of those show three heads. So 8 of 17, or 47 percent.</desc>
+<defs>
+<marker id="w49-coins-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w49-coins-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w49-coins-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-strong" x="300" y="15" width="160" height="46" rx="10"/>
+<text class="fig-text" x="380" y="43" text-anchor="middle">80 tries</text>
+<rect class="fig-box-accent" x="150" y="95" width="160" height="50" rx="10"/>
+<text class="fig-text" x="230" y="117" text-anchor="middle">8 odd coins</text>
+<text class="fig-small" x="230" y="135" text-anchor="middle">1 in 10</text>
+<polyline class="fig-arrow" points="380,62 230,93" marker-end="url(#w49-coins-head)"/>
+<rect class="fig-box-accent" x="140" y="180" width="180" height="50" rx="10"/>
+<text class="fig-text" x="230" y="202" text-anchor="middle">8 show three heads</text>
+<text class="fig-small" x="230" y="220" text-anchor="middle">all of them</text>
+<polyline class="fig-arrow" points="230,146 230,178" marker-end="url(#w49-coins-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="230,231 380,263" marker-end="url(#w49-coins-head-accent)"/>
+<rect class="fig-box-alt" x="450" y="95" width="160" height="50" rx="10"/>
+<text class="fig-text" x="530" y="117" text-anchor="middle">72 fair coins</text>
+<text class="fig-small" x="530" y="135" text-anchor="middle">9 in 10</text>
+<polyline class="fig-arrow" points="380,62 530,93" marker-end="url(#w49-coins-head)"/>
+<rect class="fig-box-alt" x="440" y="180" width="180" height="50" rx="10"/>
+<text class="fig-text" x="530" y="202" text-anchor="middle">9 show three heads</text>
+<text class="fig-small" x="530" y="220" text-anchor="middle">1 in 8</text>
+<polyline class="fig-arrow" points="530,146 530,178" marker-end="url(#w49-coins-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="530,231 380,263" marker-end="url(#w49-coins-head-accent)"/>
+<rect class="fig-box-strong" x="210" y="265" width="340" height="44" rx="10"/>
+<text class="fig-text" x="380" y="292" text-anchor="middle">8 of these 17 are the odd coin: 47%</text>
+</svg>
