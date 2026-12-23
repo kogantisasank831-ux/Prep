@@ -1587,6 +1587,76 @@ Be ready to explain:
 * When you would use a code graph, a language server, embeddings or plain search
 * Why "no callers" does not mean that code is safe to delete
 
+## Week 46 — Machine learning interviews, part 1: a churn model from start to finish
+
+Weeks 46 and 47 are for data scientist and machine learning roles. They need only
+Python, so they can be taken any time. Take them early if such interviews are close.
+
+### Learn
+
+* Turning "predict churn" into a row, a snapshot, a label and an action
+* Point-in-time features, in pandas and in SQL
+* Four kinds of data leakage, and which ones matter most
+* Splitting by time, with a gap for the labels
+* Precision, recall, ROC AUC and average precision for a rare outcome
+* Calibration, and what class weights do to it
+* Setting a threshold from costs and capacity
+* Finding the group for which the model is wrong
+
+### Build
+
+Work on a fictional tea subscription:
+
+* Build one row per customer per month from dated events
+* Make four leakage mistakes, and compare the reported score with the live one
+* Beat the rule that the team uses today, and put an interval on the gain
+* Work out who to call, and what each policy earns
+* Explain why the model missed a price rise
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you would build a churn model for a company you have just met
+* How you find leakage
+* Why 97% accuracy can be useless
+* When to use average precision instead of ROC AUC
+* Why predicting who leaves is not the same as knowing who can be kept
+* How to spend a few hours on a take-home task
+
+## Week 47 — Machine learning interviews, part 2: random forest against gradient boosting
+
+### Learn
+
+* How a tree chooses a split, worked out by hand
+* Bagging, and why trees that disagree make a better forest
+* Gradient boosting, the learning rate, rounds and penalties
+* Tuning both models fairly, on earlier weeks
+* Rare classes: weights, copies and SMOTE
+* Built-in, shuffled and per-prediction importance
+* Why trees can't continue a trend
+* Delayed labels, and fraud that changes
+
+### Build
+
+Work on a fictional card processor's payments:
+
+* Write a split and a small booster yourself
+* Compare five models inside a budget of 40 reviews a day
+* Make boosting overfit, then make it fall apart, and fix both
+* Produce a worthless score of 0.999 with one line in the wrong place
+* Watch a new scam get past the model, and plan the response
+
+### Interview preparation
+
+Be ready to explain:
+
+* When you would choose a random forest over gradient boosting
+* Bias and variance, using these two models
+* What you do about imbalanced data, and in what order
+* Why a feature importance chart can mislead
+* What happens to a fraud model when the fraud changes
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

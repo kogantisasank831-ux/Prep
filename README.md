@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 45-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 47-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1164,4 +1164,24 @@ context. See [`labs/week_45/README.md`](labs/week_45/README.md).
 python -m pytest tests/test_week45_code_graph.py tests/test_week45_assessment.py -q
 python -m labs.week_45.demo smoke
 python -m labs.week_45.demo how usage
+```
+
+## Weeks 46 and 47 published curriculum
+
+Weeks 46 and 47 (Phase 8) prepare for data scientist interviews. Week 46 builds
+a churn model from start to finish: framing, point-in-time features in pandas and
+SQL, four kinds of leakage measured, splits by time, metrics for rare outcomes,
+calibration, and a threshold set from costs. Week 47 compares logistic regression,
+a decision tree, a random forest and gradient boosting on card fraud, with tuning,
+class imbalance, feature importance and a new scam. Both labs run offline on
+invented data and need NumPy, pandas and scikit-learn. See
+[`labs/week_46/README.md`](labs/week_46/README.md) and
+[`labs/week_47/README.md`](labs/week_47/README.md).
+
+```shell
+python -m pip install -r labs/week_46/requirements.txt
+python -m pytest tests/test_week46_churn.py tests/test_week46_assessment.py -q
+python -m pytest tests/test_week47_fraud.py tests/test_week47_assessment.py -q
+python -m labs.week_46.demo smoke
+python -m labs.week_47.demo smoke
 ```

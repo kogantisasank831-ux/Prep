@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w46-leaks-title w46-leaks-desc">
+<title id="w46-leaks-title">What each mistake reports, and what it delivers</title>
+<desc id="w46-leaks-desc">Average precision for four mistakes. Future tickets: reported 0.210, live 0.091. Overwritten column: 0.238 and 0.064. Encoding before the split: 0.124 and 0.086. Scaling before the split: 0.106 and 0.106. The honest model scores 0.106.</desc>
+<defs>
+<marker id="w46-leaks-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-leaks-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-leaks-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-leaks-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<line class="fig-zone" style="opacity:.35" x1="250" y1="56" x2="250" y2="256"/>
+<text class="fig-small" x="250" y="278" text-anchor="middle">0.00</text>
+<line class="fig-zone" style="opacity:.35" x1="345" y1="56" x2="345" y2="256"/>
+<text class="fig-small" x="345" y="278" text-anchor="middle">0.05</text>
+<line class="fig-zone" style="opacity:.35" x1="440" y1="56" x2="440" y2="256"/>
+<text class="fig-small" x="440" y="278" text-anchor="middle">0.10</text>
+<line class="fig-zone" style="opacity:.35" x1="535" y1="56" x2="535" y2="256"/>
+<text class="fig-small" x="535" y="278" text-anchor="middle">0.15</text>
+<line class="fig-zone" style="opacity:.35" x1="630" y1="56" x2="630" y2="256"/>
+<text class="fig-small" x="630" y="278" text-anchor="middle">0.20</text>
+<line class="fig-zone" style="opacity:.35" x1="725" y1="56" x2="725" y2="256"/>
+<text class="fig-small" x="725" y="278" text-anchor="middle">0.25</text>
+<text class="fig-small" x="487.5" y="296" text-anchor="middle">average precision (higher is better)</text>
+<line class="fig-arrow" style="stroke-width:2" x1="451.4" y1="44" x2="451.4" y2="256"/>
+<text class="fig-text" x="451.4" y="38" text-anchor="middle">honest model 0.106</text>
+<circle class="fig-head fig-head-danger" cx="470" cy="16" r="6"></circle>
+<text class="fig-small" x="482" y="20" text-anchor="start">reported in the notebook</text>
+<circle class="fig-head fig-head-accent" cx="250" cy="16" r="6"></circle>
+<text class="fig-small" x="262" y="20" text-anchor="start">the same model, live</text>
+<text class="fig-text" x="232" y="85" text-anchor="end">future tickets</text>
+<line class="fig-arrow" style="stroke-width:2" x1="422.9" y1="80" x2="649" y2="80"/>
+<circle class="fig-head fig-head-danger" cx="649" cy="80" r="7"><title>reported 0.21</title></circle>
+<text class="fig-small" x="661" y="84" text-anchor="start">0.210</text>
+<circle class="fig-head fig-head-accent" cx="422.9" cy="80" r="7"><title>live 0.091</title></circle>
+<text class="fig-small" x="410.9" y="84" text-anchor="end">0.091</text>
+<text class="fig-text" x="232" y="133" text-anchor="end">overwritten column</text>
+<line class="fig-arrow" style="stroke-width:2" x1="371.6" y1="128" x2="702.2" y2="128"/>
+<circle class="fig-head fig-head-danger" cx="702.2" cy="128" r="7"><title>reported 0.238</title></circle>
+<text class="fig-small" x="714.2" y="132" text-anchor="start">0.238</text>
+<circle class="fig-head fig-head-accent" cx="371.6" cy="128" r="7"><title>live 0.064</title></circle>
+<text class="fig-small" x="359.6" y="132" text-anchor="end">0.064</text>
+<text class="fig-text" x="232" y="181" text-anchor="end">encoding before split</text>
+<line class="fig-arrow" style="stroke-width:2" x1="413.4" y1="176" x2="485.6" y2="176"/>
+<circle class="fig-head fig-head-danger" cx="485.6" cy="176" r="7"><title>reported 0.124</title></circle>
+<text class="fig-small" x="497.6" y="180" text-anchor="start">0.124</text>
+<circle class="fig-head fig-head-accent" cx="413.4" cy="176" r="7"><title>live 0.086</title></circle>
+<text class="fig-small" x="401.4" y="180" text-anchor="end">0.086</text>
+<text class="fig-text" x="232" y="229" text-anchor="end">scaling before split</text>
+<circle class="fig-head fig-head-accent" cx="451.4" cy="224" r="7"><title>live 0.106</title></circle>
+<text class="fig-small" x="463.4" y="228" text-anchor="start">0.106, no change</text>
+</svg>
