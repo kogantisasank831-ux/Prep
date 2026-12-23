@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 44-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 45-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1151,4 +1151,19 @@ See [`labs/week_44/README.md`](labs/week_44/README.md).
 python -m pytest tests/test_week44_graphrag.py tests/test_week44_assessment.py -q
 python -m labs.week_44.demo smoke
 python -m labs.week_44.demo compare --set heldout
+```
+
+## Week 45 published curriculum
+
+Week 45 (Phase 8) covers AI coding tools: why long sessions use so many tokens,
+text search, language servers, code graphs and repository maps, what a code
+graph cannot see, how to judge savings claims, and the everyday commands of
+Claude Code, Codex and Antigravity side by side. The offline lab in
+`labs/week_45` builds a small code graph and compares six ways of gathering
+context. See [`labs/week_45/README.md`](labs/week_45/README.md).
+
+```shell
+python -m pytest tests/test_week45_code_graph.py tests/test_week45_assessment.py -q
+python -m labs.week_45.demo smoke
+python -m labs.week_45.demo how usage
 ```

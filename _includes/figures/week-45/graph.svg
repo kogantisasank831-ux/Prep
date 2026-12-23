@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="w45-graph-title w45-graph-desc">
+<title id="w45-graph-title">Part of the code graph for the fines rule</title>
+<desc id="w45-graph-desc">Three functions call calculate_fine: charge_fine, amount_owed through the alias fine_for, and fines_building. calculate_fine calls days_late and cap. return_item calls charge_fine.</desc>
+<defs>
+<marker id="w45-graph-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-graph-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-graph-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-graph-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="30" width="150" height="52" rx="10"/>
+<text class="fig-text" x="95.0" y="53.0" text-anchor="middle">return_item</text>
+<text class="fig-small" x="95.0" y="71.0" text-anchor="middle">loans.py</text>
+<rect class="fig-box" x="235" y="30" width="160" height="52" rx="10"/>
+<text class="fig-text" x="315.0" y="53.0" text-anchor="middle">charge_fine</text>
+<text class="fig-small" x="315.0" y="71.0" text-anchor="middle">fines.py</text>
+<rect class="fig-box" x="235" y="125" width="160" height="52" rx="10"/>
+<text class="fig-text" x="315.0" y="148.0" text-anchor="middle">amount_owed</text>
+<text class="fig-small" x="315.0" y="166.0" text-anchor="middle">accounts.py, as fine_for</text>
+<rect class="fig-box" x="235" y="220" width="160" height="52" rx="10"/>
+<text class="fig-text" x="315.0" y="243.0" text-anchor="middle">fines_building</text>
+<text class="fig-small" x="315.0" y="261.0" text-anchor="middle">reports.py</text>
+<rect class="fig-box-accent" x="465" y="125" width="150" height="52" rx="10"/>
+<text class="fig-text" x="540.0" y="148.0" text-anchor="middle">calculate_fine</text>
+<text class="fig-small" x="540.0" y="166.0" text-anchor="middle">fines.py</text>
+<rect class="fig-box" x="640" y="40" width="105" height="52" rx="10"/>
+<text class="fig-text" x="692.5" y="63.0" text-anchor="middle">days_late</text>
+<text class="fig-small" x="692.5" y="81.0" text-anchor="middle">dates.py</text>
+<rect class="fig-box" x="640" y="210" width="105" height="52" rx="10"/>
+<text class="fig-text" x="692.5" y="233.0" text-anchor="middle">cap</text>
+<text class="fig-small" x="692.5" y="251.0" text-anchor="middle">money.py</text>
+<polyline class="fig-arrow" points="172,56 233,56" marker-end="url(#w45-graph-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="397,56 430,56 430,143 463,143" marker-end="url(#w45-graph-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="397,151 463,151" marker-end="url(#w45-graph-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="397,246 430,246 430,159 463,159" marker-end="url(#w45-graph-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="540,123 540,66 638,66" marker-end="url(#w45-graph-head-alt)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="540,179 540,236 638,236" marker-end="url(#w45-graph-head-alt)"/>
+<text class="fig-label" x="315" y="300" text-anchor="middle">callers: what breaks if it changes</text>
+<text class="fig-label fig-label-alt" x="640" y="300" text-anchor="middle">callees: how it works</text>
+</svg>

@@ -1,0 +1,8 @@
+<h1>Your loans</h1>
+<table>
+  {% for loan in loans %}
+  <tr><td>{{ loan.item_code }}</td><td>Due {{ loan.due_on }}</td></tr>
+  {% endfor %}
+</table>
+<p>You can renew each item {{ settings.max_renewals }} times.</p>
+<p>You owe {{ balance }}.</p>
