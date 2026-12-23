@@ -24,6 +24,7 @@ offline and in CI. [`LOGIC.md`](LOGIC.md) states every rule.
 ```shell
 python -m labs.week_44.demo index                    # sizes, and model calls a real index needs
 python -m labs.week_44.demo resolve                  # three rules for merging names
+python -m labs.week_44.demo ontology                 # check new facts against a rulebook
 python -m labs.week_44.demo ask q08 --pipeline graph # four-site path from one supplier
 python -m labs.week_44.demo ask q13 --pipeline graph --model base   # slang not linked
 python -m labs.week_44.demo ask q13 --pipeline graph                # linked after tuning
@@ -65,6 +66,15 @@ MRR on 40 test queries. Trained rows are the mean of five seeds:
 | Tuned | 0.92 | 0.11 | 0.80 |
 | Tuned + hard negatives | 0.95 | 0.13 | 0.81 |
 
+## The ontology example
+
+`ontology.toml` lists the allowed types and links. `demo ontology` checks that
+the lab's 120 relationships follow it, then checks the six facts in
+`data/proposed_facts.json`: two are added, one is already known, two are
+rejected and one needs review. It also asks who makes each *wear part*, a
+phrase that no document uses. The six facts are written by hand to look like
+model output. The pipelines above do not use the ontology.
+
 ## Tune a real embedding model
 
 This is optional and runs on a CPU. It downloads all-MiniLM-L6-v2 (about 90 MB)
@@ -96,6 +106,7 @@ Your numbers may differ slightly with other library versions.
 4. Add three training queries for each untaught slang word and rerun `tune`.
 5. Set `extra_hops = 3` in `graphrag.toml`. What happens to the word count?
 6. Remove the alias for *Northline*. Which answers change?
+7. Add a type, a link and a proposed fact of your own to the ontology.
 
 ## Limits
 

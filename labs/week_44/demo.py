@@ -2,6 +2,7 @@
 
 python -m labs.week_44.demo index                    # what each index holds and costs
 python -m labs.week_44.demo resolve                  # three ways to merge names
+python -m labs.week_44.demo ontology                 # check facts against a rulebook
 python -m labs.week_44.demo ask q08 --pipeline graph
 python -m labs.week_44.demo ask q13 --model base     # slang the base model can't link
 python -m labs.week_44.demo compare                  # six pipelines, both models
@@ -35,6 +36,12 @@ from labs.week_44.evaluate import (
     tuned_model,
 )
 from labs.week_44.graph import Resolution, extract, modularity
+from labs.week_44.ontology import (
+    CheckedFacts,
+    follow,
+    load_ontology,
+    load_proposed,
+)
 from labs.week_44.reports import stale_reports
 from labs.week_44.search import PIPELINES, KnowledgeBase, Pipeline
 
@@ -105,6 +112,40 @@ def resolve_payload() -> dict[str, object]:
             ],
         }
     return out
+
+
+def ontology_payload() -> dict[str, object]:
+    """Check six proposed facts, then ask two questions that need the rulebook."""
+    facts = CheckedFacts(KnowledgeBase().graph, load_ontology())
+    checked = len(facts.triples)
+    broken = sum(
+        facts.problem(t, facts.types) is not None or facts.conflict(t) is not None
+        for t in facts.triples
+    )
+    proposed = load_proposed()
+    as_written = facts.triples | {fact.triple for fact in proposed}
+    outcomes = [facts.add(fact) for fact in proposed]
+    route = ("makes", "<contains", "<uses")
+    return {
+        "facts already in the graph": {"checked": checked, "breaking a rule": broken},
+        "proposed facts": [
+            {
+                "proposed": " | ".join(o.proposed),
+                "decision": o.decision,
+                "stored": " | ".join(o.stored) if o.stored else None,
+                "reason": o.reason,
+            }
+            for o in outcomes
+        ],
+        "sites that can use a Tarn Seals part": {
+            "facts stored as written": follow(as_written, "Tarn Seals", route),
+            "facts checked by the ontology": follow(facts.triples, "Tarn Seals", route),
+        },
+        "who makes each wear part": facts.makers_of("wear part"),
+        "documents that say 'wear part'": sum(
+            "wear part" in d.text.lower() for d in load_documents()
+        ),
+    }
 
 
 def _find(qid: str) -> Question:
@@ -212,7 +253,9 @@ def main(argv: list[str] | None = None) -> int:
         description=__doc__.splitlines()[0] if __doc__ else ""
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in "index resolve tune sweep dimensions mixed update access smoke".split():
+    for name in (
+        "index resolve ontology tune sweep dimensions mixed update access smoke".split()
+    ):
         sub.add_parser(name)
     ask = sub.add_parser("ask", help="show the context one question would get")
     ask.add_argument("text", help="a question id such as q08, or your own question")
@@ -233,6 +276,7 @@ def main(argv: list[str] | None = None) -> int:
         payload = {
             "index": index_payload,
             "resolve": resolve_payload,
+            "ontology": ontology_payload,
             "tune": tune_payload,
             "dimensions": compare_dimensions,
             "mixed": mixed_index,

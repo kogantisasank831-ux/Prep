@@ -1,0 +1,64 @@
+# The rulebook for the wind farm graph: which kinds of thing exist, how kinds
+# nest, and which links may join them. People review this file, not the model.
+
+[types]               # type = the broader type it is a kind of ("" for none)
+company = ""
+site = ""
+turbine = ""
+symptom = ""
+incident = ""
+cause = ""
+part = ""
+gearbox = "part"
+"hydraulic pump" = "part"
+"pitch controller" = "part"
+"wear part" = "part"  # replaced on a schedule; no document uses this phrase
+seal = "wear part"
+bearing = "wear part"
+
+[relations.makes]
+from = "company"
+to = "part"
+also = ["manufactures", "produces"]   # other wordings, same direction
+reverse = ["made by"]                 # other wordings, opposite direction
+
+[relations.contains]
+from = "part"
+to = "part"
+also = ["includes"]
+reverse = ["fitted in", "part of"]
+
+[relations.uses]
+from = "site"
+to = "part"
+also = ["runs", "operates"]
+reverse = ["used at"]
+
+[relations.maintains]
+from = "company"
+to = "site"
+also = ["services"]
+reverse = ["maintained by"]
+only_one = "from"                     # a site has at most one maintainer
+
+[relations."starts at"]
+from = "symptom"
+to = "part"
+
+[relations.at]
+from = "incident"
+to = "site"
+only_one = "to"                       # an incident happened at one site
+
+[relations.stopped]
+from = "incident"
+to = "turbine"
+only_one = "to"
+
+[relations.involved]
+from = "incident"
+to = "part"
+
+[relations."caused by"]
+from = "incident"
+to = "cause"
