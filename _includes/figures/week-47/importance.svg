@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="w47-importance-title w47-importance-desc">
+<title id="w47-importance-title">Two ways to ask what matters</title>
+<desc id="w47-importance-desc">Built-in importance ranks a column of random noise at 0.081, above online at 0.060, abroad at 0.040 and new shop at 0.031. Shuffling each column on later data scores noise at 0.002, and online at 0.18, abroad at 0.13 and new shop at 0.06.</desc>
+<defs>
+<marker id="w47-importance-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-importance-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-importance-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-importance-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="180" y="24" text-anchor="start">built into the forest</text>
+<text class="fig-label fig-label-alt" x="470" y="24" text-anchor="start">shuffled on later data</text>
+<text class="fig-text" x="168" y="53" text-anchor="end">times usual amount</text>
+<path class="fig-head fig-head-accent" d="M180,40 h169.28 q4,0 4,4 v8 q0,4 -4,4 h-169.28 z"><title>times usual amount: 0.2166</title></path>
+<text class="fig-small" x="361.28" y="53" text-anchor="start">0.217</text>
+<path class="fig-head fig-head-alt" d="M470,40 h127.12 q4,0 4,4 v8 q0,4 -4,4 h-127.12 z"><title>times usual amount: 0.1639</title></path>
+<text class="fig-small" x="609.12" y="53" text-anchor="start">0.164</text>
+<text class="fig-text" x="168" y="83" text-anchor="end">hours since last</text>
+<path class="fig-head fig-head-accent" d="M180,70 h125.2 q4,0 4,4 v8 q0,4 -4,4 h-125.2 z"><title>hours since last: 0.1615</title></path>
+<text class="fig-small" x="317.2" y="83" text-anchor="start">0.162</text>
+<path class="fig-head fig-head-alt" d="M470,70 h189.2 q4,0 4,4 v8 q0,4 -4,4 h-189.2 z"><title>hours since last: 0.2415</title></path>
+<text class="fig-small" x="671.2" y="83" text-anchor="start">0.241</text>
+<text class="fig-text" x="168" y="113" text-anchor="end">hour of day</text>
+<path class="fig-head fig-head-accent" d="M180,100 h103.92 q4,0 4,4 v8 q0,4 -4,4 h-103.92 z"><title>hour of day: 0.1349</title></path>
+<text class="fig-small" x="295.92" y="113" text-anchor="start">0.135</text>
+<path class="fig-head fig-head-alt" d="M470,100 h53.76 q4,0 4,4 v8 q0,4 -4,4 h-53.76 z"><title>hour of day: 0.0722</title></path>
+<text class="fig-small" x="535.76" y="113" text-anchor="start">0.072</text>
+<text class="fig-text" x="168" y="143" text-anchor="end">amount</text>
+<path class="fig-head fig-head-accent" d="M180,130 h100.32 q4,0 4,4 v8 q0,4 -4,4 h-100.32 z"><title>amount: 0.1304</title></path>
+<text class="fig-small" x="292.32" y="143" text-anchor="start">0.130</text>
+<path class="fig-head fig-head-alt" d="M470,130 h3.816 q3.816,0 3.816,3.816 v8.368 q0,3.816 -3.816,3.816 h-3.816 z"><title>amount: 0.00954</title></path>
+<text class="fig-small" x="485.632" y="143" text-anchor="start">0.010</text>
+<text class="fig-text" x="168" y="173" text-anchor="end">device age</text>
+<path class="fig-head fig-head-accent" d="M180,160 h91.52 q4,0 4,4 v8 q0,4 -4,4 h-91.52 z"><title>device age: 0.1194</title></path>
+<text class="fig-small" x="283.52" y="173" text-anchor="start">0.119</text>
+<path class="fig-head fig-head-alt" d="M470,160 h218.88 q4,0 4,4 v8 q0,4 -4,4 h-218.88 z"><title>device age: 0.2786</title></path>
+<text class="fig-small" x="700.88" y="173" text-anchor="start">0.279</text>
+<text class="fig-text" x="168" y="203" text-anchor="end">random noise</text>
+<path class="fig-head fig-head-danger" d="M180,190 h60.64 q4,0 4,4 v8 q0,4 -4,4 h-60.64 z"><title>random noise: 0.0808</title></path>
+<text class="fig-small" x="252.64" y="203" text-anchor="start">0.081</text>
+<path class="fig-head fig-head-danger" d="M470,190 h1.5 q1.5,0 1.5,1.5 v13 q0,1.5 -1.5,1.5 h-1.5 z"><title>random noise: 0.0022</title></path>
+<text class="fig-small" x="481" y="203" text-anchor="start">0.002</text>
+<text class="fig-text" x="168" y="233" text-anchor="end">online</text>
+<path class="fig-head fig-head-accent" d="M180,220 h43.68 q4,0 4,4 v8 q0,4 -4,4 h-43.68 z"><title>online: 0.0596</title></path>
+<text class="fig-small" x="235.68" y="233" text-anchor="start">0.060</text>
+<path class="fig-head fig-head-alt" d="M470,220 h141.2 q4,0 4,4 v8 q0,4 -4,4 h-141.2 z"><title>online: 0.1815</title></path>
+<text class="fig-small" x="623.2" y="233" text-anchor="start">0.181</text>
+<text class="fig-text" x="168" y="263" text-anchor="end">abroad</text>
+<path class="fig-head fig-head-accent" d="M180,250 h28.24 q4,0 4,4 v8 q0,4 -4,4 h-28.24 z"><title>abroad: 0.0403</title></path>
+<text class="fig-small" x="220.24" y="263" text-anchor="start">0.040</text>
+<path class="fig-head fig-head-alt" d="M470,250 h100.08 q4,0 4,4 v8 q0,4 -4,4 h-100.08 z"><title>abroad: 0.1301</title></path>
+<text class="fig-small" x="582.08" y="263" text-anchor="start">0.130</text>
+<text class="fig-text" x="168" y="293" text-anchor="end">new shop</text>
+<path class="fig-head fig-head-accent" d="M180,280 h20.56 q4,0 4,4 v8 q0,4 -4,4 h-20.56 z"><title>new shop: 0.0307</title></path>
+<text class="fig-small" x="212.56" y="293" text-anchor="start">0.031</text>
+<path class="fig-head fig-head-alt" d="M470,280 h43.52 q4,0 4,4 v8 q0,4 -4,4 h-43.52 z"><title>new shop: 0.0594</title></path>
+<text class="fig-small" x="525.52" y="293" text-anchor="start">0.059</text>
+<text class="fig-text" x="168" y="323" text-anchor="end">payments last hour</text>
+<path class="fig-head fig-head-accent" d="M180,310 h16.64 q4,0 4,4 v8 q0,4 -4,4 h-16.64 z"><title>payments last hour: 0.0258</title></path>
+<text class="fig-small" x="208.64" y="323" text-anchor="start">0.026</text>
+<path class="fig-head fig-head-alt" d="M470,310 h17.28 q4,0 4,4 v8 q0,4 -4,4 h-17.28 z"><title>payments last hour: 0.0266</title></path>
+<text class="fig-small" x="499.28" y="323" text-anchor="start">0.027</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="w47-results-title w47-results-desc">
+<title id="w47-results-title">Five models on the same three later weeks</title>
+<desc id="w47-results-desc">Average precision. Logistic regression 0.28, one tree 0.23, random forest 0.68, boosting with default settings 0.67, boosting tuned 0.73. Random order would score 0.0085.</desc>
+<defs>
+<marker id="w47-results-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-results-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-results-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-results-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<line class="fig-zone" style="opacity:.35" x1="240" y1="30" x2="240" y2="240"/>
+<text class="fig-small" x="240" y="260" text-anchor="middle">0.0</text>
+<line class="fig-zone" style="opacity:.35" x1="352" y1="30" x2="352" y2="240"/>
+<text class="fig-small" x="352" y="260" text-anchor="middle">0.2</text>
+<line class="fig-zone" style="opacity:.35" x1="464" y1="30" x2="464" y2="240"/>
+<text class="fig-small" x="464" y="260" text-anchor="middle">0.4</text>
+<line class="fig-zone" style="opacity:.35" x1="576" y1="30" x2="576" y2="240"/>
+<text class="fig-small" x="576" y="260" text-anchor="middle">0.6</text>
+<line class="fig-zone" style="opacity:.35" x1="688" y1="30" x2="688" y2="240"/>
+<text class="fig-small" x="688" y="260" text-anchor="middle">0.8</text>
+<text class="fig-text" x="228" y="57" text-anchor="end">logistic regression</text>
+<path class="fig-head fig-head-accent" d="M240,42 h153.92 q4,0 4,4 v12 q0,4 -4,4 h-153.92 z"><title>logistic regression: 0.282</title></path>
+<text class="fig-small" x="407.92" y="57" text-anchor="start">0.28</text>
+<text class="fig-text" x="228" y="97" text-anchor="end">one deep tree</text>
+<path class="fig-head fig-head-accent" d="M240,82 h123.12 q4,0 4,4 v12 q0,4 -4,4 h-123.12 z"><title>one deep tree: 0.227</title></path>
+<text class="fig-small" x="377.12" y="97" text-anchor="start">0.23</text>
+<text class="fig-text" x="228" y="137" text-anchor="end">random forest</text>
+<path class="fig-head fig-head-accent" d="M240,122 h377.92 q4,0 4,4 v12 q0,4 -4,4 h-377.92 z"><title>random forest: 0.682</title></path>
+<text class="fig-small" x="631.92" y="137" text-anchor="start">0.68</text>
+<text class="fig-text" x="228" y="177" text-anchor="end">boosting, defaults</text>
+<path class="fig-head fig-head-accent" d="M240,162 h373.44 q4,0 4,4 v12 q0,4 -4,4 h-373.44 z"><title>boosting, defaults: 0.674</title></path>
+<text class="fig-small" x="627.44" y="177" text-anchor="start">0.67</text>
+<text class="fig-text" x="228" y="217" text-anchor="end">boosting, tuned</text>
+<path class="fig-head fig-head-accent" d="M240,202 h403.12 q4,0 4,4 v12 q0,4 -4,4 h-403.12 z"><title>boosting, tuned: 0.727</title></path>
+<text class="fig-small" x="657.12" y="217" text-anchor="start">0.73</text>
+<text class="fig-small" x="464" y="282" text-anchor="middle">average precision. Random order would score 0.0085.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="w46-split-title w46-split-desc">
+<title id="w46-split-title">Splitting by time, with room for the labels to arrive</title>
+<desc id="w46-split-desc">Seven training snapshots, days 60 to 240. Three validation snapshots, days 270 to 330. Two test snapshots, days 360 and 390, used once. Each label covers the 30 days after its snapshot. The price rise comes on day 270, after training ends.</desc>
+<defs>
+<marker id="w46-split-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-split-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-split-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-split-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<circle class="fig-head fig-head-accent" cx="70" cy="92" r="8"><title>snapshot day 60</title></circle>
+<line class="fig-arrow fig-arrow-accent" style="stroke-width:2.5;stroke-dasharray:none" x1="80" y1="92" x2="111.667" y2="92"/>
+<text class="fig-small" x="70" y="122" text-anchor="middle">60</text>
+<circle class="fig-head fig-head-accent" cx="121.667" cy="92" r="8"><title>snapshot day 90</title></circle>
+<line class="fig-arrow fig-arrow-accent" style="stroke-width:2.5;stroke-dasharray:none" x1="131.667" y1="92" x2="163.333" y2="92"/>
+<text class="fig-small" x="121.667" y="122" text-anchor="middle">90</text>
+<circle class="fig-head fig-head-accent" cx="173.333" cy="92" r="8"><title>snapshot day 120</title></circle>
+<line class="fig-arrow fig-arrow-accent" style="stroke-width:2.5;stroke-dasharray:none" x1="183.333" y1="92" x2="215" y2="92"/>
+<text class="fig-small" x="173.333" y="122" text-anchor="middle">120</text>
+<circle class="fig-head fig-head-accent" cx="225" cy="92" r="8"><title>snapshot day 150</title></circle>
+<line class="fig-arrow fig-arrow-accent" style="stroke-width:2.5;stroke-dasharray:none" x1="235" y1="92" x2="266.667" y2="92"/>
+<text class="fig-small" x="225" y="122" text-anchor="middle">150</text>
+<circle class="fig-head fig-head-accent" cx="276.667" cy="92" r="8"><title>snapshot day 180</title></circle>
+<line class="fig-arrow fig-arrow-accent" style="stroke-width:2.5;stroke-dasharray:none" x1="286.667" y1="92" x2="318.333" y2="92"/>
+<text class="fig-small" x="276.667" y="122" text-anchor="middle">180</text>
+<circle class="fig-head fig-head-accent" cx="328.333" cy="92" r="8"><title>snapshot day 210</title></circle>
+<line class="fig-arrow fig-arrow-accent" style="stroke-width:2.5;stroke-dasharray:none" x1="338.333" y1="92" x2="370" y2="92"/>
+<text class="fig-small" x="328.333" y="122" text-anchor="middle">210</text>
+<circle class="fig-head fig-head-accent" cx="380" cy="92" r="8"><title>snapshot day 240</title></circle>
+<line class="fig-arrow fig-arrow-accent" style="stroke-width:2.5;stroke-dasharray:none" x1="390" y1="92" x2="421.667" y2="92"/>
+<text class="fig-small" x="380" y="122" text-anchor="middle">240</text>
+<circle class="fig-head fig-head-alt" cx="431.667" cy="92" r="8"><title>snapshot day 270</title></circle>
+<line class="fig-arrow fig-arrow-alt" style="stroke-width:2.5;stroke-dasharray:none" x1="441.667" y1="92" x2="473.333" y2="92"/>
+<text class="fig-small" x="431.667" y="122" text-anchor="middle">270</text>
+<circle class="fig-head fig-head-alt" cx="483.333" cy="92" r="8"><title>snapshot day 300</title></circle>
+<line class="fig-arrow fig-arrow-alt" style="stroke-width:2.5;stroke-dasharray:none" x1="493.333" y1="92" x2="525" y2="92"/>
+<text class="fig-small" x="483.333" y="122" text-anchor="middle">300</text>
+<circle class="fig-head fig-head-alt" cx="535" cy="92" r="8"><title>snapshot day 330</title></circle>
+<line class="fig-arrow fig-arrow-alt" style="stroke-width:2.5;stroke-dasharray:none" x1="545" y1="92" x2="576.667" y2="92"/>
+<text class="fig-small" x="535" y="122" text-anchor="middle">330</text>
+<circle class="fig-head fig-head-danger" cx="586.667" cy="92" r="8"><title>snapshot day 360</title></circle>
+<line class="fig-arrow fig-arrow-danger" style="stroke-width:2.5;stroke-dasharray:none" x1="596.667" y1="92" x2="628.333" y2="92"/>
+<text class="fig-small" x="586.667" y="122" text-anchor="middle">360</text>
+<circle class="fig-head fig-head-danger" cx="638.333" cy="92" r="8"><title>snapshot day 390</title></circle>
+<line class="fig-arrow fig-arrow-danger" style="stroke-width:2.5;stroke-dasharray:none" x1="648.333" y1="92" x2="680" y2="92"/>
+<text class="fig-small" x="638.333" y="122" text-anchor="middle">390</text>
+<text class="fig-label" x="250.833" y="58" text-anchor="middle">train: learn</text>
+<text class="fig-label fig-label-alt" x="509.167" y="58" text-anchor="middle">validation: choose</text>
+<text class="fig-label fig-label-danger" x="638.333" y="58" text-anchor="middle">test: once</text>
+<text class="fig-small" x="30" y="97" text-anchor="middle">day</text>
+<line class="fig-zone" x1="411.667" y1="38" x2="411.667" y2="140"/>
+<text class="fig-small" x="411.667" y="28" text-anchor="middle">the Classic plan gets dearer on day 270</text>
+<text class="fig-small" x="380" y="176" text-anchor="middle">dot: the day the model runs. line: the 30 days its label has to wait for.</text>
+<text class="fig-text" x="380" y="212" text-anchor="middle">The last training label is known on day 270, just as validation starts.</text>
+</svg>
