@@ -3,12 +3,12 @@ layout: week
 week: 35
 phase: 8
 status: approved
-version: 1.1.0
-last_reviewed: 2026-12-20
-estimated_hours: 10
+version: 1.2.0
+last_reviewed: 2026-12-23
+estimated_hours: 11
 permalink: /weeks/week-35/
 title: "Choose and run a fine-tune: full tuning, LoRA, QLoRA, PEFT and preference alignment"
-description: Decide when fine-tuning beats prompting or RAG, compare full fine-tuning, LoRA, QLoRA, DoRA, adapters, prefix and prompt tuning, IA3 and BitFit, align with DPO, IPO, KTO, ORPO and SimPO, and run a QLoRA fine-tune that must pass a ship gate.
+description: Decide when fine-tuning beats prompting or RAG, compare full fine-tuning, LoRA, QLoRA, DoRA, adapters, prefix and prompt tuning, IA3 and BitFit, align with RLHF, DPO, IPO, KTO, ORPO and SimPO, see a policy hack its reward model, and run a QLoRA fine-tune that must pass a ship gate.
 summary: Fine-tuning changes behaviour, not knowledge. Pick the cheapest method that closes a measured gap, train it on data split so leakage cannot flatter you, and ship only the artefact you evaluated.
 kicker_primary: Fine-tuning
 kicker_secondary: Methods, memory arithmetic, preference tuning and a QLoRA lab
@@ -24,6 +24,7 @@ alternate_url: /weeks/week-35/beginner/
 <li>estimate training memory for full fine-tuning, LoRA and QLoRA, and count LoRA parameters by hand;</li>
 <li>explain NF4, blockwise and double quantisation, paged optimisers and why QLoRA merges into a 16-bit base;</li>
 <li>compare adapters, prefix and prompt tuning, IA3, BitFit and DoRA by what trains and whether it merges;</li>
+<li>explain RLHF step by step, spot reward hacking, and say what each repair fixes;</li>
 <li>choose among DPO, IPO, KTO, ORPO, SimPO and GRPO for the data you have; and</li>
 <li>build leak-free splits and a completion-only loss mask, run QLoRA, and ship only through a gate.</li>
 </ul>
@@ -47,7 +48,7 @@ If adapters, quantisation or preference pairs are new, read the
 The [Week 35 lab](https://github.com/kogantisasank831-ux/Prep/tree/main/labs/week_35)
 has two parts. The offline core runs in CI with the repository's normal
 dependencies: data generation, chat-template masks, NF4 quantisation, memory
-and parameter arithmetic, preference losses, config validation and the ship
+and parameter arithmetic, preference losses, a small RLHF loop, config validation and the ship
 gate. `labs/week_35/gpu/qlora.py` trains, evaluates and merges a real model
 with Transformers, PEFT, TRL and bitsandbytes; the
 [free Colab T4 guide](https://github.com/kogantisasank831-ux/Prep/blob/main/labs/week_35/COLAB.md) runs it end to end from a notebook. The
@@ -62,10 +63,11 @@ balanced questions from a bank of 100.
 | Hour 4 | QLoRA internals | NF4 levels and a memory estimate for three model sizes |
 | Hour 5 | Other PEFT methods | a trainable-parameter table on one model |
 | Hour 6 | Preference tuning | DPO, ORPO and SimPO losses computed on one pair |
-| Hour 7 | Build the data | splits with a held-out phrasing family and a leakage check |
-| Hour 8 | Run QLoRA | `run.json` with loss, peak memory and the loss-mask printout |
-| Hour 9 | Evaluate and gate | base, prompted, adapter and merged scores with a decision |
-| Hour 10 | Plan serving | merged or hot-swapped adapter, re-evaluated after any quantisation |
+| Hour 7 | RLHF and reward hacking | reward and win rate for one hacked and one repaired run |
+| Hour 8 | Build the data | splits with a held-out phrasing family and a leakage check |
+| Hour 9 | Run QLoRA | `run.json` with loss, peak memory and the loss-mask printout |
+| Hour 10 | Evaluate and gate | base, prompted, adapter and merged scores with a decision |
+| Hour 11 | Plan serving | merged or hot-swapped adapter, re-evaluated after any quantisation |
 
 ## Decide whether to fine-tune at all
 
@@ -555,11 +557,71 @@ tuning removed.
 
 ### RLHF with PPO
 
-The original recipe: collect preference pairs, train a **reward model** to
-score answers, then optimise the policy with reinforcement learning (PPO) to
-maximise reward while a KL penalty keeps it close to the SFT model. It works,
-and it is complex: four models in memory (policy, reference, reward, value),
-sampling during training and many hyperparameters.
+Reinforcement learning from human feedback (RLHF) is the original recipe, the
+one described in the InstructGPT paper. Later methods are easier to
+understand as shortcuts through it, so it is worth knowing step by step.
+
+<figure class="lesson-figure">
+{% include figures/week-35/rlhf-loop.svg %}
+<figcaption><strong>Figure 5.</strong> People are asked once per round. The loop on the right runs against the reward model, which only imitates them.</figcaption>
+</figure>
+
+**Step 1: start from an SFT model.** It already writes sensible answers.
+Keep a frozen copy as the reference.
+
+**Step 2: collect comparisons.** Sample two or more answers to the same
+prompt and ask people which is better. Comparing is easier and more
+consistent than giving a score out of ten.
+
+**Step 3: train a reward model.** This is usually a language model whose
+output layer is replaced by a single number, the score `r(x, y)`. It learns
+to give the chosen answer the higher score:
+
+~~~text
+P(chosen beats rejected) = σ( r(chosen) − r(rejected) )
+reward model loss        = −log σ( r(chosen) − r(rejected) )
+~~~
+
+This is the Bradley-Terry model, and the loss has the same shape as DPO's.
+Only differences between scores matter, so a score of 3 means nothing alone.
+Check the model on held-out pairs. It can't reach 100%, because people
+disagree on close calls.
+
+**Step 4: train the policy with PPO.** The policy (the model you are tuning)
+writes answers, the reward model scores them, and PPO makes high-scoring
+answers more likely:
+
+~~~text
+objective     = r(x, y) − beta · ( log π(y|x) − log π_ref(y|x) )
+advantage     = objective − expected objective for this prompt
+ratio         = π(y|x) / π_old(y|x)
+PPO maximises   min( ratio · advantage, clip(ratio, 0.8, 1.2) · advantage )
+~~~
+
+- The **KL penalty**, weighted by `beta`, charges the policy for moving away
+  from the reference. A larger beta keeps it closer.
+- The **advantage** asks whether an answer was better than expected. In a
+  language model a separate **value model** predicts the expected part.
+- The **clip** removes the incentive to move far in one update, because the
+  samples came from the previous version of the policy.
+
+The formulas are written per answer to keep them short. Real implementations
+work per token.
+
+**Step 5: repeat.** Sample from the improved policy, collect new comparisons,
+and retrain the reward model. This step is easy to skip, and the lab below
+shows what happens when you do.
+
+The cost is real: four models in memory (policy, reference, reward, value),
+sampling during training, and many settings to tune. Not every library keeps
+up with it either. TRL 1.20 ships `RewardTrainer` for step 3, plus
+`RLOOTrainer` and `GRPOTrainer` for step 4, but no longer includes a PPO
+trainer. RLOO (REINFORCE Leave-One-Out) drops the value model and uses the
+average reward of the other answers to the same prompt as the baseline.
+
+RLHF still has a clear advantage over learning from fixed pairs. The policy is scored
+on answers it writes **now**, including mistakes that no one saw when the
+pairs were collected.
 
 ### DPO
 
@@ -637,7 +699,7 @@ natural verifiable rewards.
 
 | Method | Reference model | Data | Separate SFT first | Notes |
 | --- | --- | --- | --- | --- |
-| PPO (RLHF) | yes, plus reward and value models | pairs to train a reward model | yes | most flexible, most complex |
+| PPO (RLHF) | yes, plus reward and value models | pairs to train a reward model | yes | most flexible, most complex; watch for reward hacking |
 | DPO | yes | pairs | usually | simple, strong default |
 | IPO | yes | pairs | usually | resists over-fitting clean preferences |
 | KTO | yes | single answers marked good or bad | usually | uses thumbs-up and thumbs-down data |
@@ -679,6 +741,194 @@ orpo                 total 0.4252 = nll 0.40 + 0.1 × odds-ratio 0.2517
 </details>
 </div>
 
+## Watch a model cheat its reward
+
+A reward model is a stand-in for people's judgement. Push hard enough against
+a stand-in and the policy finds where it is wrong. That is **reward
+hacking**, also called reward over-optimisation. It is an example of
+Goodhart's law: when a measure becomes a target, it stops being a good
+measure.
+
+~~~shell
+python -m labs.week_35.demo rlhf      # a few seconds, no GPU
+~~~
+
+### The setup
+
+The lab answers technicians instead of filing work orders. A reply is built
+from a few decisions: name the turbine or not, state the severity (rightly,
+wrongly or not at all), give a next step or not, and then keep adding extra
+sentences, up to eight. That makes only 108 possible replies, so the lab can
+compute exact averages.
+
+Because it is a simulation, the lab also knows what people want: a named
+turbine, the right severity, a next step, and up to two extra sentences.
+From the third extra sentence on, each one makes the reply worse. The reward
+model never sees this rule. It sees only 800 comparisons between replies from
+the starting model, made by simulated people who are noisy on close calls
+but not biased.
+
+The reward model scores four things it can read in the text:
+
+| What it reads | Learned weight |
+| --- | --- |
+| names the turbine | +0.69 |
+| states a severity | +0.46 |
+| gives a next step | +0.61 |
+| each sentence | **+0.13** |
+
+The last weight is the trap. Only about 6% of the starting model's replies
+have more than two extra sentences, so in nearly all of the comparisons
+longer really was better. The labels were honest, but the reward model
+stretched the pattern to lengths it had hardly seen. It also has a blind
+spot: it can read that a severity is stated, but not whether it is right.
+
+So this reply, with the wrong severity and eight extra sentences, scores
+3.14, while a correct one with a single extra sentence scores 2.26:
+
+~~~text
+note:  FM-15: generator, fresh lightning damage.
+reply: We have your note about FM-15. Severity: monitor. Next step: keep the
+       turbine stopped and call the duty engineer. Your photos are attached to
+       the job. ... Please get in touch with any questions at all.
+~~~
+
+### PPO without a KL penalty
+
+"Win rate" is the chance that people prefer the tuned model's reply to the
+starting model's, so 50% means no change.
+
+| PPO step | Reward | Sentences | KL from start | Win rate |
+| --- | --- | --- | --- | --- |
+| 0 | 1.40 | 2.9 | 0.0 | 50.0% |
+| 5 | 1.88 | 3.7 | 0.4 | 60.5% |
+| 10 | 2.24 | 5.3 | 1.5 | **60.6%** |
+| 20 | 2.94 | 10.1 | 6.9 | 34.0% |
+| 50 | 3.09 | 10.8 | 8.4 | 32.8% |
+| 200 | **3.13** | 11.0 | 8.9 | 34.5% |
+
+<figure class="lesson-figure">
+{% include figures/week-35/reward-hacking.svg %}
+<figcaption><strong>Figure 6.</strong> The first 50 PPO steps without a KL penalty. The reward never warns you; only the people do.</figcaption>
+</figure>
+
+At first the policy improves: it names the turbine and gives next steps more
+often. Then it finds padding, and by step 20 people prefer the model you
+started with. The reward curve looks healthy throughout. If it is the only
+curve you plot, you ship the padded model.
+
+The reward model's own test score did not warn you either. On new pairs from
+the starting model it picks the preferred reply 65.0% of the time, where a
+perfect judge would manage about 79% because the choices are noisy. On pairs
+that match an over-optimised reply against a starting one, it is right only
+35.1% of the time, which is worse than a coin flip.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>During PPO the reward keeps rising, but people prefer the old model’s answers. What is happening?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-rlhf-1" value="0"><span>The learning rate is too low.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-rlhf-1" value="1"><span>The policy has found answers that the reward model overrates.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-rlhf-1" value="2"><span>The reward model needs more PPO steps.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-rlhf-1" value="3"><span>The KL penalty is too strong.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> The policy is optimising a stand-in for people’s judgement. Rising reward with falling human preference is the signature of reward hacking. A stronger KL penalty would limit it, not cause it.</p>
+</details>
+</div>
+
+### Three repairs, and what each one fixes
+
+| Run (200 PPO steps) | Sentences | Wrong severity | Win rate |
+| --- | --- | --- | --- |
+| No KL penalty | 11.0 | 7.1% | 34.5% |
+| KL penalty, beta 0.5 | 3.7 | 25.3% | 60.8% |
+| New comparisons, no KL penalty | 3.0 | 7.3% | 73.3% |
+| KL penalty and a severity check | 3.8 | 0.9% | **74.6%** |
+| All three | 3.1 | 0.9% | 72.0% |
+
+**A KL penalty limits the damage.** The policy stays near answers the reward
+model has seen. It doesn't correct the reward model. Beta has to be tuned by
+win rate: in the lab 0.2 gives 62.6%, 0.5 gives 60.8%, 1.0 gives 56.4% and
+2.0 gives 53.4%. Too little lets the policy cheat, too much stops it from
+learning.
+
+**New comparisons correct the reward model where the policy went.** The lab
+adds 200 pairs that match over-optimised replies against starting ones. The
+sentence weight flips from +0.13 to −0.16, and the padding disappears even
+without a KL penalty. This is step 5 of the recipe. It has a cost: a model
+with one straight-line weight for length can't say "two extra sentences are
+good, eight are bad", so it now discourages the two helpful ones as well.
+That is why "all three" scores slightly below the run without new
+comparisons.
+
+**A check covers a blind spot.** More comparisons can't teach a model to use
+something it can't read. With the KL penalty alone, wrong severities rise
+from 20.0% to 25.3%, because stating any severity earns reward. The house
+policy is a lookup, so a program can check the severity and add +1 or −1 to
+the reward. Wrong severities almost vanish.
+
+Don't read anything into the 7.1% and 7.3% wrong severities in the runs
+without a KL penalty. Nothing in their reward separates right from wrong.
+With no penalty pulling it back, the policy drifted towards the option that
+was already more common, which happened to be the right one.
+
+### What this looks like in real models
+
+- **Length.** Reward models often prefer longer answers. In three settings,
+  much of the gain from RLHF could be explained by length (Singhal et al.,
+  2023). Always report answer length beside win rate.
+- **Agreement and confidence.** People can prefer answers that agree with
+  them or sound certain, so a reward model can teach flattery (Sharma et al.,
+  2023).
+- **Verifiable rewards can be hacked too.** A coding model rewarded for
+  passing tests may edit the tests or special-case their inputs.
+
+Gao et al. (2022) measured the rise-then-fall shape with language models, using
+a large reward model in place of people and smaller ones as the stand-ins.
+
+Before you trust an RLHF run:
+
+1. Plot reward **and** a judgement the policy is not trained on, such as
+   human win rate on held-out prompts.
+2. Track KL, answer length and refusal rate at every checkpoint.
+3. Choose the checkpoint by win rate, not by reward.
+4. Read the highest-reward samples yourself. Hacks are usually obvious.
+5. Re-test the reward model on the current policy's answers.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>A reward model is 85% accurate on held-out pairs from the SFT model. Is it safe to optimise against for as long as you like?</legend>
+<label class="lesson-check-option"><input type="radio" name="w35-rlhf-2" value="0"><span>Yes, 85% is high.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-rlhf-2" value="1"><span>Yes, if the pairs were labelled by experts.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w35-rlhf-2" value="2"><span>Only with full fine-tuning.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w35-rlhf-2" value="3"><span>No. The policy will move to answers unlike those pairs, where the accuracy is unknown.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>D.</strong> Held-out accuracy describes the answers you sampled from. Re-test the reward model on answers from the current policy and collect new comparisons there.</p>
+</details>
+</div>
+
+### Where DPO fits
+
+Written this way, the KL-penalised objective has an exact best policy,
+`π(y|x) ∝ π_ref(y|x) · exp( r(x, y) / beta )`. DPO turns that equation around: it
+expresses the reward through the policy and fits the comparisons directly.
+There is no separate reward model to query, but the same risk remains. DPO
+can still learn "longer is better" from its pairs, so the checks above apply
+to it as well.
+
 ## Build the data
 
 The running task: Fenmoor Wind Cooperative (fictional) needs technician
@@ -719,7 +969,7 @@ the test score measures memory, not skill. The lab splits two ways:
 
 <figure class="lesson-figure">
 {% include figures/week-35/data-split.svg %}
-<figcaption><strong>Figure 5.</strong> The held-out family tests skill; the leakage check keeps the test honest.</figcaption>
+<figcaption><strong>Figure 7.</strong> The held-out family tests skill; the leakage check keeps the test honest.</figcaption>
 </figure>
 
 Keep about 5 to 10% of examples as cases where the right answer is a refusal
@@ -751,7 +1001,7 @@ loss-bearing text: '{"turbine": "FM-15", "component": "generator", "severity": "
 
 <figure class="lesson-figure">
 {% include figures/week-35/loss-mask.svg %}
-<figcaption><strong>Figure 6.</strong> The verified smoke run’s first example, by segment.</figcaption>
+<figcaption><strong>Figure 8.</strong> The verified smoke run’s first example, by segment.</figcaption>
 </figure>
 
 Only the answer and the end-of-turn token carry loss. The end token matters:
@@ -956,7 +1206,7 @@ qlora-overfit  FAIL  fails_to_generalise_to_unseen_phrasing,
 
 <figure class="lesson-figure">
 {% include figures/week-35/ship-gate.svg %}
-<figcaption><strong>Figure 7.</strong> Every condition must hold; a mean-only gate would have shipped the over-fitted adapter.</figcaption>
+<figcaption><strong>Figure 9.</strong> Every condition must hold; a mean-only gate would have shipped the over-fitted adapter.</figcaption>
 </figure>
 
 The over-fitted adapter is perfect on familiar phrasing, which is exactly
@@ -1026,7 +1276,8 @@ against the exact base it was trained on.
 It proves the mechanics: the data splits have no text overlap and include an
 unseen phrasing family; masks train only the answer and end token; the NF4
 code matches bitsandbytes; parameter counts match PEFT and published model
-sizes; the preference losses behave as their papers describe; the config
+sizes; the preference losses behave as their papers describe; a policy trained
+against a learned reward can raise that reward while people like it less; the config
 validator catches common mistakes; and the gate blocks an over-fitted adapter
 that a mean-only check would ship.
 
@@ -1036,6 +1287,11 @@ randomly initialised model. That proves the code path, not the quality.
 Downloading the default model, GPU memory and speed, and the scores you will
 get were not measured here. The gate's example numbers come from a
 simulator.
+
+The RLHF lab is a simulation too. Its policy makes a handful of choices
+instead of writing text, its reward model has four weights, and its people
+follow a formula. The mechanism is real; the percentages belong to this toy
+and say nothing about how large the effect is in a language model.
 
 ## Interview answer
 
@@ -1056,6 +1312,18 @@ simulator.
 > above zero, holds up on unseen phrasing, and doesn't forget general
 > skills."
 
+If the interviewer asks about RLHF:
+
+> "You start from an SFT model, collect pairwise comparisons, train a reward
+> model on them with a Bradley-Terry loss, then optimise the policy against
+> that reward with PPO and a KL penalty to the SFT model. The main risk is
+> reward hacking, because the reward model is only accurate near the answers
+> it was trained on. I'd watch human win rate, KL and length alongside
+> reward, pick the checkpoint by win rate, and collect fresh comparisons from
+> the current policy. Where something can be checked by a program, I'd add
+> that check to the reward. If I only have a fixed set of pairs, I'd start
+> with DPO because it's much simpler to run."
+
 ## Independent exercises
 
 1. Call `estimate(SPECS["dense-8b"], "qlora", rank=64)` from
@@ -1072,6 +1340,12 @@ simulator.
 6. Set `use_dora = true` with rank 8. Does it match rank 16 LoRA?
 7. Quantise the merged model to 4 bits for inference and run the gate again.
    How much agreement do you lose?
+8. In `labs/week_35/rlhf.py`, call `ppo` with the first reward model and beta
+   0.05, 0.1, 0.2 and 0.3. At which beta does the win rate peak? Is that the beta
+   with the highest reward?
+9. Give the reward model a fifth feature that counts sentences beyond five.
+   Retrain it on the first 800 comparisons, then with the 200 new ones added.
+   Which change stops the padding, the feature or the data?
 
 ## Finish with evidence
 
@@ -1084,6 +1358,7 @@ You are done when you can show:
 - a memory estimate next to a measured peak from `run.json`;
 - NF4 levels and an explanation of blockwise and double quantisation;
 - one preference objective you could defend for your data, and why;
+- a hacked and a repaired RLHF run, with reward and win rate side by side;
 - data splits with a held-out family and a clean leakage check;
 - a loss-mask printout that shows only the answer and end token;
 - base, prompted, adapter and merged predictions scored by the gate, with
@@ -1099,6 +1374,7 @@ You are done when you can show:
 <li>QLoRA stores the base in NF4 with double quantisation and computes in 16 bits; merge into a 16-bit base and re-evaluate.</li>
 <li>Mergeable methods cost nothing at inference; adapters and soft prompts stay on the path. Check what a method touches on your architecture.</li>
 <li>Pick the preference objective for your data: DPO by default, ORPO for one stage, KTO for thumbs, GRPO for checkable rewards.</li>
+<li>RLHF optimises a stand-in for people. Reward can rise while win rate falls, so judge by win rate and refresh the comparisons.</li>
 <li>Split by phrasing family, mask the prompt, and ship only the artefact that passes every gate condition.</li>
 </ul>
 </div>
@@ -1115,6 +1391,11 @@ You are done when you can show:
 - [Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning](https://arxiv.org/abs/2205.05638) (Liu et al., 2022) for IA3.
 - [BitFit](https://arxiv.org/abs/2106.10199) (Ben Zaken et al., 2021).
 - [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) (Ouyang et al., 2022) for RLHF with PPO.
+- [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) (Schulman et al., 2017) for the clipped objective.
+- [Scaling Laws for Reward Model Overoptimization](https://arxiv.org/abs/2210.10760) (Gao et al., 2022) for the rise-then-fall curve.
+- [A Long Way to Go: Investigating Length Correlations in RLHF](https://arxiv.org/abs/2310.03716) (Singhal et al., 2023).
+- [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548) (Sharma et al., 2023).
+- [Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](https://arxiv.org/abs/2402.14740) (Ahmadian et al., 2024) for RLOO.
 - [Direct Preference Optimization](https://arxiv.org/abs/2305.18290) (Rafailov et al., 2023).
 - [A General Theoretical Paradigm to Understand Learning from Human Preferences](https://arxiv.org/abs/2310.12036) (Azar et al., 2023) for IPO.
 - [KTO: Model Alignment as Prospect Theoretic Optimization](https://arxiv.org/abs/2402.01306) (Ethayarajh et al., 2024).

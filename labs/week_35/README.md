@@ -12,6 +12,7 @@ python -m labs.week_35.demo memory                   # full vs LoRA vs QLoRA mem
 python -m labs.week_35.demo methods                  # trainable parameters per PEFT method
 python -m labs.week_35.demo nf4                      # NF4 levels and quantisation error
 python -m labs.week_35.demo preference               # DPO, IPO, SimPO, ORPO, KTO losses
+python -m labs.week_35.demo rlhf                     # reward model, PPO and reward hacking
 python -m labs.week_35.demo config                   # validate qlora.toml against the data
 python -m labs.week_35.demo gate                     # ship gate on simulated predictions
 python -m pytest tests/test_week35_finetuning.py -q
@@ -19,6 +20,11 @@ python -m pytest tests/test_week35_finetuning.py -q
 
 `gate` uses simulated predictions to show how the decision works. They are
 not results; replace them with your own.
+
+`rlhf` is a simulation: a toy policy, a four-weight reward model and people who
+follow a formula. It shows how reward hacking happens and what each repair
+does. Its percentages are not measurements of a language model. The code is in
+`rlhf.py`.
 
 ## Real QLoRA run (GPU)
 

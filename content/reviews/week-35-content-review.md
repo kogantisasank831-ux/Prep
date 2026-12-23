@@ -75,3 +75,20 @@ lessons, bank and lab outputs; one can be run on request.
   config: the whole pipeline against the tiny local model. Not verified: a
   real T4 run, the model download, and the guide's time and memory
   estimates.
+
+## Revision 1.2.0 (2026-12-23): RLHF and reward hacking
+
+- The owner asked for a fuller RLHF section with a small lab. Production page
+  1.2.0 expands "RLHF with PPO" and adds "Watch a model cheat its reward" with
+  two diagrams and two quick checks. Beginner page 1.1.0 adds a matching
+  section. Estimated time goes from 10 to 11 hours on both.
+- `labs/week_35/rlhf.py` and `demo rlhf` are new and run in `demo smoke`. The
+  numbers quoted in the lessons are locked in `tests/test_week35_finetuning.py`,
+  which also checks the rise-then-fall shape with another seed.
+- The lab is a simulation with a toy policy. No reward model or RLHF run on a
+  language model was made, and both lessons say so or call it a simulation.
+- TRL 1.20 was inspected from its PyPI wheel: it contains `RewardTrainer`,
+  `RLOOTrainer` and `GRPOTrainer`, and no PPO trainer.
+- The 100-question assessment bank is unchanged, so it has no reward-hacking
+  questions.
+- No independent model review was run.
