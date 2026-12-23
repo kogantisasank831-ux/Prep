@@ -1,0 +1,3195 @@
+{
+  "schema_version": 1,
+  "week": 47,
+  "version": "1.0.0",
+  "title": "Machine learning interviews, part 2: random forest against gradient boosting",
+  "source_lesson": "/weeks/week-47/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W47-Q001",
+      "type": "single",
+      "topic": "Trees",
+      "difficulty": "foundation",
+      "prompt": "What does a decision tree look for when it chooses a question?",
+      "explanation": "It compares every cut and keeps the one that separates the classes best.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The feature that comes first in the table"
+        },
+        {
+          "id": "o2",
+          "text": "The split that gives two groups of equal size"
+        },
+        {
+          "id": "o3",
+          "text": "The feature with the largest numbers in it"
+        },
+        {
+          "id": "o4",
+          "text": "The split that leaves the purest groups"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q002",
+      "type": "single",
+      "topic": "Trees",
+      "difficulty": "foundation",
+      "prompt": "What is overfitting?",
+      "explanation": "An overfitted model does very well on old rows and badly on new ones.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Training on too many computers at once"
+        },
+        {
+          "id": "o2",
+          "text": "Learning details that do not repeat in new data"
+        },
+        {
+          "id": "o3",
+          "text": "Using too few features to describe the rows"
+        },
+        {
+          "id": "o4",
+          "text": "Predicting the same value for every row"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q003",
+      "type": "single",
+      "topic": "Forests",
+      "difficulty": "foundation",
+      "prompt": "How does a random forest combine its trees?",
+      "explanation": "Averaging lets the different mistakes of the trees cancel out.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It uses only the tree that scored best"
+        },
+        {
+          "id": "o2",
+          "text": "It adds corrections, one tree after another"
+        },
+        {
+          "id": "o3",
+          "text": "It asks the last tree to decide"
+        },
+        {
+          "id": "o4",
+          "text": "It averages their predictions"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q004",
+      "type": "single",
+      "topic": "Boosting",
+      "difficulty": "foundation",
+      "prompt": "What does each new tree in boosting learn from?",
+      "explanation": "Each tree is fitted to what the trees before it got wrong.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The mistakes that are still left"
+        },
+        {
+          "id": "o2",
+          "text": "The average answer of a random forest"
+        },
+        {
+          "id": "o3",
+          "text": "A fresh random sample of the features only"
+        },
+        {
+          "id": "o4",
+          "text": "The rows that were left out for testing"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W47-Q005",
+      "type": "single",
+      "topic": "Boosting",
+      "difficulty": "foundation",
+      "prompt": "What does the learning rate control?",
+      "explanation": "Each tree is multiplied by the learning rate before it is added.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "How often the model is retrained in production"
+        },
+        {
+          "id": "o2",
+          "text": "The share of features each split may use"
+        },
+        {
+          "id": "o3",
+          "text": "The size of each correction"
+        },
+        {
+          "id": "o4",
+          "text": "The number of rows in each tree's sample"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q006",
+      "type": "single",
+      "topic": "Fraud",
+      "difficulty": "foundation",
+      "prompt": "Why is accuracy a poor metric when under 1% of payments are fraud?",
+      "explanation": "A model that finds no fraud at all would look excellent.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It needs the exact amount of every payment"
+        },
+        {
+          "id": "o2",
+          "text": "Approving everything scores over 99%"
+        },
+        {
+          "id": "o3",
+          "text": "It can only be used with decision trees"
+        },
+        {
+          "id": "o4",
+          "text": "It takes too long to calculate on many rows"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q007",
+      "type": "single",
+      "topic": "Forests",
+      "difficulty": "foundation",
+      "prompt": "What is bagging?",
+      "explanation": "Bagging makes the trees differ, so that averaging helps.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Training each tree on a random sample drawn with replacement"
+        },
+        {
+          "id": "o2",
+          "text": "Packing rare categories into one larger group"
+        },
+        {
+          "id": "o3",
+          "text": "Removing the trees that disagree with the others"
+        },
+        {
+          "id": "o4",
+          "text": "Sorting rows into bags of the same class before training"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W47-Q008",
+      "type": "single",
+      "topic": "Trees",
+      "difficulty": "foundation",
+      "prompt": "Why do trees not need scaled features?",
+      "explanation": "Doubling every value moves the cut point and leaves the same groups.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Trees scale every feature inside each leaf"
+        },
+        {
+          "id": "o2",
+          "text": "Trees can only use yes-or-no features"
+        },
+        {
+          "id": "o3",
+          "text": "Only the order of values matters for a cut"
+        },
+        {
+          "id": "o4",
+          "text": "Scaling is done later by the averaging step"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q009",
+      "type": "single",
+      "topic": "Imbalance",
+      "difficulty": "foundation",
+      "prompt": "When should you copy or resample rare rows?",
+      "explanation": "Copies made before the split end up on both sides.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Before the split, so that both parts are balanced"
+        },
+        {
+          "id": "o2",
+          "text": "After the split, in the training part only"
+        },
+        {
+          "id": "o3",
+          "text": "After training, on the rows the model got wrong"
+        },
+        {
+          "id": "o4",
+          "text": "Only in the test set, to make the score stable"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q010",
+      "type": "single",
+      "topic": "Validation",
+      "difficulty": "foundation",
+      "prompt": "Why does the lab leave seven days empty between training and validation?",
+      "explanation": "On the first validation day, the labels of the past week would not be known.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The models need a week to train"
+        },
+        {
+          "id": "o2",
+          "text": "Fraud takes about a week to be confirmed"
+        },
+        {
+          "id": "o3",
+          "text": "Cards are replaced every seven days"
+        },
+        {
+          "id": "o4",
+          "text": "Weekends have to be left out of the data"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q011",
+      "type": "single",
+      "topic": "Trees",
+      "difficulty": "applied",
+      "prompt": "A group has 10 payments and 1 is fraud. What is its Gini impurity, 2p(1 − p)?",
+      "explanation": "The share of fraud is 0.1, so impurity is 2 × 0.1 × 0.9 = 0.18.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "0.10"
+        },
+        {
+          "id": "o2",
+          "text": "0.09"
+        },
+        {
+          "id": "o3",
+          "text": "0.18"
+        },
+        {
+          "id": "o4",
+          "text": "0.90"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q012",
+      "type": "single",
+      "topic": "Forests",
+      "difficulty": "applied",
+      "prompt": "Letting each split choose from only 3 features made single trees worse. What happened to the forest?",
+      "explanation": "The forest rose from 0.606 to 0.638, while single trees fell from 0.246 to 0.224.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It overfitted after the first 20 trees"
+        },
+        {
+          "id": "o2",
+          "text": "It did not change, because averaging hides it"
+        },
+        {
+          "id": "o3",
+          "text": "It got worse by about the same amount"
+        },
+        {
+          "id": "o4",
+          "text": "It got better, because the trees agreed less"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q013",
+      "type": "single",
+      "topic": "Forests",
+      "difficulty": "applied",
+      "prompt": "You go from 300 to 3,000 trees in a random forest. What should you expect?",
+      "explanation": "The average settles down after enough trees.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A score that is about ten times better"
+        },
+        {
+          "id": "o2",
+          "text": "Severe overfitting, as with boosting"
+        },
+        {
+          "id": "o3",
+          "text": "A model that ignores the rare class"
+        },
+        {
+          "id": "o4",
+          "text": "Nearly the same score at about ten times the cost"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q014",
+      "type": "single",
+      "topic": "Boosting",
+      "difficulty": "applied",
+      "prompt": "At a learning rate of 0.05, past scores kept rising while future scores fell after 400 rounds. What is this?",
+      "explanation": "The later rounds fit details of the old data.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Overfitting"
+        },
+        {
+          "id": "o2",
+          "text": "Label delay"
+        },
+        {
+          "id": "o3",
+          "text": "Data leakage"
+        },
+        {
+          "id": "o4",
+          "text": "Underfitting"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W47-Q015",
+      "type": "single",
+      "topic": "Boosting",
+      "difficulty": "applied",
+      "prompt": "At a rate of 0.3 with no penalty, the score collapsed on past data as well. What is the likely cause?",
+      "explanation": "Overfitting would improve the past score. Here some leaf steps divide by a tiny number.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Too many rows were used to fit each of the trees"
+        },
+        {
+          "id": "o2",
+          "text": "Huge steps in leaves whose predicted risk is near zero"
+        },
+        {
+          "id": "o3",
+          "text": "The model had learned the training rows by heart"
+        },
+        {
+          "id": "o4",
+          "text": "The validation weeks were not in time order"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q016",
+      "type": "single",
+      "topic": "Boosting",
+      "difficulty": "applied",
+      "prompt": "What fixed that collapse in the lab?",
+      "explanation": "The penalty adds to the bottom of the fraction, so no step can become enormous.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Removing the logistic regression baseline"
+        },
+        {
+          "id": "o2",
+          "text": "Copying the fraud rows 20 times"
+        },
+        {
+          "id": "o3",
+          "text": "Doubling the number of rounds"
+        },
+        {
+          "id": "o4",
+          "text": "An L2 penalty on the leaf values"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q017",
+      "type": "single",
+      "topic": "Comparison",
+      "difficulty": "applied",
+      "prompt": "Default boosting minus forest is −0.008, with an interval of −0.042 to +0.022. What do you conclude?",
+      "explanation": "Zero is well inside the interval, so choose on other grounds.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The data cannot separate them"
+        },
+        {
+          "id": "o2",
+          "text": "The interval is too narrow to be useful"
+        },
+        {
+          "id": "o3",
+          "text": "The forest is clearly the better model"
+        },
+        {
+          "id": "o4",
+          "text": "Boosting is clearly the better model"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W47-Q018",
+      "type": "single",
+      "topic": "Comparison",
+      "difficulty": "applied",
+      "prompt": "Logistic regression beat boosted trees on churn and lost badly on fraud. Why?",
+      "explanation": "Trees find \"and\" conditions. The churn causes simply added up.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Fraud has fewer rows than churn in these labs"
+        },
+        {
+          "id": "o2",
+          "text": "Logistic regression cannot predict rare events"
+        },
+        {
+          "id": "o3",
+          "text": "Churn has no numeric features to work with"
+        },
+        {
+          "id": "o4",
+          "text": "Fraud here depends on combinations of features"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q019",
+      "type": "single",
+      "topic": "Comparison",
+      "difficulty": "applied",
+      "prompt": "You tune boosting for a day and leave the forest at its defaults. What is wrong?",
+      "explanation": "Give both the same chance before you name a winner.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Forests cannot be tuned in any useful way"
+        },
+        {
+          "id": "o2",
+          "text": "The comparison favours the model you tuned"
+        },
+        {
+          "id": "o3",
+          "text": "Tuning always makes boosting overfit"
+        },
+        {
+          "id": "o4",
+          "text": "Defaults are not allowed in a real benchmark"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q020",
+      "type": "single",
+      "topic": "Validation",
+      "difficulty": "applied",
+      "prompt": "Tuning gave two settings 0.719 and 0.718, while single weeks ranged from 0.65 to 0.81. What follows?",
+      "explanation": "A gap of 0.001 is nothing next to differences between weeks.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The two settings are tied"
+        },
+        {
+          "id": "o2",
+          "text": "The model should be tuned on the test weeks"
+        },
+        {
+          "id": "o3",
+          "text": "The first setting is a real discovery"
+        },
+        {
+          "id": "o4",
+          "text": "Weeks should be removed until they agree"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W47-Q021",
+      "type": "single",
+      "topic": "Imbalance",
+      "difficulty": "applied",
+      "prompt": "What did class weights do to the tuned boosting model in the lab?",
+      "explanation": "Average precision was 0.726 against 0.727, and the mean risk was 11.7% against 0.8%.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Kept the ranking and made risks about 14 times too high"
+        },
+        {
+          "id": "o2",
+          "text": "Lowered every risk to below one in a thousand"
+        },
+        {
+          "id": "o3",
+          "text": "Raised average precision by about a tenth of a point"
+        },
+        {
+          "id": "o4",
+          "text": "Stopped the model from finding any fraud"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W47-Q022",
+      "type": "single",
+      "topic": "Imbalance",
+      "difficulty": "applied",
+      "prompt": "Fraud rows are copied 20 times and the table is then split at random. The score is 0.999. Why?",
+      "explanation": "The model is tested on rows that it has already seen.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Copies of the same payment are on both sides"
+        },
+        {
+          "id": "o2",
+          "text": "Random splits are always better than time splits"
+        },
+        {
+          "id": "o3",
+          "text": "Twenty is the ideal number of copies here"
+        },
+        {
+          "id": "o4",
+          "text": "Boosting works perfectly on balanced data"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W47-Q023",
+      "type": "single",
+      "topic": "Importance",
+      "difficulty": "applied",
+      "prompt": "Random noise ranked above \"online\" in the built-in importance. Why?",
+      "explanation": "Built-in importance counts gains on the training data and favours columns with many values.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Noise has many values, so deep trees find cuts that seem useful"
+        },
+        {
+          "id": "o2",
+          "text": "Online payments have nothing at all to do with fraud here"
+        },
+        {
+          "id": "o3",
+          "text": "The noise column was a copy of the label by mistake"
+        },
+        {
+          "id": "o4",
+          "text": "The forest had too few trees to measure importance"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W47-Q024",
+      "type": "single",
+      "topic": "Importance",
+      "difficulty": "applied",
+      "prompt": "`amount` scores almost nothing when shuffled on later data. What is the most likely reason?",
+      "explanation": "When features overlap, the model leans on the other one.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The amount was removed before the model was trained"
+        },
+        {
+          "id": "o2",
+          "text": "Amounts are not recorded for most online payments"
+        },
+        {
+          "id": "o3",
+          "text": "`times_usual` carries much of the same information"
+        },
+        {
+          "id": "o4",
+          "text": "Shuffling always gives numeric columns a low score"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q025",
+      "type": "single",
+      "topic": "Trees",
+      "difficulty": "applied",
+      "prompt": "A forest is trained on sales that grow to 340. What does it predict a year later, when sales are 460?",
+      "explanation": "A tree answers with averages of values it has seen, so it cannot go past them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "About 0"
+        },
+        {
+          "id": "o2",
+          "text": "About 460"
+        },
+        {
+          "id": "o3",
+          "text": "About 337"
+        },
+        {
+          "id": "o4",
+          "text": "About 400"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q026",
+      "type": "single",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "A new scam starts this week and labels take a week. Why does retraining tonight not help?",
+      "explanation": "A model can't learn a pattern that is missing from its labelled data.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Retraining always takes more than a week"
+        },
+        {
+          "id": "o2",
+          "text": "The new scam is too similar to the old ones"
+        },
+        {
+          "id": "o3",
+          "text": "No confirmed example of the scam exists yet"
+        },
+        {
+          "id": "o4",
+          "text": "The model already has too many trees"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q027",
+      "type": "single",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "Which signal could warn you of a new kind of fraud before labels arrive?",
+      "explanation": "The other three need labels, or look at the past.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The Brier score for today"
+        },
+        {
+          "id": "o2",
+          "text": "An unusual rise in gift card payments"
+        },
+        {
+          "id": "o3",
+          "text": "The recall on last month's frauds"
+        },
+        {
+          "id": "o4",
+          "text": "The average precision for this week"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q028",
+      "type": "single",
+      "topic": "Fraud",
+      "difficulty": "applied",
+      "prompt": "Reviewers open only what the model flags. What problem builds up?",
+      "explanation": "A small random sample of reviews shows what the model misses.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reviewers open too many payments to learn anything from"
+        },
+        {
+          "id": "o2",
+          "text": "Missed fraud is never found, so labels copy the model's blind spots"
+        },
+        {
+          "id": "o3",
+          "text": "The model's scores slowly drift down to zero"
+        },
+        {
+          "id": "o4",
+          "text": "The training data ends up with too much fraud"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q029",
+      "type": "single",
+      "topic": "Interview",
+      "difficulty": "applied",
+      "prompt": "Which is the best short case for choosing a random forest?",
+      "explanation": "In the lab, its defaults matched untuned boosting and could not be improved by the small search.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It always beats boosting on tables"
+        },
+        {
+          "id": "o2",
+          "text": "It gives each feature one clear weight"
+        },
+        {
+          "id": "o3",
+          "text": "Strong results with little tuning"
+        },
+        {
+          "id": "o4",
+          "text": "It can predict beyond the training range"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q030",
+      "type": "single",
+      "topic": "Explanation",
+      "difficulty": "applied",
+      "prompt": "What does a SHAP value for one payment tell you?",
+      "explanation": "SHAP explains the model's output. It is not proof of cause.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "How rare this value is in the data"
+        },
+        {
+          "id": "o2",
+          "text": "How likely the label is to be wrong"
+        },
+        {
+          "id": "o3",
+          "text": "Whether the feature caused the fraud"
+        },
+        {
+          "id": "o4",
+          "text": "How much a feature moved this prediction"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q031",
+      "type": "multiple",
+      "topic": "Forests",
+      "difficulty": "foundation",
+      "prompt": "Which make the trees in a random forest differ?",
+      "explanation": "The other ideas belong to boosting, or have nothing to do with it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A random sample of rows for each tree"
+        },
+        {
+          "id": "o2",
+          "text": "A random choice of features at each split"
+        },
+        {
+          "id": "o3",
+          "text": "A lower learning rate"
+        },
+        {
+          "id": "o4",
+          "text": "Fitting each tree to the last tree's mistakes"
+        },
+        {
+          "id": "o5",
+          "text": "Sorting the rows by time"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q032",
+      "type": "multiple",
+      "topic": "Trees",
+      "difficulty": "foundation",
+      "prompt": "Which are strengths of decision trees?",
+      "explanation": "Instability, overfitting and flat predictions are their weaknesses.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They are stable when the data changes"
+        },
+        {
+          "id": "o2",
+          "text": "They continue trends into the future"
+        },
+        {
+          "id": "o3",
+          "text": "They never overfit"
+        },
+        {
+          "id": "o4",
+          "text": "They don't need scaling"
+        },
+        {
+          "id": "o5",
+          "text": "They find combinations of conditions"
+        }
+      ],
+      "correct": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q033",
+      "type": "multiple",
+      "topic": "Boosting",
+      "difficulty": "foundation",
+      "prompt": "Which statements about boosting are true?",
+      "explanation": "The last two describe a random forest.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A lower learning rate needs more rounds"
+        },
+        {
+          "id": "o2",
+          "text": "More trees are always safe"
+        },
+        {
+          "id": "o3",
+          "text": "Trees are built one after another"
+        },
+        {
+          "id": "o4",
+          "text": "Too many rounds can overfit"
+        },
+        {
+          "id": "o5",
+          "text": "Each tree is trained without knowing the others"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q034",
+      "type": "multiple",
+      "topic": "Fraud",
+      "difficulty": "foundation",
+      "prompt": "Which suit a team that can review 40 payments a day?",
+      "explanation": "Measure the payments that the team will really open.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The number of trees"
+        },
+        {
+          "id": "o2",
+          "text": "Accuracy over all payments"
+        },
+        {
+          "id": "o3",
+          "text": "Fraud caught in the top 40 each day"
+        },
+        {
+          "id": "o4",
+          "text": "The training score"
+        },
+        {
+          "id": "o5",
+          "text": "Precision in the top 40 each day"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q035",
+      "type": "multiple",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Which are methods that combine many trees?",
+      "explanation": "Logistic regression and min-max scaling involve no trees.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Random forest"
+        },
+        {
+          "id": "o2",
+          "text": "Gradient boosting"
+        },
+        {
+          "id": "o3",
+          "text": "Logistic regression"
+        },
+        {
+          "id": "o4",
+          "text": "Bagging"
+        },
+        {
+          "id": "o5",
+          "text": "Min-max scaling"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q036",
+      "type": "multiple",
+      "topic": "Imbalance",
+      "difficulty": "foundation",
+      "prompt": "Which are safe with rare fraud?",
+      "explanation": "The test must look like real life and share no rows with training.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Balancing the test set"
+        },
+        {
+          "id": "o2",
+          "text": "Judging the model by accuracy"
+        },
+        {
+          "id": "o3",
+          "text": "Resampling inside the training part only"
+        },
+        {
+          "id": "o4",
+          "text": "Copying fraud before the split"
+        },
+        {
+          "id": "o5",
+          "text": "Keeping the natural balance and moving the threshold"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q037",
+      "type": "multiple",
+      "topic": "Validation",
+      "difficulty": "foundation",
+      "prompt": "Which are good habits when you compare two models?",
+      "explanation": "A fair comparison treats both models alike and shows its uncertainty.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Report an interval for the difference"
+        },
+        {
+          "id": "o2",
+          "text": "Give both a chance to be tuned"
+        },
+        {
+          "id": "o3",
+          "text": "Report only the better week"
+        },
+        {
+          "id": "o4",
+          "text": "Tune on the test weeks"
+        },
+        {
+          "id": "o5",
+          "text": "Use the same later weeks for both"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q038",
+      "type": "multiple",
+      "topic": "Boosting",
+      "difficulty": "applied",
+      "prompt": "Which settings make boosting more cautious?",
+      "explanation": "The last two let the model fit finer details.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Fewer leaves per tree"
+        },
+        {
+          "id": "o2",
+          "text": "More rounds"
+        },
+        {
+          "id": "o3",
+          "text": "Fewer rows required per leaf"
+        },
+        {
+          "id": "o4",
+          "text": "A larger L2 penalty"
+        },
+        {
+          "id": "o5",
+          "text": "A lower learning rate"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q039",
+      "type": "multiple",
+      "topic": "Boosting",
+      "difficulty": "applied",
+      "prompt": "Training score 0.98, validation 0.70. Which could help?",
+      "explanation": "All three hold the model back from fitting details of the past.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Early stopping on later data"
+        },
+        {
+          "id": "o2",
+          "text": "Many more rounds"
+        },
+        {
+          "id": "o3",
+          "text": "Fewer rounds"
+        },
+        {
+          "id": "o4",
+          "text": "A higher learning rate"
+        },
+        {
+          "id": "o5",
+          "text": "Smaller trees"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q040",
+      "type": "multiple",
+      "topic": "Importance",
+      "difficulty": "applied",
+      "prompt": "Which are problems with built-in importance?",
+      "explanation": "It adds up gains in the training splits, where noise can seem useful.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is measured on training data"
+        },
+        {
+          "id": "o2",
+          "text": "It favours columns with many values"
+        },
+        {
+          "id": "o3",
+          "text": "It needs labels from the future"
+        },
+        {
+          "id": "o4",
+          "text": "It works only with linear models"
+        },
+        {
+          "id": "o5",
+          "text": "It takes hours to compute"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W47-Q041",
+      "type": "multiple",
+      "topic": "Importance",
+      "difficulty": "applied",
+      "prompt": "Before deleting a feature with low shuffled importance, what should you check?",
+      "explanation": "Overlapping features cover for each other when one is shuffled.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Whether its name is short"
+        },
+        {
+          "id": "o2",
+          "text": "Whether it is scaled"
+        },
+        {
+          "id": "o3",
+          "text": "Its built-in importance alone"
+        },
+        {
+          "id": "o4",
+          "text": "The score after retraining without it"
+        },
+        {
+          "id": "o5",
+          "text": "Whether another feature carries the same information"
+        }
+      ],
+      "correct": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q042",
+      "type": "multiple",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "Which need no labels, so you can watch them today?",
+      "explanation": "Recall and average precision need to know which payments were fraud.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Recall"
+        },
+        {
+          "id": "o2",
+          "text": "Average precision"
+        },
+        {
+          "id": "o3",
+          "text": "The mix of shop types"
+        },
+        {
+          "id": "o4",
+          "text": "The average score"
+        },
+        {
+          "id": "o5",
+          "text": "The number of payments above the threshold"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q043",
+      "type": "multiple",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "Which help a team react to a new scam?",
+      "explanation": "The first three shorten the time between a new pattern and a response.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reviewing some payments at random"
+        },
+        {
+          "id": "o2",
+          "text": "Faster labels from customer calls"
+        },
+        {
+          "id": "o3",
+          "text": "Lowering the learning rate"
+        },
+        {
+          "id": "o4",
+          "text": "A temporary rule from confirmed cases"
+        },
+        {
+          "id": "o5",
+          "text": "Waiting for next year's model"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q044",
+      "type": "multiple",
+      "topic": "Comparison",
+      "difficulty": "applied",
+      "prompt": "When is logistic regression a good choice over boosting?",
+      "explanation": "Scaling is easy to add. Missing combinations are the real limit.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Combinations of conditions matter most"
+        },
+        {
+          "id": "o2",
+          "text": "Every decision has to be easy to explain"
+        },
+        {
+          "id": "o3",
+          "text": "The features have never been scaled"
+        },
+        {
+          "id": "o4",
+          "text": "Its score is about the same"
+        },
+        {
+          "id": "o5",
+          "text": "Effects mostly add up"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q045",
+      "type": "multiple",
+      "topic": "Comparison",
+      "difficulty": "applied",
+      "prompt": "Which are true of the lab's results?",
+      "explanation": "The scores were 0.227, 0.282, 0.682, 0.674 and 0.727.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "One tree scored below logistic regression"
+        },
+        {
+          "id": "o2",
+          "text": "The forest needed heavy tuning"
+        },
+        {
+          "id": "o3",
+          "text": "Tuned boosting scored best"
+        },
+        {
+          "id": "o4",
+          "text": "Logistic regression caught the most fraud"
+        },
+        {
+          "id": "o5",
+          "text": "Untuned boosting and the forest were tied"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W47-Q046",
+      "type": "multiple",
+      "topic": "Trees",
+      "difficulty": "applied",
+      "prompt": "For which targets are trees risky without extra work?",
+      "explanation": "Trees can't predict a number above the largest average they have seen.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Which of three plans a customer picks"
+        },
+        {
+          "id": "o2",
+          "text": "Prices beyond any seen before"
+        },
+        {
+          "id": "o3",
+          "text": "Whether a payment is fraud"
+        },
+        {
+          "id": "o4",
+          "text": "Revenue that grows every year"
+        },
+        {
+          "id": "o5",
+          "text": "Whether a customer leaves"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q047",
+      "type": "multiple",
+      "topic": "Validation",
+      "difficulty": "applied",
+      "prompt": "Why might scikit-learn's automatic early stopping mislead you on fraud?",
+      "explanation": "Pass your own later rows as X_val and y_val instead.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It needs a neural network"
+        },
+        {
+          "id": "o2",
+          "text": "Payments from one stolen card can be on both sides"
+        },
+        {
+          "id": "o3",
+          "text": "It uses the test set"
+        },
+        {
+          "id": "o4",
+          "text": "It holds back a random part of the rows"
+        },
+        {
+          "id": "o5",
+          "text": "It never stops"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q048",
+      "type": "multiple",
+      "topic": "Trees",
+      "difficulty": "applied",
+      "prompt": "Which happen when you double every value of one feature?",
+      "explanation": "Only the order of the values matters.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A tree makes the same groups"
+        },
+        {
+          "id": "o2",
+          "text": "The feature becomes more important"
+        },
+        {
+          "id": "o3",
+          "text": "The cut point doubles"
+        },
+        {
+          "id": "o4",
+          "text": "The tree becomes deeper"
+        },
+        {
+          "id": "o5",
+          "text": "Gini impurity doubles"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q049",
+      "type": "multiple",
+      "topic": "Interview",
+      "difficulty": "applied",
+      "prompt": "Which belong in an answer to \"forest or boosting?\"",
+      "explanation": "Say what differs, what it costs, and how you would decide.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A claim that one always wins"
+        },
+        {
+          "id": "o2",
+          "text": "How you would compare them fairly"
+        },
+        {
+          "id": "o3",
+          "text": "How each combines its trees"
+        },
+        {
+          "id": "o4",
+          "text": "Tuning effort"
+        },
+        {
+          "id": "o5",
+          "text": "The year each was invented"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W47-Q050",
+      "type": "multiple",
+      "topic": "Interview",
+      "difficulty": "applied",
+      "prompt": "Which are honest ways to describe this lab in an interview?",
+      "explanation": "Honest limits make the rest of the story easier to believe.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The tuned gain was about 0.05"
+        },
+        {
+          "id": "o2",
+          "text": "The data was simulated"
+        },
+        {
+          "id": "o3",
+          "text": "A project I built for practice"
+        },
+        {
+          "id": "o4",
+          "text": "It proves boosting always wins"
+        },
+        {
+          "id": "o5",
+          "text": "Our production fraud system"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W47-Q051",
+      "type": "match",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Match each method to how it works.",
+      "explanation": "These one-line descriptions are enough to start most answers.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Decision tree"
+        },
+        {
+          "id": "l2",
+          "text": "Random forest"
+        },
+        {
+          "id": "l3",
+          "text": "Boosting"
+        },
+        {
+          "id": "l4",
+          "text": "Logistic regression"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Gives each feature a weight"
+        },
+        {
+          "id": "r2",
+          "text": "Adds trees that fix mistakes"
+        },
+        {
+          "id": "r3",
+          "text": "Averages separate trees"
+        },
+        {
+          "id": "r4",
+          "text": "Asks yes-or-no questions"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W47-Q052",
+      "type": "match",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Match each term to its meaning.",
+      "explanation": "These are the parts of a single tree.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Leaf"
+        },
+        {
+          "id": "l2",
+          "text": "Split"
+        },
+        {
+          "id": "l3",
+          "text": "Depth"
+        },
+        {
+          "id": "l4",
+          "text": "Gini"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "A question on one feature"
+        },
+        {
+          "id": "r2",
+          "text": "Questions in a row"
+        },
+        {
+          "id": "r3",
+          "text": "How mixed a group is"
+        },
+        {
+          "id": "r4",
+          "text": "Where a tree gives its answer"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W47-Q053",
+      "type": "match",
+      "topic": "Trees",
+      "difficulty": "foundation",
+      "prompt": "Match each share of fraud to its Gini impurity, 2p(1 − p).",
+      "explanation": "Impurity is 0 for a pure group and highest at half and half.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "0%"
+        },
+        {
+          "id": "l2",
+          "text": "10%"
+        },
+        {
+          "id": "l3",
+          "text": "20%"
+        },
+        {
+          "id": "l4",
+          "text": "50%"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "0.18"
+        },
+        {
+          "id": "r2",
+          "text": "0"
+        },
+        {
+          "id": "r3",
+          "text": "0.5"
+        },
+        {
+          "id": "r4",
+          "text": "0.32"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W47-Q054",
+      "type": "match",
+      "topic": "Boosting",
+      "difficulty": "foundation",
+      "prompt": "Match each setting to what it controls.",
+      "explanation": "These four do most of the work.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Learning rate"
+        },
+        {
+          "id": "l2",
+          "text": "Rounds"
+        },
+        {
+          "id": "l3",
+          "text": "Leaves"
+        },
+        {
+          "id": "l4",
+          "text": "L2 penalty"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Number of trees"
+        },
+        {
+          "id": "r2",
+          "text": "Caution in each leaf"
+        },
+        {
+          "id": "r3",
+          "text": "Size of each step"
+        },
+        {
+          "id": "r4",
+          "text": "Conditions a tree can combine"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W47-Q055",
+      "type": "match",
+      "topic": "Comparison",
+      "difficulty": "foundation",
+      "prompt": "Match each model to the share of fraud caught at 40 reviews a day.",
+      "explanation": "The same model that is worst alone is very strong in a crowd.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "One tree"
+        },
+        {
+          "id": "l2",
+          "text": "Logistic regression"
+        },
+        {
+          "id": "l3",
+          "text": "Random forest"
+        },
+        {
+          "id": "l4",
+          "text": "Boosting, tuned"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "84%"
+        },
+        {
+          "id": "r2",
+          "text": "87%"
+        },
+        {
+          "id": "r3",
+          "text": "69%"
+        },
+        {
+          "id": "r4",
+          "text": "58%"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W47-Q056",
+      "type": "match",
+      "topic": "Debugging",
+      "difficulty": "applied",
+      "prompt": "Match each symptom to its likely cause.",
+      "explanation": "Compare the past and future scores first. Together they point to the cause.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Past 0.98, future 0.70"
+        },
+        {
+          "id": "l2",
+          "text": "Past and future both collapse"
+        },
+        {
+          "id": "l3",
+          "text": "Score of 0.999"
+        },
+        {
+          "id": "l4",
+          "text": "Same low score on both"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Model too simple"
+        },
+        {
+          "id": "r2",
+          "text": "Copies on both sides"
+        },
+        {
+          "id": "r3",
+          "text": "Steps too big"
+        },
+        {
+          "id": "r4",
+          "text": "Too many rounds"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W47-Q057",
+      "type": "match",
+      "topic": "Comparison",
+      "difficulty": "applied",
+      "prompt": "Match each situation to a sensible first choice.",
+      "explanation": "No model is best everywhere, so start from the situation.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Strong result by tonight"
+        },
+        {
+          "id": "l2",
+          "text": "A few points matter, time to tune"
+        },
+        {
+          "id": "l3",
+          "text": "Every weight must be explained"
+        },
+        {
+          "id": "l4",
+          "text": "A growing trend"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Model the change, not the level"
+        },
+        {
+          "id": "r2",
+          "text": "Logistic regression"
+        },
+        {
+          "id": "r3",
+          "text": "Random forest"
+        },
+        {
+          "id": "r4",
+          "text": "Gradient boosting"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W47-Q058",
+      "type": "match",
+      "topic": "Importance",
+      "difficulty": "applied",
+      "prompt": "Match each question to the right tool.",
+      "explanation": "Each tool answers its own question and no other.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "What do the splits use in training?"
+        },
+        {
+          "id": "l2",
+          "text": "What hurts new data if lost?"
+        },
+        {
+          "id": "l3",
+          "text": "Why this one payment?"
+        },
+        {
+          "id": "l4",
+          "text": "Does it cause fraud?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "SHAP values"
+        },
+        {
+          "id": "r2",
+          "text": "An experiment"
+        },
+        {
+          "id": "r3",
+          "text": "Permutation importance"
+        },
+        {
+          "id": "r4",
+          "text": "Built-in importance"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W47-Q059",
+      "type": "match",
+      "topic": "Error",
+      "difficulty": "applied",
+      "prompt": "Match each idea to bias or variance.",
+      "explanation": "Bias means too simple. Variance means too sensitive to the training rows.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "A forest averages trees"
+        },
+        {
+          "id": "l2",
+          "text": "Boosting adds small trees"
+        },
+        {
+          "id": "l3",
+          "text": "One full tree"
+        },
+        {
+          "id": "l4",
+          "text": "One tiny tree"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Lowers bias"
+        },
+        {
+          "id": "r2",
+          "text": "High bias"
+        },
+        {
+          "id": "r3",
+          "text": "Lowers variance"
+        },
+        {
+          "id": "r4",
+          "text": "High variance"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W47-Q060",
+      "type": "match",
+      "topic": "Imbalance",
+      "difficulty": "applied",
+      "prompt": "Match each training choice to its result in the lab.",
+      "explanation": "None of the changes improved the real ranking.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Natural balance"
+        },
+        {
+          "id": "l2",
+          "text": "Balanced weights"
+        },
+        {
+          "id": "l3",
+          "text": "Fraud copied, training only"
+        },
+        {
+          "id": "l4",
+          "text": "Copied, then split"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Risks 6 times too high"
+        },
+        {
+          "id": "r2",
+          "text": "Honest risks, score 0.727"
+        },
+        {
+          "id": "r3",
+          "text": "A false score of 0.999"
+        },
+        {
+          "id": "r4",
+          "text": "Risks 14 times too high"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W47-Q061",
+      "type": "match",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "Match each week to what happened.",
+      "explanation": "Refitting helped only once labels for the new scam had arrived.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Days 98–104"
+        },
+        {
+          "id": "l2",
+          "text": "Days 105–111, unchanged"
+        },
+        {
+          "id": "l3",
+          "text": "Days 105–111, refitted"
+        },
+        {
+          "id": "l4",
+          "text": "Days 112–118, refitted"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "64% caught"
+        },
+        {
+          "id": "r2",
+          "text": "Still 64% caught"
+        },
+        {
+          "id": "r3",
+          "text": "65% caught"
+        },
+        {
+          "id": "r4",
+          "text": "94% caught"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W47-Q062",
+      "type": "match",
+      "topic": "Validation",
+      "difficulty": "applied",
+      "prompt": "Match each part of the lab's calendar to its use.",
+      "explanation": "The order is always past, gap, future.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Days 0–69"
+        },
+        {
+          "id": "l2",
+          "text": "Days 70–76"
+        },
+        {
+          "id": "l3",
+          "text": "Days 77–97"
+        },
+        {
+          "id": "l4",
+          "text": "Days 98–119"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Test"
+        },
+        {
+          "id": "r2",
+          "text": "Validation"
+        },
+        {
+          "id": "r3",
+          "text": "Waiting for labels"
+        },
+        {
+          "id": "r4",
+          "text": "Training"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W47-Q063",
+      "type": "match",
+      "topic": "Forests",
+      "difficulty": "applied",
+      "prompt": "Match each change to its effect on a random forest.",
+      "explanation": "Averaging needs good trees that make different mistakes.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "More trees"
+        },
+        {
+          "id": "l2",
+          "text": "Fewer features per split"
+        },
+        {
+          "id": "l3",
+          "text": "More rows per leaf"
+        },
+        {
+          "id": "l4",
+          "text": "Same rows and all features"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Simpler trees"
+        },
+        {
+          "id": "r2",
+          "text": "Steadier, slower"
+        },
+        {
+          "id": "r3",
+          "text": "Nearly identical trees"
+        },
+        {
+          "id": "r4",
+          "text": "Trees agree less"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W47-Q064",
+      "type": "match",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "Match each action to what it gives you.",
+      "explanation": "A fraud system needs all four, because each covers a different delay.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Random reviews"
+        },
+        {
+          "id": "l2",
+          "text": "Alarm on score volume"
+        },
+        {
+          "id": "l3",
+          "text": "Temporary rule"
+        },
+        {
+          "id": "l4",
+          "text": "Weekly refit"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Warns without labels"
+        },
+        {
+          "id": "r2",
+          "text": "Acts the same day"
+        },
+        {
+          "id": "r3",
+          "text": "Learns confirmed patterns"
+        },
+        {
+          "id": "r4",
+          "text": "Finds what the model misses"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W47-Q065",
+      "type": "match",
+      "topic": "Interview",
+      "difficulty": "applied",
+      "prompt": "Match each question to a strong opening line.",
+      "explanation": "A clear first line gives you time to build the rest.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Forest or boosting?"
+        },
+        {
+          "id": "l2",
+          "text": "How do you treat rare classes?"
+        },
+        {
+          "id": "l3",
+          "text": "XGBoost for revenue growth?"
+        },
+        {
+          "id": "l4",
+          "text": "The score is 0.999?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Metric first, then threshold"
+        },
+        {
+          "id": "r2",
+          "text": "I'd look for shared rows"
+        },
+        {
+          "id": "r3",
+          "text": "Both combine trees, differently"
+        },
+        {
+          "id": "r4",
+          "text": "Trees can't go past what they saw"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W47-Q066",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Which method averages many trees trained on random samples? Two words.",
+      "explanation": "A random forest averages trees that are made to differ.",
+      "accepted": [
+        "random forest",
+        "a random forest",
+        "random forests"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q067",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Which method builds trees one after another, each fixing the remaining mistakes?",
+      "explanation": "Boosting adds small corrections in order.",
+      "accepted": [
+        "boosting",
+        "gradient boosting",
+        "gradient boosted trees",
+        "gradient-boosting"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q068",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What one word describes a model that learns the old data by heart?",
+      "explanation": "It does well on old rows and badly on new ones.",
+      "accepted": [
+        "overfitting",
+        "overfit",
+        "overfitted",
+        "over-fitting"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q069",
+      "type": "short",
+      "topic": "Trees",
+      "difficulty": "foundation",
+      "prompt": "What is the Gini impurity of a group that is half fraud? Use 2p(1 − p).",
+      "explanation": "2 × 0.5 × 0.5 = 0.5, the highest value for two classes.",
+      "accepted": [
+        "0.5",
+        ".5",
+        "1/2"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q070",
+      "type": "short",
+      "topic": "Trees",
+      "difficulty": "foundation",
+      "prompt": "What is the Gini impurity of a pure group?",
+      "explanation": "With only one class, p(1 − p) is 0.",
+      "accepted": [
+        "0",
+        "0.0",
+        "zero"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q071",
+      "type": "short",
+      "topic": "Trees",
+      "difficulty": "applied",
+      "prompt": "A group has 8 payments and 2 are fraud. What is its Gini impurity, 2p(1 − p)? Give 3 decimals.",
+      "explanation": "The share of fraud is 0.25, and 2 × 0.25 × 0.75 = 0.375.",
+      "accepted": [
+        "0.375",
+        ".375"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q072",
+      "type": "short",
+      "topic": "Trees",
+      "difficulty": "applied",
+      "prompt": "A split sends 4 rows (Gini 0) left and 6 rows (Gini 0.5) right. What is the weighted Gini afterwards?",
+      "explanation": "Weight each side by its size: (4 × 0 + 6 × 0.5) / 10 = 0.3.",
+      "accepted": [
+        "0.3",
+        ".3",
+        "0.30"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q073",
+      "type": "short",
+      "topic": "Boosting",
+      "difficulty": "applied",
+      "prompt": "You halve the learning rate. Roughly how many rounds do you need if you used 200 before?",
+      "explanation": "Smaller steps need about twice as many rounds.",
+      "accepted": [
+        "400",
+        "about 400",
+        "400 rounds"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q074",
+      "type": "short",
+      "topic": "Boosting",
+      "difficulty": "applied",
+      "prompt": "Boosting for log loss fits each tree to label minus what?",
+      "explanation": "The label minus the predicted probability is the negative gradient of log loss.",
+      "accepted": [
+        "probability",
+        "the predicted probability",
+        "predicted probability",
+        "the probability",
+        "prediction",
+        "the prediction"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q075",
+      "type": "short",
+      "topic": "Importance",
+      "difficulty": "applied",
+      "prompt": "Which kind of importance shuffles a column and measures the drop in score? One word.",
+      "explanation": "Measure it on later data, not on training data.",
+      "accepted": [
+        "permutation",
+        "permutation importance",
+        "permutation feature importance"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q076",
+      "type": "short",
+      "topic": "Forests",
+      "difficulty": "applied",
+      "prompt": "What is it called when rows are sampled with replacement and models are averaged? One word.",
+      "explanation": "The name is short for bootstrap aggregating.",
+      "accepted": [
+        "bagging",
+        "bootstrap aggregating",
+        "bootstrap aggregation"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q077",
+      "type": "short",
+      "topic": "Imbalance",
+      "difficulty": "applied",
+      "prompt": "Which method creates new rare rows between existing ones? Give the five-letter name.",
+      "explanation": "SMOTE must be applied to training rows only.",
+      "accepted": [
+        "smote"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q078",
+      "type": "short",
+      "topic": "Fraud",
+      "difficulty": "applied",
+      "prompt": "A team reviews 40 payments a day for 21 days. How many payments is that?",
+      "explanation": "40 × 21 = 840, the review budget in the validation period.",
+      "accepted": [
+        "840"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q079",
+      "type": "short",
+      "topic": "Validation",
+      "difficulty": "applied",
+      "prompt": "A fraud label takes 7 days. You will predict from day 98. Which day must training stop before?",
+      "explanation": "98 − 7 = 91, so train on days up to 90.",
+      "accepted": [
+        "91",
+        "day 91"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q080",
+      "type": "short",
+      "topic": "Trees",
+      "difficulty": "applied",
+      "prompt": "A forest saw sales up to 340 in training. Will it predict 460 for a later month? Answer yes or no.",
+      "explanation": "Its answers are averages of values that it has already seen.",
+      "accepted": [
+        "no"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W47-Q081",
+      "type": "code",
+      "topic": "Gini",
+      "difficulty": "foundation",
+      "prompt": "Implement gini(positives, total). Return 2p(1 - p), where p is positives / total, rounded to 4 decimals. Raise ValueError unless total > 0 and 0 <= positives <= total.",
+      "explanation": "The reference implements gini with the standard library. It practises one checkable piece of the Week 47 lab: gini.",
+      "starter": "def gini(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def gini(positives, total):\n    if total <= 0 or not 0 <= positives <= total:\n        raise ValueError('counts')\n    p = positives / total\n    return round(2 * p * (1 - p), 4)\n",
+      "checks": [
+        {
+          "label": "Half and half",
+          "code": "assert gini(5,10) == 0.5"
+        },
+        {
+          "label": "Pure",
+          "code": "assert gini(0,4) == 0.0"
+        },
+        {
+          "label": "One in five",
+          "code": "assert gini(20,100) == 0.32"
+        },
+        {
+          "label": "Too many",
+          "code": "assert raises(ValueError, gini, 3, 2)"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, gini, 0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q082",
+      "type": "code",
+      "topic": "Gain",
+      "difficulty": "foundation",
+      "prompt": "Implement gain(left, right). Each is a list of 0 and 1. Return the Gini impurity (2p(1 - p)) of all rows together minus the size-weighted impurity of the two sides, rounded to 4 decimals. Raise ValueError when either side is empty.",
+      "explanation": "The reference implements gain with the standard library. It practises one checkable piece of the Week 47 lab: gain.",
+      "starter": "def gain(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def gain(left, right):\n    if not left or not right:\n        raise ValueError('empty side')\n    def impurity(rows):\n        p = sum(rows) / len(rows)\n        return 2 * p * (1 - p)\n    n = len(left) + len(right)\n    after = (len(left) * impurity(left) + len(right) * impurity(right)) / n\n    return round(impurity(left + right) - after, 4)\n",
+      "checks": [
+        {
+          "label": "Perfect split",
+          "code": "assert gain([0,0],[1,1]) == 0.5"
+        },
+        {
+          "label": "Useless split",
+          "code": "assert gain([0,1],[0,1]) == 0.0"
+        },
+        {
+          "label": "The ten payments",
+          "code": "assert gain([0]*4,[1,0,1,1,0,1]) == 0.2133"
+        },
+        {
+          "label": "Uneven sizes",
+          "code": "assert gain([1],[0,0,0]) == 0.375"
+        },
+        {
+          "label": "Empty side",
+          "code": "assert raises(ValueError, gain, [], [1])"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q083",
+      "type": "code",
+      "topic": "Averaging",
+      "difficulty": "foundation",
+      "prompt": "Implement average_votes(trees). trees is a list of equal-length lists of probabilities, one list per tree. Return the average for each row, rounded to 3 decimals. Raise ValueError when there are no trees or the lengths differ.",
+      "explanation": "The reference implements average_votes with the standard library. It practises one checkable piece of the Week 47 lab: averaging.",
+      "starter": "def average_votes(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def average_votes(trees):\n    if not trees or len({len(t) for t in trees}) != 1:\n        raise ValueError('trees')\n    return [round(sum(row) / len(trees), 3) for row in zip(*trees)]\n",
+      "checks": [
+        {
+          "label": "Two trees",
+          "code": "assert average_votes([[1.0,0.0],[0.0,0.0]]) == [0.5,0.0]"
+        },
+        {
+          "label": "One tree",
+          "code": "assert average_votes([[0.2,0.7]]) == [0.2,0.7]"
+        },
+        {
+          "label": "Three trees",
+          "code": "assert average_votes([[1.0],[1.0],[0.0]]) == [0.667]"
+        },
+        {
+          "label": "No trees",
+          "code": "assert raises(ValueError, average_votes, [])"
+        },
+        {
+          "label": "Lengths differ",
+          "code": "assert raises(ValueError, average_votes, [[0.1],[0.1,0.2]])"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q084",
+      "type": "code",
+      "topic": "Boosting mistakes",
+      "difficulty": "foundation",
+      "prompt": "Implement mistakes(labels, raw). raw holds log-odds. Return label - probability for each row, where probability = 1 / (1 + exp(-raw)), rounded to 4 decimals. Raise ValueError when the lengths differ.",
+      "explanation": "The reference implements mistakes with the standard library. It practises one checkable piece of the Week 47 lab: boosting mistakes.",
+      "starter": "def mistakes(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from math import exp\n\ndef mistakes(labels, raw):\n    if len(labels) != len(raw):\n        raise ValueError('lengths')\n    return [round(y - 1 / (1 + exp(-r)), 4) for y, r in zip(labels, raw)]\n",
+      "checks": [
+        {
+          "label": "Undecided",
+          "code": "assert mistakes([1,0],[0,0]) == [0.5,-0.5]"
+        },
+        {
+          "label": "Confident and right",
+          "code": "assert mistakes([1],[3]) == [0.0474]"
+        },
+        {
+          "label": "Confident and wrong",
+          "code": "assert mistakes([0],[3]) == [-0.9526]"
+        },
+        {
+          "label": "Empty",
+          "code": "assert mistakes([],[]) == []"
+        },
+        {
+          "label": "Lengths",
+          "code": "assert raises(ValueError, mistakes, [1],[0,0])"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q085",
+      "type": "code",
+      "topic": "Learning rate",
+      "difficulty": "foundation",
+      "prompt": "Implement add_step(raw, correction, learning_rate). Return the new running total for each row, raw + learning_rate * correction, rounded to 4 decimals. Raise ValueError unless 0 < learning_rate <= 1.",
+      "explanation": "The reference implements add_step with the standard library. It practises one checkable piece of the Week 47 lab: learning rate.",
+      "starter": "def add_step(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def add_step(raw, correction, learning_rate):\n    if not 0 < learning_rate <= 1:\n        raise ValueError('learning rate')\n    return [round(r + learning_rate * c, 4) for r, c in zip(raw, correction)]\n",
+      "checks": [
+        {
+          "label": "Small step",
+          "code": "assert add_step([1.0,2.0],[0.5,-1.0],0.1) == [1.05,1.9]"
+        },
+        {
+          "label": "Full step",
+          "code": "assert add_step([1.0],[2.0],1) == [3.0]"
+        },
+        {
+          "label": "From zero and below",
+          "code": "assert add_step([0.0,-1.0],[1.0,1.0],0.05) == [0.05,-0.95]"
+        },
+        {
+          "label": "Zero rate",
+          "code": "assert raises(ValueError, add_step, [1],[1],0)"
+        },
+        {
+          "label": "Rate above 1",
+          "code": "assert raises(ValueError, add_step, [1],[1],1.5)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q086",
+      "type": "code",
+      "topic": "Daily reviews",
+      "difficulty": "foundation",
+      "prompt": "Implement caught(rows, per_day). rows is a list of (day, score, fraud). Open the per_day highest scores of each day. Return the share of all fraud that was opened, rounded to 3 decimals. Scores within a day are distinct. Raise ValueError when there is no fraud or per_day is below 1.",
+      "explanation": "The reference implements caught with the standard library. It practises one checkable piece of the Week 47 lab: daily reviews.",
+      "starter": "def caught(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def caught(rows, per_day):\n    total = sum(f for _, _, f in rows)\n    if per_day < 1 or total == 0:\n        raise ValueError('inputs')\n    days = {}\n    for day, score, fraud in rows:\n        days.setdefault(day, []).append((score, fraud))\n    found = sum(f for v in days.values() for _, f in sorted(v, reverse=True)[:per_day])\n    return round(found / total, 3)\n",
+      "checks": [
+        {
+          "label": "One a day",
+          "code": "assert caught([(1,0.9,1),(1,0.8,1),(2,0.1,0)],1) == 0.5"
+        },
+        {
+          "label": "Quiet day",
+          "code": "assert caught([(1,0.9,0),(1,0.8,0),(2,0.1,1)],1) == 1.0"
+        },
+        {
+          "label": "Missed",
+          "code": "assert caught([(1,0.9,0),(1,0.2,1)],1) == 0.0"
+        },
+        {
+          "label": "No fraud",
+          "code": "assert raises(ValueError, caught, [(1,0.5,0)],1)"
+        },
+        {
+          "label": "Bad budget",
+          "code": "assert raises(ValueError, caught, [(1,0.5,1)],0)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q087",
+      "type": "code",
+      "topic": "Best round",
+      "difficulty": "foundation",
+      "prompt": "Implement best_round(scores). scores[i] is the validation score after i + 1 rounds. Return the smallest number of rounds that reaches the best score. Raise ValueError for an empty list.",
+      "explanation": "The reference implements best_round with the standard library. It practises one checkable piece of the Week 47 lab: best round.",
+      "starter": "def best_round(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def best_round(scores):\n    if not scores:\n        raise ValueError('empty')\n    return scores.index(max(scores)) + 1\n",
+      "checks": [
+        {
+          "label": "Peak in the middle",
+          "code": "assert best_round([0.5,0.7,0.6]) == 2"
+        },
+        {
+          "label": "First is best",
+          "code": "assert best_round([0.9,0.1]) == 1"
+        },
+        {
+          "label": "Tie takes fewer",
+          "code": "assert best_round([0.1,0.7,0.7]) == 2"
+        },
+        {
+          "label": "Falls at the end",
+          "code": "assert best_round([0.2,0.3,0.4,0.1]) == 3"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, best_round, [])"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q088",
+      "type": "code",
+      "topic": "Best split",
+      "difficulty": "applied",
+      "prompt": "Implement best_cut(values, labels). Try a cut halfway between each pair of neighbouring distinct values. Rows at or below the cut go left. Return the cut with the lowest size-weighted Gini impurity (2p(1 - p)), taking the smallest cut on a tie. Raise ValueError when all values are equal.",
+      "explanation": "The reference implements best_cut with the standard library. It practises one checkable piece of the Week 47 lab: best split.",
+      "starter": "def best_cut(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def best_cut(values, labels):\n    points = sorted(set(values))\n    if len(points) < 2:\n        raise ValueError('nothing to split')\n    def cost(rows):\n        p = sum(rows) / len(rows)\n        return len(rows) * 2 * p * (1 - p)\n    best = None\n    for a, b in zip(points, points[1:]):\n        cut = (a + b) / 2\n        left = [y for v, y in zip(values, labels) if v <= cut]\n        right = [y for v, y in zip(values, labels) if v > cut]\n        total = round(cost(left) + cost(right), 9)\n        if best is None or total < best[0]:\n            best = (total, cut)\n    return best[1]\n",
+      "checks": [
+        {
+          "label": "The ten payments",
+          "code": "assert best_cut([8,12,15,20,24,30,55,80,95,120],[0,0,0,0,1,0,1,1,0,1]) == 22"
+        },
+        {
+          "label": "Clean split",
+          "code": "assert best_cut([1,2,3,4],[0,0,1,1]) == 2.5"
+        },
+        {
+          "label": "Unsorted",
+          "code": "assert best_cut([4,1,3,2],[1,0,1,0]) == 2.5"
+        },
+        {
+          "label": "Size matters",
+          "code": "assert best_cut([1,2,3,4,5],[0,1,0,1,1]) == 3.5"
+        },
+        {
+          "label": "All equal",
+          "code": "assert raises(ValueError, best_cut, [2,2],[0,1])"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q089",
+      "type": "code",
+      "topic": "Early stopping",
+      "difficulty": "applied",
+      "prompt": "Implement stop_after(scores, patience). Read validation scores in order. Stop once `patience` rounds in a row have failed to beat the best so far. Return the best round, counting from 1. If you never stop, return the best round overall. Raise ValueError when scores is empty or patience is below 1.",
+      "explanation": "The reference implements stop_after with the standard library. It practises one checkable piece of the Week 47 lab: early stopping.",
+      "starter": "def stop_after(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def stop_after(scores, patience):\n    if not scores or patience < 1:\n        raise ValueError('inputs')\n    best, best_at = scores[0], 1\n    for i, score in enumerate(scores[1:], start=2):\n        if score > best:\n            best, best_at = score, i\n        elif i - best_at >= patience:\n            break\n    return best_at\n",
+      "checks": [
+        {
+          "label": "Stops before a late peak",
+          "code": "assert stop_after([0.5,0.6,0.5,0.5,0.9],2) == 2"
+        },
+        {
+          "label": "More patience finds it",
+          "code": "assert stop_after([0.5,0.6,0.5,0.5,0.9],3) == 5"
+        },
+        {
+          "label": "Always rising",
+          "code": "assert stop_after([0.1,0.2,0.3],1) == 3"
+        },
+        {
+          "label": "First is best",
+          "code": "assert stop_after([0.9,0.8,0.95],1) == 1"
+        },
+        {
+          "label": "Bad patience",
+          "code": "assert raises(ValueError, stop_after, [0.1],0)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q090",
+      "type": "code",
+      "topic": "Leaf step",
+      "difficulty": "applied",
+      "prompt": "Implement leaf_step(labels, probabilities, l2). Return the sum of (label - probability) divided by (the sum of probability * (1 - probability) plus l2), rounded to 3 decimals. Raise ValueError when l2 is negative or the bottom is 0.",
+      "explanation": "The reference implements leaf_step with the standard library. It practises one checkable piece of the Week 47 lab: leaf step.",
+      "starter": "def leaf_step(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def leaf_step(labels, probabilities, l2):\n    bottom = sum(p * (1 - p) for p in probabilities) + l2\n    if l2 < 0 or bottom == 0:\n        raise ValueError('inputs')\n    return round(sum(y - p for y, p in zip(labels, probabilities)) / bottom, 3)\n",
+      "checks": [
+        {
+          "label": "No penalty",
+          "code": "assert leaf_step([1,0],[0.5,0.25],0) == 0.571"
+        },
+        {
+          "label": "Rare row explodes",
+          "code": "assert leaf_step([1],[0.001],0) == 1000.0"
+        },
+        {
+          "label": "Penalty tames it",
+          "code": "assert leaf_step([1],[0.001],10) == 0.1"
+        },
+        {
+          "label": "Negative penalty",
+          "code": "assert raises(ValueError, leaf_step, [1],[0.5],-1)"
+        },
+        {
+          "label": "Penalty with several rows",
+          "code": "assert leaf_step([1,0],[0.5,0.5],0.5) == 0.0 and leaf_step([1,1],[0.5,0.5],0.5) == 1.0"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q091",
+      "type": "code",
+      "topic": "Resampling",
+      "difficulty": "applied",
+      "prompt": "Implement split_then_copy(rows, cut_day, times). rows is a list of (day, id, fraud). Rows with day < cut_day are training, and the rest are test. Repeat each training fraud so that it appears `times` times in a row. Return (training ids, test ids) in the original order. Raise ValueError when times is below 1.",
+      "explanation": "The reference implements split_then_copy with the standard library. It practises one checkable piece of the Week 47 lab: resampling.",
+      "starter": "def split_then_copy(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def split_then_copy(rows, cut_day, times):\n    if times < 1:\n        raise ValueError('times')\n    train = [i for d, i, f in rows if d < cut_day for _ in range(times if f else 1)]\n    test = [i for d, i, f in rows if d >= cut_day]\n    return train, test\n",
+      "checks": [
+        {
+          "label": "Copies training only",
+          "code": "assert split_then_copy([(1,'a',1),(2,'b',0),(9,'c',1)],5,3) == (['a','a','a','b'],['c'])"
+        },
+        {
+          "label": "Test fraud stays single",
+          "code": "assert split_then_copy([(9,'c',1)],5,2) == ([],['c'])"
+        },
+        {
+          "label": "One copy changes nothing",
+          "code": "assert split_then_copy([(1,'a',1),(5,'b',1)],5,1) == (['a'],['b'])"
+        },
+        {
+          "label": "Mixed test",
+          "code": "assert split_then_copy([(6,'x',0),(7,'y',1)],5,4) == ([],['x','y'])"
+        },
+        {
+          "label": "Bad times",
+          "code": "assert raises(ValueError, split_then_copy, [],5,0)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q092",
+      "type": "code",
+      "topic": "Tree agreement",
+      "difficulty": "applied",
+      "prompt": "Implement agreement(a, b). a and b are two trees' predictions. Return their Pearson correlation, rounded to 3 decimals. Raise ValueError when the lengths differ or are below 2, or when either list is constant.",
+      "explanation": "The reference implements agreement with the standard library. It practises one checkable piece of the Week 47 lab: tree agreement.",
+      "starter": "def agreement(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from math import sqrt\n\ndef agreement(a, b):\n    if len(a) != len(b) or len(a) < 2:\n        raise ValueError('lengths')\n    ma, mb = sum(a) / len(a), sum(b) / len(b)\n    va, vb = sum((x - ma) ** 2 for x in a), sum((y - mb) ** 2 for y in b)\n    if va == 0 or vb == 0:\n        raise ValueError('constant')\n    return round(sum((x - ma) * (y - mb) for x, y in zip(a, b)) / sqrt(va * vb), 3)\n",
+      "checks": [
+        {
+          "label": "Same tree",
+          "code": "assert agreement([0,1,1],[0,1,1]) == 1.0"
+        },
+        {
+          "label": "Opposite",
+          "code": "assert agreement([0,1],[1,0]) == -1.0"
+        },
+        {
+          "label": "Unrelated",
+          "code": "assert agreement([0,0,1,1],[0,1,0,1]) == 0.0"
+        },
+        {
+          "label": "Constant",
+          "code": "assert raises(ValueError, agreement, [1,1],[0,1])"
+        },
+        {
+          "label": "Lengths",
+          "code": "assert raises(ValueError, agreement, [1],[1])"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q093",
+      "type": "code",
+      "topic": "Shuffled importance",
+      "difficulty": "applied",
+      "prompt": "Implement importance(base, shuffled). base is the score before shuffling. shuffled maps each feature to a list of scores after shuffling it. Return a list of (feature, average drop), with drops rounded to 3 decimals, from the largest drop to the smallest and by name on ties. Raise ValueError when any list is empty.",
+      "explanation": "The reference implements importance with the standard library. It practises one checkable piece of the Week 47 lab: shuffled importance.",
+      "starter": "def importance(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def importance(base, shuffled):\n    if any(not scores for scores in shuffled.values()):\n        raise ValueError('empty')\n    drops = [(name, round(base - sum(s) / len(s), 3)) for name, s in shuffled.items()]\n    return sorted(drops, key=lambda d: (-d[1], d[0]))\n",
+      "checks": [
+        {
+          "label": "Ordered",
+          "code": "assert importance(0.7,{'a':[0.6],'b':[0.4]}) == [('b',0.3),('a',0.1)]"
+        },
+        {
+          "label": "Averages repeats",
+          "code": "assert importance(0.7,{'a':[0.5,0.7]}) == [('a',0.1)]"
+        },
+        {
+          "label": "Noise can be negative",
+          "code": "assert importance(0.7,{'n':[0.71]}) == [('n',-0.01)]"
+        },
+        {
+          "label": "Ties by name",
+          "code": "assert importance(0.5,{'b':[0.4],'a':[0.4]}) == [('a',0.1),('b',0.1)]"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, importance, 0.5,{'a':[]})"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q094",
+      "type": "code",
+      "topic": "Trend",
+      "difficulty": "applied",
+      "prompt": "Implement tree_forecast(xs, ys, cut, x). A one-split tree sends values at or below cut to the left. Return the mean y of the training rows on the same side as x, rounded to 2 decimals. Raise ValueError when that side has no training rows.",
+      "explanation": "The reference implements tree_forecast with the standard library. It practises one checkable piece of the Week 47 lab: trend.",
+      "starter": "def tree_forecast(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def tree_forecast(xs, ys, cut, x):\n    side = [y for v, y in zip(xs, ys) if (v <= cut) == (x <= cut)]\n    if not side:\n        raise ValueError('empty side')\n    return round(sum(side) / len(side), 2)\n",
+      "checks": [
+        {
+          "label": "Right side",
+          "code": "assert tree_forecast([1,2,3,4],[10,20,30,40],2.5,4) == 35.0"
+        },
+        {
+          "label": "Far beyond is the same",
+          "code": "assert tree_forecast([1,2,3,4],[10,20,30,40],2.5,400) == 35.0"
+        },
+        {
+          "label": "Left side",
+          "code": "assert tree_forecast([1,2,3,4],[10,20,30,40],2.5,0) == 15.0"
+        },
+        {
+          "label": "On the cut",
+          "code": "assert tree_forecast([1,2],[10,20],1,1) == 10.0"
+        },
+        {
+          "label": "Empty side",
+          "code": "assert raises(ValueError, tree_forecast, [1,2],[1,2],5,9)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q095",
+      "type": "code",
+      "topic": "Label delay",
+      "difficulty": "applied",
+      "prompt": "Implement usable_rows(rows, today, delay). rows is a list of (day, id). A label is known on day + delay. Return the ids whose label is known by today (day + delay <= today), in order. Raise ValueError when delay is negative.",
+      "explanation": "The reference implements usable_rows with the standard library. It practises one checkable piece of the Week 47 lab: label delay.",
+      "starter": "def usable_rows(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def usable_rows(rows, today, delay):\n    if delay < 0:\n        raise ValueError('delay')\n    return [i for day, i in rows if day + delay <= today]\n",
+      "checks": [
+        {
+          "label": "Recent rows wait",
+          "code": "assert usable_rows([(1,'a'),(9,'b')],10,7) == ['a']"
+        },
+        {
+          "label": "Known today",
+          "code": "assert usable_rows([(3,'a')],10,7) == ['a']"
+        },
+        {
+          "label": "One day short",
+          "code": "assert usable_rows([(4,'a')],10,7) == []"
+        },
+        {
+          "label": "No delay",
+          "code": "assert usable_rows([(10,'a'),(11,'b')],10,0) == ['a']"
+        },
+        {
+          "label": "Bad delay",
+          "code": "assert raises(ValueError, usable_rows, [],10,-1)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q096",
+      "type": "code",
+      "topic": "Label-free alarm",
+      "difficulty": "applied",
+      "prompt": "Implement volume_alarm(history, today, limit). history is a list of daily counts. Return True when today is more than limit standard deviations above the mean, using the sample standard deviation (divide by n - 1). Raise ValueError with fewer than 2 days, or when the deviation is 0.",
+      "explanation": "The reference implements volume_alarm with the standard library. It practises one checkable piece of the Week 47 lab: label-free alarm.",
+      "starter": "def volume_alarm(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from math import sqrt\n\ndef volume_alarm(history, today, limit):\n    if len(history) < 2:\n        raise ValueError('history')\n    mean = sum(history) / len(history)\n    sd = sqrt(sum((h - mean) ** 2 for h in history) / (len(history) - 1))\n    if sd == 0:\n        raise ValueError('no variation')\n    return (today - mean) / sd > limit\n",
+      "checks": [
+        {
+          "label": "Clear jump",
+          "code": "assert volume_alarm([10,12,8,10],20,3) is True"
+        },
+        {
+          "label": "A new record is not enough",
+          "code": "assert volume_alarm([10,12,8,10],13,3) is False"
+        },
+        {
+          "label": "A fall is not a rise",
+          "code": "assert volume_alarm([10,12,8,10],0,3) is False"
+        },
+        {
+          "label": "Too little history",
+          "code": "assert raises(ValueError, volume_alarm, [10],20,3)"
+        },
+        {
+          "label": "No variation",
+          "code": "assert raises(ValueError, volume_alarm, [5,5],9,3)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q097",
+      "type": "code",
+      "topic": "Hourly count",
+      "difficulty": "applied",
+      "prompt": "Implement last_hour(times). times is a sorted list of payment times in hours, for one card. For each payment return how many earlier payments were at most 1 hour before it. Payments at the same time earlier in the list count. Raise ValueError when the list is not sorted.",
+      "explanation": "The reference implements last_hour with the standard library. It practises one checkable piece of the Week 47 lab: hourly count.",
+      "starter": "def last_hour(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def last_hour(times):\n    if any(a > b for a, b in zip(times, times[1:])):\n        raise ValueError('order')\n    return [sum(t - e <= 1 for e in times[:i]) for i, t in enumerate(times)]\n",
+      "checks": [
+        {
+          "label": "A burst",
+          "code": "assert last_hour([0,0.5,0.9,5]) == [0,1,2,0]"
+        },
+        {
+          "label": "Exactly one hour",
+          "code": "assert last_hour([1,2]) == [0,1]"
+        },
+        {
+          "label": "First payment",
+          "code": "assert last_hour([3]) == [0]"
+        },
+        {
+          "label": "Same moment",
+          "code": "assert last_hour([4,4]) == [0,1]"
+        },
+        {
+          "label": "Not sorted",
+          "code": "assert raises(ValueError, last_hour, [2,1])"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q098",
+      "type": "code",
+      "topic": "Fair comparison",
+      "difficulty": "applied",
+      "prompt": "Implement verdict(low, high, faster). low and high are the ends of a 95% interval for the score of model A minus model B. Return \"A\" when the interval is above 0, \"B\" when it is below 0, and otherwise the name in `faster`. Raise ValueError when low > high or faster is not \"A\" or \"B\".",
+      "explanation": "The reference implements verdict with the standard library. It practises one checkable piece of the Week 47 lab: fair comparison.",
+      "starter": "def verdict(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def verdict(low, high, faster):\n    if low > high or faster not in ('A', 'B'):\n        raise ValueError('inputs')\n    if low > 0:\n        return 'A'\n    if high < 0:\n        return 'B'\n    return faster\n",
+      "checks": [
+        {
+          "label": "A wins",
+          "code": "assert verdict(0.02,0.07,'B') == 'A'"
+        },
+        {
+          "label": "B wins",
+          "code": "assert verdict(-0.4,-0.3,'A') == 'B'"
+        },
+        {
+          "label": "Tie leans A, B is faster",
+          "code": "assert verdict(-0.02,0.04,'B') == 'B'"
+        },
+        {
+          "label": "Tie leans B, A is faster",
+          "code": "assert verdict(-0.04,0.02,'A') == 'A'"
+        },
+        {
+          "label": "Bad interval",
+          "code": "assert raises(ValueError, verdict, 1, 0, 'A')"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q099",
+      "type": "code",
+      "topic": "Combinations",
+      "difficulty": "applied",
+      "prompt": "Implement flag_combination(payment, usual). payment is a dict with amount, online and device_age_days. Return True only when the payment is online, the device is under 30 days old, and the amount is more than twice usual. Raise ValueError when usual is not positive.",
+      "explanation": "The reference implements flag_combination with the standard library. It practises one checkable piece of the Week 47 lab: combinations.",
+      "starter": "def flag_combination(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def flag_combination(payment, usual):\n    if usual <= 0:\n        raise ValueError('usual')\n    return bool(payment['online'] and payment['device_age_days'] < 30 and payment['amount'] > 2 * usual)\n",
+      "checks": [
+        {
+          "label": "All three",
+          "code": "assert flag_combination({'amount':90,'online':True,'device_age_days':3},30) is True"
+        },
+        {
+          "label": "Old device",
+          "code": "assert flag_combination({'amount':90,'online':True,'device_age_days':300},30) is False"
+        },
+        {
+          "label": "In a shop",
+          "code": "assert flag_combination({'amount':90,'online':False,'device_age_days':3},30) is False"
+        },
+        {
+          "label": "Exactly twice",
+          "code": "assert flag_combination({'amount':60,'online':True,'device_age_days':3},30) is False"
+        },
+        {
+          "label": "Bad usual",
+          "code": "assert raises(ValueError, flag_combination, {'amount':1,'online':True,'device_age_days':1}, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W47-Q100",
+      "type": "code",
+      "topic": "Weekly view",
+      "difficulty": "applied",
+      "prompt": "Implement weak_weeks(rows, floor). rows is a list of (week, caught) with one row per fraud, where caught is 0 or 1. Return the sorted weeks in which the share caught is below floor. Raise ValueError unless 0 < floor <= 1.",
+      "explanation": "The reference implements weak_weeks with the standard library. It practises one checkable piece of the Week 47 lab: weekly view.",
+      "starter": "def weak_weeks(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def weak_weeks(rows, floor):\n    if not 0 < floor <= 1:\n        raise ValueError('floor')\n    weeks = {}\n    for week, caught in rows:\n        weeks.setdefault(week, []).append(caught)\n    return sorted(w for w, c in weeks.items() if sum(c) / len(c) < floor)\n",
+      "checks": [
+        {
+          "label": "One bad week",
+          "code": "assert weak_weeks([(1,1),(1,1),(2,0),(2,1)],0.7) == [2]"
+        },
+        {
+          "label": "Average hides it",
+          "code": "assert weak_weeks([(1,1)]*9+[(2,0)],0.8) == [2]"
+        },
+        {
+          "label": "All fine",
+          "code": "assert weak_weeks([(1,1),(2,1)],0.9) == []"
+        },
+        {
+          "label": "Sorted",
+          "code": "assert weak_weeks([(3,0),(1,0),(2,1)],0.5) == [1,3]"
+        },
+        {
+          "label": "Bad floor",
+          "code": "assert raises(ValueError, weak_weeks, [], 0)"
+        }
+      ]
+    }
+  ]
+}

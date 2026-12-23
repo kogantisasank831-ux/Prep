@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" role="img" aria-labelledby="w46-timeline-title w46-timeline-desc">
+<title id="w46-timeline-title">One row of the training table, drawn on a calendar</title>
+<desc id="w46-timeline-desc">Events from the 28 days up to the snapshot day become features. Whether the customer leaves in the 30 days after it becomes the label. A cancel ticket written on day 224 belongs to the label side, so counting it as a feature is leakage.</desc>
+<defs>
+<marker id="w46-timeline-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-timeline-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-timeline-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-timeline-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="60" y="40" width="305.966" height="64" rx="10"/>
+<text class="fig-text" x="212.983" y="68" text-anchor="middle">features</text>
+<text class="fig-small" x="212.983" y="86" text-anchor="middle">days 183 to 210</text>
+<rect class="fig-box-alt" x="371.966" y="40" width="328.034" height="64" rx="10"/>
+<text class="fig-text" x="535.983" y="68" text-anchor="middle">label</text>
+<text class="fig-small" x="535.983" y="86" text-anchor="middle">leaves on days 211 to 240?</text>
+<line class="fig-arrow" style="stroke-dasharray:none;stroke-width:3" x1="368.966" y1="24" x2="368.966" y2="190"/>
+<text class="fig-text" x="368.966" y="16" text-anchor="middle">snapshot: day 210</text>
+<line class="fig-arrow" x1="60" y1="140" x2="700" y2="140"/>
+<circle class="fig-head fig-head-accent" cx="104.138" cy="140" r="6"></circle>
+<circle class="fig-head fig-head-accent" cx="159.31" cy="140" r="6"></circle>
+<circle class="fig-head fig-head-accent" cx="225.517" cy="140" r="6"></circle>
+<circle class="fig-head fig-head-accent" cx="291.724" cy="140" r="6"></circle>
+<text class="fig-small" x="197.931" y="165" text-anchor="middle">visits, skipped boxes, late parcels</text>
+<circle class="fig-head fig-head-danger" cx="523.448" cy="140" r="7"></circle>
+<circle class="fig-head fig-head-danger" cx="545.517" cy="140" r="7"></circle>
+<text class="fig-small" x="534.483" y="165" text-anchor="middle">day 224: writes to cancel. Day 226: account closes</text>
+<polyline class="fig-arrow fig-arrow-danger" points="523.448,178 523.448,215 214.483,215 214.483,178" marker-end="url(#w46-timeline-head-danger)"/>
+<text class="fig-label fig-label-danger" x="368.966" y="238" text-anchor="middle">counting this ticket as a feature is leakage</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="w46-calibration-title w46-calibration-desc">
+<title id="w46-calibration-title">Predicted risk against what happened, in five groups</title>
+<desc id="w46-calibration-desc">The plain model stays near the diagonal, a little below what happened. The model trained with balanced class weights predicts risks from 6 to 70 percent for groups in which 0.4 to 8.5 percent left.</desc>
+<defs>
+<marker id="w46-calibration-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-calibration-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-calibration-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w46-calibration-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-text" x="205" y="30" text-anchor="middle">plain model</text>
+<line class="fig-zone" style="opacity:.35" x1="80" y1="270" x2="330" y2="270"/>
+<text class="fig-small" x="72" y="274" text-anchor="end">0%</text>
+<text class="fig-small" x="80" y="290" text-anchor="middle">0%</text>
+<line class="fig-zone" style="opacity:.35" x1="80" y1="230" x2="330" y2="230"/>
+<text class="fig-small" x="72" y="234" text-anchor="end">2%</text>
+<text class="fig-small" x="130" y="290" text-anchor="middle">2%</text>
+<line class="fig-zone" style="opacity:.35" x1="80" y1="190" x2="330" y2="190"/>
+<text class="fig-small" x="72" y="194" text-anchor="end">4%</text>
+<text class="fig-small" x="180" y="290" text-anchor="middle">4%</text>
+<line class="fig-zone" style="opacity:.35" x1="80" y1="150" x2="330" y2="150"/>
+<text class="fig-small" x="72" y="154" text-anchor="end">6%</text>
+<text class="fig-small" x="230" y="290" text-anchor="middle">6%</text>
+<line class="fig-zone" style="opacity:.35" x1="80" y1="110" x2="330" y2="110"/>
+<text class="fig-small" x="72" y="114" text-anchor="end">8%</text>
+<text class="fig-small" x="280" y="290" text-anchor="middle">8%</text>
+<line class="fig-zone" style="opacity:.35" x1="80" y1="70" x2="330" y2="70"/>
+<text class="fig-small" x="72" y="74" text-anchor="end">10%</text>
+<text class="fig-small" x="330" y="290" text-anchor="middle">10%</text>
+<line class="fig-arrow" style="stroke-width:1.5" x1="80" y1="270" x2="330" y2="70"/>
+<text class="fig-small" x="205" y="314" text-anchor="middle">predicted</text>
+<circle class="fig-head fig-head-accent" cx="83.5" cy="261.8" r="7"><title>predicted 0.1%, happened 0.4%</title></circle>
+<circle class="fig-head fig-head-accent" cx="95.25" cy="247.2" r="7"><title>predicted 0.6%, happened 1.1%</title></circle>
+<circle class="fig-head fig-head-accent" cx="112.75" cy="226.6" r="7"><title>predicted 1.3%, happened 2.2%</title></circle>
+<circle class="fig-head fig-head-accent" cx="141.25" cy="196.2" r="7"><title>predicted 2.5%, happened 3.7%</title></circle>
+<circle class="fig-head fig-head-accent" cx="233" cy="103.4" r="7"><title>predicted 6.1%, happened 8.3%</title></circle>
+<text class="fig-text" x="585" y="30" text-anchor="middle">class_weight='balanced'</text>
+<line class="fig-zone" style="opacity:.35" x1="460" y1="270" x2="710" y2="270"/>
+<text class="fig-small" x="452" y="274" text-anchor="end">0%</text>
+<text class="fig-small" x="460" y="290" text-anchor="middle">0%</text>
+<line class="fig-zone" style="opacity:.35" x1="460" y1="220" x2="710" y2="220"/>
+<text class="fig-small" x="452" y="224" text-anchor="end">20%</text>
+<text class="fig-small" x="522.5" y="290" text-anchor="middle">20%</text>
+<line class="fig-zone" style="opacity:.35" x1="460" y1="170" x2="710" y2="170"/>
+<text class="fig-small" x="452" y="174" text-anchor="end">40%</text>
+<text class="fig-small" x="585" y="290" text-anchor="middle">40%</text>
+<line class="fig-zone" style="opacity:.35" x1="460" y1="120" x2="710" y2="120"/>
+<text class="fig-small" x="452" y="124" text-anchor="end">60%</text>
+<text class="fig-small" x="647.5" y="290" text-anchor="middle">60%</text>
+<line class="fig-zone" style="opacity:.35" x1="460" y1="70" x2="710" y2="70"/>
+<text class="fig-small" x="452" y="74" text-anchor="end">80%</text>
+<text class="fig-small" x="710" y="290" text-anchor="middle">80%</text>
+<line class="fig-arrow" style="stroke-width:1.5" x1="460" y1="270" x2="710" y2="70"/>
+<text class="fig-small" x="585" y="314" text-anchor="middle">predicted</text>
+<circle class="fig-head fig-head-danger" cx="478.594" cy="268.975" r="7"><title>predicted 5.9%, happened 0.4%</title></circle>
+<circle class="fig-head fig-head-danger" cx="523.688" cy="267.075" r="7"><title>predicted 20.4%, happened 1.2%</title></circle>
+<circle class="fig-head fig-head-danger" cx="568.656" cy="264.375" r="7"><title>predicted 34.8%, happened 2.2%</title></circle>
+<circle class="fig-head fig-head-danger" cx="615.625" cy="261.45" r="7"><title>predicted 49.8%, happened 3.4%</title></circle>
+<circle class="fig-head fig-head-danger" cx="678.656" cy="248.775" r="7"><title>predicted 70.0%, happened 8.5%</title></circle>
+<text class="fig-small" x="80" y="52" text-anchor="start">left in 30 days</text>
+<text class="fig-small" x="460" y="52" text-anchor="start">left in 30 days</text>
+<text class="fig-small" x="380" y="334" text-anchor="middle">The line is perfect agreement. The two panels have different scales.</text>
+</svg>

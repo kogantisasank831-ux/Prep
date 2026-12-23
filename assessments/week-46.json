@@ -1,0 +1,3210 @@
+{
+  "schema_version": 1,
+  "week": 46,
+  "version": "1.0.0",
+  "title": "Machine learning interviews, part 1: a churn model from start to finish",
+  "source_lesson": "/weeks/week-46/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W46-Q001",
+      "type": "single",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What is a label?",
+      "explanation": "The label is known for past rows and predicted for new ones.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The score that the model gives"
+        },
+        {
+          "id": "o2",
+          "text": "A column used to identify each row in the table"
+        },
+        {
+          "id": "o3",
+          "text": "The outcome the model learns to predict"
+        },
+        {
+          "id": "o4",
+          "text": "A name for each feature"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q002",
+      "type": "single",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What is a snapshot day in a churn model?",
+      "explanation": "Features look back from the snapshot, and the label looks forward from it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The day the customer joined"
+        },
+        {
+          "id": "o2",
+          "text": "The day the account closed"
+        },
+        {
+          "id": "o3",
+          "text": "The last day on which any event was recorded"
+        },
+        {
+          "id": "o4",
+          "text": "The day on which the prediction is made"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q003",
+      "type": "single",
+      "topic": "Leakage",
+      "difficulty": "foundation",
+      "prompt": "What is data leakage?",
+      "explanation": "Leakage makes tests look good and live results poor.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Using too much memory during training"
+        },
+        {
+          "id": "o2",
+          "text": "Training on information you will not have when you predict"
+        },
+        {
+          "id": "o3",
+          "text": "Having too many missing values"
+        },
+        {
+          "id": "o4",
+          "text": "Losing customer records to people outside the company"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q004",
+      "type": "single",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "Of the customers you called, how many were really leaving? Which metric is this?",
+      "explanation": "Precision starts from the people you flagged.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Accuracy"
+        },
+        {
+          "id": "o2",
+          "text": "Recall"
+        },
+        {
+          "id": "o3",
+          "text": "ROC AUC"
+        },
+        {
+          "id": "o4",
+          "text": "Precision"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q005",
+      "type": "single",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "Of the customers who were leaving, how many did you call? Which metric is this?",
+      "explanation": "Recall starts from the people who were really leaving.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Calibration"
+        },
+        {
+          "id": "o2",
+          "text": "Precision"
+        },
+        {
+          "id": "o3",
+          "text": "Recall"
+        },
+        {
+          "id": "o4",
+          "text": "Specificity"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q006",
+      "type": "single",
+      "topic": "Baselines",
+      "difficulty": "foundation",
+      "prompt": "What is the most useful baseline for a churn model?",
+      "explanation": "A model has to beat what already happens, or it adds nothing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A coin toss"
+        },
+        {
+          "id": "o2",
+          "text": "The way the team chooses customers today"
+        },
+        {
+          "id": "o3",
+          "text": "A model from another company"
+        },
+        {
+          "id": "o4",
+          "text": "The largest neural network that the team can afford to run"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q007",
+      "type": "single",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "3% of customers leave. A model predicts that nobody leaves. What is its accuracy?",
+      "explanation": "It is right about everyone who stays, and finds no leavers.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "3%"
+        },
+        {
+          "id": "o2",
+          "text": "50%"
+        },
+        {
+          "id": "o3",
+          "text": "0%"
+        },
+        {
+          "id": "o4",
+          "text": "97%"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q008",
+      "type": "single",
+      "topic": "Splits",
+      "difficulty": "foundation",
+      "prompt": "What is the test set for?",
+      "explanation": "Once you make choices from it, it is no longer an independent check.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Fitting the scaler"
+        },
+        {
+          "id": "o2",
+          "text": "Trying many models quickly before the slow training run"
+        },
+        {
+          "id": "o3",
+          "text": "One final check after every choice is made"
+        },
+        {
+          "id": "o4",
+          "text": "Choosing the best threshold"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q009",
+      "type": "single",
+      "topic": "Pipelines",
+      "difficulty": "foundation",
+      "prompt": "Why put a scaler inside a scikit-learn Pipeline?",
+      "explanation": "The pipeline is fitted on training data and then applied to new data unchanged.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "So that it is fitted on training rows only"
+        },
+        {
+          "id": "o2",
+          "text": "So that it runs on a GPU"
+        },
+        {
+          "id": "o3",
+          "text": "So that it removes outliers before the model is trained"
+        },
+        {
+          "id": "o4",
+          "text": "So that the labels are scaled too"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W46-Q010",
+      "type": "single",
+      "topic": "Thresholds",
+      "difficulty": "foundation",
+      "prompt": "What does a threshold do?",
+      "explanation": "Above the threshold you act, and below it you do not.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Measures the error"
+        },
+        {
+          "id": "o2",
+          "text": "Sets how fast the model learns"
+        },
+        {
+          "id": "o3",
+          "text": "Removes weak features"
+        },
+        {
+          "id": "o4",
+          "text": "Turns a score into an action"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q011",
+      "type": "single",
+      "topic": "Leakage",
+      "difficulty": "applied",
+      "prompt": "`email_opt_in` is switched off when an account closes, and the old value is overwritten. What happens if you use today's value as a feature?",
+      "explanation": "For people who left, the value was changed after the event that you predict.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The model becomes better in live use, because it has one more useful feature"
+        },
+        {
+          "id": "o2",
+          "text": "Nothing, because the name is harmless"
+        },
+        {
+          "id": "o3",
+          "text": "Only the scaling step is affected"
+        },
+        {
+          "id": "o4",
+          "text": "The model learns a clue that is missing when it predicts"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q012",
+      "type": "single",
+      "topic": "Leakage",
+      "difficulty": "applied",
+      "prompt": "In the lab, which mistake had almost no measurable effect?",
+      "explanation": "Medians and averages hardly move when a few rows are added. Label and future leaks matter far more.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Computing postcode churn rates from all rows, labels included"
+        },
+        {
+          "id": "o2",
+          "text": "Fitting the scaler on all rows"
+        },
+        {
+          "id": "o3",
+          "text": "Using an overwritten column"
+        },
+        {
+          "id": "o4",
+          "text": "Counting tickets from the label period"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q013",
+      "type": "single",
+      "topic": "Leakage",
+      "difficulty": "applied",
+      "prompt": "Why do leaky models often do worse after launch than an honest model?",
+      "explanation": "When the clue disappears, much of what the model learned goes with it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They have more parameters"
+        },
+        {
+          "id": "o2",
+          "text": "They run more slowly"
+        },
+        {
+          "id": "o3",
+          "text": "They relied on the leak and gave real signals less weight"
+        },
+        {
+          "id": "o4",
+          "text": "They are always overfitted to random noise in the training rows"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q014",
+      "type": "single",
+      "topic": "SQL",
+      "difficulty": "applied",
+      "prompt": "In a point-in-time query, why use LEFT JOIN from snapshots to tickets?",
+      "explanation": "An inner join would drop customers with no tickets, and their count should be 0.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "To remove duplicate tickets"
+        },
+        {
+          "id": "o2",
+          "text": "To keep customers who have no tickets"
+        },
+        {
+          "id": "o3",
+          "text": "To sort the result"
+        },
+        {
+          "id": "o4",
+          "text": "To make the query faster"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q015",
+      "type": "single",
+      "topic": "SQL",
+      "difficulty": "applied",
+      "prompt": "You move `t.day <= s.snapshot` from ON to WHERE after a LEFT JOIN. What goes wrong?",
+      "explanation": "For unmatched rows t.day is NULL, so the WHERE condition removes them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The query returns every ticket twice"
+        },
+        {
+          "id": "o2",
+          "text": "The count now includes tickets from after the snapshot"
+        },
+        {
+          "id": "o3",
+          "text": "Nothing changes"
+        },
+        {
+          "id": "o4",
+          "text": "Customers with no matching ticket are dropped"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q016",
+      "type": "single",
+      "topic": "Splits",
+      "difficulty": "applied",
+      "prompt": "The label covers the next 30 days, and validation starts on day 270. Which training snapshot is too late?",
+      "explanation": "The label of day 255 is complete on day 285, after validation has started.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Day 240"
+        },
+        {
+          "id": "o2",
+          "text": "Day 255"
+        },
+        {
+          "id": "o3",
+          "text": "Day 210"
+        },
+        {
+          "id": "o4",
+          "text": "Day 180"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q017",
+      "type": "single",
+      "topic": "Splits",
+      "difficulty": "applied",
+      "prompt": "A table has several rows per patient, and you will predict for new patients. Which split fits?",
+      "explanation": "With a random split by row, the same patient would be on both sides.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "By patient"
+        },
+        {
+          "id": "o2",
+          "text": "By label"
+        },
+        {
+          "id": "o3",
+          "text": "By alphabetical order"
+        },
+        {
+          "id": "o4",
+          "text": "Random by row"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W46-Q018",
+      "type": "single",
+      "topic": "Metrics",
+      "difficulty": "applied",
+      "prompt": "ROC AUC is 0.76. Which reading is correct?",
+      "explanation": "AUC describes ranking over all pairs, not accuracy at a threshold.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The top scores are 76% precise"
+        },
+        {
+          "id": "o2",
+          "text": "76% of leavers are found"
+        },
+        {
+          "id": "o3",
+          "text": "A random leaver scores above a random stayer 76% of the time"
+        },
+        {
+          "id": "o4",
+          "text": "76% of the predictions are right when the threshold is set to 0.5"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q019",
+      "type": "single",
+      "topic": "Metrics",
+      "difficulty": "applied",
+      "prompt": "Average precision is 0.106 and the base rate is 0.031. What is the best summary?",
+      "explanation": "Random order scores the base rate, so compare with 0.031, not with 0.5.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "About 10.6% of leavers are found"
+        },
+        {
+          "id": "o2",
+          "text": "About 3.4 times better than random order"
+        },
+        {
+          "id": "o3",
+          "text": "A poor model, because 0.106 is far below 0.5"
+        },
+        {
+          "id": "o4",
+          "text": "Better than a model with AUC 0.9"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q020",
+      "type": "single",
+      "topic": "Metrics",
+      "difficulty": "applied",
+      "prompt": "Your team can review 50 cases a day. Which metric is closest to their work?",
+      "explanation": "The capacity decides how many cases are opened, so measure exactly those.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Precision in the top 50 each day"
+        },
+        {
+          "id": "o2",
+          "text": "Precision over all cases that score above 0.5"
+        },
+        {
+          "id": "o3",
+          "text": "Accuracy"
+        },
+        {
+          "id": "o4",
+          "text": "R squared"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W46-Q021",
+      "type": "single",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "Of 1,000 customers with a predicted risk near 8%, 80 leave. What does this show?",
+      "explanation": "Calibration means that the predicted share and the real share agree.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The model is well calibrated at that level"
+        },
+        {
+          "id": "o2",
+          "text": "The model is overfitted"
+        },
+        {
+          "id": "o3",
+          "text": "The model finds most of the customers who leave"
+        },
+        {
+          "id": "o4",
+          "text": "The threshold should be 0.08"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W46-Q022",
+      "type": "single",
+      "topic": "Imbalance",
+      "difficulty": "applied",
+      "prompt": "What did balanced class weights do in the lab?",
+      "explanation": "Average precision went from 0.106 to 0.105, while the riskiest fifth was given a 70% risk.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Left the ranking alone and inflated the risks"
+        },
+        {
+          "id": "o2",
+          "text": "Fixed the price-rise problem"
+        },
+        {
+          "id": "o3",
+          "text": "Improved recall without any extra calls to customers"
+        },
+        {
+          "id": "o4",
+          "text": "Improved the ranking and the risks"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W46-Q023",
+      "type": "single",
+      "topic": "Thresholds",
+      "difficulty": "applied",
+      "prompt": "An action costs £8 and gains £40 when the case is real. Above what probability should you act?",
+      "explanation": "Break-even is the cost divided by the gain: 8 / 40 = 0.2.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "20%"
+        },
+        {
+          "id": "o2",
+          "text": "32%"
+        },
+        {
+          "id": "o3",
+          "text": "5%"
+        },
+        {
+          "id": "o4",
+          "text": "50%"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W46-Q024",
+      "type": "single",
+      "topic": "Thresholds",
+      "difficulty": "applied",
+      "prompt": "In the lab, calling the top 200 each month earned more than using the break-even threshold. Why?",
+      "explanation": "Some customers scored at 7% were really above 10%. The rule needs honest probabilities.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The team had too few calls"
+        },
+        {
+          "id": "o2",
+          "text": "The top 200 were chosen at random"
+        },
+        {
+          "id": "o3",
+          "text": "Break-even thresholds never work when the outcome is a rare one"
+        },
+        {
+          "id": "o4",
+          "text": "The model underestimated the risk, so the threshold was too strict"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q025",
+      "type": "single",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "The model ranked Classic customers well but predicted 2.0% churn when 3.7% left. What is the likely cause in the lab?",
+      "explanation": "The price changed on day 270, and training ended on day 240.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Too many features"
+        },
+        {
+          "id": "o2",
+          "text": "A price rise after the training period"
+        },
+        {
+          "id": "o3",
+          "text": "A bug in ROC AUC"
+        },
+        {
+          "id": "o4",
+          "text": "A leak in the ticket count during training"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q026",
+      "type": "single",
+      "topic": "Explanation",
+      "difficulty": "applied",
+      "prompt": "In logistic regression, a feature multiplies the odds by 1.35 per standard deviation. What does this assume?",
+      "explanation": "Each coefficient describes a change in one feature while the others are held still.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The feature causes churn"
+        },
+        {
+          "id": "o2",
+          "text": "The probability of leaving rises by 35 points"
+        },
+        {
+          "id": "o3",
+          "text": "The other features stay fixed"
+        },
+        {
+          "id": "o4",
+          "text": "The features are independent"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q027",
+      "type": "single",
+      "topic": "Explanation",
+      "difficulty": "applied",
+      "prompt": "A rise in visits had a positive coefficient, although active customers leave less. What explains it?",
+      "explanation": "Among people with the same visits now, a bigger rise means that they were quieter earlier.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Visits cause churn"
+        },
+        {
+          "id": "o2",
+          "text": "Current visits are held fixed, so a rise means fewer visits before"
+        },
+        {
+          "id": "o3",
+          "text": "The coefficient has the wrong sign because the feature was badly scaled"
+        },
+        {
+          "id": "o4",
+          "text": "Visits were counted twice"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q028",
+      "type": "single",
+      "topic": "Decisions",
+      "difficulty": "applied",
+      "prompt": "What does a churn model NOT tell you?",
+      "explanation": "That is the effect of the call. You need a random comparison to measure it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Whose mind a call will change"
+        },
+        {
+          "id": "o2",
+          "text": "How customers rank by risk of leaving"
+        },
+        {
+          "id": "o3",
+          "text": "Who is likely to leave"
+        },
+        {
+          "id": "o4",
+          "text": "Which groups look riskier"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W46-Q029",
+      "type": "single",
+      "topic": "Interview",
+      "difficulty": "applied",
+      "prompt": "An interviewer says, \"Build us a churn model.\" What should you do first?",
+      "explanation": "The action decides the row, the label, the timing, the metric and the threshold.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Ask how many GPUs you have"
+        },
+        {
+          "id": "o2",
+          "text": "Scale the features"
+        },
+        {
+          "id": "o3",
+          "text": "Ask what action the prediction will lead to"
+        },
+        {
+          "id": "o4",
+          "text": "Choose between XGBoost, LightGBM and a neural network"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q030",
+      "type": "single",
+      "topic": "Uncertainty",
+      "difficulty": "applied",
+      "prompt": "Why does the lab redraw customers, not rows, to get an interval?",
+      "explanation": "Treating similar rows as independent makes you too sure of the result.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Rows from one customer are alike"
+        },
+        {
+          "id": "o2",
+          "text": "It makes the interval as narrow as possible"
+        },
+        {
+          "id": "o3",
+          "text": "It runs faster"
+        },
+        {
+          "id": "o4",
+          "text": "Rows have missing values"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W46-Q031",
+      "type": "multiple",
+      "topic": "Framing",
+      "difficulty": "foundation",
+      "prompt": "Which should you agree on before choosing an algorithm?",
+      "explanation": "The first three decide what the model is for. The algorithm comes later.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "How the label is defined"
+        },
+        {
+          "id": "o2",
+          "text": "The colour of the dashboard"
+        },
+        {
+          "id": "o3",
+          "text": "What action follows"
+        },
+        {
+          "id": "o4",
+          "text": "The number of trees"
+        },
+        {
+          "id": "o5",
+          "text": "What one row stands for"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q032",
+      "type": "multiple",
+      "topic": "Leakage",
+      "difficulty": "foundation",
+      "prompt": "The label is \"account closes in March\". Which features are known on 1 March?",
+      "explanation": "The first three can be read from the data on 1 March. The others are created later.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Visits in February"
+        },
+        {
+          "id": "o2",
+          "text": "Reason given for closing"
+        },
+        {
+          "id": "o3",
+          "text": "Days since joining"
+        },
+        {
+          "id": "o4",
+          "text": "Refunds paid in March"
+        },
+        {
+          "id": "o5",
+          "text": "The plan on 1 March"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q033",
+      "type": "multiple",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "Which are useful when only 1% of cases are positive?",
+      "explanation": "Accuracy is 99% for a model that finds nothing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Average precision with the base rate"
+        },
+        {
+          "id": "o2",
+          "text": "Precision in the top k"
+        },
+        {
+          "id": "o3",
+          "text": "Accuracy alone"
+        },
+        {
+          "id": "o4",
+          "text": "The number of features"
+        },
+        {
+          "id": "o5",
+          "text": "R squared"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q034",
+      "type": "multiple",
+      "topic": "Splits",
+      "difficulty": "foundation",
+      "prompt": "Which are good uses of the validation set?",
+      "explanation": "Learned steps are fitted on training data, and the final score comes from the test set.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reporting the final untouched score"
+        },
+        {
+          "id": "o2",
+          "text": "Comparing two models"
+        },
+        {
+          "id": "o3",
+          "text": "Choosing a threshold"
+        },
+        {
+          "id": "o4",
+          "text": "Deciding whether to keep a feature"
+        },
+        {
+          "id": "o5",
+          "text": "Fitting the median used for missing values"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q035",
+      "type": "multiple",
+      "topic": "Baselines",
+      "difficulty": "foundation",
+      "prompt": "Which could serve as a baseline?",
+      "explanation": "A baseline must be something you could really run.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The overall churn rate for everyone"
+        },
+        {
+          "id": "o2",
+          "text": "Plain logistic regression"
+        },
+        {
+          "id": "o3",
+          "text": "A model that uses the future"
+        },
+        {
+          "id": "o4",
+          "text": "Today's manual rule"
+        },
+        {
+          "id": "o5",
+          "text": "The test labels"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q036",
+      "type": "multiple",
+      "topic": "Pipelines",
+      "difficulty": "foundation",
+      "prompt": "Which steps learn from the data, and so belong inside the pipeline?",
+      "explanation": "The first three compute numbers from rows, so they must see training rows only.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reading the file"
+        },
+        {
+          "id": "o2",
+          "text": "Target encoding"
+        },
+        {
+          "id": "o3",
+          "text": "Renaming columns"
+        },
+        {
+          "id": "o4",
+          "text": "Filling in medians"
+        },
+        {
+          "id": "o5",
+          "text": "Standard scaling"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q037",
+      "type": "multiple",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Which statements about precision and recall are true?",
+      "explanation": "More calls find more leavers, and usually reach more people who were happy.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They always rise together"
+        },
+        {
+          "id": "o2",
+          "text": "Precision looks at the people you called"
+        },
+        {
+          "id": "o3",
+          "text": "Calling more people usually raises recall"
+        },
+        {
+          "id": "o4",
+          "text": "Both need balanced classes"
+        },
+        {
+          "id": "o5",
+          "text": "Recall looks only at the people you called"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q038",
+      "type": "multiple",
+      "topic": "Leakage",
+      "difficulty": "applied",
+      "prompt": "Which are signs of leakage?",
+      "explanation": "The first three all point to information from the wrong time.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "One feature alone beats the whole old model"
+        },
+        {
+          "id": "o2",
+          "text": "A column has 5% missing values"
+        },
+        {
+          "id": "o3",
+          "text": "Training is slow"
+        },
+        {
+          "id": "o4",
+          "text": "A feature changes when you delete later events"
+        },
+        {
+          "id": "o5",
+          "text": "Offline results are far better than live ones"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q039",
+      "type": "multiple",
+      "topic": "Leakage",
+      "difficulty": "applied",
+      "prompt": "Which are safe ways to encode a postcode by its churn rate?",
+      "explanation": "A row must never help to compute its own feature from its own label.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Use other folds' labels for the training rows"
+        },
+        {
+          "id": "o2",
+          "text": "Use rates from training rows only for new rows"
+        },
+        {
+          "id": "o3",
+          "text": "Use the rate in the test set"
+        },
+        {
+          "id": "o4",
+          "text": "Use each row's own label"
+        },
+        {
+          "id": "o5",
+          "text": "Use rates from all rows"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q040",
+      "type": "multiple",
+      "topic": "Leakage",
+      "difficulty": "applied",
+      "prompt": "What can you do about a column that is overwritten in place?",
+      "explanation": "Scaling and filling don't bring the old value back.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Use it, but scale it first"
+        },
+        {
+          "id": "o2",
+          "text": "Fill it with the median"
+        },
+        {
+          "id": "o3",
+          "text": "Leave it out"
+        },
+        {
+          "id": "o4",
+          "text": "Look for a history table"
+        },
+        {
+          "id": "o5",
+          "text": "Start saving a copy on each snapshot day"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q041",
+      "type": "multiple",
+      "topic": "SQL",
+      "difficulty": "applied",
+      "prompt": "Which belong in a correct 28-day point-in-time count?",
+      "explanation": "Both limits define the window, and the left join keeps zero counts.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "An upper limit at the snapshot"
+        },
+        {
+          "id": "o2",
+          "text": "A lower limit on the event date"
+        },
+        {
+          "id": "o3",
+          "text": "A join on today's status"
+        },
+        {
+          "id": "o4",
+          "text": "A LEFT JOIN from the snapshots"
+        },
+        {
+          "id": "o5",
+          "text": "A filter on the label"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q042",
+      "type": "multiple",
+      "topic": "Splits",
+      "difficulty": "applied",
+      "prompt": "When is a random split a poor choice?",
+      "explanation": "Time and repeated people both break the assumption that rows are interchangeable.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The model will predict future months"
+        },
+        {
+          "id": "o2",
+          "text": "One person has many rows"
+        },
+        {
+          "id": "o3",
+          "text": "Prices change during the period"
+        },
+        {
+          "id": "o4",
+          "text": "Rows are independent and nothing changes"
+        },
+        {
+          "id": "o5",
+          "text": "The data is a shuffled deck of cards"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W46-Q043",
+      "type": "multiple",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "Which are true of the Brier score?",
+      "explanation": "It rewards probabilities that are close to what happens.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Lower is better"
+        },
+        {
+          "id": "o2",
+          "text": "It is the average squared gap between prediction and outcome"
+        },
+        {
+          "id": "o3",
+          "text": "It measures only ranking"
+        },
+        {
+          "id": "o4",
+          "text": "It is always above 0.5"
+        },
+        {
+          "id": "o5",
+          "text": "It ignores the probabilities"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q044",
+      "type": "multiple",
+      "topic": "Imbalance",
+      "difficulty": "applied",
+      "prompt": "Which are sensible first steps for a rare outcome?",
+      "explanation": "Copying before the split leaks, and a balanced test set no longer looks like real life.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Copy rare rows before splitting"
+        },
+        {
+          "id": "o2",
+          "text": "Balance the test set"
+        },
+        {
+          "id": "o3",
+          "text": "Set the threshold from costs"
+        },
+        {
+          "id": "o4",
+          "text": "Keep the natural class balance"
+        },
+        {
+          "id": "o5",
+          "text": "Pick a metric that suits it"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q045",
+      "type": "multiple",
+      "topic": "Thresholds",
+      "difficulty": "applied",
+      "prompt": "Which numbers do you need for a break-even threshold?",
+      "explanation": "Break-even is the cost divided by the expected gain from a true case.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The number of features"
+        },
+        {
+          "id": "o2",
+          "text": "The ROC AUC"
+        },
+        {
+          "id": "o3",
+          "text": "The gain when the case is real"
+        },
+        {
+          "id": "o4",
+          "text": "How often the action works"
+        },
+        {
+          "id": "o5",
+          "text": "The cost of acting"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q046",
+      "type": "multiple",
+      "topic": "Errors",
+      "difficulty": "applied",
+      "prompt": "A model is well calibrated overall and wrong for one plan. What can you do?",
+      "explanation": "An average can hide a group. Say so, find the cause, then fix it.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Report only the average"
+        },
+        {
+          "id": "o2",
+          "text": "Look for something that changed for that plan"
+        },
+        {
+          "id": "o3",
+          "text": "Recalibrate on recent complete months"
+        },
+        {
+          "id": "o4",
+          "text": "Delete the customers on that plan"
+        },
+        {
+          "id": "o5",
+          "text": "Tell the team that uses the scores"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q047",
+      "type": "multiple",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "Which can cause drift?",
+      "explanation": "All three change the link between the features and what happens.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Fixing the random seed"
+        },
+        {
+          "id": "o2",
+          "text": "Saving the model to a file"
+        },
+        {
+          "id": "o3",
+          "text": "A change in how tickets are recorded"
+        },
+        {
+          "id": "o4",
+          "text": "A new competitor"
+        },
+        {
+          "id": "o5",
+          "text": "A price change"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q048",
+      "type": "multiple",
+      "topic": "Explanation",
+      "difficulty": "applied",
+      "prompt": "Which statements about coefficients are safe?",
+      "explanation": "Coefficients describe the model's formula. Cause needs a different kind of evidence.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Overlapping features make them hard to read alone"
+        },
+        {
+          "id": "o2",
+          "text": "They describe the model with the other features fixed"
+        },
+        {
+          "id": "o3",
+          "text": "They don't depend on the other features"
+        },
+        {
+          "id": "o4",
+          "text": "They prove cause and effect"
+        },
+        {
+          "id": "o5",
+          "text": "A larger one always means a more useful feature"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W46-Q049",
+      "type": "multiple",
+      "topic": "Decisions",
+      "difficulty": "applied",
+      "prompt": "How can you learn whether retention calls work?",
+      "explanation": "Called customers were chosen for being risky, so only a random split among them is fair.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Check that the model has a high AUC"
+        },
+        {
+          "id": "o2",
+          "text": "Compare called customers with everyone else"
+        },
+        {
+          "id": "o3",
+          "text": "Call a random half of the selected customers"
+        },
+        {
+          "id": "o4",
+          "text": "Compare how many stay in each half"
+        },
+        {
+          "id": "o5",
+          "text": "Ask the callers"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W46-Q050",
+      "type": "multiple",
+      "topic": "Interview",
+      "difficulty": "applied",
+      "prompt": "What belongs on the first page of a take-home report?",
+      "explanation": "Reviewers read the first page most closely, so lead with what matters to them.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The decision it supports"
+        },
+        {
+          "id": "o2",
+          "text": "Every plot you made"
+        },
+        {
+          "id": "o3",
+          "text": "The full parameter grid"
+        },
+        {
+          "id": "o4",
+          "text": "The baseline and the result with its uncertainty"
+        },
+        {
+          "id": "o5",
+          "text": "What you would do next"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W46-Q051",
+      "type": "match",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Match each term to its meaning.",
+      "explanation": "These four words describe most prediction projects.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Feature"
+        },
+        {
+          "id": "l2",
+          "text": "Label"
+        },
+        {
+          "id": "l3",
+          "text": "Baseline"
+        },
+        {
+          "id": "l4",
+          "text": "Threshold"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "The score above which you act"
+        },
+        {
+          "id": "r2",
+          "text": "Something known when you predict"
+        },
+        {
+          "id": "r3",
+          "text": "The outcome to predict"
+        },
+        {
+          "id": "r4",
+          "text": "The simple method to beat"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r3",
+        "l3": "r4",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W46-Q052",
+      "type": "match",
+      "topic": "Splits",
+      "difficulty": "foundation",
+      "prompt": "Match each part of the data to its job.",
+      "explanation": "Each part answers a different question, so keep them apart.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Training"
+        },
+        {
+          "id": "l2",
+          "text": "Validation"
+        },
+        {
+          "id": "l3",
+          "text": "Test"
+        },
+        {
+          "id": "l4",
+          "text": "Gap"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "You compare ideas here"
+        },
+        {
+          "id": "r2",
+          "text": "You wait for labels here"
+        },
+        {
+          "id": "r3",
+          "text": "The model learns here"
+        },
+        {
+          "id": "r4",
+          "text": "You check once here"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W46-Q053",
+      "type": "match",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "Match each metric to its question.",
+      "explanation": "Each metric answers a different question about the same scores.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Precision"
+        },
+        {
+          "id": "l2",
+          "text": "Recall"
+        },
+        {
+          "id": "l3",
+          "text": "ROC AUC"
+        },
+        {
+          "id": "l4",
+          "text": "Brier score"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "How close are the probabilities?"
+        },
+        {
+          "id": "r2",
+          "text": "How often does a real case outrank another?"
+        },
+        {
+          "id": "r3",
+          "text": "How many real cases were flagged?"
+        },
+        {
+          "id": "r4",
+          "text": "How many flagged cases were real?"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W46-Q054",
+      "type": "match",
+      "topic": "Framing",
+      "difficulty": "foundation",
+      "prompt": "Match each part of the plan to its example at Kettleby.",
+      "explanation": "Writing these down turns \"predict churn\" into a task.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Unit"
+        },
+        {
+          "id": "l2",
+          "text": "Horizon"
+        },
+        {
+          "id": "l3",
+          "text": "Action"
+        },
+        {
+          "id": "l4",
+          "text": "Capacity"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "200 a month"
+        },
+        {
+          "id": "r2",
+          "text": "A phone call"
+        },
+        {
+          "id": "r3",
+          "text": "The next 30 days"
+        },
+        {
+          "id": "r4",
+          "text": "One active customer on one day"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W46-Q055",
+      "type": "match",
+      "topic": "Pipelines",
+      "difficulty": "foundation",
+      "prompt": "Match each tool to what it does.",
+      "explanation": "These are the usual parts of a scikit-learn preparation step.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "SimpleImputer"
+        },
+        {
+          "id": "l2",
+          "text": "StandardScaler"
+        },
+        {
+          "id": "l3",
+          "text": "OneHotEncoder"
+        },
+        {
+          "id": "l4",
+          "text": "Pipeline"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Puts numbers on one scale"
+        },
+        {
+          "id": "r2",
+          "text": "Fills in missing values"
+        },
+        {
+          "id": "r3",
+          "text": "Runs the steps in order"
+        },
+        {
+          "id": "r4",
+          "text": "Makes a column per category"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W46-Q056",
+      "type": "match",
+      "topic": "Leakage",
+      "difficulty": "applied",
+      "prompt": "Match each leak to its cause.",
+      "explanation": "Naming the cause tells you how to fix it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Tickets from next month"
+        },
+        {
+          "id": "l2",
+          "text": "Email preference is off"
+        },
+        {
+          "id": "l3",
+          "text": "Postcode churn from all rows"
+        },
+        {
+          "id": "l4",
+          "text": "Same person on both sides"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Column overwritten later"
+        },
+        {
+          "id": "r2",
+          "text": "Window goes past the snapshot"
+        },
+        {
+          "id": "r3",
+          "text": "Split by row, not person"
+        },
+        {
+          "id": "r4",
+          "text": "Label used inside a feature"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W46-Q057",
+      "type": "match",
+      "topic": "Leakage",
+      "difficulty": "applied",
+      "prompt": "Match each lab mistake to its reported score.",
+      "explanation": "The honest model scores 0.106, so the last mistake changed nothing measurable.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Overwritten column"
+        },
+        {
+          "id": "l2",
+          "text": "Future tickets"
+        },
+        {
+          "id": "l3",
+          "text": "Encoding before the split"
+        },
+        {
+          "id": "l4",
+          "text": "Scaling before the split"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "0.210"
+        },
+        {
+          "id": "r2",
+          "text": "0.124"
+        },
+        {
+          "id": "r3",
+          "text": "0.106"
+        },
+        {
+          "id": "r4",
+          "text": "0.238"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W46-Q058",
+      "type": "match",
+      "topic": "Splits",
+      "difficulty": "applied",
+      "prompt": "Match each situation to a split.",
+      "explanation": "The split should copy the way in which the model will be used.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Predicting next month"
+        },
+        {
+          "id": "l2",
+          "text": "New patients, many rows each"
+        },
+        {
+          "id": "l3",
+          "text": "Independent, unchanging rows"
+        },
+        {
+          "id": "l4",
+          "text": "Little data over time"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "By patient"
+        },
+        {
+          "id": "r2",
+          "text": "Random, stratified"
+        },
+        {
+          "id": "r3",
+          "text": "Several rolling time splits"
+        },
+        {
+          "id": "r4",
+          "text": "By time, with a gap"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W46-Q059",
+      "type": "match",
+      "topic": "Decisions",
+      "difficulty": "applied",
+      "prompt": "Match each policy to its profit in the lab.",
+      "explanation": "At 0.5 the model calls nobody, so it neither costs nor earns.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Call everybody"
+        },
+        {
+          "id": "l2",
+          "text": "Model at 0.5"
+        },
+        {
+          "id": "l3",
+          "text": "Longest quiet, 200 a month"
+        },
+        {
+          "id": "l4",
+          "text": "Model, top 200 a month"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "£0"
+        },
+        {
+          "id": "r2",
+          "text": "£360"
+        },
+        {
+          "id": "r3",
+          "text": "£2,100"
+        },
+        {
+          "id": "r4",
+          "text": "−£75,780"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W46-Q060",
+      "type": "match",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "Match each finding to its meaning.",
+      "explanation": "Calibration compares the promise with the outcome. Ranking is a separate matter.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Predicted 6%, happened 8%"
+        },
+        {
+          "id": "l2",
+          "text": "Predicted 70%, happened 8%"
+        },
+        {
+          "id": "l3",
+          "text": "Predicted 8%, happened 8%"
+        },
+        {
+          "id": "l4",
+          "text": "Same risk for everybody"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Well calibrated"
+        },
+        {
+          "id": "r2",
+          "text": "Slightly too calm"
+        },
+        {
+          "id": "r3",
+          "text": "No ranking at all"
+        },
+        {
+          "id": "r4",
+          "text": "Far too alarmed"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W46-Q061",
+      "type": "match",
+      "topic": "Metrics",
+      "difficulty": "applied",
+      "prompt": "A model flags 40 cases, 10 are real, and there are 25 real cases in 1,000. Match each quantity to its value.",
+      "explanation": "Precision is 10/40, recall 10/25, the base rate 25/1000, and 40 − 10 are false alarms.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Precision"
+        },
+        {
+          "id": "l2",
+          "text": "Recall"
+        },
+        {
+          "id": "l3",
+          "text": "Base rate"
+        },
+        {
+          "id": "l4",
+          "text": "False alarms"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "30"
+        },
+        {
+          "id": "r2",
+          "text": "2.5%"
+        },
+        {
+          "id": "r3",
+          "text": "40%"
+        },
+        {
+          "id": "r4",
+          "text": "25%"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W46-Q062",
+      "type": "match",
+      "topic": "Debugging",
+      "difficulty": "applied",
+      "prompt": "Match each symptom to the first thing to check.",
+      "explanation": "Each symptom has a usual cause, and that is the cheapest place to start.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Score suddenly doubles"
+        },
+        {
+          "id": "l2",
+          "text": "Good offline, poor live"
+        },
+        {
+          "id": "l3",
+          "text": "One plan far off"
+        },
+        {
+          "id": "l4",
+          "text": "No calls at all"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Features built differently live"
+        },
+        {
+          "id": "r2",
+          "text": "A change for that plan"
+        },
+        {
+          "id": "r3",
+          "text": "The threshold"
+        },
+        {
+          "id": "r4",
+          "text": "A leak"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W46-Q063",
+      "type": "match",
+      "topic": "SQL",
+      "difficulty": "applied",
+      "prompt": "Match each part of the query to its job.",
+      "explanation": "COUNT of a column ignores NULLs, so unmatched customers get 0.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "LEFT JOIN"
+        },
+        {
+          "id": "l2",
+          "text": "t.day <= s.snapshot"
+        },
+        {
+          "id": "l3",
+          "text": "t.day > s.snapshot - 28"
+        },
+        {
+          "id": "l4",
+          "text": "COUNT(t.day)"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Limits the window"
+        },
+        {
+          "id": "r2",
+          "text": "Counts only matched events"
+        },
+        {
+          "id": "r3",
+          "text": "Keeps customers with no events"
+        },
+        {
+          "id": "r4",
+          "text": "Hides the future"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W46-Q064",
+      "type": "match",
+      "topic": "Explanation",
+      "difficulty": "applied",
+      "prompt": "Match each statement to the right verdict.",
+      "explanation": "These four mistakes and readings come up often in interviews.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "\"Visits lower the odds, others fixed\""
+        },
+        {
+          "id": "l2",
+          "text": "\"More visits would keep them\""
+        },
+        {
+          "id": "l3",
+          "text": "\"70% risk after class weights\""
+        },
+        {
+          "id": "l4",
+          "text": "\"AUC 0.76, so 76% correct\""
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Not a real probability"
+        },
+        {
+          "id": "r2",
+          "text": "Mixes up two metrics"
+        },
+        {
+          "id": "r3",
+          "text": "A fair reading"
+        },
+        {
+          "id": "r4",
+          "text": "Claims a cause"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W46-Q065",
+      "type": "match",
+      "topic": "Interview",
+      "difficulty": "applied",
+      "prompt": "Match each question to the best opening of an answer.",
+      "explanation": "Short, concrete openings are easy to follow and easy to expand.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Why not accuracy?"
+        },
+        {
+          "id": "l2",
+          "text": "How do you find leaks?"
+        },
+        {
+          "id": "l3",
+          "text": "Why 0.10, not 0.5?"
+        },
+        {
+          "id": "l4",
+          "text": "Do the calls work?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "I would call a random half"
+        },
+        {
+          "id": "r2",
+          "text": "A call costs £6 and gains £60"
+        },
+        {
+          "id": "r3",
+          "text": "Only 3% leave"
+        },
+        {
+          "id": "r4",
+          "text": "I rebuild without the future"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W46-Q066",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What one word describes customers leaving a service?",
+      "explanation": "Churn is the usual word in subscription businesses.",
+      "accepted": [
+        "churn",
+        "customer churn",
+        "churning",
+        "attrition"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q067",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What is it called when a feature contains information from the future or the answer?",
+      "explanation": "Leakage makes offline results better than live ones.",
+      "accepted": [
+        "leakage",
+        "data leakage",
+        "target leakage",
+        "leak",
+        "data leak"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q068",
+      "type": "short",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "A model flags 50 customers and 10 are leavers. What is the precision, as a percentage?",
+      "explanation": "10 of the 50 flagged customers were leavers, and 10 / 50 is 20%.",
+      "accepted": [
+        "20%",
+        "20",
+        "20 percent",
+        "20 per cent",
+        "0.2"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q069",
+      "type": "short",
+      "topic": "Metrics",
+      "difficulty": "foundation",
+      "prompt": "There are 40 leavers and the model finds 10 of them. What is the recall, as a percentage?",
+      "explanation": "10 of the 40 leavers were found, and 10 / 40 is 25%.",
+      "accepted": [
+        "25%",
+        "25",
+        "25 percent",
+        "25 per cent",
+        "0.25"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q070",
+      "type": "short",
+      "topic": "Pipelines",
+      "difficulty": "foundation",
+      "prompt": "Which scikit-learn class joins preparation steps and a model into one object?",
+      "explanation": "A Pipeline fits every step on the training rows only.",
+      "accepted": [
+        "pipeline",
+        "sklearn.pipeline.pipeline",
+        "a pipeline",
+        "make_pipeline"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q071",
+      "type": "short",
+      "topic": "Thresholds",
+      "difficulty": "applied",
+      "prompt": "An action costs £3 and gains £60 when the case is real. What is the break-even probability, as a percentage?",
+      "explanation": "Cost divided by gain is 3 / 60, or 0.05.",
+      "accepted": [
+        "5%",
+        "5",
+        "5 percent",
+        "5 per cent",
+        "0.05"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q072",
+      "type": "short",
+      "topic": "SQL",
+      "difficulty": "applied",
+      "prompt": "Which join keeps snapshot rows that have no matching events? Give the two words.",
+      "explanation": "Unmatched rows stay, with NULL in the event columns.",
+      "accepted": [
+        "left join",
+        "left outer join"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q073",
+      "type": "short",
+      "topic": "Splits",
+      "difficulty": "applied",
+      "prompt": "A label takes 30 days to complete. Validation starts on day 300. What is the latest training snapshot day?",
+      "explanation": "270 + 30 = 300, so the label is just complete.",
+      "accepted": [
+        "270",
+        "day 270"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q074",
+      "type": "short",
+      "topic": "Metrics",
+      "difficulty": "applied",
+      "prompt": "What average precision does a random order get when 4% of cases are positive? Answer as a decimal.",
+      "explanation": "A random order scores about the base rate.",
+      "accepted": [
+        "0.04",
+        ".04",
+        "4%"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q075",
+      "type": "short",
+      "topic": "Calibration",
+      "difficulty": "applied",
+      "prompt": "Which score is the average squared gap between predicted probability and outcome? Give the name.",
+      "explanation": "Lower is better, and it rewards honest probabilities.",
+      "accepted": [
+        "brier",
+        "brier score",
+        "the brier score"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q076",
+      "type": "short",
+      "topic": "Encoding",
+      "difficulty": "applied",
+      "prompt": "What is it called when a category is replaced by the average label of its rows? Two words.",
+      "explanation": "It is useful, and it leaks unless the rates come from other rows.",
+      "accepted": [
+        "target encoding",
+        "mean encoding",
+        "target encoder"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q077",
+      "type": "short",
+      "topic": "Drift",
+      "difficulty": "applied",
+      "prompt": "What one word describes the link between features and outcome changing over time?",
+      "explanation": "In the lab a price rise caused it.",
+      "accepted": [
+        "drift",
+        "concept drift",
+        "model drift"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q078",
+      "type": "short",
+      "topic": "Decisions",
+      "difficulty": "applied",
+      "prompt": "What kind of modelling predicts who will change their behaviour because of an action? Give the first word: \"____ modelling\".",
+      "explanation": "Uplift is the difference that the action makes.",
+      "accepted": [
+        "uplift",
+        "uplift modelling",
+        "uplift modeling"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q079",
+      "type": "short",
+      "topic": "Decisions",
+      "difficulty": "applied",
+      "prompt": "200 calls at £6 reach 30 leavers. One in five stays, worth £300 each. What is the profit in pounds?",
+      "explanation": "30 × 0.2 × 300 = 1,800, and the calls cost 1,200.",
+      "accepted": [
+        "600",
+        "£600",
+        "600 pounds"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q080",
+      "type": "short",
+      "topic": "Imbalance",
+      "difficulty": "applied",
+      "prompt": "Which scikit-learn setting reweights rare classes and distorted the probabilities in the lab? Give the parameter name.",
+      "explanation": "Balanced weights kept the ranking and inflated the risks.",
+      "accepted": [
+        "class_weight",
+        "class_weight=balanced",
+        "class_weight='balanced'",
+        "class weight"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W46-Q081",
+      "type": "code",
+      "topic": "Accuracy trap",
+      "difficulty": "foundation",
+      "prompt": "Implement accuracy_of_nobody(labels). labels is a list of 0 and 1. Return the accuracy of a model that always predicts 0, rounded to 3 decimals. Raise ValueError for an empty list.",
+      "explanation": "The reference implements accuracy_of_nobody with the standard library. It practises one checkable piece of the Week 46 lab: accuracy trap.",
+      "starter": "def accuracy_of_nobody(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def accuracy_of_nobody(labels):\n    if not labels:\n        raise ValueError('empty')\n    return round(labels.count(0) / len(labels), 3)\n",
+      "checks": [
+        {
+          "label": "Rare leavers",
+          "code": "assert accuracy_of_nobody([1]+[0]*31) == 0.969"
+        },
+        {
+          "label": "Nobody left",
+          "code": "assert accuracy_of_nobody([0,0]) == 1.0"
+        },
+        {
+          "label": "Everybody left",
+          "code": "assert accuracy_of_nobody([1,1]) == 0.0"
+        },
+        {
+          "label": "One in three",
+          "code": "assert accuracy_of_nobody([1,0,0]) == 0.667"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, accuracy_of_nobody, [])"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q082",
+      "type": "code",
+      "topic": "Precision and recall",
+      "difficulty": "foundation",
+      "prompt": "Implement precision_recall(flagged, real). Both are sets of customer ids. Return (precision, recall), each rounded to 3 decimals. Precision is 0.0 when nothing is flagged. Raise ValueError when real is empty.",
+      "explanation": "The reference implements precision_recall with the standard library. It practises one checkable piece of the Week 46 lab: precision and recall.",
+      "starter": "def precision_recall(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def precision_recall(flagged, real):\n    if not real:\n        raise ValueError('no real cases')\n    hits = len(flagged & real)\n    precision = hits / len(flagged) if flagged else 0.0\n    return round(precision, 3), round(hits / len(real), 3)\n",
+      "checks": [
+        {
+          "label": "Different sizes",
+          "code": "assert precision_recall({1,2,3,4},{1,2,9}) == (0.5, 0.667)"
+        },
+        {
+          "label": "Nothing flagged",
+          "code": "assert precision_recall(set(),{1}) == (0.0, 0.0)"
+        },
+        {
+          "label": "All found, many extra",
+          "code": "assert precision_recall({1,2,3,4},{1}) == (0.25, 1.0)"
+        },
+        {
+          "label": "No real cases",
+          "code": "assert raises(ValueError, precision_recall, {1}, set())"
+        },
+        {
+          "label": "No overlap",
+          "code": "assert precision_recall({1},{2}) == (0.0, 0.0)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q083",
+      "type": "code",
+      "topic": "Top k",
+      "difficulty": "foundation",
+      "prompt": "Implement precision_at_k(labels, scores, k). Return the share of 1s among the k highest scores, rounded to 3 decimals. Break ties by keeping the earlier row first. Raise ValueError unless 1 <= k <= the number of rows.",
+      "explanation": "The reference implements precision_at_k with the standard library. It practises one checkable piece of the Week 46 lab: top k.",
+      "starter": "def precision_at_k(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def precision_at_k(labels, scores, k):\n    if not 1 <= k <= len(labels):\n        raise ValueError('k')\n    order = sorted(range(len(labels)), key=lambda i: -scores[i])\n    return round(sum(labels[i] for i in order[:k]) / k, 3)\n",
+      "checks": [
+        {
+          "label": "Top two",
+          "code": "assert precision_at_k([1,0,1,1],[0.9,0.8,0.1,0.2],2) == 0.5"
+        },
+        {
+          "label": "Top one",
+          "code": "assert precision_at_k([0,1,1],[0.1,0.9,0.3],1) == 1.0"
+        },
+        {
+          "label": "Ties keep order",
+          "code": "assert precision_at_k([1,0,0],[0.5,0.5,0.5],1) == 1.0"
+        },
+        {
+          "label": "k too large",
+          "code": "assert raises(ValueError, precision_at_k, [1],[0.5],2)"
+        },
+        {
+          "label": "k is zero",
+          "code": "assert raises(ValueError, precision_at_k, [1],[0.5],0)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q084",
+      "type": "code",
+      "topic": "Break-even",
+      "difficulty": "foundation",
+      "prompt": "Implement break_even(cost, success_rate, value). Return the probability above which acting pays, cost / (success_rate * value), rounded to 4 decimals. Raise ValueError unless cost and value are positive and 0 < success_rate <= 1.",
+      "explanation": "The reference implements break_even with the standard library. It practises one checkable piece of the Week 46 lab: break-even.",
+      "starter": "def break_even(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def break_even(cost, success_rate, value):\n    if cost <= 0 or value <= 0 or not 0 < success_rate <= 1:\n        raise ValueError('inputs')\n    return round(cost / (success_rate * value), 4)\n",
+      "checks": [
+        {
+          "label": "Kettleby",
+          "code": "assert break_even(6, 0.2, 300) == 0.1"
+        },
+        {
+          "label": "Always works",
+          "code": "assert break_even(5, 1, 100) == 0.05"
+        },
+        {
+          "label": "Never worth it",
+          "code": "assert break_even(100, 0.1, 100) == 10.0"
+        },
+        {
+          "label": "Zero success",
+          "code": "assert raises(ValueError, break_even, 6, 0, 300)"
+        },
+        {
+          "label": "Free action",
+          "code": "assert raises(ValueError, break_even, 0, 0.2, 300)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q085",
+      "type": "code",
+      "topic": "Point-in-time counts",
+      "difficulty": "foundation",
+      "prompt": "Implement count_window(days, snapshot, window). days is a list of event days. Return how many satisfy snapshot - window < day <= snapshot. Raise ValueError when window is not positive.",
+      "explanation": "The reference implements count_window with the standard library. It practises one checkable piece of the Week 46 lab: point-in-time counts.",
+      "starter": "def count_window(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def count_window(days, snapshot, window):\n    if window <= 0:\n        raise ValueError('window')\n    return sum(snapshot - window < d <= snapshot for d in days)\n",
+      "checks": [
+        {
+          "label": "Hides the future",
+          "code": "assert count_window([205,211,230],210,28) == 1"
+        },
+        {
+          "label": "Includes the day itself",
+          "code": "assert count_window([210],210,28) == 1"
+        },
+        {
+          "label": "Start is excluded",
+          "code": "assert count_window([182,183],210,28) == 1"
+        },
+        {
+          "label": "No events",
+          "code": "assert count_window([],210,28) == 0"
+        },
+        {
+          "label": "Bad window",
+          "code": "assert raises(ValueError, count_window, [1], 5, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q086",
+      "type": "code",
+      "topic": "Labels",
+      "difficulty": "foundation",
+      "prompt": "Implement churn_label(closed_day, snapshot, horizon). closed_day is None for a customer who is still active. Return 1 if the account closes after the snapshot and no later than snapshot + horizon, otherwise 0. Raise ValueError if the account closed on or before the snapshot, because that row should not exist.",
+      "explanation": "The reference implements churn_label with the standard library. It practises one checkable piece of the Week 46 lab: labels.",
+      "starter": "def churn_label(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def churn_label(closed_day, snapshot, horizon):\n    if closed_day is None:\n        return 0\n    if closed_day <= snapshot:\n        raise ValueError('not active')\n    return int(closed_day <= snapshot + horizon)\n",
+      "checks": [
+        {
+          "label": "Leaves soon",
+          "code": "assert churn_label(215,210,30) == 1"
+        },
+        {
+          "label": "Last day counts",
+          "code": "assert churn_label(240,210,30) == 1"
+        },
+        {
+          "label": "Leaves later",
+          "code": "assert churn_label(241,210,30) == 0"
+        },
+        {
+          "label": "Still active",
+          "code": "assert churn_label(None,210,30) == 0"
+        },
+        {
+          "label": "Already gone",
+          "code": "assert raises(ValueError, churn_label, 210, 210, 30)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q087",
+      "type": "code",
+      "topic": "Time split",
+      "difficulty": "foundation",
+      "prompt": "Implement last_training_day(snapshots, validation_start, horizon). Return the latest snapshot whose label is complete by validation_start, meaning snapshot + horizon <= validation_start. Raise ValueError when there is none.",
+      "explanation": "The reference implements last_training_day with the standard library. It practises one checkable piece of the Week 46 lab: time split.",
+      "starter": "def last_training_day(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def last_training_day(snapshots, validation_start, horizon):\n    ready = [s for s in snapshots if s + horizon <= validation_start]\n    if not ready:\n        raise ValueError('no complete labels')\n    return max(ready)\n",
+      "checks": [
+        {
+          "label": "Leaves a gap",
+          "code": "assert last_training_day([180,210,240,255],270,30) == 240"
+        },
+        {
+          "label": "Exactly complete",
+          "code": "assert last_training_day([240],270,30) == 240"
+        },
+        {
+          "label": "Any order",
+          "code": "assert last_training_day([240,60,200],250,30) == 200"
+        },
+        {
+          "label": "Longer horizon",
+          "code": "assert last_training_day([180,210,240],270,60) == 210"
+        },
+        {
+          "label": "None ready",
+          "code": "assert raises(ValueError, last_training_day, [260],270,30)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q088",
+      "type": "code",
+      "topic": "Average precision",
+      "difficulty": "applied",
+      "prompt": "Implement average_precision(labels, scores) for scores with no ties. Go down the ranking from the highest score. Each time you reach a 1, note the precision so far. Return the mean of those precisions, rounded to 4 decimals. Raise ValueError when there are no 1s.",
+      "explanation": "The reference implements average_precision with the standard library. It practises one checkable piece of the Week 46 lab: average precision.",
+      "starter": "def average_precision(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def average_precision(labels, scores):\n    if 1 not in labels:\n        raise ValueError('no positives')\n    ranked = [y for _, y in sorted(zip(scores, labels), reverse=True)]\n    hits, total = 0, 0.0\n    for place, y in enumerate(ranked, start=1):\n        if y:\n            hits += 1\n            total += hits / place\n    return round(total / hits, 4)\n",
+      "checks": [
+        {
+          "label": "Perfect",
+          "code": "assert average_precision([1,1,0],[0.9,0.8,0.1]) == 1.0"
+        },
+        {
+          "label": "One late",
+          "code": "assert average_precision([1,0,1],[0.9,0.8,0.1]) == 0.8333"
+        },
+        {
+          "label": "Last place",
+          "code": "assert average_precision([0,0,0,1],[0.9,0.8,0.7,0.1]) == 0.25"
+        },
+        {
+          "label": "Unsorted input",
+          "code": "assert average_precision([0,1],[0.2,0.6]) == 1.0"
+        },
+        {
+          "label": "No positives",
+          "code": "assert raises(ValueError, average_precision, [0,0],[0.1,0.2])"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q089",
+      "type": "code",
+      "topic": "ROC AUC",
+      "difficulty": "applied",
+      "prompt": "Implement roc_auc(labels, scores). Return the share of (1, 0) pairs in which the 1 has the higher score, counting a tie as half, rounded to 4 decimals. Raise ValueError unless both classes are present.",
+      "explanation": "The reference implements roc_auc with the standard library. It practises one checkable piece of the Week 46 lab: rOC AUC.",
+      "starter": "def roc_auc(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def roc_auc(labels, scores):\n    ones = [s for y, s in zip(labels, scores) if y]\n    zeros = [s for y, s in zip(labels, scores) if not y]\n    if not ones or not zeros:\n        raise ValueError('both classes')\n    wins = sum((a > b) + 0.5 * (a == b) for a in ones for b in zeros)\n    return round(wins / (len(ones) * len(zeros)), 4)\n",
+      "checks": [
+        {
+          "label": "Perfect",
+          "code": "assert roc_auc([1,0,0],[0.9,0.2,0.1]) == 1.0"
+        },
+        {
+          "label": "All tied",
+          "code": "assert roc_auc([1,0],[0.5,0.5]) == 0.5"
+        },
+        {
+          "label": "Mixed",
+          "code": "assert roc_auc([1,1,0,0],[0.9,0.3,0.5,0.1]) == 0.75"
+        },
+        {
+          "label": "One tie",
+          "code": "assert roc_auc([1,0,0],[0.5,0.5,0.1]) == 0.75"
+        },
+        {
+          "label": "One class",
+          "code": "assert raises(ValueError, roc_auc, [1,1],[0.1,0.2])"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q090",
+      "type": "code",
+      "topic": "Brier score",
+      "difficulty": "applied",
+      "prompt": "Implement brier(labels, probabilities). Return the mean of (probability - label) squared, rounded to 4 decimals. Raise ValueError when the lists are empty, differ in length, or a probability is outside 0 to 1.",
+      "explanation": "The reference implements brier with the standard library. It practises one checkable piece of the Week 46 lab: brier score.",
+      "starter": "def brier(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def brier(labels, probabilities):\n    if not labels or len(labels) != len(probabilities):\n        raise ValueError('lengths')\n    if any(not 0 <= p <= 1 for p in probabilities):\n        raise ValueError('probability')\n    return round(sum((p - y) ** 2 for y, p in zip(labels, probabilities)) / len(labels), 4)\n",
+      "checks": [
+        {
+          "label": "Certain and right",
+          "code": "assert brier([1,0],[1.0,0.0]) == 0.0"
+        },
+        {
+          "label": "Halfway",
+          "code": "assert brier([1,0],[0.5,0.5]) == 0.25"
+        },
+        {
+          "label": "Mixed",
+          "code": "assert brier([1,0,0],[0.7,0.2,0.1]) == 0.0467"
+        },
+        {
+          "label": "Bad probability",
+          "code": "assert raises(ValueError, brier, [1],[1.2])"
+        },
+        {
+          "label": "Bad lengths",
+          "code": "assert raises(ValueError, brier, [1,0],[0.5])"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q091",
+      "type": "code",
+      "topic": "Calibration table",
+      "difficulty": "applied",
+      "prompt": "Implement calibration(labels, probabilities, groups). Sort by probability, cut into `groups` parts of equal size, and return a list of (mean probability, share of 1s) from lowest to highest, each rounded to 3 decimals. Raise ValueError when the number of rows is not a multiple of groups, or groups is below 1.",
+      "explanation": "The reference implements calibration with the standard library. It practises one checkable piece of the Week 46 lab: calibration table.",
+      "starter": "def calibration(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def calibration(labels, probabilities, groups):\n    if groups < 1 or not labels or len(labels) % groups:\n        raise ValueError('groups')\n    rows = sorted(zip(probabilities, labels))\n    size = len(rows) // groups\n    parts = [rows[i:i + size] for i in range(0, len(rows), size)]\n    return [(round(sum(p for p, _ in part) / size, 3), round(sum(y for _, y in part) / size, 3)) for part in parts]\n",
+      "checks": [
+        {
+          "label": "Two groups",
+          "code": "assert calibration([0,1,0,1],[0.1,0.9,0.3,0.7],2) == [(0.2,0.0),(0.8,1.0)]"
+        },
+        {
+          "label": "Sorts first",
+          "code": "assert calibration([1,0],[0.8,0.2],2) == [(0.2,0.0),(0.8,1.0)]"
+        },
+        {
+          "label": "One group",
+          "code": "assert calibration([1,0],[0.4,0.2],1) == [(0.3,0.5)]"
+        },
+        {
+          "label": "Uneven",
+          "code": "assert raises(ValueError, calibration, [1,0,1],[0.1,0.2,0.3],2)"
+        },
+        {
+          "label": "No groups",
+          "code": "assert raises(ValueError, calibration, [1],[0.1],0)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q092",
+      "type": "code",
+      "topic": "Safe filling",
+      "difficulty": "applied",
+      "prompt": "Implement fit_and_fill(train, new). Both are lists that may contain None. Compute the median of the known training values, and return new with None replaced by it. For an even count, the median is the mean of the middle two. Raise ValueError when training has no known values.",
+      "explanation": "The reference implements fit_and_fill with the standard library. It practises one checkable piece of the Week 46 lab: safe filling.",
+      "starter": "def fit_and_fill(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def fit_and_fill(train, new):\n    known = sorted(v for v in train if v is not None)\n    if not known:\n        raise ValueError('nothing known')\n    middle = len(known) // 2\n    median = known[middle] if len(known) % 2 else (known[middle - 1] + known[middle]) / 2\n    return [median if v is None else v for v in new]\n",
+      "checks": [
+        {
+          "label": "Uses training only",
+          "code": "assert fit_and_fill([1,2,3],[None,100]) == [2,100]"
+        },
+        {
+          "label": "Even count",
+          "code": "assert fit_and_fill([1,3],[None]) == [2.0]"
+        },
+        {
+          "label": "Ignores missing",
+          "code": "assert fit_and_fill([None,5],[None,7]) == [5,7]"
+        },
+        {
+          "label": "Nothing to fill",
+          "code": "assert fit_and_fill([1],[4]) == [4]"
+        },
+        {
+          "label": "No known values",
+          "code": "assert raises(ValueError, fit_and_fill, [None],[1])"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q093",
+      "type": "code",
+      "topic": "Target encoding",
+      "difficulty": "applied",
+      "prompt": "Implement area_rates(train, areas, smoothing). train is a list of (area, label). For each name in areas return (sum of labels + smoothing * overall rate) / (count + smoothing), rounded to 4 decimals, so an unseen area gets the overall rate. Raise ValueError when train is empty or smoothing is not positive.",
+      "explanation": "The reference implements area_rates with the standard library. It practises one checkable piece of the Week 46 lab: target encoding.",
+      "starter": "def area_rates(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def area_rates(train, areas, smoothing):\n    if not train or smoothing <= 0:\n        raise ValueError('inputs')\n    overall = sum(y for _, y in train) / len(train)\n    totals = {}\n    for area, y in train:\n        n, s = totals.get(area, (0, 0))\n        totals[area] = (n + 1, s + y)\n    out = []\n    for area in areas:\n        n, s = totals.get(area, (0, 0))\n        out.append(round((s + smoothing * overall) / (n + smoothing), 4))\n    return out\n",
+      "checks": [
+        {
+          "label": "Pulled to the average",
+          "code": "assert area_rates([('a',1),('b',0)],['a'],1) == [0.75]"
+        },
+        {
+          "label": "Unseen area",
+          "code": "assert area_rates([('a',1),('b',0)],['z'],5) == [0.5]"
+        },
+        {
+          "label": "Two areas",
+          "code": "assert area_rates([('a',1),('a',1),('b',0),('b',0)],['a','b'],2) == [0.75,0.25]"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, area_rates, [],['a'],1)"
+        },
+        {
+          "label": "Bad smoothing",
+          "code": "assert raises(ValueError, area_rates, [('a',1)],['a'],0)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q094",
+      "type": "code",
+      "topic": "Leak audit",
+      "difficulty": "applied",
+      "prompt": "Implement changed_features(full, past). Each is a dict from feature name to a list of values, built with all events and with later events deleted. Return the sorted names whose values differ. Raise ValueError when the names differ.",
+      "explanation": "The reference implements changed_features with the standard library. It practises one checkable piece of the Week 46 lab: leak audit.",
+      "starter": "def changed_features(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def changed_features(full, past):\n    if full.keys() != past.keys():\n        raise ValueError('names')\n    return sorted(name for name in full if full[name] != past[name])\n",
+      "checks": [
+        {
+          "label": "One leak",
+          "code": "assert changed_features({'v':[1,2],'t':[3,0]},{'v':[1,2],'t':[1,0]}) == ['t']"
+        },
+        {
+          "label": "Same total, different rows",
+          "code": "assert changed_features({'v':[1,2]},{'v':[2,1]}) == ['v']"
+        },
+        {
+          "label": "Clean",
+          "code": "assert changed_features({'v':[1]},{'v':[1]}) == []"
+        },
+        {
+          "label": "Sorted",
+          "code": "assert changed_features({'z':[1],'a':[1]},{'z':[0],'a':[0]}) == ['a','z']"
+        },
+        {
+          "label": "Names differ",
+          "code": "assert raises(ValueError, changed_features, {'a':[1]},{'b':[1]})"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q095",
+      "type": "code",
+      "topic": "Policy profit",
+      "difficulty": "applied",
+      "prompt": "Implement profit(labels, scores, threshold, cost, gain). Act on every row with score >= threshold. Each action costs `cost`, and each action on a 1 brings in `gain`. Return (actions, profit), with profit rounded to 2 decimals.",
+      "explanation": "The reference implements profit with the standard library. It practises one checkable piece of the Week 46 lab: policy profit.",
+      "starter": "def profit(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def profit(labels, scores, threshold, cost, gain):\n    acted = [y for y, s in zip(labels, scores) if s >= threshold]\n    return len(acted), round(sum(acted) * gain - len(acted) * cost, 2)\n",
+      "checks": [
+        {
+          "label": "Mixed",
+          "code": "assert profit([1,0,0],[0.9,0.5,0.1],0.5,6,60) == (2, 48)"
+        },
+        {
+          "label": "Threshold counts",
+          "code": "assert profit([0],[0.1],0.1,6,60) == (1, -6)"
+        },
+        {
+          "label": "Nobody",
+          "code": "assert profit([1,1],[0.2,0.3],0.5,6,60) == (0, 0)"
+        },
+        {
+          "label": "Everybody",
+          "code": "assert profit([1,0,0,0],[0.2]*4,0,6,60) == (4, 36)"
+        },
+        {
+          "label": "Pennies",
+          "code": "assert profit([1,0],[1,1],0.5,0.35,1.5) == (2, 0.8)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q096",
+      "type": "code",
+      "topic": "Capacity",
+      "difficulty": "applied",
+      "prompt": "Implement pick_each_month(rows, k). rows is a list of (month, customer, score). Return the set of (month, customer) for the k highest scores in each month. Break ties by customer name, ascending. Raise ValueError when k is below 1.",
+      "explanation": "The reference implements pick_each_month with the standard library. It practises one checkable piece of the Week 46 lab: capacity.",
+      "starter": "def pick_each_month(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def pick_each_month(rows, k):\n    if k < 1:\n        raise ValueError('k')\n    months = {}\n    for month, customer, score in rows:\n        months.setdefault(month, []).append((-score, customer))\n    return {(m, c) for m, people in months.items() for _, c in sorted(people)[:k]}\n",
+      "checks": [
+        {
+          "label": "One each",
+          "code": "assert pick_each_month([(1,'a',0.9),(1,'b',0.8),(2,'a',0.1)],1) == {(1,'a'),(2,'a')}"
+        },
+        {
+          "label": "Ties by name",
+          "code": "assert pick_each_month([(1,'b',0.5),(1,'a',0.5)],1) == {(1,'a')}"
+        },
+        {
+          "label": "Fewer than k",
+          "code": "assert pick_each_month([(1,'a',0.5)],3) == {(1,'a')}"
+        },
+        {
+          "label": "Busy month",
+          "code": "assert pick_each_month([(1,'a',0.9),(1,'b',0.8),(1,'c',0.7),(2,'d',0.1)],2) == {(1,'a'),(1,'b'),(2,'d')}"
+        },
+        {
+          "label": "Bad k",
+          "code": "assert raises(ValueError, pick_each_month, [], 0)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q097",
+      "type": "code",
+      "topic": "Lift",
+      "difficulty": "applied",
+      "prompt": "Implement lift_over_random(average_precision, labels). Return average_precision divided by the share of 1s, rounded to 2 decimals. Raise ValueError unless both classes are present.",
+      "explanation": "The reference implements lift_over_random with the standard library. It practises one checkable piece of the Week 46 lab: lift.",
+      "starter": "def lift_over_random(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def lift_over_random(average_precision, labels):\n    rate = sum(labels) / len(labels) if labels else 0\n    if not 0 < rate < 1:\n        raise ValueError('both classes')\n    return round(average_precision / rate, 2)\n",
+      "checks": [
+        {
+          "label": "Rare class",
+          "code": "assert lift_over_random(0.3, [1]+[0]*9) == 3.0"
+        },
+        {
+          "label": "No better than random",
+          "code": "assert lift_over_random(0.25, [1,0,0,0]) == 1.0"
+        },
+        {
+          "label": "Rounding",
+          "code": "assert lift_over_random(0.5, [1,0,0]) == 1.5"
+        },
+        {
+          "label": "One class",
+          "code": "assert raises(ValueError, lift_over_random, 0.5, [1,1])"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, lift_over_random, 0.5, [])"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q098",
+      "type": "code",
+      "topic": "Segments",
+      "difficulty": "applied",
+      "prompt": "Implement worst_segment(rows). rows is a list of (segment, predicted, label). Return the segment with the largest absolute gap between its mean prediction and its share of 1s, and that signed gap (share - mean prediction) rounded to 3 decimals. Break ties by segment name, ascending. Raise ValueError for no rows.",
+      "explanation": "The reference implements worst_segment with the standard library. It practises one checkable piece of the Week 46 lab: segments.",
+      "starter": "def worst_segment(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def worst_segment(rows):\n    if not rows:\n        raise ValueError('no rows')\n    groups = {}\n    for name, p, y in rows:\n        groups.setdefault(name, []).append(y - p)\n    gaps = {name: sum(v) / len(v) for name, v in groups.items()}\n    name = min(gaps, key=lambda n: (-round(abs(gaps[n]), 9), n))\n    return name, round(gaps[name], 3)\n",
+      "checks": [
+        {
+          "label": "Too calm",
+          "code": "assert worst_segment([('a',0.2,1),('b',0.1,0)]) == ('a', 0.8)"
+        },
+        {
+          "label": "Too alarmed",
+          "code": "assert worst_segment([('a',0.9,0),('b',0.7,1)]) == ('a', -0.9)"
+        },
+        {
+          "label": "Averages first",
+          "code": "assert worst_segment([('a',0.5,1),('a',0.5,0),('b',0.3,0)]) == ('b', -0.3)"
+        },
+        {
+          "label": "Ties by name",
+          "code": "assert worst_segment([('b',0.5,1),('a',0.5,1)]) == ('a', 0.5)"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, worst_segment, [])"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q099",
+      "type": "code",
+      "topic": "Prior shift",
+      "difficulty": "applied",
+      "prompt": "Implement undo_weights(p, weight). A model was trained with positives counted `weight` times, so its odds are too high by that factor. Return the corrected probability, with odds divided by weight, rounded to 4 decimals. Raise ValueError unless 0 < p < 1 and weight > 0.",
+      "explanation": "The reference implements undo_weights with the standard library. It practises one checkable piece of the Week 46 lab: prior shift.",
+      "starter": "def undo_weights(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def undo_weights(p, weight):\n    if not 0 < p < 1 or weight <= 0:\n        raise ValueError('inputs')\n    odds = p / (1 - p) / weight\n    return round(odds / (1 + odds), 4)\n",
+      "checks": [
+        {
+          "label": "Half, weight 9",
+          "code": "assert undo_weights(0.5, 9) == 0.1"
+        },
+        {
+          "label": "No weighting",
+          "code": "assert undo_weights(0.3, 1) == 0.3"
+        },
+        {
+          "label": "High risk",
+          "code": "assert undo_weights(0.9, 9) == 0.5"
+        },
+        {
+          "label": "Certain is refused",
+          "code": "assert raises(ValueError, undo_weights, 1, 9)"
+        },
+        {
+          "label": "Bad weight",
+          "code": "assert raises(ValueError, undo_weights, 0.5, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W46-Q100",
+      "type": "code",
+      "topic": "Redrawing customers",
+      "difficulty": "applied",
+      "prompt": "Implement redraw(rows, drawn). rows is a list of (customer, value). drawn is a list of customers, chosen with replacement. Return the values of every row of each drawn customer, in the order drawn, repeating a customer who was drawn twice. Raise KeyError for an unknown customer.",
+      "explanation": "The reference implements redraw with the standard library. It practises one checkable piece of the Week 46 lab: redrawing customers.",
+      "starter": "def redraw(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def redraw(rows, drawn):\n    groups = {}\n    for customer, value in rows:\n        groups.setdefault(customer, []).append(value)\n    return [value for customer in drawn for value in groups[customer]]\n",
+      "checks": [
+        {
+          "label": "Keeps rows together",
+          "code": "assert redraw([('a',1),('b',2),('a',3)],['a']) == [1,3]"
+        },
+        {
+          "label": "Repeats",
+          "code": "assert redraw([('a',1),('b',2)],['b','b']) == [2,2]"
+        },
+        {
+          "label": "Order drawn",
+          "code": "assert redraw([('a',1),('b',2)],['b','a']) == [2,1]"
+        },
+        {
+          "label": "Nothing drawn",
+          "code": "assert redraw([('a',1)],[]) == []"
+        },
+        {
+          "label": "Unknown",
+          "code": "assert raises(KeyError, redraw, [('a',1)],['z'])"
+        }
+      ]
+    }
+  ]
+}

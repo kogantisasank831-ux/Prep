@@ -24,6 +24,8 @@ alternate_url: "/cheat-sheets/"
 **Target roles:** AI Engineer, ML Engineer, Senior/Lead Data Scientist  
 **Goal:** select, train, evaluate, debug, deploy, and explain a model under real business constraints.
 
+**Learn it with labs:** [Week 46]({{ '/weeks/week-46/' | relative_url }}) builds a churn model from start to finish, and [Week 47]({{ '/weeks/week-47/' | relative_url }}) compares a random forest with gradient boosting on fraud.
+
 ## 1. Thirty-second revision
 
 - Start from the decision and baseline—not the algorithm.

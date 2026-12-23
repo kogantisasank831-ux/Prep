@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="w47-ensembles-title w47-ensembles-desc">
+<title id="w47-ensembles-title">A forest votes, and boosting takes turns</title>
+<desc id="w47-ensembles-desc">In a random forest many deep trees are trained separately on different samples and their answers are averaged. In boosting small trees are trained one after another, each on the mistakes that remain, and their answers are added.</desc>
+<defs>
+<marker id="w47-ensembles-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-ensembles-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-ensembles-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-ensembles-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="60" y="28" text-anchor="start">random forest</text>
+<text class="fig-small" x="700" y="28" text-anchor="end">separate trees, then an average</text>
+<rect class="fig-box-strong" x="40" y="60" width="110" height="70" rx="10"/>
+<text class="fig-text" x="95" y="100" text-anchor="middle">payments</text>
+<rect class="fig-box-accent" x="230" y="42" width="250" height="30" rx="8"/>
+<text class="fig-text" x="355" y="62" text-anchor="middle">deep tree 1, its own sample</text>
+<polyline class="fig-arrow" points="152,95 228,57" marker-end="url(#w47-ensembles-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="482,57 578,95" marker-end="url(#w47-ensembles-head-accent)"/>
+<rect class="fig-box-accent" x="230" y="80" width="250" height="30" rx="8"/>
+<text class="fig-text" x="355" y="100" text-anchor="middle">deep tree 2, its own sample</text>
+<polyline class="fig-arrow" points="152,95 228,95" marker-end="url(#w47-ensembles-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="482,95 578,95" marker-end="url(#w47-ensembles-head-accent)"/>
+<rect class="fig-box-accent" x="230" y="118" width="250" height="30" rx="8"/>
+<text class="fig-text" x="355" y="138" text-anchor="middle">deep tree 300, its own sample</text>
+<polyline class="fig-arrow" points="152,95 228,133" marker-end="url(#w47-ensembles-head)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="482,133 578,95" marker-end="url(#w47-ensembles-head-accent)"/>
+<rect class="fig-box-accent" x="580" y="60" width="120" height="70" rx="10"/>
+<text class="fig-text" x="640" y="100" text-anchor="middle">average</text>
+<line class="fig-zone" x1="40" y1="170" x2="720" y2="170"/>
+<text class="fig-label fig-label-alt" x="60" y="198" text-anchor="start">gradient boosting</text>
+<text class="fig-small" x="700" y="198" text-anchor="end">small trees in a queue, then a sum</text>
+<rect class="fig-box-alt" x="40" y="220" width="156" height="62" rx="10"/>
+<text class="fig-text" x="118" y="247" text-anchor="middle">small tree 1</text>
+<text class="fig-small" x="118" y="265" text-anchor="middle">fits the labels</text>
+<polyline class="fig-arrow fig-arrow-alt" points="198,251 222,251" marker-end="url(#w47-ensembles-head-alt)"/>
+<rect class="fig-box-alt" x="224" y="220" width="156" height="62" rx="10"/>
+<text class="fig-text" x="302" y="247" text-anchor="middle">small tree 2</text>
+<text class="fig-small" x="302" y="265" text-anchor="middle">fits what 1 got wrong</text>
+<polyline class="fig-arrow fig-arrow-alt" points="382,251 406,251" marker-end="url(#w47-ensembles-head-alt)"/>
+<rect class="fig-box-alt" x="408" y="220" width="156" height="62" rx="10"/>
+<text class="fig-text" x="486" y="247" text-anchor="middle">small tree 200</text>
+<text class="fig-small" x="486" y="265" text-anchor="middle">fits what is left</text>
+<polyline class="fig-arrow fig-arrow-alt" points="566,251 590,251" marker-end="url(#w47-ensembles-head-alt)"/>
+<rect class="fig-box-alt" x="592" y="220" width="120" height="62" rx="10"/>
+<text class="fig-text" x="652" y="256" text-anchor="middle">add up</text>
+<text class="fig-small" x="380" y="316" text-anchor="middle">each step is shrunk by the learning rate, so no single tree matters much</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="w47-rounds-title w47-rounds-desc">
+<title id="w47-rounds-title">More boosting rounds help, and then only fit the past</title>
+<desc id="w47-rounds-desc">With a learning rate of 0.05 the score on past data climbs from 0.58 to 0.86 over 800 rounds, while the score on future data peaks at 0.745 near 400 rounds. With a rate of 0.3 and no penalty the future score rises to 0.58 at 50 rounds and falls to 0.23.</desc>
+<defs>
+<marker id="w47-rounds-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-rounds-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-rounds-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w47-rounds-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<line class="fig-zone" style="opacity:.35" x1="90" y1="290" x2="570" y2="290"/>
+<text class="fig-small" x="80" y="294" text-anchor="end">0.0</text>
+<line class="fig-zone" style="opacity:.35" x1="90" y1="238" x2="570" y2="238"/>
+<text class="fig-small" x="80" y="242" text-anchor="end">0.2</text>
+<line class="fig-zone" style="opacity:.35" x1="90" y1="186" x2="570" y2="186"/>
+<text class="fig-small" x="80" y="190" text-anchor="end">0.4</text>
+<line class="fig-zone" style="opacity:.35" x1="90" y1="134" x2="570" y2="134"/>
+<text class="fig-small" x="80" y="138" text-anchor="end">0.6</text>
+<line class="fig-zone" style="opacity:.35" x1="90" y1="82" x2="570" y2="82"/>
+<text class="fig-small" x="80" y="86" text-anchor="end">0.8</text>
+<line class="fig-zone" style="opacity:.35" x1="90" y1="30" x2="570" y2="30"/>
+<text class="fig-small" x="80" y="34" text-anchor="end">1.0</text>
+<text class="fig-small" x="90" y="310" text-anchor="middle">10</text>
+<text class="fig-small" x="190.369" y="310" text-anchor="middle">25</text>
+<text class="fig-small" x="266.295" y="310" text-anchor="middle">50</text>
+<text class="fig-small" x="342.221" y="310" text-anchor="middle">100</text>
+<text class="fig-small" x="418.148" y="310" text-anchor="middle">200</text>
+<text class="fig-small" x="494.074" y="310" text-anchor="middle">400</text>
+<text class="fig-small" x="570" y="310" text-anchor="middle">800</text>
+<text class="fig-small" x="330" y="334" text-anchor="middle">boosting rounds (each step to the right is about double)</text>
+<text class="fig-small" x="90" y="18" text-anchor="start">average precision</text>
+<polyline class="fig-arrow fig-arrow-alt" style="stroke-width:2;stroke-dasharray:none" points="90.0,140.4 190.4,122.7 266.3,108.9 342.2,99.0 418.1,88.7 494.1,77.6 570.0,66.1"/>
+<circle class="fig-head fig-head-alt" cx="90" cy="140.37" r="4.5"><title>rate 0.05, the past, 10 rounds: 0.58</title></circle>
+<circle class="fig-head fig-head-alt" cx="190.369" cy="122.716" r="4.5"><title>rate 0.05, the past, 25 rounds: 0.64</title></circle>
+<circle class="fig-head fig-head-alt" cx="266.295" cy="108.936" r="4.5"><title>rate 0.05, the past, 50 rounds: 0.70</title></circle>
+<circle class="fig-head fig-head-alt" cx="342.221" cy="99.03" r="4.5"><title>rate 0.05, the past, 100 rounds: 0.73</title></circle>
+<circle class="fig-head fig-head-alt" cx="418.148" cy="88.734" r="4.5"><title>rate 0.05, the past, 200 rounds: 0.77</title></circle>
+<circle class="fig-head fig-head-alt" cx="494.074" cy="77.58" r="4.5"><title>rate 0.05, the past, 400 rounds: 0.82</title></circle>
+<circle class="fig-head fig-head-alt" cx="570" cy="66.114" r="4.5"><title>rate 0.05, the past, 800 rounds: 0.86</title></circle>
+<text class="fig-small" x="584" y="64.114" text-anchor="start">rate 0.05, the past</text>
+<polyline class="fig-arrow fig-arrow-accent" style="stroke-width:2;stroke-dasharray:none" points="90.0,150.2 190.4,132.5 266.3,118.3 342.2,109.3 418.1,100.9 494.1,96.2 570.0,98.7"/>
+<circle class="fig-head fig-head-accent" cx="90" cy="150.224" r="4.5"><title>rate 0.05, the future, 10 rounds: 0.54</title></circle>
+<circle class="fig-head fig-head-accent" cx="190.369" cy="132.492" r="4.5"><title>rate 0.05, the future, 25 rounds: 0.61</title></circle>
+<circle class="fig-head fig-head-accent" cx="266.295" cy="118.322" r="4.5"><title>rate 0.05, the future, 50 rounds: 0.66</title></circle>
+<circle class="fig-head fig-head-accent" cx="342.221" cy="109.3" r="4.5"><title>rate 0.05, the future, 100 rounds: 0.69</title></circle>
+<circle class="fig-head fig-head-accent" cx="418.148" cy="100.902" r="4.5"><title>rate 0.05, the future, 200 rounds: 0.73</title></circle>
+<circle class="fig-head fig-head-accent" cx="494.074" cy="96.196" r="4.5"><title>rate 0.05, the future, 400 rounds: 0.75</title></circle>
+<circle class="fig-head fig-head-accent" cx="570" cy="98.666" r="4.5"><title>rate 0.05, the future, 800 rounds: 0.74</title></circle>
+<text class="fig-small" x="584" y="106.666" text-anchor="start">rate 0.05, the future</text>
+<polyline class="fig-arrow fig-arrow-danger" style="stroke-width:2;stroke-dasharray:6 4" points="90.0,185.7 190.4,156.3 266.3,139.5 342.2,198.2 418.1,212.1 494.1,209.7 570.0,230.0"/>
+<circle class="fig-head fig-head-danger" cx="90" cy="185.688" r="4.5"><title>rate 0.3, the future, 10 rounds: 0.40</title></circle>
+<circle class="fig-head fig-head-danger" cx="190.369" cy="156.256" r="4.5"><title>rate 0.3, the future, 25 rounds: 0.51</title></circle>
+<circle class="fig-head fig-head-danger" cx="266.295" cy="139.46" r="4.5"><title>rate 0.3, the future, 50 rounds: 0.58</title></circle>
+<circle class="fig-head fig-head-danger" cx="342.221" cy="198.246" r="4.5"><title>rate 0.3, the future, 100 rounds: 0.35</title></circle>
+<circle class="fig-head fig-head-danger" cx="418.148" cy="212.13" r="4.5"><title>rate 0.3, the future, 200 rounds: 0.30</title></circle>
+<circle class="fig-head fig-head-danger" cx="494.074" cy="209.712" r="4.5"><title>rate 0.3, the future, 400 rounds: 0.31</title></circle>
+<circle class="fig-head fig-head-danger" cx="570" cy="229.966" r="4.5"><title>rate 0.3, the future, 800 rounds: 0.23</title></circle>
+<text class="fig-small" x="584" y="233.966" text-anchor="start">rate 0.3, the future</text>
+</svg>
