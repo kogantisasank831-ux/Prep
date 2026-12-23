@@ -12,6 +12,13 @@ The lab is offline and deterministic. No model is called. Settings are in
 - **Names.** `Resolver` has three modes. `exact` never merges. `first-word`
   merges companies and sites by first word, to show over-merging. `typed`
   drops GmbH or Ltd and applies the reviewed `[aliases]`; it is the default.
+- **Ontology.** `ontology.py` checks facts against `ontology.toml` and is used
+  only by `demo ontology`, never by a pipeline. A proposed fact is given the
+  agreed link name and direction, then checked for types, duplicates and
+  `only_one`, in that order. An unknown link or wrong type is rejected; a
+  second value for an `only_one` link needs review. A type already in the
+  graph wins over a proposed type. A part's narrower type comes from the end
+  of its name ("NR-6 seal").
 - **Paths.** `Graph.paths` is a breadth-first search that keeps one shortest
   path to each node of the wanted type and never walks through an incident.
   Keeping only one path is a known flaw, and it causes held-out miss h05.

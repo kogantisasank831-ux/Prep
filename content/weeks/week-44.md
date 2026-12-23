@@ -3,9 +3,9 @@ layout: week
 week: 44
 phase: 8
 status: approved
-version: 1.0.0
-last_reviewed: 2026-12-22
-estimated_hours: 10
+version: 1.1.0
+last_reviewed: 2026-12-23
+estimated_hours: 11
 permalink: /weeks/week-44/
 title: "GraphRAG and fine-tuning embedding models"
 description: Learn when a knowledge graph finds answers that vector search cannot, how GraphRAG builds and searches one, and when a table is the better tool. Then fine-tune an embedding model on your users' own words, check that nothing else broke, and use it to improve both kinds of search.
@@ -51,6 +51,7 @@ week shows a question that needs both.
 <ul>
 <li>tell a relationship gap from a vocabulary gap, and pick the matching fix;</li>
 <li>explain how GraphRAG extracts a graph, merges names, finds communities and writes reports;</li>
+<li>explain what an ontology is, and use one to check the facts in a graph;</li>
 <li>choose between local search, global search, plain vector search and a table;</li>
 <li>explain what a graph index costs to build, to update and to secure;</li>
 <li>build training pairs, choose hard negatives and explain the ranking loss;</li>
@@ -89,6 +90,7 @@ draws ten balanced questions from a bank of 100.
 | Hour 8 | A real model | your before and after results |
 | Hour 9 | Shorter vectors and release | a release checklist |
 | Hour 10 | Putting it together | the held-out table and a written decision |
+| Hour 11 | Ontologies | the `ontology` output and a rulebook for your own domain |
 
 ## Part 1: GraphRAG
 
@@ -179,6 +181,148 @@ name on every edge so that a bad merge can be undone.
 </details>
 </div>
 
+### Write the rules down: an ontology
+
+Steps 1 and 2 both relied on rules: which types exist, which links may join
+them, which names mean the same thing. An **ontology** is where the rules
+about types and links are written down. The knowledge graph holds the facts,
+and the ontology says what a valid fact looks like.
+
+<figure class="lesson-figure">
+{% include figures/week-44/ontology.svg %}
+<figcaption><strong>Figure 4.</strong> The ontology is about kinds of thing: a company makes a part. The graph is about particular things: Penrose Seals makes the NR-6 seal.</figcaption>
+</figure>
+
+If you have read [Week 40]({{ '/weeks/week-40/' | relative_url }}), an ontology will remind you of an
+entity-relationship diagram. That diagram describes how one database stores its
+rows. An ontology describes what things mean, whichever system stores them,
+and it can say that one kind of thing is a narrower case of another.
+
+The lab's ontology is a short file, `ontology.toml`. This is part of it:
+
+```toml
+[types]                 # type = the broader type it is a kind of
+company = ""
+site = ""
+part = ""
+"wear part" = "part"
+seal = "wear part"
+
+[relations.makes]
+from = "company"
+to = "part"
+also = ["manufactures", "produces"]
+reverse = ["made by"]
+
+[relations.maintains]
+from = "company"
+to = "site"
+also = ["services"]
+reverse = ["maintained by"]
+only_one = "from"       # a site has at most one maintainer
+```
+
+It does three jobs. Run `python -m labs.week_44.demo ontology` to see them.
+
+**1. One name for each link.** Models word the same link in many ways. The lab
+takes six proposed facts, written by hand to look like a model's output, and
+checks each one:
+
+| Proposed fact | Decision | Why |
+| --- | --- | --- |
+| Tarn Seals *manufactures* TS-4 seal | added | stored as *makes* |
+| TS-4 seal *fitted in* HP-14 pump | added | turned round: HP-14 pump *contains* TS-4 seal |
+| Low Fell *runs* HP-14 pump | already known | the graph has it as *uses* |
+| Kestrel Ridge *makes* HP-14 pump | rejected | only a company makes things, and this is a site |
+| Cairn Access *services* Low Fell | needs review | Northline Services already maintains it |
+| Low Fell *is beside* the forest road | rejected | no such link in the ontology |
+
+Now ask which sites can use a Tarn Seals part, by following *makes*,
+*contains* and *uses*. With the facts stored as written, the answer is no
+sites. After the check, it is Low Fell and Sallow Moor. Graph databases match
+link names exactly in the same way, so three wordings for one link hide
+facts from every query. The lab's own `Graph.paths` ignores link names, so it
+would have found a path either way.
+
+**2. Refuse facts that cannot be right.** The fourth fact is the Kestrel
+mistake again: a model read *Kestrel* and picked the site. The type rule
+catches it before any path runs through it. The fifth is different. Both facts
+may be true at different times, so it goes to a person instead of being
+dropped.
+
+**3. Answer with broader words.** No document says "wear part". The ontology
+says seals and bearings are both wear parts, so "who makes our wear parts?"
+finds Penrose Seals, Ostrava Bearings, Sorrel Bearings and the new Tarn
+Seals. Working out a fact from the rules, instead of reading it, is called
+**inference** or **reasoning**.
+
+#### Words you will hear
+
+| Term | Meaning |
+| --- | --- |
+| Triple | one fact in three pieces: *Penrose Seals, makes, NR-6 seal* |
+| Taxonomy | only the "is a kind of" tree, so one piece of an ontology |
+| Class and instance | a type (*site*), and one thing of that type (*Low Fell*) |
+| Domain and range | the types at the start and the end of a link |
+| RDF | the W3C standard for writing facts as triples |
+| RDFS and OWL | W3C languages for writing ontologies; OWL can say more |
+| SHACL | the W3C language for checking a graph against conditions |
+| SPARQL and Cypher | query languages: SPARQL for RDF, Cypher for Neo4j and similar databases |
+
+#### The trap: OWL does not reject bad facts
+
+Many people expect an ontology written in OWL to work like database
+constraints. It does not. The OWL primer says a domain or range statement "is
+not a constraint on the knowledge, but allows a reasoner to infer further
+knowledge". Tell OWL that only companies make things, then add *Kestrel Ridge
+makes the HP-14*. It concludes that Kestrel Ridge is a company **as well as**
+a site. It reports a contradiction only if you also state that nothing can be
+both.
+
+OWL also assumes that a missing fact may simply be unknown. This is the
+**open-world assumption**. A site with no maintainer on record is not an
+error. To check data, use SHACL, your graph database's constraints, or plain
+code such as `ontology.py`, which treats the rules as checks.
+
+#### How much ontology to write
+
+Start with the questions people ask, and add only the types and links needed
+to answer them. The lab gets by with 13 types and 9 links. Give the list to
+the extraction model, then check its output anyway, because a prompt guides a
+model and does not bind it. Tools have settings for this: in Neo4j's GraphRAG
+package you supply node types, relationship types and allowed patterns, and a
+pruning step removes what does not fit when you turn off the options that
+allow extra types. Before inventing your own, look for a published ontology in
+your field.
+
+Keep a log of what was rejected. If *is beside* turns up a hundred times and
+people ask about access roads, the ontology is missing a link.
+
+An ontology is not a promise of better answers. One small comparison (da Cruz
+and others, 2025: one document, 20 questions) scored graphs built with an
+ontology at 18 of 20 when they kept the source text, the same as GraphRAG
+without one. Without the source text they fell to 3 or 4. Expect cleaner,
+checkable facts, and measure whether answers improve.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Your OWL ontology says the domain of <em>maintains</em> is company. A model adds "Low Fell maintains T19", where Low Fell is a site. What does an OWL reasoner do with only this rule?</legend>
+<label class="lesson-check-option"><input type="radio" name="w44-q-ontology" value="0"><span>It rejects the fact.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w44-q-ontology" value="1"><span>It infers that Low Fell is also a company.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w44-q-ontology" value="2"><span>It changes the link to <em>uses</em>.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w44-q-ontology" value="3"><span>It deletes the site type from Low Fell.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> A domain is used to infer a type, not to block a fact. To reject it, check the data with SHACL or code, or state that no site is a company so that the reasoner reports a contradiction.</p>
+</details>
+</div>
+
 ### Step 3: local search follows the links
 
 **Local search** answers questions about particular things. It links the
@@ -189,7 +333,7 @@ nearby relationships, source text and reports to fit the context window.
 
 <figure class="lesson-figure">
 {% include figures/week-44/local-global.svg %}
-<figcaption><strong>Figure 4.</strong> Local search starts from an entity and gathers what surrounds it. Global search starts from no entity: it reads a report for every community and combines the partial answers.</figcaption>
+<figcaption><strong>Figure 5.</strong> Local search starts from an entity and gathers what surrounds it. Global search starts from no entity: it reads a report for every community and combines the partial answers.</figcaption>
 </figure>
 
 The lab's version is small enough to read in one sitting:
@@ -436,7 +580,7 @@ copies could fall on both sides.
 
 <figure class="lesson-figure">
 {% include figures/week-44/batch.svg %}
-<figcaption><strong>Figure 5.</strong> Four training pairs in one batch. Each query should score highest with its own passage. The other passages, plus any mined hard negatives, are the wrong options.</figcaption>
+<figcaption><strong>Figure 6.</strong> Four training pairs in one batch. Each query should score highest with its own passage. The other passages, plus any mined hard negatives, are the wrong options.</figcaption>
 </figure>
 
 The usual loss for pairs is the **multiple-negatives ranking loss**, a form of
@@ -503,7 +647,7 @@ That is a limit of the lab, not a reason to skip the filter.
 
 <figure class="lesson-figure">
 {% include figures/week-44/space.svg %}
-<figcaption><strong>Figure 6.</strong> Training moves the taught word next to the document that answers it. A slang word that was never in the training pairs stays where it was.</figcaption>
+<figcaption><strong>Figure 7.</strong> Training moves the taught word next to the document that answers it. A slang word that was never in the training pairs stays where it was.</figcaption>
 </figure>
 
 The lab splits its 40 test questions into three groups. None of them is a
@@ -633,7 +777,7 @@ the graph.
 
 <figure class="lesson-figure">
 {% include figures/week-44/router.svg %}
-<figcaption><strong>Figure 7.</strong> One tool for each shape of question. The tuned embedding model improves two of the three branches.</figcaption>
+<figcaption><strong>Figure 8.</strong> One tool for each shape of question. The tuned embedding model improves two of the three branches.</figcaption>
 </figure>
 
 The full comparison counts how many of 19 questions had **all** the evidence
@@ -699,6 +843,7 @@ the evidence is incomplete. Exercise 3 asks you to fix it.
 ```shell
 python -m labs.week_44.demo index
 python -m labs.week_44.demo resolve
+python -m labs.week_44.demo ontology
 python -m labs.week_44.demo ask q08 --pipeline graph
 python -m labs.week_44.demo ask q13 --pipeline graph --model base
 python -m labs.week_44.demo ask q13 --pipeline graph
@@ -739,6 +884,8 @@ counts are counts, not prices.
   many of yours need more.
 - **Extracting everything.** A graph with no fixed types fills up with nodes
   such as "the team" and "issue".
+- **Expecting OWL to reject bad facts.** It infers from them. Checking needs
+  SHACL, database constraints or code.
 - **Merging on similar names alone.** One bad merge corrupts every path
   through it.
 - **Answering counts from summaries.** The totals look exact and are not.
@@ -769,7 +916,8 @@ counts are counts, not prices.
 > cover the edges and summaries, and a new embedding model means a rebuilt
 > index.
 
-Follow-ups to prepare: how local and global search differ; how you would
+Follow-ups to prepare: what an ontology is and how it differs from a knowledge
+graph; how local and global search differ; how you would
 measure extraction quality; what happens to the graph when a document is
 deleted; why in-batch negatives need no labels; how you would find false
 negatives; and how you would release a new embedding model with no downtime.
@@ -789,7 +937,10 @@ negatives; and how you would release a new embedding model with no downtime.
 5. Merge entities using embedding similarity alone, with a threshold. Find a
    threshold that merges *Northline* with *Northline Services* and keeps the
    two Kestrels apart, or show that none exists.
-6. Tune the real model with `--nested 384 128 64` and decide which size you
+6. Add a *located at* link from turbine to site to `ontology.toml`. Should a
+   turbine be allowed two sites? Write one proposed fact that is accepted and
+   one that is refused.
+7. Tune the real model with `--nested 384 128 64` and decide which size you
    would serve.
 
 ## Finish with evidence
@@ -815,6 +966,7 @@ Keep these in your portfolio:
 <li>GraphRAG extracts typed relationships, merges names, clusters the graph and writes reports before any question arrives.</li>
 <li>Local search follows links from an entity. Global search combines reports. Counts belong in a table.</li>
 <li>Merging too few names splits evidence, and merging too many invents links. Merge within a type and keep the original names.</li>
+<li>An ontology holds the rules for types and links, and a knowledge graph holds the facts. Use it to give each link one name and to check what a model extracts.</li>
 <li>Edges and reports carry restricted facts, so apply access rules before indexing or on every edge.</li>
 <li>The ranking loss needs only pairs. Avoid duplicates in a batch and filter hard negatives that are really right.</li>
 <li>Test taught terms, untaught terms and plain questions separately. The model learns the words you teach.</li>
@@ -824,7 +976,7 @@ Keep these in your portfolio:
 
 ## Sources and further reading
 
-Checked on 22 December 2026.
+Checked on 22 December 2026, and the ontology sources on 23 December 2026.
 
 - Edge and others, [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130) (2024, revised 2025). Source for the index design, Leiden communities, map-reduce answers, chunk-size result and token savings.
 - Microsoft, [GraphRAG documentation](https://microsoft.github.io/graphrag/) and [repository](https://github.com/microsoft/graphrag). Source for standard and fast indexing, the 75% extraction estimate, local, global and DRIFT search, and the maintenance notice.
@@ -832,6 +984,10 @@ Checked on 22 December 2026.
 - Han and others, [RAG vs. GraphRAG: A Systematic Evaluation and Key Insights](https://arxiv.org/abs/2502.11371) (2025). Source for results by question type, the 66% entity coverage and judge position bias.
 - Xiang and others, [When to use Graphs in RAG](https://arxiv.org/abs/2506.05690) (2025). Source for results by task difficulty.
 - Gutiérrez and others, [From RAG to Memory](https://arxiv.org/abs/2502.14802) (2025), the HippoRAG 2 paper.
+- W3C, [RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/) and [OWL 2 Primer](https://www.w3.org/2012/pdf/REC-owl2-primer-20121211.pdf) (2012). Source for domain and range as inference and for the open-world assumption.
+- W3C, [SHACL 1.2 Core](https://www.w3.org/TR/2026/WD-shacl12-core-20260828/), a working draft.
+- Neo4j, [Knowledge Graph Builder guide](https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_kg_builder.html). Source for schema types, patterns and pruning.
+- da Cruz and others, [Ontology Learning and Knowledge Graph Construction](https://arxiv.org/abs/2511.05991) (2025). Source for the comparison of graphs with and without an ontology.
 - [Sentence Transformers training overview](https://sbert.net/docs/training/overview.html) and [hard-negative mining](https://sbert.net/docs/package_reference/util/hard_negatives.html), version 6.3.0. Source for the trainer, the no-duplicates sampler and the margin settings.
 - Moreira and others, [NV-Retriever: Improving text embedding models with effective hard-negative mining](https://arxiv.org/abs/2407.15831) (2024). Source for margin-based filtering, as cited in the Sentence Transformers documentation.
 - Kusupati and others, [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) (2022). Source for training vectors that can be shortened.

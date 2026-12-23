@@ -3,8 +3,8 @@ layout: week
 week: 44
 phase: 8
 status: approved
-version: 1.0.0
-last_reviewed: 2026-12-22
+version: 1.1.0
+last_reviewed: 2026-12-23
 estimated_hours: 5
 permalink: /weeks/week-44/beginner/
 title: "Help a document assistant follow links and learn your team's words"
@@ -34,6 +34,7 @@ you test yourself.
 <ul>
 <li>explain two reasons a document search misses an answer that exists;</li>
 <li>describe a knowledge graph and follow a path through one;</li>
+<li>explain what an ontology is, and how it differs from a knowledge graph;</li>
 <li>say when a simple table is better than a graph;</li>
 <li>explain how a search model is trained with pairs of questions and pages; and</li>
 <li>check what the trained model learned, and what it did not.</li>
@@ -119,6 +120,56 @@ site and *Kestrel Hydraulics* is a company. They only look alike.
 A safe rule is to join names only when they are the same **kind** of thing,
 and to keep a short list of other names that a person has checked.
 
+### A rulebook for the map
+
+How does the program know that a company can *make* a part but a site cannot?
+Someone has to write that down. The rulebook is called an **ontology**.
+
+- The **ontology** holds the rules: "a company makes a part".
+- The **knowledge graph** holds the facts: "Penrose Seals makes the NR-6 seal".
+
+<figure class="lesson-figure">
+{% include figures/week-44/ontology.svg %}
+<figcaption><strong>Figure 3.</strong> Top: rules about kinds of thing. Bottom: facts about particular things. Every fact should fit a rule. (The rule for "contains" is left out to save space.)</figcaption>
+</figure>
+
+An ontology usually lists three things:
+
+1. **Kinds of thing:** company, site, part.
+2. **Links allowed between them:** a company *makes* a part, a site *uses* a
+   part.
+3. **Which kinds belong to a bigger kind:** a seal is a kind of wear part, and
+   a wear part is a kind of part.
+
+It helps in three ways:
+
+| Without a rulebook | With one |
+| --- | --- |
+| One page gives "makes", another "manufactures". A search for "makes" misses half. | Both are stored as *makes*. |
+| "Kestrel Ridge makes a pump" is stored, though Kestrel Ridge is a site. | The fact is refused, because only a company makes things. |
+| "Who makes our wear parts?" finds nothing, because no page says "wear part". | Seals and bearings are kinds of wear part, so their makers are found. |
+
+Keep the rulebook small. Start from the questions people ask, and add only the
+kinds and links you need to answer them.
+
+<div class="lesson-check" data-lesson-check>
+<p class="lesson-check-label">Quick check</p>
+<fieldset>
+<legend>Which of these belongs in the ontology, and not in the knowledge graph?</legend>
+<label class="lesson-check-option"><input type="radio" name="w44b-q-ontology" value="0"><span>Brine Point uses the HP-12 pump.</span></label>
+<label class="lesson-check-option" data-correct><input type="radio" name="w44b-q-ontology" value="1"><span>A site uses a part.</span></label>
+<label class="lesson-check-option"><input type="radio" name="w44b-q-ontology" value="2"><span>Penrose Seals makes the NR-6 seal.</span></label>
+</fieldset>
+<div class="lesson-check-actions">
+<button class="lesson-check-submit" type="button" hidden>Check answer</button>
+<p class="lesson-check-result" aria-live="polite"></p>
+</div>
+<details class="lesson-check-explanation">
+<summary>Show answer</summary>
+<p><strong>B.</strong> It is a rule about kinds of thing. The other two are facts about particular things, so they belong in the graph.</p>
+</details>
+</div>
+
 ### Questions about everything
 
 "What goes wrong most often?" is not about one thing on the map. GraphRAG has
@@ -170,12 +221,12 @@ so that the question and its page move closer, and the wrong pages move away.
 
 <figure class="lesson-figure">
 {% include figures/week-44/batch.svg %}
-<figcaption><strong>Figure 3.</strong> Each row is a multiple-choice question. The model is rewarded for matching each question with its own page.</figcaption>
+<figcaption><strong>Figure 4.</strong> Each row is a multiple-choice question. The model is rewarded for matching each question with its own page.</figcaption>
 </figure>
 
 <figure class="lesson-figure">
 {% include figures/week-44/space.svg %}
-<figcaption><strong>Figure 4.</strong> After training, "weeper" sits next to the page on oil leaks. "Kettle" was not in the examples, so it has not moved.</figcaption>
+<figcaption><strong>Figure 5.</strong> After training, "weeper" sits next to the page on oil leaks. "Kettle" was not in the examples, so it has not moved.</figcaption>
 </figure>
 
 ### Did it work?
@@ -255,7 +306,18 @@ There are three rules for joining names. Under `first-word`, the company
 Kestrel Hydraulics has turned into the site Kestrel Ridge, and the answer is
 nonsense.
 
-## Step 3: see slang before and after training
+## Step 3: check facts against the rulebook
+
+```shell
+python -m labs.week_44.demo ontology
+```
+
+Six new facts are checked. Two are added, one was already known, two are
+refused and one is sent to a person. Read the `reason` for each. Then open
+`labs/week_44/ontology.toml`, which is the whole rulebook, and find the rule
+that refused Kestrel Ridge.
+
+## Step 4: see slang before and after training
 
 ```shell
 python -m labs.week_44.demo ask q13 --pipeline graph --model base
@@ -265,7 +327,7 @@ python -m labs.week_44.demo ask q13 --pipeline graph --model tuned
 Before training, the best match is "too weak" and the search stops. After
 training it is "accepted", and the company is found.
 
-## Step 4: compare everything
+## Step 5: compare everything
 
 ```shell
 python -m labs.week_44.demo compare
@@ -316,12 +378,13 @@ Leave the page out before building the graph.
 2. What is a node? What is an edge?
 3. Follow the path from Penrose Seals to Low Fell. Which parts are on it?
 4. Why must *Kestrel Ridge* and *Kestrel Hydraulics* stay separate?
-5. When is a table better than a graph?
-6. What does one training example contain?
-7. Why did *kettle* not improve after training?
-8. What does an MRR of 1.00 mean?
-9. What must you rebuild after changing the search model, and why?
-10. Why can a private page leak through a graph?
+5. What is the difference between an ontology and a knowledge graph?
+6. When is a table better than a graph?
+7. What does one training example contain?
+8. Why did *kettle* not improve after training?
+9. What does an MRR of 1.00 mean?
+10. What must you rebuild after changing the search model, and why?
+11. Why can a private page leak through a graph?
 
 ## Recap
 
@@ -331,6 +394,7 @@ Leave the page out before building the graph.
 <li>A search can miss an answer because it is spread over several pages, or because the pages use different words.</li>
 <li>A knowledge graph stores things and the links between them, so a program can follow a path from page to page.</li>
 <li>Give each thing one name, and join names only when they are the same kind of thing.</li>
+<li>An ontology is the rulebook: the kinds of thing and the links allowed. The graph holds the facts.</li>
 <li>Use a table for counts, a graph for connections and ordinary search for single facts.</li>
 <li>Fine-tuning teaches a search model from pairs of a question and its page. It learns the words you teach.</li>
 <li>Try a word list first, test on new questions, and rebuild the stored numbers when the model changes.</li>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="w44-ontology-title w44-ontology-desc">
+<title id="w44-ontology-title">An ontology holds the rules and a knowledge graph holds the facts</title>
+<desc id="w44-ontology-desc">Rules, at the top: a company makes a part, a site uses a part, and a seal is a kind of wear part, which is a kind of part. Facts, below: Penrose Seals makes the NR-6 seal, the HP-12 pump contains it, and Brine Point uses the HP-12 pump.</desc>
+<defs>
+<marker id="w44-ontology-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-ontology-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-ontology-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w44-ontology-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-zone" x="10" y="36" width="740" height="140" rx="12"/><rect class="fig-zone" x="10" y="222" width="740" height="76" rx="12"/>
+<text class="fig-label fig-label-alt" x="20" y="24">ontology: the rules</text><text class="fig-label" x="20" y="210">knowledge graph: the facts</text>
+<rect class="fig-box-alt" x="30" y="50" width="130" height="46" rx="10"/>
+<text class="fig-text" x="95" y="78" text-anchor="middle">company</text>
+<rect class="fig-box-alt" x="310" y="50" width="130" height="46" rx="10"/>
+<text class="fig-text" x="375" y="78" text-anchor="middle">part</text>
+<rect class="fig-box-alt" x="600" y="50" width="130" height="46" rx="10"/>
+<text class="fig-text" x="665" y="78" text-anchor="middle">site</text>
+<polyline class="fig-arrow fig-arrow-alt" points="162,73 308,73" marker-end="url(#w44-ontology-head-alt)"/>
+<text class="fig-small" x="235" y="64" text-anchor="middle">makes</text>
+<polyline class="fig-arrow fig-arrow-alt" points="598,73 442,73" marker-end="url(#w44-ontology-head-alt)"/>
+<text class="fig-small" x="520" y="64" text-anchor="middle">uses</text>
+<rect class="fig-box-alt" x="310" y="122" width="130" height="46" rx="10"/>
+<text class="fig-text" x="375" y="150" text-anchor="middle">wear part</text>
+<rect class="fig-box-alt" x="600" y="122" width="130" height="46" rx="10"/>
+<text class="fig-text" x="665" y="150" text-anchor="middle">seal</text>
+<polyline class="fig-arrow fig-arrow-alt" points="375,120 375,98" marker-end="url(#w44-ontology-head-alt)"/><text class="fig-small" x="386" y="113">is a kind of</text>
+<polyline class="fig-arrow fig-arrow-alt" points="598,145 442,145" marker-end="url(#w44-ontology-head-alt)"/>
+<text class="fig-small" x="520" y="136" text-anchor="middle">is a kind of</text>
+<rect class="fig-box-accent" x="30" y="237" width="130" height="46" rx="10"/>
+<text class="fig-text" x="95" y="257" text-anchor="middle">Penrose Seals</text>
+<text class="fig-small" x="95" y="274" text-anchor="middle">company</text>
+<rect class="fig-box-accent" x="240" y="237" width="110" height="46" rx="10"/>
+<text class="fig-text" x="295" y="257" text-anchor="middle">NR-6 seal</text>
+<text class="fig-small" x="295" y="274" text-anchor="middle">seal</text>
+<rect class="fig-box-accent" x="430" y="237" width="120" height="46" rx="10"/>
+<text class="fig-text" x="490" y="257" text-anchor="middle">HP-12 pump</text>
+<text class="fig-small" x="490" y="274" text-anchor="middle">part</text>
+<rect class="fig-box-accent" x="620" y="237" width="115" height="46" rx="10"/>
+<text class="fig-text" x="677.5" y="257" text-anchor="middle">Brine Point</text>
+<text class="fig-small" x="677.5" y="274" text-anchor="middle">site</text>
+<polyline class="fig-arrow fig-arrow-accent" points="162,260 238,260" marker-end="url(#w44-ontology-head-accent)"/>
+<text class="fig-small" x="200" y="251" text-anchor="middle">makes</text>
+<polyline class="fig-arrow fig-arrow-accent" points="428,260 352,260" marker-end="url(#w44-ontology-head-accent)"/>
+<text class="fig-small" x="390" y="251" text-anchor="middle">contains</text>
+<polyline class="fig-arrow fig-arrow-accent" points="618,260 552,260" marker-end="url(#w44-ontology-head-accent)"/>
+<text class="fig-small" x="585" y="251" text-anchor="middle">uses</text>
+<text class="fig-small" x="380" y="320" text-anchor="middle">The rules are short and people review them. The facts are many and come from documents.</text>
+</svg>

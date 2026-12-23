@@ -13,9 +13,9 @@ language-model fine-tuning (Week 35), self-correcting RAG (Week 39) and
 querying tables (Week 40). Marram Wind, its documents, slang and questions are
 original and fictional. No course or vendor text was copied.
 
-Both lessons use the Week 14 lesson style: objectives, seven original SVG
-diagrams in `_includes/figures/week-44/`, quick checks (six in the production
-page, three in the beginner page) and a recap.
+Both lessons use the Week 14 lesson style: objectives, eight original SVG
+diagrams in `_includes/figures/week-44/`, quick checks (seven in the production
+page, four in the beginner page) and a recap.
 
 ## Coverage
 
@@ -23,6 +23,7 @@ page, three in the beginner page) and a recap.
 | --- | --- | --- |
 | Extraction | types, evidence sentences, measuring recall | extraction tests |
 | Names | splitting, over-merging, typed rule | `resolve`, three resolution tests |
+| Ontology | rules against facts, checks, broader terms, OWL inference | `ontology`, five ontology tests |
 | Graph search | linking, hop limits, paths as evidence | path tests, `ask q08` |
 | Communities and reports | clustering, map-reduce, lost detail | coverage, order and site-slice tests |
 | Tables | counts against summaries | fleet and site totals |
@@ -48,6 +49,15 @@ page, three in the beginner page) and a recap.
   Transformers were checked against papers, documentation or repositories on
   2026-12-22, some through stored copies. The HippoRAG 2, NV-Retriever and
   Matryoshka papers were not reread in full.
+
+## Update, 2026-12-23
+
+The owner asked what knowledge graph ontologies are and accepted an added
+section. Both lessons, `Path.md` and the lab gained one, with an offline
+example that no pipeline uses, so the locked results are unchanged. The OWL,
+RDF Schema, Neo4j and da Cruz claims were checked against those sources, some
+through stored copies. The assessment bank has no ontology questions, because
+its size and mix are fixed.
 
 ## Independent review
 

@@ -34,6 +34,13 @@ from labs.week_44.evaluate import (
     tuned_model,
 )
 from labs.week_44.graph import Graph, Resolver, communities, extract, modularity
+from labs.week_44.ontology import (
+    CheckedFacts,
+    Ontology,
+    ProposedFact,
+    load_ontology,
+    load_proposed,
+)
 from labs.week_44.reports import read_broad
 from labs.week_44.search import KnowledgeBase
 
@@ -132,6 +139,83 @@ def test_unmerged_names_split_counts() -> None:
     assert len(kb.graph.types) == 86
     totals = kb.count("What are the main causes?").totals
     assert totals is not None and totals["seal wear"] == 5
+
+
+# --- ontology -----------------------------------------------------------------
+
+
+@pytest.fixture
+def facts(base: KnowledgeBase) -> CheckedFacts:
+    return CheckedFacts(base.graph, load_ontology())
+
+
+def test_lab_graph_follows_the_ontology(facts: CheckedFacts) -> None:
+    for triple in facts.triples:
+        assert facts.problem(triple, facts.types) is None, triple
+        assert facts.conflict(triple) is None, triple
+
+
+def test_ontology_output_matches_the_lesson() -> None:
+    payload = demo.ontology_payload()
+    proposed = payload["proposed facts"]
+    assert isinstance(proposed, list)
+    assert [(p["decision"], p["stored"]) for p in proposed] == [
+        ("added", "Tarn Seals | makes | TS-4 seal"),
+        ("added", "HP-14 hydraulic pump | contains | TS-4 seal"),
+        ("already known", "Low Fell | uses | HP-14 hydraulic pump"),
+        ("rejected", None),
+        ("needs review", None),
+        ("rejected", None),
+    ]
+    assert payload["sites that can use a Tarn Seals part"] == {
+        "facts stored as written": [],
+        "facts checked by the ontology": ["Low Fell", "Sallow Moor"],
+    }
+    assert payload["who makes each wear part"] == {
+        "NR-6 seal": ["Penrose Seals"],
+        "OB-19 bearing": ["Ostrava Bearings"],
+        "SK-22 bearing": ["Sorrel Bearings"],
+        "TS-4 seal": ["Tarn Seals"],
+    }
+    assert payload["documents that say 'wear part'"] == 0
+
+
+def test_only_accepted_facts_change_the_graph(facts: CheckedFacts) -> None:
+    before = len(facts.triples)
+    outcomes = [facts.add(fact) for fact in load_proposed()]
+    assert len(facts.triples) == before + 2
+    assert "the forest road" not in facts.types
+    assert "Northline Services maintains Low Fell" in outcomes[4].reason
+
+
+def test_stored_type_beats_the_proposed_type(facts: CheckedFacts) -> None:
+    fact = ProposedFact(
+        source="Kestrel Ridge",
+        source_type="company",
+        link="makes",
+        target="ZZ-1 seal",
+        target_type="seal",
+        sentence="",
+    )
+    assert facts.add(fact).reason == (
+        "'makes' needs type company: Kestrel Ridge is type site"
+    )
+
+
+@pytest.mark.parametrize(
+    ("types", "ends", "message"),
+    [
+        ({"a": "b", "b": "a"}, ("a", "b"), "kind of itself"),
+        ({"a": "missing"}, ("a", "a"), "unknown broader type"),
+        ({"a": ""}, ("a", "z"), "unknown type"),
+    ],
+)
+def test_broken_rulebooks_are_refused(
+    types: dict[str, str], ends: tuple[str, str], message: str
+) -> None:
+    relation = {"from": ends[0], "to": ends[1]}
+    with pytest.raises(ValueError, match=message):
+        Ontology.model_validate({"types": types, "relations": {"r": relation}})
 
 
 # --- graph search -------------------------------------------------------------
@@ -345,7 +429,7 @@ def test_known_misses(tuned: KnowledgeBase) -> None:
     assert missed("heldout") == ["h05"]
 
 
-@pytest.mark.parametrize("command", ["smoke", "resolve", "mixed"])
+@pytest.mark.parametrize("command", ["smoke", "resolve", "ontology", "mixed"])
 def test_cli(command: str, capsys: pytest.CaptureFixture[str]) -> None:
     assert demo.main([command]) == 0
     assert capsys.readouterr().out.startswith("{")

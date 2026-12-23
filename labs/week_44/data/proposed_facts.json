@@ -1,0 +1,38 @@
+[
+  {
+    "source": "Tarn Seals", "source_type": "company",
+    "link": "manufactures",
+    "target": "TS-4 seal", "target_type": "seal",
+    "sentence": "Tarn Seals manufactures the TS-4 seal."
+  },
+  {
+    "source": "TS-4 seal", "source_type": "seal",
+    "link": "fitted in",
+    "target": "HP-14 hydraulic pump", "target_type": "hydraulic pump",
+    "sentence": "The TS-4 seal can be fitted in the HP-14 hydraulic pump."
+  },
+  {
+    "source": "Low Fell", "source_type": "site",
+    "link": "runs",
+    "target": "HP-14 hydraulic pump", "target_type": "hydraulic pump",
+    "sentence": "Low Fell runs the HP-14 hydraulic pump."
+  },
+  {
+    "source": "Kestrel Ridge", "source_type": "company",
+    "link": "makes",
+    "target": "HP-14 hydraulic pump", "target_type": "hydraulic pump",
+    "sentence": "Kestrel makes the pump, so ask them about the new seal."
+  },
+  {
+    "source": "Cairn Access", "source_type": "company",
+    "link": "services",
+    "target": "Low Fell", "target_type": "site",
+    "sentence": "Cairn Access services Low Fell while the forest road is closed."
+  },
+  {
+    "source": "Low Fell", "source_type": "site",
+    "link": "is beside",
+    "target": "the forest road", "target_type": "road",
+    "sentence": "Low Fell is beside the forest road."
+  }
+]
