@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="w49-coupon-title w49-coupon-desc">
+<title id="w49-coupon-title">What the coupon really brought</title>
+<desc id="w49-coupon-desc">Of 1,200 coupon orders 800 would have come anyway and 400 are extra. Sending the coupon earns minus 12,000 rupees, sending nothing earns 72,000, so the coupon loses 84,000 rupees or 210 for each extra customer.</desc>
+<defs>
+<marker id="w49-coupon-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w49-coupon-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w49-coupon-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="40" y="30" text-anchor="start">1,200 orders with the coupon</text>
+<rect class="fig-box" x="40" y="45" width="449.3333333333333" height="60" rx="10"/>
+<text class="fig-text" x="266.66666666666663" y="72" text-anchor="middle">800 would have come anyway</text>
+<text class="fig-small" x="266.66666666666663" y="92" text-anchor="middle">each costs ₹100 and brings nothing new</text>
+<rect class="fig-box-accent" x="493.3333333333333" y="45" width="226.66666666666666" height="60" rx="10"/>
+<text class="fig-text" x="606.6666666666666" y="72" text-anchor="middle">400 are extra</text>
+<text class="fig-small" x="606.6666666666666" y="92" text-anchor="middle">the only gain</text>
+<rect class="fig-box-danger" x="40" y="130" width="680" height="40" rx="8"/>
+<text class="fig-text" x="60" y="155" text-anchor="start">send the coupon</text>
+<text class="fig-text" x="700" y="155" text-anchor="end">1,200 × (₹90 − ₹100) = −₹12,000</text>
+<rect class="fig-box-accent" x="40" y="180" width="680" height="40" rx="8"/>
+<text class="fig-text" x="60" y="205" text-anchor="start">send nothing</text>
+<text class="fig-text" x="700" y="205" text-anchor="end">800 × ₹90 = +₹72,000</text>
+<rect class="fig-box-strong" x="40" y="230" width="680" height="40" rx="8"/>
+<text class="fig-text" x="60" y="255" text-anchor="start">difference</text>
+<text class="fig-text" x="700" y="255" text-anchor="end">−₹84,000, or ₹210 for each extra customer</text>
+</svg>

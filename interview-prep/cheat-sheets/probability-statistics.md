@@ -24,6 +24,8 @@ alternate_url: "/cheat-sheets/"
 **Target roles:** Lead Data Scientist, Applied Scientist, AI/ML Engineer  
 **Goal:** move from formula recall to correct decisions, assumptions, and business interpretation.
 
+**Practise it:** [Week 49]({{ '/weeks/week-49/' | relative_url }}) solves interview probability questions with five methods, and has a lab that plays each one.
+
 ## 1. Thirty-second revision
 
 - Probability models uncertainty; statistics learns about a population from samples.

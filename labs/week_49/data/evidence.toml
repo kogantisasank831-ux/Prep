@@ -1,0 +1,76 @@
+# Topic shares printed on Interview Query's data scientist guides, read 2026-12-23.
+# The site does not say how it works them out. A missing topic means it was not listed.
+# Shares are percentages. "case" adds Business Case and Product Sense & Metrics.
+checked = 2026-12-23
+
+[[guide]]
+company = "Uber"
+case = 23
+probability = 0
+estimation = 0
+brainteasers = 0
+url = "https://www.interviewquery.com/guides/uber-data-scientist"
+
+[[guide]]
+company = "American Express"
+case = 17
+probability = 6
+estimation = 8
+brainteasers = 6
+url = "https://www.interviewquery.com/guides/american-express-data-scientist"
+
+[[guide]]
+company = "Flipkart"
+case = 17
+probability = 7
+estimation = 0
+brainteasers = 0
+url = "https://www.interviewquery.com/guides/flipkart-data-scientist"
+
+[[guide]]
+company = "Microsoft"
+case = 11
+probability = 0
+estimation = 0
+brainteasers = 0
+url = "https://www.interviewquery.com/guides/microsoft-data-scientist"
+
+[[guide]]
+company = "Amazon"
+case = 10
+probability = 0
+estimation = 0
+brainteasers = 0
+url = "https://www.interviewquery.com/interview-guides/amazon-data-scientist"
+
+[[guide]]
+company = "Walmart"
+case = 8
+probability = 5
+estimation = 0
+brainteasers = 0
+url = "https://www.interviewquery.com/interview-guides/walmart-data-scientist"
+
+[[guide]]
+company = "Tredence"
+case = 0
+probability = 8
+estimation = 5
+brainteasers = 0
+url = "https://www.interviewquery.com/interview-guides/tredence-data-scientist"
+
+[[guide]]
+company = "Meesho"
+case = 0
+probability = 7
+estimation = 0
+brainteasers = 0
+url = "https://www.interviewquery.com/guides/meesho-data-scientist"
+
+[[guide]]
+company = "Fractal Analytics"
+case = 0
+probability = 0
+estimation = 0
+brainteasers = 5
+url = "https://www.interviewquery.com/interview-guides/fractal-analytics-data-scientist"

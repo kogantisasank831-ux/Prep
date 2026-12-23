@@ -1,6 +1,6 @@
 # Applied GenAI Roadmap
 
-A static learning roadmap for the 48-week curriculum in [`Path.md`](Path.md).
+A static learning roadmap for the 49-week curriculum in [`Path.md`](Path.md).
 The dashboard is dependency-free; GitHub Pages uses its native Jekyll build to
 render approved weekly Markdown lessons. The site provides responsive sidebar
 navigation, phase filtering, full-text search, light/dark and focused reading
@@ -1201,4 +1201,18 @@ plays the customer, scores a written case answer and checks a written reply. See
 python -m pytest tests/test_week48_fde_interview.py tests/test_week48_assessment.py -q
 python -m labs.week_48.demo smoke
 python -m labs.week_48.demo interview lift-visits
+```
+
+## Week 49 published curriculum
+
+Week 49 (Phase 8) prepares for the parts of data science interviews that have no
+dataset: metric-drop, success-metric, launch and discount cases, then estimates,
+probability questions and logic puzzles. Time is divided by how often each kind is
+reported. The lab runs offline on the standard library. See
+[`labs/week_49/README.md`](labs/week_49/README.md).
+
+```shell
+python -m pytest tests/test_week49_cases.py tests/test_week49_assessment.py -q
+python -m labs.week_49.demo smoke
+python -m labs.week_49.demo drill --seed 1
 ```

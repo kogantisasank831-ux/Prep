@@ -1,0 +1,3193 @@
+{
+  "schema_version": 1,
+  "week": 49,
+  "version": "1.0.0",
+  "title": "Data science case studies and interview puzzles",
+  "source_lesson": "/weeks/week-49/",
+  "code_language": "python",
+  "paper_policy": {
+    "questions": 10,
+    "per_type": 2,
+    "points_each": 10,
+    "difficulty_per_type": {
+      "single": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "multiple": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "match": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "short": {
+        "foundation": 1,
+        "applied": 1
+      },
+      "code": {
+        "foundation": 1,
+        "applied": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "W49-Q001",
+      "type": "single",
+      "topic": "What is asked",
+      "difficulty": "foundation",
+      "prompt": "In the nine data scientist guides in the lesson, which topic is listed by the most?",
+      "explanation": "Six of nine list case studies. Probability is listed by five, and estimation and brainteasers by two each.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Probability"
+        },
+        {
+          "id": "o2",
+          "text": "Estimation"
+        },
+        {
+          "id": "o3",
+          "text": "Case studies"
+        },
+        {
+          "id": "o4",
+          "text": "Logic puzzles"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q002",
+      "type": "single",
+      "topic": "Case method",
+      "difficulty": "foundation",
+      "prompt": "What should you do first when you hear a case question?",
+      "explanation": "Clarifying costs a minute and prevents you from solving the wrong problem.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Repeat it in your own words and ask what would change your answer"
+        },
+        {
+          "id": "o2",
+          "text": "Name the most likely cause and defend it"
+        },
+        {
+          "id": "o3",
+          "text": "List as many possible causes as you can"
+        },
+        {
+          "id": "o4",
+          "text": "Draw a chart of the last twelve months"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W49-Q003",
+      "type": "single",
+      "topic": "Metric drops",
+      "difficulty": "foundation",
+      "prompt": "A dashboard shows a sudden fall in orders. Which check comes first?",
+      "explanation": "If the number is wrong, every later step is wasted.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Which team released code last"
+        },
+        {
+          "id": "o2",
+          "text": "Which rival launched this week"
+        },
+        {
+          "id": "o3",
+          "text": "Which discount would repair it"
+        },
+        {
+          "id": "o4",
+          "text": "Whether a second source shows the same fall"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q004",
+      "type": "single",
+      "topic": "Metric drops",
+      "difficulty": "foundation",
+      "prompt": "Which formula splits weekly orders into two useful parts?",
+      "explanation": "Conversion is orders per visit, so the product gives back the orders.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Orders ÷ riders"
+        },
+        {
+          "id": "o2",
+          "text": "Visits × conversion"
+        },
+        {
+          "id": "o3",
+          "text": "Visits + conversion"
+        },
+        {
+          "id": "o4",
+          "text": "Visitors − customers"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q005",
+      "type": "single",
+      "topic": "Mix",
+      "difficulty": "foundation",
+      "prompt": "What is a mix effect?",
+      "explanation": "Each group can behave as before while the total moves.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Two tests run at the same time"
+        },
+        {
+          "id": "o2",
+          "text": "Each group changes in the same direction"
+        },
+        {
+          "id": "o3",
+          "text": "An average moves because the share of each group changed"
+        },
+        {
+          "id": "o4",
+          "text": "A metric is measured in two units"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q006",
+      "type": "single",
+      "topic": "Success metrics",
+      "difficulty": "foundation",
+      "prompt": "What is a guardrail metric?",
+      "explanation": "Examples are profit, delivery time and cancellations.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Something that must not get worse while you improve the main metric"
+        },
+        {
+          "id": "o2",
+          "text": "The metric that the team likes best"
+        },
+        {
+          "id": "o3",
+          "text": "A limit on how many people see a feature"
+        },
+        {
+          "id": "o4",
+          "text": "The metric with the largest number"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W49-Q007",
+      "type": "single",
+      "topic": "Estimates",
+      "difficulty": "foundation",
+      "prompt": "Your low guess is 10 and your high guess is 40. What is the geometric middle?",
+      "explanation": "√(10 × 40) = 20. It is twice the low and half the high.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "15"
+        },
+        {
+          "id": "o2",
+          "text": "25"
+        },
+        {
+          "id": "o3",
+          "text": "30"
+        },
+        {
+          "id": "o4",
+          "text": "20"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q008",
+      "type": "single",
+      "topic": "Probability",
+      "difficulty": "foundation",
+      "prompt": "You roll one fair die. What is the average score?",
+      "explanation": "The six faces add up to 21, and 21 / 6 = 3.5.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "4"
+        },
+        {
+          "id": "o2",
+          "text": "3.5"
+        },
+        {
+          "id": "o3",
+          "text": "3"
+        },
+        {
+          "id": "o4",
+          "text": "6"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q009",
+      "type": "single",
+      "topic": "Logic",
+      "difficulty": "foundation",
+      "prompt": "How many different results can one weighing on a balance have?",
+      "explanation": "Left goes down, right goes down, or it stays level.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "One"
+        },
+        {
+          "id": "o2",
+          "text": "Two"
+        },
+        {
+          "id": "o3",
+          "text": "Three"
+        },
+        {
+          "id": "o4",
+          "text": "Four"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q010",
+      "type": "single",
+      "topic": "Interview habits",
+      "difficulty": "foundation",
+      "prompt": "You recognise the puzzle that the interviewer is asking. What is best?",
+      "explanation": "Acting is easy to notice, and explaining still shows your reasoning.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Say that you know it and offer to explain why it works"
+        },
+        {
+          "id": "o2",
+          "text": "Pretend to work it out slowly"
+        },
+        {
+          "id": "o3",
+          "text": "Give the answer and say nothing else"
+        },
+        {
+          "id": "o4",
+          "text": "Refuse to answer the question"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W49-Q011",
+      "type": "single",
+      "topic": "Metric drops",
+      "difficulty": "applied",
+      "prompt": "Orders fell 15% in every city. A rival launched in one city. How good is that explanation?",
+      "explanation": "A cause has to fit who was affected as well as when.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Impossible to judge without a model"
+        },
+        {
+          "id": "o2",
+          "text": "Good, because the timing matches"
+        },
+        {
+          "id": "o3",
+          "text": "Good, because rivals always matter"
+        },
+        {
+          "id": "o4",
+          "text": "Poor, because it can only explain a fall in that city"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q012",
+      "type": "single",
+      "topic": "Metric drops",
+      "difficulty": "applied",
+      "prompt": "Android orders fell 25%, and iOS and web are flat. Conversion fell only at the payment step. What do you check next?",
+      "explanation": "The fall is limited to one platform and one step, so compare versions at that step.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The number of visits in each city"
+        },
+        {
+          "id": "o2",
+          "text": "Payment success by Android app version"
+        },
+        {
+          "id": "o3",
+          "text": "Whether the home page loads slowly"
+        },
+        {
+          "id": "o4",
+          "text": "The price of the average basket"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q013",
+      "type": "single",
+      "topic": "Metric drops",
+      "difficulty": "applied",
+      "prompt": "The app logged 11,000 iOS orders and the payment provider recorded 24,600. An ordinary week is 24,600. What happened?",
+      "explanation": "The money is normal, so the orders took place. The record of them is incomplete.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A rival took half the customers"
+        },
+        {
+          "id": "o2",
+          "text": "Customers were charged twice"
+        },
+        {
+          "id": "o3",
+          "text": "Many orders were not logged"
+        },
+        {
+          "id": "o4",
+          "text": "Customers stopped buying on iOS"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q014",
+      "type": "single",
+      "topic": "Comparisons",
+      "difficulty": "applied",
+      "prompt": "Orders are 23% below last week and level with an ordinary week. Last week was a festival. What do you recommend?",
+      "explanation": "Last week was the unusual one, so nothing needs to be repaired.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "No rescue; compare with an ordinary week"
+        },
+        {
+          "id": "o2",
+          "text": "A discount for every customer"
+        },
+        {
+          "id": "o3",
+          "text": "A return to the old app version"
+        },
+        {
+          "id": "o4",
+          "text": "A new model to forecast demand"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W49-Q015",
+      "type": "single",
+      "topic": "Mix",
+      "difficulty": "applied",
+      "prompt": "Conversion is 26% for returning and 7% for new visitors in both weeks. The overall rate fell. Why?",
+      "explanation": "With both rates fixed, only the weights can move the average.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Returning visitors bought less often"
+        },
+        {
+          "id": "o2",
+          "text": "The site had fewer visits"
+        },
+        {
+          "id": "o3",
+          "text": "New visitors bought less often"
+        },
+        {
+          "id": "o4",
+          "text": "New visitors are a larger share than before"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q016",
+      "type": "single",
+      "topic": "Mix",
+      "difficulty": "applied",
+      "prompt": "A mix effect is real, but your split by city shows none. Why might that be?",
+      "explanation": "A split finds a mix effect only along the label you chose.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Cities can never show a mix effect"
+        },
+        {
+          "id": "o2",
+          "text": "The groups that shifted are spread evenly over the cities"
+        },
+        {
+          "id": "o3",
+          "text": "Mix effects need at least ten groups"
+        },
+        {
+          "id": "o4",
+          "text": "The city split has a sum error"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q017",
+      "type": "single",
+      "topic": "Success metrics",
+      "difficulty": "applied",
+      "prompt": "Members of a paid plan order three times as often as others. What is the main problem with using this as proof?",
+      "explanation": "This is selection. Compare households that were offered the plan at random with ones that were not.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Members should not be counted"
+        },
+        {
+          "id": "o2",
+          "text": "Three times is too small a change"
+        },
+        {
+          "id": "o3",
+          "text": "People who already ordered often are more likely to join"
+        },
+        {
+          "id": "o4",
+          "text": "Orders are the wrong unit"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q018",
+      "type": "single",
+      "topic": "Success metrics",
+      "difficulty": "applied",
+      "prompt": "Search is changed, and searches per user rise by 20%. What should you conclude?",
+      "explanation": "People search again when the first result fails.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It could be worse search, so look at whether people find things"
+        },
+        {
+          "id": "o2",
+          "text": "It is better, because people use it more"
+        },
+        {
+          "id": "o3",
+          "text": "It is better, because 20% is large"
+        },
+        {
+          "id": "o4",
+          "text": "It has no effect on customers"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W49-Q019",
+      "type": "single",
+      "topic": "Launch decisions",
+      "difficulty": "applied",
+      "prompt": "Orders per user rise 10% and the average basket falls 10%. What happens to sales per user?",
+      "explanation": "1.10 × 0.90 = 0.99. Changes in factors multiply.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "They rise by 1%"
+        },
+        {
+          "id": "o2",
+          "text": "They stay the same"
+        },
+        {
+          "id": "o3",
+          "text": "They fall by 10%"
+        },
+        {
+          "id": "o4",
+          "text": "They fall by 1%"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q020",
+      "type": "single",
+      "topic": "Launch decisions",
+      "difficulty": "applied",
+      "prompt": "A test adds orders but makes baskets smaller. Why can profit fall more than sales?",
+      "explanation": "A fixed cost per order takes a larger part of a smaller basket.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Small baskets have no margin"
+        },
+        {
+          "id": "o2",
+          "text": "Each extra order brings its own delivery cost"
+        },
+        {
+          "id": "o3",
+          "text": "Profit is always half of sales"
+        },
+        {
+          "id": "o4",
+          "text": "Tests cost money to run"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q021",
+      "type": "single",
+      "topic": "Discounts",
+      "difficulty": "applied",
+      "prompt": "A coupon group places 1,200 orders. A random group of the same size with no coupon places 800. How many orders did the coupon cause?",
+      "explanation": "Only the difference is extra. The other 800 would have come anyway.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "1,200"
+        },
+        {
+          "id": "o2",
+          "text": "800"
+        },
+        {
+          "id": "o3",
+          "text": "400"
+        },
+        {
+          "id": "o4",
+          "text": "2,000"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q022",
+      "type": "single",
+      "topic": "Discounts",
+      "difficulty": "applied",
+      "prompt": "A coupon loses ₹84,000 at once and brings 400 extra customers. What must each be worth later to break even?",
+      "explanation": "Share the loss among the extra customers: 84,000 / 400.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "₹210"
+        },
+        {
+          "id": "o2",
+          "text": "₹84"
+        },
+        {
+          "id": "o3",
+          "text": "₹100"
+        },
+        {
+          "id": "o4",
+          "text": "₹400"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W49-Q023",
+      "type": "single",
+      "topic": "Estimates",
+      "difficulty": "applied",
+      "prompt": "Two routes to an estimate give 300 and 3,000. What should you do?",
+      "explanation": "A gap of ten times means that at least one route has a bad guess.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Report both and stop"
+        },
+        {
+          "id": "o2",
+          "text": "Report the larger one to be safe"
+        },
+        {
+          "id": "o3",
+          "text": "Report the average of 1,650"
+        },
+        {
+          "id": "o4",
+          "text": "Look for the guess that is wrong"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q024",
+      "type": "single",
+      "topic": "Estimates",
+      "difficulty": "applied",
+      "prompt": "600 orders arrive each hour and each keeps a rider busy for half an hour. How many riders are busy on average?",
+      "explanation": "Little's law: 600 an hour × half an hour each = 300.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "30"
+        },
+        {
+          "id": "o2",
+          "text": "300"
+        },
+        {
+          "id": "o3",
+          "text": "1,200"
+        },
+        {
+          "id": "o4",
+          "text": "600"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q025",
+      "type": "single",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "One of 10 coins has two heads. You pick one and flip three heads. What is the chance that it is that coin?",
+      "explanation": "Of 80 tries, 8 odd coins and 9 fair ones show three heads.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "1 in 10"
+        },
+        {
+          "id": "o2",
+          "text": "7 in 8"
+        },
+        {
+          "id": "o3",
+          "text": "8 in 17"
+        },
+        {
+          "id": "o4",
+          "text": "1 in 8"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q026",
+      "type": "single",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "You may keep a die roll or roll once more and keep the second. Which first rolls do you keep?",
+      "explanation": "A second roll is worth 3.5, so keep anything above that.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "4, 5 and 6"
+        },
+        {
+          "id": "o2",
+          "text": "Only 6"
+        },
+        {
+          "id": "o3",
+          "text": "3, 4, 5 and 6"
+        },
+        {
+          "id": "o4",
+          "text": "5 and 6"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W49-Q027",
+      "type": "single",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "How many flips does it take on average to see two heads in a row?",
+      "explanation": "From E = 1 + ½A + ½E and A = 1 + ½E, E = 6.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "4"
+        },
+        {
+          "id": "o2",
+          "text": "3"
+        },
+        {
+          "id": "o3",
+          "text": "8"
+        },
+        {
+          "id": "o4",
+          "text": "6"
+        }
+      ],
+      "correct": [
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q028",
+      "type": "single",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "A fair coin gives a result as lopsided as yours 11% of the time. Which statement is right?",
+      "explanation": "The figure describes results of a fair coin. It is not the chance that the coin is fair.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "There is an 11% chance that the coin is fair"
+        },
+        {
+          "id": "o2",
+          "text": "The result is weak evidence against a fair coin"
+        },
+        {
+          "id": "o3",
+          "text": "The coin has been proved to be fair"
+        },
+        {
+          "id": "o4",
+          "text": "There is an 89% chance that the coin is biased"
+        }
+      ],
+      "correct": [
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q029",
+      "type": "single",
+      "topic": "Logic",
+      "difficulty": "applied",
+      "prompt": "With 2 eggs, why does each jump of the first egg get shorter by one floor?",
+      "explanation": "Each earlier drop uses one up, so the second egg must have one fewer floor to check.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Higher floors are more dangerous"
+        },
+        {
+          "id": "o2",
+          "text": "Eggs get weaker with every drop"
+        },
+        {
+          "id": "o3",
+          "text": "It keeps the worst-case total of drops the same"
+        },
+        {
+          "id": "o4",
+          "text": "It makes the sum end at exactly 100"
+        }
+      ],
+      "correct": [
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q030",
+      "type": "single",
+      "topic": "Logic",
+      "difficulty": "applied",
+      "prompt": "A jug puzzle uses 4 and 6 litre jugs. Which amount can never be measured?",
+      "explanation": "Every fill, pour and empty keeps the amounts even.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "5 litres"
+        },
+        {
+          "id": "o2",
+          "text": "4 litres"
+        },
+        {
+          "id": "o3",
+          "text": "2 litres"
+        },
+        {
+          "id": "o4",
+          "text": "6 litres"
+        }
+      ],
+      "correct": [
+        "o1"
+      ]
+    },
+    {
+      "id": "W49-Q031",
+      "type": "multiple",
+      "topic": "Metric drops",
+      "difficulty": "foundation",
+      "prompt": "Which could make a metric look as if it fell when customers behaved as usual?",
+      "explanation": "The other three change what customers do.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Payments failing on one platform"
+        },
+        {
+          "id": "o2",
+          "text": "A higher delivery fee that puts people off"
+        },
+        {
+          "id": "o3",
+          "text": "A rival taking customers"
+        },
+        {
+          "id": "o4",
+          "text": "A comparison with a festival week"
+        },
+        {
+          "id": "o5",
+          "text": "A change in how events are logged"
+        }
+      ],
+      "correct": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q032",
+      "type": "multiple",
+      "topic": "Case method",
+      "difficulty": "foundation",
+      "prompt": "Which belong in a good final recommendation?",
+      "explanation": "Decide, give the confidence, and name the next step.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Every idea that you had"
+        },
+        {
+          "id": "o2",
+          "text": "How sure you are"
+        },
+        {
+          "id": "o3",
+          "text": "What you would check next"
+        },
+        {
+          "id": "o4",
+          "text": "A promise that you are certain"
+        },
+        {
+          "id": "o5",
+          "text": "A decision"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q033",
+      "type": "multiple",
+      "topic": "Metric drops",
+      "difficulty": "foundation",
+      "prompt": "Which labels are sensible for asking \"who moved\"?",
+      "explanation": "Labels should separate customers in ways that causes could affect.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "City"
+        },
+        {
+          "id": "o2",
+          "text": "The colour of the chart"
+        },
+        {
+          "id": "o3",
+          "text": "New or returning customer"
+        },
+        {
+          "id": "o4",
+          "text": "The analyst who built the dashboard"
+        },
+        {
+          "id": "o5",
+          "text": "Platform"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q034",
+      "type": "multiple",
+      "topic": "Estimates",
+      "difficulty": "foundation",
+      "prompt": "Which make an estimate stronger?",
+      "explanation": "Precision without a basis makes it weaker.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Saying what exactly is counted"
+        },
+        {
+          "id": "o2",
+          "text": "Checking by a second route"
+        },
+        {
+          "id": "o3",
+          "text": "Hiding your weakest guess"
+        },
+        {
+          "id": "o4",
+          "text": "Giving a range for each part"
+        },
+        {
+          "id": "o5",
+          "text": "Quoting many decimals"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q035",
+      "type": "multiple",
+      "topic": "Probability",
+      "difficulty": "foundation",
+      "prompt": "For which questions is \"one minus none\" a good start?",
+      "explanation": "\"At least one\" is easier through its opposite.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "At least one of 5 parts fails"
+        },
+        {
+          "id": "o2",
+          "text": "The average of two dice"
+        },
+        {
+          "id": "o3",
+          "text": "The chance that a flagged payment is fraud"
+        },
+        {
+          "id": "o4",
+          "text": "At least two of 23 people share a birthday"
+        },
+        {
+          "id": "o5",
+          "text": "The expected flips until a head"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q036",
+      "type": "multiple",
+      "topic": "Interview habits",
+      "difficulty": "foundation",
+      "prompt": "Which are good moves when you are stuck?",
+      "explanation": "Interviewers can only score what they hear.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Change the subject"
+        },
+        {
+          "id": "o2",
+          "text": "Say what you have ruled out"
+        },
+        {
+          "id": "o3",
+          "text": "Stay silent until you are sure"
+        },
+        {
+          "id": "o4",
+          "text": "Try a smaller version"
+        },
+        {
+          "id": "o5",
+          "text": "Ask for a hint"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q037",
+      "type": "multiple",
+      "topic": "What is asked",
+      "difficulty": "foundation",
+      "prompt": "Which statements about the lesson's evidence are fair?",
+      "explanation": "It is one secondary source, so the pattern matters more than each number.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A topic that is not listed may still be asked"
+        },
+        {
+          "id": "o2",
+          "text": "The website does not say how it works out the shares"
+        },
+        {
+          "id": "o3",
+          "text": "Every company in India asks puzzles"
+        },
+        {
+          "id": "o4",
+          "text": "Puzzles are listed by all nine guides"
+        },
+        {
+          "id": "o5",
+          "text": "The shares are official figures from the companies"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q038",
+      "type": "multiple",
+      "topic": "Metric drops",
+      "difficulty": "applied",
+      "prompt": "Orders fell, visits are flat, and only the step from checkout to order got worse, only on Android. Which causes fit?",
+      "explanation": "Both affect Android at the last step. A second source tells them apart.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A bug in how Android records orders"
+        },
+        {
+          "id": "o2",
+          "text": "Heavy rain in one city"
+        },
+        {
+          "id": "o3",
+          "text": "Fewer people hearing about the app"
+        },
+        {
+          "id": "o4",
+          "text": "A payment library failing in the new Android version"
+        },
+        {
+          "id": "o5",
+          "text": "A slower home page on the web"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q039",
+      "type": "multiple",
+      "topic": "Mix",
+      "difficulty": "applied",
+      "prompt": "Which are signs of a mix effect?",
+      "explanation": "Mix needs shares that change, and shows most clearly when the groups are flat.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Every group falls by the same share"
+        },
+        {
+          "id": "o2",
+          "text": "Each group is flat and the total moves"
+        },
+        {
+          "id": "o3",
+          "text": "The metric is a simple count"
+        },
+        {
+          "id": "o4",
+          "text": "The total and all groups are flat"
+        },
+        {
+          "id": "o5",
+          "text": "One group's share of visits doubled"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q040",
+      "type": "multiple",
+      "topic": "Success metrics",
+      "difficulty": "applied",
+      "prompt": "A support bot \"closes\" 70% of chats. Which checks show whether customers were helped?",
+      "explanation": "A closed chat may be a customer who gave up.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The speed of the model"
+        },
+        {
+          "id": "o2",
+          "text": "Repeat contacts within a week"
+        },
+        {
+          "id": "o3",
+          "text": "The number of chats started"
+        },
+        {
+          "id": "o4",
+          "text": "The number of words in each reply"
+        },
+        {
+          "id": "o5",
+          "text": "A sample of chats read by people"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q041",
+      "type": "multiple",
+      "topic": "Success metrics",
+      "difficulty": "applied",
+      "prompt": "Which are good properties of a main metric?",
+      "explanation": "The unit is not important. A metric that always rises tells you nothing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "It is hard to raise by harming customers"
+        },
+        {
+          "id": "o2",
+          "text": "It moves within the time you have"
+        },
+        {
+          "id": "o3",
+          "text": "It is always a percentage"
+        },
+        {
+          "id": "o4",
+          "text": "It is close to the purpose"
+        },
+        {
+          "id": "o5",
+          "text": "It rises whatever you do"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q042",
+      "type": "multiple",
+      "topic": "Launch decisions",
+      "difficulty": "applied",
+      "prompt": "A test shows more orders and smaller baskets. Which facts could change a \"no\" into a \"yes\"?",
+      "explanation": "Both facts change future profit. The others change nothing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The team worked hard on it"
+        },
+        {
+          "id": "o2",
+          "text": "A cheaper way to deliver small orders"
+        },
+        {
+          "id": "o3",
+          "text": "Baskets are smaller only for new customers, who stay for years"
+        },
+        {
+          "id": "o4",
+          "text": "The chart is easy to read"
+        },
+        {
+          "id": "o5",
+          "text": "The order gain is written in bold"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "id": "W49-Q043",
+      "type": "multiple",
+      "topic": "Discounts",
+      "difficulty": "applied",
+      "prompt": "What do you need to work out whether a coupon pays?",
+      "explanation": "With the coupon's cost, these give the difference from doing nothing.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The number of coupons printed"
+        },
+        {
+          "id": "o2",
+          "text": "The share who would order without it"
+        },
+        {
+          "id": "o3",
+          "text": "The colour of the coupon"
+        },
+        {
+          "id": "o4",
+          "text": "The margin on an order"
+        },
+        {
+          "id": "o5",
+          "text": "What an extra customer is worth later"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q044",
+      "type": "multiple",
+      "topic": "Comparisons",
+      "difficulty": "applied",
+      "prompt": "Which are fair comparisons for this week's orders in India?",
+      "explanation": "Compare like with like. Festival dates also move from year to year.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A Diwali week with the Diwali week of another year"
+        },
+        {
+          "id": "o2",
+          "text": "An ordinary recent week"
+        },
+        {
+          "id": "o3",
+          "text": "Any week with a festival week"
+        },
+        {
+          "id": "o4",
+          "text": "A full week with four days of data"
+        },
+        {
+          "id": "o5",
+          "text": "This week's app orders with last week's app and web orders"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "id": "W49-Q045",
+      "type": "multiple",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "In the three-doors game, which must be true for switching to win two times in three?",
+      "explanation": "If the host opens a door by luck, switching wins only half of the games that remain.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "The prize moves after your pick"
+        },
+        {
+          "id": "o2",
+          "text": "There are only two doors at the start"
+        },
+        {
+          "id": "o3",
+          "text": "The host always opens an empty door that you did not pick"
+        },
+        {
+          "id": "o4",
+          "text": "The host knows where the prize is"
+        },
+        {
+          "id": "o5",
+          "text": "You picked the middle door"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q046",
+      "type": "multiple",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "A test catches 90% of fraud, flags 5% of honest payments, and 1% of payments are fraud. Which are right for 1,000 payments?",
+      "explanation": "9 of about 59 flagged payments are fraud, or 15%.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "About 90 frauds are flagged"
+        },
+        {
+          "id": "o2",
+          "text": "About 9 frauds are flagged"
+        },
+        {
+          "id": "o3",
+          "text": "About 50 honest payments are flagged"
+        },
+        {
+          "id": "o4",
+          "text": "A flagged payment is 90% likely to be fraud"
+        },
+        {
+          "id": "o5",
+          "text": "Most flagged payments are honest"
+        }
+      ],
+      "correct": [
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q047",
+      "type": "multiple",
+      "topic": "Estimates",
+      "difficulty": "applied",
+      "prompt": "You estimate riders at 7 pm in one city. Which guesses belong in the formula?",
+      "explanation": "Use the peak, because that is when riders run out.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Share of the time a rider is busy"
+        },
+        {
+          "id": "o2",
+          "text": "Average orders over the whole year"
+        },
+        {
+          "id": "o3",
+          "text": "The number of rival apps"
+        },
+        {
+          "id": "o4",
+          "text": "Hours for one delivery and return"
+        },
+        {
+          "id": "o5",
+          "text": "Orders per hour at the peak"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q048",
+      "type": "multiple",
+      "topic": "Logic",
+      "difficulty": "applied",
+      "prompt": "Which facts prove a lower limit, rather than show a method?",
+      "explanation": "A lower limit says that nobody can do better. The rest are steps of a solution.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Pour 5 litres into the 3 litre jug"
+        },
+        {
+          "id": "o2",
+          "text": "Race the winners of the heats"
+        },
+        {
+          "id": "o3",
+          "text": "A weighing has three results, so 10 balls need more than 2"
+        },
+        {
+          "id": "o4",
+          "text": "Drop the first egg from floor 14"
+        },
+        {
+          "id": "o5",
+          "text": "Every one of 25 horses has to run, so at least 5 races"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q049",
+      "type": "multiple",
+      "topic": "Interview habits",
+      "difficulty": "applied",
+      "prompt": "The interviewer says \"Are you sure?\" about your sum. Which are good responses?",
+      "explanation": "Change your answer for evidence, not for tone.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Ignore the question"
+        },
+        {
+          "id": "o2",
+          "text": "Change the answer at once"
+        },
+        {
+          "id": "o3",
+          "text": "Keep the answer if it holds, and say why"
+        },
+        {
+          "id": "o4",
+          "text": "Check the sum aloud"
+        },
+        {
+          "id": "o5",
+          "text": "Say that the exact number is not important"
+        }
+      ],
+      "correct": [
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "id": "W49-Q050",
+      "type": "multiple",
+      "topic": "Role focus",
+      "difficulty": "applied",
+      "prompt": "You are applying for a forward deployed engineer role. What do the lesson's sources support?",
+      "explanation": "The role page that sums up 1,241 reports lists case studies and does not mention puzzles.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Spend little or no time on logic puzzles"
+        },
+        {
+          "id": "o2",
+          "text": "Learn 100 brainteasers"
+        },
+        {
+          "id": "o3",
+          "text": "Expect a guesstimate in every round"
+        },
+        {
+          "id": "o4",
+          "text": "Skip system design"
+        },
+        {
+          "id": "o5",
+          "text": "Prepare customer cases and a take-home"
+        }
+      ],
+      "correct": [
+        "o1",
+        "o5"
+      ]
+    },
+    {
+      "id": "W49-Q051",
+      "type": "match",
+      "topic": "Case method",
+      "difficulty": "foundation",
+      "prompt": "Match each move to what you say.",
+      "explanation": "Test comes between breaking down and recommending.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Clarify"
+        },
+        {
+          "id": "l2",
+          "text": "Aim"
+        },
+        {
+          "id": "l3",
+          "text": "Break down"
+        },
+        {
+          "id": "l4",
+          "text": "Recommend"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "\"Stop the rollout, and check version 7.3.\""
+        },
+        {
+          "id": "r2",
+          "text": "\"Do you mean orders placed or delivered?\""
+        },
+        {
+          "id": "r3",
+          "text": "\"So we must decide whether to roll back.\""
+        },
+        {
+          "id": "r4",
+          "text": "\"Orders are visits times conversion.\""
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r3",
+        "l3": "r4",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W49-Q052",
+      "type": "match",
+      "topic": "What is asked",
+      "difficulty": "foundation",
+      "prompt": "Match each question to its kind.",
+      "explanation": "Naming the kind tells you which method to start.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "\"Why did orders fall?\""
+        },
+        {
+          "id": "l2",
+          "text": "\"How many flights leave each day?\""
+        },
+        {
+          "id": "l3",
+          "text": "\"What is the chance of two sixes?\""
+        },
+        {
+          "id": "l4",
+          "text": "\"25 horses, 5 lanes\""
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Estimate"
+        },
+        {
+          "id": "r2",
+          "text": "Case study"
+        },
+        {
+          "id": "r3",
+          "text": "Logic puzzle"
+        },
+        {
+          "id": "r4",
+          "text": "Probability"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W49-Q053",
+      "type": "match",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "Match each term to its meaning.",
+      "explanation": "All four come up in metric cases.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Conversion"
+        },
+        {
+          "id": "l2",
+          "text": "Guardrail"
+        },
+        {
+          "id": "l3",
+          "text": "Mix effect"
+        },
+        {
+          "id": "l4",
+          "text": "Ledger"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "The groups changed size"
+        },
+        {
+          "id": "r2",
+          "text": "A second record, kept by payments"
+        },
+        {
+          "id": "r3",
+          "text": "Orders divided by visits"
+        },
+        {
+          "id": "r4",
+          "text": "A metric that must not get worse"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W49-Q054",
+      "type": "match",
+      "topic": "Logic",
+      "difficulty": "foundation",
+      "prompt": "Match each puzzle to its answer.",
+      "explanation": "Know why each works, because the numbers will be changed.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "25 horses, fastest 3"
+        },
+        {
+          "id": "l2",
+          "text": "2 eggs, 100 floors"
+        },
+        {
+          "id": "l3",
+          "text": "9 balls, one heavy"
+        },
+        {
+          "id": "l4",
+          "text": "Camel, 3,000 bananas"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "14 drops"
+        },
+        {
+          "id": "r2",
+          "text": "533 delivered"
+        },
+        {
+          "id": "r3",
+          "text": "7 races"
+        },
+        {
+          "id": "r4",
+          "text": "2 weighings"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W49-Q055",
+      "type": "match",
+      "topic": "Probability",
+      "difficulty": "foundation",
+      "prompt": "Match each phrase to a method.",
+      "explanation": "The phrase usually gives the method away.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "\"At least one\""
+        },
+        {
+          "id": "l2",
+          "text": "\"Given that you saw\""
+        },
+        {
+          "id": "l3",
+          "text": "\"How many until\""
+        },
+        {
+          "id": "l4",
+          "text": "\"Two random arrival times\""
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "States and equations"
+        },
+        {
+          "id": "r2",
+          "text": "Draw the square"
+        },
+        {
+          "id": "r3",
+          "text": "Count imaginary cases"
+        },
+        {
+          "id": "r4",
+          "text": "One minus none"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r3",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W49-Q056",
+      "type": "match",
+      "topic": "Metric drops",
+      "difficulty": "applied",
+      "prompt": "Match each pattern to the best next step.",
+      "explanation": "Each pattern comes from one of the four lab cases.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "The ledger is normal, the app count is not"
+        },
+        {
+          "id": "l2",
+          "text": "Only one app version fails at payment"
+        },
+        {
+          "id": "l3",
+          "text": "Level with an ordinary week"
+        },
+        {
+          "id": "l4",
+          "text": "Groups are flat, total is down"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Stop the rollout"
+        },
+        {
+          "id": "r2",
+          "text": "Explain the odd week"
+        },
+        {
+          "id": "r3",
+          "text": "Check the mix"
+        },
+        {
+          "id": "r4",
+          "text": "Repair the tracking"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W49-Q057",
+      "type": "match",
+      "topic": "Metric drops",
+      "difficulty": "applied",
+      "prompt": "Match each shape to a likely kind of cause.",
+      "explanation": "Timing narrows the search before you look at any code.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "A cliff at 2 pm on Wednesday"
+        },
+        {
+          "id": "l2",
+          "text": "A slow slope over six months"
+        },
+        {
+          "id": "l3",
+          "text": "A dip every Sunday"
+        },
+        {
+          "id": "l4",
+          "text": "A peak in late October"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Quality or competition"
+        },
+        {
+          "id": "r2",
+          "text": "A release or an outage"
+        },
+        {
+          "id": "r3",
+          "text": "A festival"
+        },
+        {
+          "id": "r4",
+          "text": "A weekly habit"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W49-Q058",
+      "type": "match",
+      "topic": "Success metrics",
+      "difficulty": "applied",
+      "prompt": "Match each metric to how it can mislead.",
+      "explanation": "Name the weakness before the interviewer does.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Time in the app"
+        },
+        {
+          "id": "l2",
+          "text": "Chats closed by the bot"
+        },
+        {
+          "id": "l3",
+          "text": "Orders by members"
+        },
+        {
+          "id": "l4",
+          "text": "Coupon orders"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Counts customers who gave up"
+        },
+        {
+          "id": "r2",
+          "text": "Rises when people are lost"
+        },
+        {
+          "id": "r3",
+          "text": "Many would have come anyway"
+        },
+        {
+          "id": "r4",
+          "text": "Keen customers chose to join"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r1",
+        "l3": "r4",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W49-Q059",
+      "type": "match",
+      "topic": "Launch decisions",
+      "difficulty": "applied",
+      "prompt": "Match each pair of changes to the combined change.",
+      "explanation": "Multiply the factors: for example, 0.8 × 1.25 = 1.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "+3% and −5%"
+        },
+        {
+          "id": "l2",
+          "text": "+10% and −10%"
+        },
+        {
+          "id": "l3",
+          "text": "+20% and −10%"
+        },
+        {
+          "id": "l4",
+          "text": "−20% and +25%"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "0%"
+        },
+        {
+          "id": "r2",
+          "text": "+8%"
+        },
+        {
+          "id": "r3",
+          "text": "−2.15%"
+        },
+        {
+          "id": "r4",
+          "text": "−1%"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W49-Q060",
+      "type": "match",
+      "topic": "Discounts",
+      "difficulty": "applied",
+      "prompt": "10,000 people; 12% order with a ₹100 coupon, 8% without; ₹90 margin. Match each figure.",
+      "explanation": "The loss is 72,000 + 12,000, spread over 400 extra customers.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Margin without the coupon"
+        },
+        {
+          "id": "l2",
+          "text": "Margin after coupons"
+        },
+        {
+          "id": "l3",
+          "text": "Immediate loss"
+        },
+        {
+          "id": "l4",
+          "text": "Needed per extra customer"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "₹210"
+        },
+        {
+          "id": "r2",
+          "text": "₹84,000"
+        },
+        {
+          "id": "r3",
+          "text": "₹72,000"
+        },
+        {
+          "id": "r4",
+          "text": "−₹12,000"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W49-Q061",
+      "type": "match",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "Match each question to its answer.",
+      "explanation": "All four are averages, found with states or by working backwards.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Flips until HH"
+        },
+        {
+          "id": "l2",
+          "text": "Flips until HT"
+        },
+        {
+          "id": "l3",
+          "text": "Rolls until all six faces"
+        },
+        {
+          "id": "l4",
+          "text": "One optional reroll of a die"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "4"
+        },
+        {
+          "id": "r2",
+          "text": "14.7"
+        },
+        {
+          "id": "r3",
+          "text": "4.25"
+        },
+        {
+          "id": "r4",
+          "text": "6"
+        }
+      ],
+      "correct": {
+        "l1": "r4",
+        "l2": "r1",
+        "l3": "r2",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W49-Q062",
+      "type": "match",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "Match each game to the chance.",
+      "explanation": "A host who opens a door by luck gives you no extra information.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Switching, and the host knows"
+        },
+        {
+          "id": "l2",
+          "text": "Switching, and the host was lucky"
+        },
+        {
+          "id": "l3",
+          "text": "Two of 23 people share a birthday"
+        },
+        {
+          "id": "l4",
+          "text": "Friends who wait 15 minutes meet"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "0.507"
+        },
+        {
+          "id": "r2",
+          "text": "2/3"
+        },
+        {
+          "id": "r3",
+          "text": "7/16"
+        },
+        {
+          "id": "r4",
+          "text": "1/2"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W49-Q063",
+      "type": "match",
+      "topic": "Estimates",
+      "difficulty": "applied",
+      "prompt": "Match each step to its purpose.",
+      "explanation": "Each step costs seconds and prevents one kind of error.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Ask \"take-offs only?\""
+        },
+        {
+          "id": "l2",
+          "text": "Use low and high"
+        },
+        {
+          "id": "l3",
+          "text": "Use a second route"
+        },
+        {
+          "id": "l4",
+          "text": "Name the widest guess"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Shows what to look up"
+        },
+        {
+          "id": "r2",
+          "text": "Catches a bad guess"
+        },
+        {
+          "id": "r3",
+          "text": "Avoids being wrong by two times"
+        },
+        {
+          "id": "r4",
+          "text": "Shows how unsure you are"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r2",
+        "l4": "r1"
+      }
+    },
+    {
+      "id": "W49-Q064",
+      "type": "match",
+      "topic": "Logic",
+      "difficulty": "applied",
+      "prompt": "Match each way in to the puzzle it opens.",
+      "explanation": "The way in is useful on puzzles that you have not seen.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Count the outcomes of one step"
+        },
+        {
+          "id": "l2",
+          "text": "Balance the worst cases"
+        },
+        {
+          "id": "l3",
+          "text": "Find what each step costs"
+        },
+        {
+          "id": "l4",
+          "text": "Solve a tiny version"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Camel and bananas"
+        },
+        {
+          "id": "r2",
+          "text": "Heavy ball"
+        },
+        {
+          "id": "r3",
+          "text": "Taking stones"
+        },
+        {
+          "id": "r4",
+          "text": "Two eggs"
+        }
+      ],
+      "correct": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r3"
+      }
+    },
+    {
+      "id": "W49-Q065",
+      "type": "match",
+      "topic": "Interview habits",
+      "difficulty": "applied",
+      "prompt": "Match each problem to a good response.",
+      "explanation": "Recovering calmly is part of what is scored.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "You made a sum mistake"
+        },
+        {
+          "id": "l2",
+          "text": "Your mind goes blank"
+        },
+        {
+          "id": "l3",
+          "text": "You know the puzzle"
+        },
+        {
+          "id": "l4",
+          "text": "Three minutes remain"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Say so, and explain why it works"
+        },
+        {
+          "id": "r2",
+          "text": "Give a recommendation"
+        },
+        {
+          "id": "r3",
+          "text": "\"Let me correct that.\""
+        },
+        {
+          "id": "r4",
+          "text": "Return to the formula"
+        }
+      ],
+      "correct": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      }
+    },
+    {
+      "id": "W49-Q066",
+      "type": "short",
+      "topic": "Metric drops",
+      "difficulty": "foundation",
+      "prompt": "Orders equal visits multiplied by what? One word.",
+      "explanation": "Conversion is the share of visits that end in an order.",
+      "accepted": [
+        "conversion",
+        "conversion rate",
+        "the conversion rate"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q067",
+      "type": "short",
+      "topic": "Probability",
+      "difficulty": "foundation",
+      "prompt": "What is the probability that a fair coin shows three heads in three flips? Give a fraction.",
+      "explanation": "The flips are independent, so ½ × ½ × ½ = 1/8.",
+      "accepted": [
+        "1/8",
+        "one eighth",
+        "0.125"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q068",
+      "type": "short",
+      "topic": "Logic",
+      "difficulty": "foundation",
+      "prompt": "One of 27 balls is heavier. How many weighings always find it?",
+      "explanation": "Three results per weighing: 3 × 3 × 3 = 27.",
+      "accepted": [
+        "3",
+        "three"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q069",
+      "type": "short",
+      "topic": "Estimates",
+      "difficulty": "foundation",
+      "prompt": "What is the geometric mean of 4 and 9?",
+      "explanation": "Multiply, then take the square root: √(4 × 9) = √36.",
+      "accepted": [
+        "6",
+        "six"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q070",
+      "type": "short",
+      "topic": "Terms",
+      "difficulty": "foundation",
+      "prompt": "What do you call a metric that must not get worse during a launch? One word.",
+      "explanation": "Guardrails stop you from winning on one number and losing on another.",
+      "accepted": [
+        "guardrail",
+        "a guardrail",
+        "guardrails",
+        "guardrail metric"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q071",
+      "type": "short",
+      "topic": "Mix",
+      "difficulty": "applied",
+      "prompt": "Every group moves one way and the total moves the other. Whose paradox is this? One word.",
+      "explanation": "Simpson's paradox is the extreme version of a mix effect.",
+      "accepted": [
+        "simpson's",
+        "simpson",
+        "simpson's paradox",
+        "simpson’s",
+        "simpsons"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q072",
+      "type": "short",
+      "topic": "Estimates",
+      "difficulty": "applied",
+      "prompt": "Which law says that items in progress = arrival rate × time each takes? Two words.",
+      "explanation": "It works for riders, servers and support queues.",
+      "accepted": [
+        "little's law",
+        "littles law",
+        "little law",
+        "little’s law"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q073",
+      "type": "short",
+      "topic": "Launch decisions",
+      "difficulty": "applied",
+      "prompt": "Orders per user rise 5% and basket value falls 4%. What is the change in sales per user, in percent, to one decimal?",
+      "explanation": "Multiply the factors: 1.05 × 0.96 = 1.008.",
+      "accepted": [
+        "0.8",
+        "+0.8",
+        "0.8%",
+        "+0.8%"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q074",
+      "type": "short",
+      "topic": "Discounts",
+      "difficulty": "applied",
+      "prompt": "A coupon group makes 900 orders and an equal random group without it makes 750. How many orders are extra?",
+      "explanation": "Only the difference is caused by the coupon: 900 − 750.",
+      "accepted": [
+        "150"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q075",
+      "type": "short",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "1,000 payments, 10 frauds. A model flags 8 of the frauds and 32 honest payments. What percentage of flagged payments are fraud?",
+      "explanation": "The model flags 40 payments, and 8 of them are fraud.",
+      "accepted": [
+        "20",
+        "20%",
+        "20 %",
+        "twenty"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q076",
+      "type": "short",
+      "topic": "Probability",
+      "difficulty": "applied",
+      "prompt": "Two friends arrive at random within one hour, and each waits 30 minutes. What is the chance that they meet? Give a fraction.",
+      "explanation": "They miss in two triangles that make a square of side ½: 1 − ¼.",
+      "accepted": [
+        "3/4",
+        "0.75",
+        "75%"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q077",
+      "type": "short",
+      "topic": "Logic",
+      "difficulty": "applied",
+      "prompt": "Players take 1 to 4 stones in turn, and whoever takes the last wins. You move first with 23 stones. How many do you take?",
+      "explanation": "Leave a multiple of 5, so take 3 and leave 20.",
+      "accepted": [
+        "3",
+        "three"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q078",
+      "type": "short",
+      "topic": "Logic",
+      "difficulty": "applied",
+      "prompt": "With 2 eggs and at most 4 drops, what is the most floors that you can settle?",
+      "explanation": "Jumps shrink by one each time: 4 + 3 + 2 + 1 = 10.",
+      "accepted": [
+        "10",
+        "ten"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q079",
+      "type": "short",
+      "topic": "Metric drops",
+      "difficulty": "applied",
+      "prompt": "Total orders fell by 2,000 and Android orders fell by 1,900. What percentage of the fall is Android?",
+      "explanation": "Divide its fall by the total fall: 1,900 / 2,000.",
+      "accepted": [
+        "95",
+        "95%",
+        "95 %"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q080",
+      "type": "short",
+      "topic": "Estimates",
+      "difficulty": "applied",
+      "prompt": "1,200 orders an hour, 15 minutes each, and riders are busy 75% of the time. How many riders do you need?",
+      "explanation": "1,200 × 0.25 = 300 busy, and 300 / 0.75 = 400.",
+      "accepted": [
+        "400"
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "W49-Q081",
+      "type": "code",
+      "topic": "Two-part split",
+      "difficulty": "foundation",
+      "prompt": "Implement split_change(old_a, old_b, new_a, new_b) for a total a × b. Return a tuple: the change in a times the average b, then the change in b times the average a. Round both to 4 decimals.",
+      "explanation": "The reference implements split_change with the standard library. It practises one checkable piece of Week 49: two-part split.",
+      "starter": "def split_change(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def split_change(old_a, old_b, new_a, new_b):\n    return (\n        round((new_a - old_a) * (old_b + new_b) / 2, 4),\n        round((new_b - old_b) * (old_a + new_a) / 2, 4),\n    )\n",
+      "checks": [
+        {
+          "label": "Both move",
+          "code": "assert split_change(100,0.2,130,0.15) == (5.25,-5.75)"
+        },
+        {
+          "label": "Adds up",
+          "code": "assert abs(sum(split_change(10,3,14,5)) - 40) < 1e-6"
+        },
+        {
+          "label": "Only a moves",
+          "code": "assert split_change(10,2,15,2) == (10.0,0.0)"
+        },
+        {
+          "label": "Only b moves",
+          "code": "assert split_change(10,2,10,3) == (0.0,10.0)"
+        },
+        {
+          "label": "Average is used",
+          "code": "assert split_change(10,2,20,4) == (30.0,30.0)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q082",
+      "type": "code",
+      "topic": "Combined changes",
+      "difficulty": "foundation",
+      "prompt": "Implement combined(changes). changes is a list of relative changes to factors that multiply, such as [0.03, -0.05]. Return the overall relative change, rounded to 4 decimals. An empty list gives 0. Raise ValueError if any change is below -1.",
+      "explanation": "The reference implements combined with the standard library. It practises one checkable piece of Week 49: combined changes.",
+      "starter": "def combined(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def combined(changes):\n    total = 1.0\n    for change in changes:\n        if change < -1:\n            raise ValueError('change')\n        total *= 1 + change\n    return round(total - 1, 4)\n",
+      "checks": [
+        {
+          "label": "Mixed",
+          "code": "assert combined([0.03,-0.05]) == -0.0215"
+        },
+        {
+          "label": "Cancels",
+          "code": "assert combined([-0.2,0.25]) == 0"
+        },
+        {
+          "label": "One",
+          "code": "assert combined([0.07]) == 0.07"
+        },
+        {
+          "label": "None",
+          "code": "assert combined([]) == 0"
+        },
+        {
+          "label": "Too low",
+          "code": "assert raises(ValueError, combined, [-1.2])"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q083",
+      "type": "code",
+      "topic": "Geometric middle",
+      "difficulty": "foundation",
+      "prompt": "Implement middle(low, high). Return the geometric mean, rounded to 3 decimals. Raise ValueError unless 0 < low <= high.",
+      "explanation": "The reference implements middle with the standard library. It practises one checkable piece of Week 49: geometric middle.",
+      "starter": "def middle(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from math import sqrt\n\ndef middle(low, high):\n    if not 0 < low <= high:\n        raise ValueError('range')\n    return round(sqrt(low * high), 3)\n",
+      "checks": [
+        {
+          "label": "Ten and forty",
+          "code": "assert middle(10,40) == 20.0"
+        },
+        {
+          "label": "Equal",
+          "code": "assert middle(5,5) == 5.0"
+        },
+        {
+          "label": "Decimals",
+          "code": "assert middle(30,50) == 38.73"
+        },
+        {
+          "label": "Zero",
+          "code": "assert raises(ValueError, middle, 0, 5)"
+        },
+        {
+          "label": "Swapped",
+          "code": "assert raises(ValueError, middle, 9, 4)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q084",
+      "type": "code",
+      "topic": "Riders needed",
+      "difficulty": "foundation",
+      "prompt": "Implement riders(orders_per_hour, minutes, busy_share). Return the number of riders needed, rounded up: orders in progress divided by busy_share. Raise ValueError unless 0 < busy_share <= 1.",
+      "explanation": "The reference implements riders with the standard library. It practises one checkable piece of Week 49: riders needed.",
+      "starter": "def riders(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from math import ceil\n\ndef riders(orders_per_hour, minutes, busy_share):\n    if not 0 < busy_share <= 1:\n        raise ValueError('busy_share')\n    return ceil(round(orders_per_hour * minutes / 60 / busy_share, 9))\n",
+      "checks": [
+        {
+          "label": "With slack",
+          "code": "assert riders(1200,15,0.75) == 400"
+        },
+        {
+          "label": "No slack",
+          "code": "assert riders(600,20,1) == 200"
+        },
+        {
+          "label": "Round up",
+          "code": "assert riders(10,20,0.5) == 7"
+        },
+        {
+          "label": "Quiet",
+          "code": "assert riders(0,20,0.5) == 0"
+        },
+        {
+          "label": "Bad share",
+          "code": "assert raises(ValueError, riders, 10, 20, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q085",
+      "type": "code",
+      "topic": "Extra orders",
+      "difficulty": "foundation",
+      "prompt": "Implement extra_orders(offer_orders, offer_people, control_orders, control_people). The groups can differ in size. Return the orders that the offer caused in the offer group, rounded to 1 decimal: its orders minus what the control rate would give. Raise ValueError if either group is empty.",
+      "explanation": "The reference implements extra_orders with the standard library. It practises one checkable piece of Week 49: extra orders.",
+      "starter": "def extra_orders(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def extra_orders(offer_orders, offer_people, control_orders, control_people):\n    if offer_people <= 0 or control_people <= 0:\n        raise ValueError('people')\n    return round(offer_orders - offer_people * control_orders / control_people, 1)\n",
+      "checks": [
+        {
+          "label": "Equal groups",
+          "code": "assert extra_orders(1200,10000,800,10000) == 400"
+        },
+        {
+          "label": "Small control",
+          "code": "assert extra_orders(1200,10000,80,1000) == 400"
+        },
+        {
+          "label": "No effect",
+          "code": "assert extra_orders(50,500,10,100) == 0"
+        },
+        {
+          "label": "Harm",
+          "code": "assert extra_orders(40,500,10,100) == -10"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, extra_orders, 1, 1, 0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q086",
+      "type": "code",
+      "topic": "Heavy ball",
+      "difficulty": "foundation",
+      "prompt": "Implement weighings(balls). One ball is heavier. Return the fewest weighings on a balance that always find it. Raise ValueError when balls is below 1.",
+      "explanation": "The reference implements weighings with the standard library. It practises one checkable piece of Week 49: heavy ball.",
+      "starter": "def weighings(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def weighings(balls):\n    if balls < 1:\n        raise ValueError('balls')\n    tries = 0\n    while 3 ** tries < balls:\n        tries += 1\n    return tries\n",
+      "checks": [
+        {
+          "label": "Nine",
+          "code": "assert weighings(9) == 2"
+        },
+        {
+          "label": "Ten",
+          "code": "assert weighings(10) == 3"
+        },
+        {
+          "label": "One",
+          "code": "assert weighings(1) == 0"
+        },
+        {
+          "label": "Twenty-seven",
+          "code": "assert weighings(27) == 3"
+        },
+        {
+          "label": "None",
+          "code": "assert raises(ValueError, weighings, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q087",
+      "type": "code",
+      "topic": "Flagged payments",
+      "difficulty": "foundation",
+      "prompt": "Implement flagged_right(total, frauds, caught_share, false_share). Return the share of flagged payments that are fraud, rounded to 3 decimals. caught_share is the share of frauds flagged, and false_share is the share of honest payments flagged. Raise ValueError when nothing is flagged.",
+      "explanation": "The reference implements flagged_right with the standard library. It practises one checkable piece of Week 49: flagged payments.",
+      "starter": "def flagged_right(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def flagged_right(total, frauds, caught_share, false_share):\n    right = frauds * caught_share\n    wrong = (total - frauds) * false_share\n    if right + wrong <= 0:\n        raise ValueError('nothing flagged')\n    return round(right / (right + wrong), 3)\n",
+      "checks": [
+        {
+          "label": "Rare fraud",
+          "code": "assert flagged_right(1000,10,0.9,0.05) == 0.154"
+        },
+        {
+          "label": "No false flags",
+          "code": "assert flagged_right(100,10,0.5,0) == 1.0"
+        },
+        {
+          "label": "Even",
+          "code": "assert flagged_right(100,50,0.8,0.8) == 0.5"
+        },
+        {
+          "label": "No fraud",
+          "code": "assert flagged_right(100,0,0.9,0.1) == 0.0"
+        },
+        {
+          "label": "Nothing flagged",
+          "code": "assert raises(ValueError, flagged_right, 100, 10, 0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q088",
+      "type": "code",
+      "topic": "Mix and behaviour",
+      "difficulty": "applied",
+      "prompt": "Implement mix_effect(before, after). Each maps a group to (visits, orders), with the same groups and no empty ones. Return the part of the change in the overall rate that comes from groups changing their share of visits: the sum over groups of (new share - old share) × average of the old and new rate. Round to 4 decimals. Raise ValueError if the groups differ.",
+      "explanation": "The reference implements mix_effect with the standard library. It practises one checkable piece of Week 49: mix and behaviour.",
+      "starter": "def mix_effect(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def mix_effect(before, after):\n    if set(before) != set(after):\n        raise ValueError('groups')\n    old = sum(v for v, _ in before.values())\n    new = sum(v for v, _ in after.values())\n    total = 0.0\n    for name in before:\n        (v0, s0), (v1, s1) = before[name], after[name]\n        total += (v1 / new - v0 / old) * (s0 / v0 + s1 / v1) / 2\n    return round(total, 4)\n",
+      "checks": [
+        {
+          "label": "Only mix",
+          "code": "assert mix_effect({\"r\":(80,24),\"n\":(20,2)},{\"r\":(80,24),\"n\":(80,8)}) == -0.06"
+        },
+        {
+          "label": "No mix",
+          "code": "assert mix_effect({\"r\":(50,10),\"n\":(50,5)},{\"r\":(50,20),\"n\":(50,10)}) == 0"
+        },
+        {
+          "label": "Both move",
+          "code": "assert mix_effect({\"r\":(80,40),\"n\":(20,2)},{\"r\":(60,24),\"n\":(40,4)}) == -0.07"
+        },
+        {
+          "label": "One group",
+          "code": "assert mix_effect({\"r\":(10,5)},{\"r\":(20,2)}) == 0"
+        },
+        {
+          "label": "Different groups",
+          "code": "assert raises(ValueError, mix_effect, {\"r\":(1,1)}, {\"n\":(1,1)})"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q089",
+      "type": "code",
+      "topic": "Share of a fall",
+      "difficulty": "applied",
+      "prompt": "Implement blame(before, after). Each maps a group to its orders, with the same groups. Return a list of (group, share of the total change), rounded to 3 decimals, with the largest share first and ties by name. Raise ValueError when the total did not change.",
+      "explanation": "The reference implements blame with the standard library. It practises one checkable piece of Week 49: share of a fall.",
+      "starter": "def blame(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def blame(before, after):\n    change = sum(after.values()) - sum(before.values())\n    if change == 0:\n        raise ValueError('no change')\n    shares = [(g, round((after[g] - before[g]) / change, 3)) for g in before]\n    return sorted(shares, key=lambda s: (-s[1], s[0]))\n",
+      "checks": [
+        {
+          "label": "One to blame",
+          "code": "assert blame({\"android\":100,\"ios\":50},{\"android\":75,\"ios\":50}) == [(\"android\",1.0),(\"ios\",0.0)]"
+        },
+        {
+          "label": "One moves the other way",
+          "code": "assert blame({\"a\":100,\"b\":100},{\"a\":60,\"b\":120}) == [(\"a\",2.0),(\"b\",-1.0)]"
+        },
+        {
+          "label": "Tie",
+          "code": "assert blame({\"b\":10,\"a\":10},{\"b\":5,\"a\":5}) == [(\"a\",0.5),(\"b\",0.5)]"
+        },
+        {
+          "label": "A rise",
+          "code": "assert blame({\"a\":10,\"b\":10},{\"a\":10,\"b\":30}) == [(\"b\",1.0),(\"a\",0.0)]"
+        },
+        {
+          "label": "No change",
+          "code": "assert raises(ValueError, blame, {\"a\":1}, {\"a\":1})"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q090",
+      "type": "code",
+      "topic": "Funnel",
+      "difficulty": "applied",
+      "prompt": "Implement broken_step(before, after). Each is a list of (step, count) in order, such as visits, carts, orders. Compare the rate from each step to the next in both periods. Return \"a to b\" for the step whose rate fell by the largest share of its old rate, or None when none fell. No count is zero.",
+      "explanation": "The reference implements broken_step with the standard library. It practises one checkable piece of Week 49: funnel.",
+      "starter": "def broken_step(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def broken_step(before, after):\n    worst, name = 0.0, None\n    for i in range(len(before) - 1):\n        old = before[i + 1][1] / before[i][1]\n        new = after[i + 1][1] / after[i][1]\n        fall = 1 - new / old\n        if fall > worst + 1e-12:\n            worst, name = fall, f'{before[i][0]} to {before[i + 1][0]}'\n    return name\n",
+      "checks": [
+        {
+          "label": "Payment",
+          "code": "assert broken_step([(\"visit\",100),(\"cart\",50),(\"order\",40)],[(\"visit\",100),(\"cart\",50),(\"order\",20)]) == \"cart to order\""
+        },
+        {
+          "label": "Fewer visits only",
+          "code": "assert broken_step([(\"visit\",100),(\"cart\",50),(\"order\",40)],[(\"visit\",50),(\"cart\",25),(\"order\",20)]) is None"
+        },
+        {
+          "label": "Early step",
+          "code": "assert broken_step([(\"visit\",100),(\"cart\",50),(\"order\",40)],[(\"visit\",100),(\"cart\",25),(\"order\",20)]) == \"visit to cart\""
+        },
+        {
+          "label": "Share, not points",
+          "code": "assert broken_step([(\"a\",100),(\"b\",10),(\"c\",9)],[(\"a\",100),(\"b\",5),(\"c\",4)]) == \"a to b\""
+        },
+        {
+          "label": "Improved",
+          "code": "assert broken_step([(\"a\",10),(\"b\",5)],[(\"a\",10),(\"b\",6)]) is None"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q091",
+      "type": "code",
+      "topic": "Real or not",
+      "difficulty": "applied",
+      "prompt": "Implement tracking_gap(logged, ledger, limit). Both map a platform to orders. Return the sorted platforms where logged orders are missing more than limit (a share) of the ledger. Platforms absent from logged count as 0. Skip platforms with no ledger orders. Raise ValueError unless 0 <= limit < 1.",
+      "explanation": "The reference implements tracking_gap with the standard library. It practises one checkable piece of Week 49: real or not.",
+      "starter": "def tracking_gap(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def tracking_gap(logged, ledger, limit):\n    if not 0 <= limit < 1:\n        raise ValueError('limit')\n    return sorted(p for p, n in ledger.items() if n > 0 and 1 - logged.get(p, 0) / n > limit)\n",
+      "checks": [
+        {
+          "label": "iOS missing",
+          "code": "assert tracking_gap({\"ios\":45,\"web\":99},{\"ios\":100,\"web\":100},0.05) == [\"ios\"]"
+        },
+        {
+          "label": "Absent",
+          "code": "assert tracking_gap({},{\"ios\":10},0.1) == [\"ios\"]"
+        },
+        {
+          "label": "All fine",
+          "code": "assert tracking_gap({\"ios\":98},{\"ios\":100},0.05) == []"
+        },
+        {
+          "label": "No ledger orders",
+          "code": "assert tracking_gap({\"tv\":5},{\"tv\":0},0.05) == []"
+        },
+        {
+          "label": "Bad limit",
+          "code": "assert raises(ValueError, tracking_gap, {}, {}, 1)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q092",
+      "type": "code",
+      "topic": "Fair comparison",
+      "difficulty": "applied",
+      "prompt": "Implement against_usual(weeks, festivals, current). weeks maps a week number to orders. Return the relative change of the current week against the mean of earlier weeks that are not festivals, rounded to 3 decimals. Raise ValueError when there is no such week.",
+      "explanation": "The reference implements against_usual with the standard library. It practises one checkable piece of Week 49: fair comparison.",
+      "starter": "def against_usual(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def against_usual(weeks, festivals, current):\n    usual = [n for w, n in weeks.items() if w < current and w not in festivals]\n    if not usual:\n        raise ValueError('no ordinary week')\n    return round(weeks[current] / (sum(usual) / len(usual)) - 1, 3)\n",
+      "checks": [
+        {
+          "label": "Festival last week",
+          "code": "assert against_usual({1:100,2:100,3:130,4:100},{3},4) == 0.0"
+        },
+        {
+          "label": "Real fall",
+          "code": "assert against_usual({1:100,2:120,3:88},set(),3) == -0.2"
+        },
+        {
+          "label": "Later weeks ignored",
+          "code": "assert against_usual({1:100,2:150,3:90,4:900},{2},3) == -0.1"
+        },
+        {
+          "label": "Rise",
+          "code": "assert against_usual({1:50,2:75},set(),2) == 0.5"
+        },
+        {
+          "label": "Only festivals",
+          "code": "assert raises(ValueError, against_usual, {1:9,2:8}, {1}, 2)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q093",
+      "type": "code",
+      "topic": "Coupon",
+      "difficulty": "applied",
+      "prompt": "Implement coupon_result(people, with_offer, without, margin, coupon, later). with_offer and without are the shares who order. Return the profit against sending nothing, rounded to 2 decimals: orders with the coupon earn margin - coupon, orders without earn margin, and each extra customer adds later. Raise ValueError if with_offer < without.",
+      "explanation": "The reference implements coupon_result with the standard library. It practises one checkable piece of Week 49: coupon.",
+      "starter": "def coupon_result(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def coupon_result(people, with_offer, without, margin, coupon, later):\n    if with_offer < without:\n        raise ValueError('shares')\n    sent = people * with_offer * (margin - coupon)\n    nothing = people * without * margin\n    extra = people * (with_offer - without) * later\n    return round(sent - nothing + extra, 2)\n",
+      "checks": [
+        {
+          "label": "At once",
+          "code": "assert coupon_result(10000,0.12,0.08,90,100,0) == -84000"
+        },
+        {
+          "label": "Break even",
+          "code": "assert abs(coupon_result(10000,0.12,0.08,90,100,210)) < 0.01"
+        },
+        {
+          "label": "No effect",
+          "code": "assert coupon_result(100,0.5,0.5,10,2,50) == -100"
+        },
+        {
+          "label": "Free coupon",
+          "code": "assert coupon_result(100,0.5,0.25,10,0,0) == 250"
+        },
+        {
+          "label": "Backwards",
+          "code": "assert raises(ValueError, coupon_result, 1, 0.1, 0.2, 1, 1, 1)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q094",
+      "type": "code",
+      "topic": "Estimate ranges",
+      "difficulty": "applied",
+      "prompt": "Implement estimate(parts). parts is a list of (low, high) to multiply. Return (low, middle, high), each rounded to 2 decimals. The middle is the product of the geometric means. The half-width is the square root of the sum of (log(high / low) / 2) squared, and low and high are the middle divided and multiplied by e to that power. Raise ValueError for an empty list or unless 0 < low <= high.",
+      "explanation": "The reference implements estimate with the standard library. It practises one checkable piece of Week 49: estimate ranges.",
+      "starter": "def estimate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "from math import exp, log, sqrt\n\ndef estimate(parts):\n    if not parts or any(not 0 < a <= b for a, b in parts):\n        raise ValueError('parts')\n    middle = 1.0\n    for a, b in parts:\n        middle *= sqrt(a * b)\n    half = exp(sqrt(sum((log(b / a) / 2) ** 2 for a, b in parts)))\n    return round(middle / half, 2), round(middle, 2), round(middle * half, 2)\n",
+      "checks": [
+        {
+          "label": "One part",
+          "code": "assert estimate([(10,40)]) == (10.0,20.0,40.0)"
+        },
+        {
+          "label": "Two parts partly cancel",
+          "code": "assert estimate([(1,4),(1,4)]) == (1.5,4.0,10.66)"
+        },
+        {
+          "label": "Exact part",
+          "code": "assert estimate([(3,3),(10,40)]) == (30.0,60.0,120.0)"
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, estimate, [])"
+        },
+        {
+          "label": "Zero",
+          "code": "assert raises(ValueError, estimate, [(0,4)])"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q095",
+      "type": "code",
+      "topic": "Waiting for a pattern",
+      "difficulty": "applied",
+      "prompt": "Implement flips_until(pattern) for a fair coin and a pattern of H and T. Return the expected number of flips until it appears: add 2 to the power k for each k from 1 to the length where the first k letters equal the last k. Raise ValueError for an empty pattern or other letters.",
+      "explanation": "The reference implements flips_until with the standard library. It practises one checkable piece of Week 49: waiting for a pattern.",
+      "starter": "def flips_until(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def flips_until(pattern):\n    if not pattern or set(pattern) - {'H', 'T'}:\n        raise ValueError('pattern')\n    return sum(2 ** k for k in range(1, len(pattern) + 1) if pattern[:k] == pattern[-k:])\n",
+      "checks": [
+        {
+          "label": "HH",
+          "code": "assert flips_until(\"HH\") == 6"
+        },
+        {
+          "label": "HT",
+          "code": "assert flips_until(\"HT\") == 4"
+        },
+        {
+          "label": "HTH",
+          "code": "assert flips_until(\"HTH\") == 10"
+        },
+        {
+          "label": "HHH",
+          "code": "assert flips_until(\"HHH\") == 14"
+        },
+        {
+          "label": "Bad letter",
+          "code": "assert raises(ValueError, flips_until, \"HX\")"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q096",
+      "type": "code",
+      "topic": "Stop or continue",
+      "difficulty": "applied",
+      "prompt": "Implement reroll_value(rolls). You may roll a fair die up to rolls times, stop at any point, and keep the last roll. Return the best expected score, rounded to 4 decimals. Raise ValueError when rolls is below 1.",
+      "explanation": "The reference implements reroll_value with the standard library. It practises one checkable piece of Week 49: stop or continue.",
+      "starter": "def reroll_value(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def reroll_value(rolls):\n    if rolls < 1:\n        raise ValueError('rolls')\n    value = 0.0\n    for _ in range(rolls):\n        value = sum(max(face, value) for face in range(1, 7)) / 6\n    return round(value, 4)\n",
+      "checks": [
+        {
+          "label": "One",
+          "code": "assert reroll_value(1) == 3.5"
+        },
+        {
+          "label": "Two",
+          "code": "assert reroll_value(2) == 4.25"
+        },
+        {
+          "label": "Three",
+          "code": "assert reroll_value(3) == 4.6667"
+        },
+        {
+          "label": "Four",
+          "code": "assert reroll_value(4) == 4.9444"
+        },
+        {
+          "label": "None",
+          "code": "assert raises(ValueError, reroll_value, 0)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q097",
+      "type": "code",
+      "topic": "Eggs",
+      "difficulty": "applied",
+      "prompt": "Implement egg_drops(eggs, floors). Return the fewest drops that always find the highest safe floor. With d drops and e eggs you can settle settle(e, d) = settle(e - 1, d - 1) + settle(e, d - 1) + 1 floors. Zero floors need 0 drops. Raise ValueError when eggs is below 1.",
+      "explanation": "The reference implements egg_drops with the standard library. It practises one checkable piece of Week 49: eggs.",
+      "starter": "def egg_drops(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def egg_drops(eggs, floors):\n    if eggs < 1:\n        raise ValueError('eggs')\n    settled = [0] * (eggs + 1)\n    drops = 0\n    while settled[eggs] < floors:\n        for e in range(eggs, 0, -1):\n            settled[e] += settled[e - 1] + 1\n        drops += 1\n    return drops\n",
+      "checks": [
+        {
+          "label": "Classic",
+          "code": "assert egg_drops(2,100) == 14"
+        },
+        {
+          "label": "Three eggs",
+          "code": "assert egg_drops(3,100) == 9"
+        },
+        {
+          "label": "One egg",
+          "code": "assert egg_drops(1,10) == 10"
+        },
+        {
+          "label": "Ground",
+          "code": "assert egg_drops(2,0) == 0"
+        },
+        {
+          "label": "No eggs",
+          "code": "assert raises(ValueError, egg_drops, 0, 5)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q098",
+      "type": "code",
+      "topic": "Taking stones",
+      "difficulty": "applied",
+      "prompt": "Implement take(stones, most). Players take 1 to most stones in turn, and whoever takes the last one wins. Return how many the player to move should take to be sure of winning, or 0 when that is impossible. Raise ValueError unless stones >= 1 and most >= 1.",
+      "explanation": "The reference implements take with the standard library. It practises one checkable piece of Week 49: taking stones.",
+      "starter": "def take(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def take(stones, most):\n    if stones < 1 or most < 1:\n        raise ValueError('inputs')\n    return stones % (most + 1)\n",
+      "checks": [
+        {
+          "label": "Leave a multiple",
+          "code": "assert take(22,4) == 2"
+        },
+        {
+          "label": "Losing",
+          "code": "assert take(12,3) == 0"
+        },
+        {
+          "label": "Take one",
+          "code": "assert take(13,3) == 1"
+        },
+        {
+          "label": "Only ones",
+          "code": "assert take(2,1) == 0"
+        },
+        {
+          "label": "No stones",
+          "code": "assert raises(ValueError, take, 0, 3)"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q099",
+      "type": "code",
+      "topic": "Drawing without looking",
+      "difficulty": "applied",
+      "prompt": "Implement both_same(counts). counts maps a colour to a number of balls. Two are drawn without putting the first one back. Return the chance that they are the same colour, rounded to 4 decimals. Raise ValueError when there are fewer than two balls or a negative count.",
+      "explanation": "The reference implements both_same with the standard library. It practises one checkable piece of Week 49: drawing without looking.",
+      "starter": "def both_same(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def both_same(counts):\n    total = sum(counts.values())\n    if total < 2 or any(n < 0 for n in counts.values()):\n        raise ValueError('counts')\n    return round(sum(n * (n - 1) for n in counts.values()) / (total * (total - 1)), 4)\n",
+      "checks": [
+        {
+          "label": "Two and two",
+          "code": "assert both_same({\"red\":2,\"blue\":2}) == 0.3333"
+        },
+        {
+          "label": "All one colour",
+          "code": "assert both_same({\"red\":5}) == 1.0"
+        },
+        {
+          "label": "All different",
+          "code": "assert both_same({\"a\":1,\"b\":1,\"c\":1}) == 0.0"
+        },
+        {
+          "label": "Uneven",
+          "code": "assert both_same({\"red\":3,\"blue\":1}) == 0.5"
+        },
+        {
+          "label": "One ball",
+          "code": "assert raises(ValueError, both_same, {\"red\":1})"
+        }
+      ]
+    },
+    {
+      "id": "W49-Q100",
+      "type": "code",
+      "topic": "Practice log",
+      "difficulty": "applied",
+      "prompt": "Implement weakest(rounds). rounds is a list of dicts that map a skill to a score from 0 to 2. Return the skill with the lowest mean score over the rounds where it was scored, with ties broken by name. Raise ValueError when nothing was scored or a score is outside 0 to 2.",
+      "explanation": "The reference implements weakest with the standard library. It practises one checkable piece of Week 49: practice log.",
+      "starter": "def weakest(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+      "reference": "def weakest(rounds):\n    scores = {}\n    for entry in rounds:\n        for skill, score in entry.items():\n            if not 0 <= score <= 2:\n                raise ValueError('score')\n            scores.setdefault(skill, []).append(score)\n    if not scores:\n        raise ValueError('nothing scored')\n    return min(scores, key=lambda s: (sum(scores[s]) / len(scores[s]), s))\n",
+      "checks": [
+        {
+          "label": "Clear",
+          "code": "assert weakest([{\"finish\":0,\"sums\":2},{\"finish\":1,\"sums\":2}]) == \"finish\""
+        },
+        {
+          "label": "Scored once",
+          "code": "assert weakest([{\"finish\":1,\"sums\":2},{\"finish\":1.5}]) == \"finish\""
+        },
+        {
+          "label": "Tie",
+          "code": "assert weakest([{\"sums\":1,\"finish\":1}]) == \"finish\""
+        },
+        {
+          "label": "Empty",
+          "code": "assert raises(ValueError, weakest, [])"
+        },
+        {
+          "label": "Bad score",
+          "code": "assert raises(ValueError, weakest, [{\"sums\":3}])"
+        }
+      ]
+    }
+  ]
+}
