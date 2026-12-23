@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w48-reach-title w48-reach-desc">
+<title id="w48-reach-title">How many visits each version can touch</title>
+<desc id="w48-reach-desc">The phone assistant can touch 270 wrong diagnoses and saves 135 if half work. The parts list can touch 588 of 840 missing-part visits, because the call already named the fault, and saves 294 if half work.</desc>
+<defs>
+<marker id="w48-reach-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-reach-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-reach-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-reach-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-text" x="20" y="30" text-anchor="start">Phone assistant (asked for)</text>
+<rect class="fig-box-strong" x="20" y="40" width="450" height="20" rx="3"/>
+<text class="fig-small" x="478" y="55" text-anchor="start">1,500 second visits</text>
+<rect class="fig-box-strong" x="20" y="66" width="81" height="20" rx="3"/>
+<text class="fig-small" x="109" y="81" text-anchor="start">270 wrong diagnosis</text>
+<rect class="fig-box" x="20" y="92" width="40.5" height="20" rx="3"/>
+<text class="fig-small" x="68.5" y="107" text-anchor="start">135 saved</text>
+<text class="fig-text" x="20" y="180" text-anchor="start">Parts list (first version)</text>
+<rect class="fig-box-strong" x="20" y="190" width="450" height="20" rx="3"/>
+<text class="fig-small" x="478" y="205" text-anchor="start">1,500 second visits</text>
+<rect class="fig-box-strong" x="20" y="216" width="252" height="20" rx="3"/>
+<text class="fig-small" x="280" y="231" text-anchor="start">840 part missing</text>
+<rect class="fig-box-strong" x="20" y="242" width="176.4" height="20" rx="3"/>
+<text class="fig-small" x="204.4" y="257" text-anchor="start">588 named in the call</text>
+<rect class="fig-box-accent" x="20" y="268" width="88.2" height="20" rx="3"/>
+<text class="fig-small" x="116.2" y="283" text-anchor="start">294 saved</text>
+</svg>

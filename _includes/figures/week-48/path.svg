@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 132" role="img" aria-labelledby="w48-path-title w48-path-desc">
+<title id="w48-path-title">Four steps for any customer problem</title>
+<desc id="w48-path-desc">Ask what is going wrong and for whom, split it into causes, choose a cause that is big and can be fixed, and start small with one team for a few weeks.</desc>
+<defs>
+<marker id="w48-path-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-path-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-path-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-path-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="16" y="24" width="164" height="92" rx="8"/>
+<text class="fig-text" x="98" y="54" text-anchor="middle">Ask</text>
+<text class="fig-small" x="98" y="78" text-anchor="middle">What is going</text>
+<text class="fig-small" x="98" y="96" text-anchor="middle">wrong, for whom?</text>
+<line class="fig-arrow" x1="182" y1="70" x2="200" y2="70" marker-end="url(#w48-path-head)"/>
+<rect class="fig-box" x="202" y="24" width="164" height="92" rx="8"/>
+<text class="fig-text" x="284" y="54" text-anchor="middle">Split</text>
+<text class="fig-small" x="284" y="78" text-anchor="middle">What are the</text>
+<text class="fig-small" x="284" y="96" text-anchor="middle">different causes?</text>
+<line class="fig-arrow" x1="368" y1="70" x2="386" y2="70" marker-end="url(#w48-path-head)"/>
+<rect class="fig-box" x="388" y="24" width="164" height="92" rx="8"/>
+<text class="fig-text" x="470" y="54" text-anchor="middle">Choose</text>
+<text class="fig-small" x="470" y="78" text-anchor="middle">Which cause is big,</text>
+<text class="fig-small" x="470" y="96" text-anchor="middle">and can be fixed?</text>
+<line class="fig-arrow" x1="554" y1="70" x2="572" y2="70" marker-end="url(#w48-path-head)"/>
+<rect class="fig-box" x="574" y="24" width="164" height="92" rx="8"/>
+<text class="fig-text" x="656" y="54" text-anchor="middle">Start small</text>
+<text class="fig-small" x="656" y="78" text-anchor="middle">One team,</text>
+<text class="fig-small" x="656" y="96" text-anchor="middle">a few weeks</text>
+</svg>

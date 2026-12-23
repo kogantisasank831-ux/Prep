@@ -1657,6 +1657,40 @@ Be ready to explain:
 * Why a feature importance chart can mislead
 * What happens to a fraud model when the fraud changes
 
+## Week 48 — Forward deployed engineer interviews: the customer case and the role-play
+
+This week is for forward deployed engineer (FDE) roles, and for any role that works
+directly with customers. It can be taken any time after Week 24.
+
+### Learn
+
+* What an FDE does, and which rounds to expect
+* Telling a customer's request apart from their problem
+* Seven steps for a vague case in 60 minutes
+* Checking who typed a number before trusting it
+* Choosing where to start: share of the problem times the share you can fix
+* Giving bad news, refusing a bad request and explaining limits in plain words
+
+### Build
+
+Practise with fictional customers:
+
+* Question six customers, and find the problem behind each request
+* Read the same 1,500 repair visits two ways, and get opposite answers
+* Write up a case and score its structure
+* Play six difficult conversations, and write your own opening for each
+* Do one case and one role-play with a friend
+
+### Interview preparation
+
+Be ready to explain:
+
+* What you do when a customer asks for a chatbot
+* How you choose a first version, and when you would stop it
+* How you tell a customer that Monday's launch is off
+* Why the system can't be right every time
+* Why you want an FDE role, and what it costs
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

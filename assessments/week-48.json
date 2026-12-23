@@ -1,0 +1,3106 @@
+{
+ "schema_version": 1,
+ "week": 48,
+ "version": "1.0.0",
+ "title": "Forward deployed engineer interviews",
+ "source_lesson": "/weeks/week-48/",
+ "code_language": "python",
+ "paper_policy": {
+  "questions": 10,
+  "per_type": 2,
+  "points_each": 10,
+  "difficulty_per_type": {
+   "single": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "multiple": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "match": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "short": {
+    "foundation": 1,
+    "applied": 1
+   },
+   "code": {
+    "foundation": 1,
+    "applied": 1
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "W48-Q001",
+   "type": "single",
+   "topic": "The role",
+   "difficulty": "foundation",
+   "prompt": "What does a forward deployed engineer mainly do?",
+   "explanation": "The job joins finding the real need with building the answer, at one customer at a time.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Keeps servers running for all customers at once"
+    },
+    {
+     "id": "o2",
+     "text": "Sells licences to customers and hands the project to another team"
+    },
+    {
+     "id": "o3",
+     "text": "Writes research papers about new models"
+    },
+    {
+     "id": "o4",
+     "text": "Works closely with a customer, finds out what they need and builds it with them"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q002",
+   "type": "single",
+   "topic": "Requests and problems",
+   "difficulty": "foundation",
+   "prompt": "Which sentence describes a problem, not a requested solution?",
+   "explanation": "A problem says what hurts. The other three say what somebody has decided to build.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“Please build a dashboard for our orders.”"
+    },
+    {
+     "id": "o2",
+     "text": "“One order in ten leaves with the wrong item.”"
+    },
+    {
+     "id": "o3",
+     "text": "“We want to use AI in the warehouse.”"
+    },
+    {
+     "id": "o4",
+     "text": "“We would like a chatbot for the warehouse.”"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q003",
+   "type": "single",
+   "topic": "First question",
+   "difficulty": "foundation",
+   "prompt": "Which question usually brings out the most facts at the start of a case?",
+   "explanation": "A real, recent example contains names, times and steps that general descriptions leave out.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“Do you have any thoughts about AI in general?”"
+    },
+    {
+     "id": "o2",
+     "text": "“Is your company going to grow this year?”"
+    },
+    {
+     "id": "o3",
+     "text": "“Can you walk me through the last time it happened?”"
+    },
+    {
+     "id": "o4",
+     "text": "“Would you prefer Python or TypeScript for this?”"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q004",
+   "type": "single",
+   "topic": "Round timing",
+   "difficulty": "foundation",
+   "prompt": "In the 60-minute plan, how long do you ask questions before you measure and split?",
+   "explanation": "Ten minutes is long enough for six topics and leaves time for a proposal.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "About 1 minute"
+    },
+    {
+     "id": "o2",
+     "text": "About 45 minutes"
+    },
+    {
+     "id": "o3",
+     "text": "About 30 minutes"
+    },
+    {
+     "id": "o4",
+     "text": "About 10 minutes"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q005",
+   "type": "single",
+   "topic": "Measure",
+   "difficulty": "foundation",
+   "prompt": "Besides a number for today and a target, what should a success measure include?",
+   "explanation": "Without a guard, a team can reach the target by damaging something else, such as speed.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Something that must not get worse"
+    },
+    {
+     "id": "o2",
+     "text": "The number of engineers on the project"
+    },
+    {
+     "id": "o3",
+     "text": "A list of every report the customer has"
+    },
+    {
+     "id": "o4",
+     "text": "The name and version of the model that you will use"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W48-Q006",
+   "type": "single",
+   "topic": "Four-part reply",
+   "difficulty": "foundation",
+   "prompt": "What comes first when you give a customer bad news?",
+   "explanation": "People stop listening while they wait for bad news, so say it in the first or second sentence.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The history of the project"
+    },
+    {
+     "id": "o2",
+     "text": "The news itself"
+    },
+    {
+     "id": "o3",
+     "text": "The name of whoever caused it"
+    },
+    {
+     "id": "o4",
+     "text": "A compliment about their team"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q007",
+   "type": "single",
+   "topic": "Refusing",
+   "difficulty": "foundation",
+   "prompt": "What belongs in a good refusal?",
+   "explanation": "The customer keeps a way forward, and knows which evidence would lead to a yes.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A reason, another way forward, and what would change your answer"
+    },
+    {
+     "id": "o2",
+     "text": "A long apology, so that nobody can be angry"
+    },
+    {
+     "id": "o3",
+     "text": "A quotation from the contract, a copy to your manager and a warning"
+    },
+    {
+     "id": "o4",
+     "text": "A promise to think about it, with no date"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W48-Q008",
+   "type": "single",
+   "topic": "Limits",
+   "difficulty": "foundation",
+   "prompt": "How do you explain a 93% result to someone who is not technical?",
+   "explanation": "Counting things and naming the safeguard is clearer than a percentage or a technical term.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“The F1 is 0.93 on the held-out set.”"
+    },
+    {
+     "id": "o2",
+     "text": "“It is practically perfect, so you can relax.”"
+    },
+    {
+     "id": "o3",
+     "text": "“It gets about 7 in every 100 wrong, and a person checks those.”"
+    },
+    {
+     "id": "o4",
+     "text": "“Accuracy depends on the token distribution.”"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q009",
+   "type": "single",
+   "topic": "First version",
+   "difficulty": "foundation",
+   "prompt": "Which first version suits a customer case best?",
+   "explanation": "A small version shows quickly whether the idea works, and costs little if it does not.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A slide deck that compares ten models"
+    },
+    {
+     "id": "o2",
+     "text": "One team, four weeks, and a person who checks the output"
+    },
+    {
+     "id": "o3",
+     "text": "Every site at once, twelve months, and full automation without people"
+    },
+    {
+     "id": "o4",
+     "text": "A new data platform before anything else"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q010",
+   "type": "single",
+   "topic": "Role-play",
+   "difficulty": "foundation",
+   "prompt": "In a role-play, whom do you talk to?",
+   "explanation": "“I would tell them it is late” describes a conversation. “It is late” is one.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The interviewer, about what you would tell a customer"
+    },
+    {
+     "id": "o2",
+     "text": "Your own team, to plan the next sprint"
+    },
+    {
+     "id": "o3",
+     "text": "The customer, as if the scene were real"
+    },
+    {
+     "id": "o4",
+     "text": "Yourself, while you write the answer on paper"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q011",
+   "type": "single",
+   "topic": "Hidden solution",
+   "difficulty": "applied",
+   "prompt": "A hospital asks for AI that listens on the ward and writes notes. Nurses spend 28 of 50 late minutes copying readings that a computer already has. What do you propose first?",
+   "explanation": "More than half of the late time is copying. That needs no recording and no patient consent.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Fine-tune a speech model on medical words"
+    },
+    {
+     "id": "o2",
+     "text": "Hire more nurses to share the typing"
+    },
+    {
+     "id": "o3",
+     "text": "Record all conversations on every ward for a month, then train a model"
+    },
+    {
+     "id": "o4",
+     "text": "Fill the readings into one form and let the nurse confirm them"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q012",
+   "type": "single",
+   "topic": "Data doubt",
+   "difficulty": "applied",
+   "prompt": "A dropdown starts on “diagnosis”, and 64% of records say “diagnosis”. What is the best next step?",
+   "explanation": "A default value inflates its own share. The notes are an independent record of the same visits.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Read a sample of the free-text notes and count the causes"
+    },
+    {
+     "id": "o2",
+     "text": "Accept the figure, because 64% of the records is a clear majority"
+    },
+    {
+     "id": "o3",
+     "text": "Ask the director which cause they believe in"
+    },
+    {
+     "id": "o4",
+     "text": "Train a classifier on the dropdown values"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W48-Q013",
+   "type": "single",
+   "topic": "Reach",
+   "difficulty": "applied",
+   "prompt": "Cause A is 50% of the problem and a tenth of it can be fixed. Cause B is 30% and half can be fixed. Which has the greater reach?",
+   "explanation": "Reach is share times fixable share: 0.5 × 0.1 = 5% and 0.3 × 0.5 = 15%.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "B, with 15% of the problem against 5%"
+    },
+    {
+     "id": "o2",
+     "text": "A, with 45% of the problem against 15%"
+    },
+    {
+     "id": "o3",
+     "text": "They are equal, at 15% each"
+    },
+    {
+     "id": "o4",
+     "text": "A, with 50% of the problem against 30%"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W48-Q014",
+   "type": "single",
+   "topic": "Reach",
+   "difficulty": "applied",
+   "prompt": "There are 840 visits with a missing part. In 588 the call already named the fault. A parts list works half the time. How many visits does it save?",
+   "explanation": "Only the 588 can be touched, and half of those is 294.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "294"
+    },
+    {
+     "id": "o2",
+     "text": "147"
+    },
+    {
+     "id": "o3",
+     "text": "588"
+    },
+    {
+     "id": "o4",
+     "text": "420"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W48-Q015",
+   "type": "single",
+   "topic": "Sampling",
+   "difficulty": "applied",
+   "prompt": "You read 50 notes, and 33 name the same cause. The likely range is 52% to 78%. The system says 24%. What can you conclude?",
+   "explanation": "The range is wide, and 24% is far outside it. That is enough to reject the figure.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The system’s figure is very unlikely to be right"
+    },
+    {
+     "id": "o2",
+     "text": "The true share is exactly 66%"
+    },
+    {
+     "id": "o3",
+     "text": "Nothing, because 50 notes are too few to say anything"
+    },
+    {
+     "id": "o4",
+     "text": "The system is right, because it has all the records"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W48-Q016",
+   "type": "single",
+   "topic": "Permits",
+   "difficulty": "applied",
+   "prompt": "A permit takes 14 weeks: nine are spent waiting for missing documents, and a planner works on it for five hours. The mayor wants AI approval. What do you target?",
+   "explanation": "Approval could save hours. The waiting is nine weeks.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "The planner’s five hours, with an approval model for simple cases"
+    },
+    {
+     "id": "o2",
+     "text": "The mayor’s announcement, with a better website"
+    },
+    {
+     "id": "o3",
+     "text": "All 14 weeks at once, with a new platform"
+    },
+    {
+     "id": "o4",
+     "text": "Missing documents, checked while the owner applies"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q017",
+   "type": "single",
+   "topic": "Permits",
+   "difficulty": "applied",
+   "prompt": "The same city wants eight weeks instead of 14. All of the saving must come from the nine weeks of waiting. How much of the waiting must go?",
+   "explanation": "Fourteen minus eight is six weeks, and six of nine is two thirds.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "One half"
+    },
+    {
+     "id": "o2",
+     "text": "One third"
+    },
+    {
+     "id": "o3",
+     "text": "All of it"
+    },
+    {
+     "id": "o4",
+     "text": "Two thirds"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q018",
+   "type": "single",
+   "topic": "Complaints",
+   "difficulty": "applied",
+   "prompt": "An insurer gets 900 complaints a month and answers 80% on time. It must reach 95%. How many more must be on time each month?",
+   "explanation": "Late cases fall from 180 to 45, so 135 a month must move.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "180"
+    },
+    {
+     "id": "o2",
+     "text": "855"
+    },
+    {
+     "id": "o3",
+     "text": "45"
+    },
+    {
+     "id": "o4",
+     "text": "135"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q019",
+   "type": "single",
+   "topic": "Twists",
+   "difficulty": "applied",
+   "prompt": "Halfway through a case you learn that the chief executive has already announced a phone app. What is the best response?",
+   "explanation": "The announcement changes how you present the work. It does not change the cause of the problem.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Start the whole case again from the first question"
+    },
+    {
+     "id": "o2",
+     "text": "Say that the announcement was a mistake and refuse"
+    },
+    {
+     "id": "o3",
+     "text": "Drop your finding and design the full app, because it is already public"
+    },
+    {
+     "id": "o4",
+     "text": "Keep the finding, and show the likely parts inside the app as its first feature"
+    }
+   ],
+   "correct": [
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q020",
+   "type": "single",
+   "topic": "Pilot site",
+   "difficulty": "applied",
+   "prompt": "Your first choice for a pilot has a manager who thinks it is a waste of time. What do you do first?",
+   "explanation": "The manager may know something that you do not. If they still refuse, choose a willing site.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Ask the director to order the manager to take part in it"
+    },
+    {
+     "id": "o2",
+     "text": "Spend a morning there and ask what they have seen"
+    },
+    {
+     "id": "o3",
+     "text": "Cancel the pilot at every site"
+    },
+    {
+     "id": "o4",
+     "text": "Start anyway and hope that the results convince them"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q021",
+   "type": "single",
+   "topic": "Time pressure",
+   "difficulty": "applied",
+   "prompt": "At minute 50 of 60 you are still talking about data, without a proposal. What do you do?",
+   "explanation": "A clear recommendation with stated doubts is worth more than an unfinished analysis.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "List every idea that you have had so far"
+    },
+    {
+     "id": "o2",
+     "text": "Choose a first version, name two risks and close"
+    },
+    {
+     "id": "o3",
+     "text": "Keep going, because the data matters more than the ending"
+    },
+    {
+     "id": "o4",
+     "text": "Ask the interviewer for another half hour"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q022",
+   "type": "single",
+   "topic": "Bad news",
+   "difficulty": "applied",
+   "prompt": "A customer asks, “All set for Monday?” You found a serious fault today. Which reply is best?",
+   "explanation": "It gives the answer, the news and the reason at once, so the customer does not have to dig.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“That depends on what you mean by ready. We have run many tests this week, and most of them went well.”"
+    },
+    {
+     "id": "o2",
+     "text": "“I am so sorry, this is awful, and I feel terrible about it.”"
+    },
+    {
+     "id": "o3",
+     "text": "“No. We should not go live on Monday. A test today showed the wrong people could see door codes.”"
+    },
+    {
+     "id": "o4",
+     "text": "“Mostly. There are a few small issues that the team is looking into.”"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q023",
+   "type": "single",
+   "topic": "Blame",
+   "difficulty": "applied",
+   "prompt": "A customer asks why you found a problem so late. Their team did send a list late. What do you say?",
+   "explanation": "Naming your own part ends the argument about blame and shows what has changed.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“I tested this too late. It now runs on every change.”"
+    },
+    {
+     "id": "o2",
+     "text": "“Your team sent us the list late, so we had no chance.”"
+    },
+    {
+     "id": "o3",
+     "text": "“I would rather not discuss the past.”"
+    },
+    {
+     "id": "o4",
+     "text": "“These things happen in every software project.”"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W48-Q024",
+   "type": "single",
+   "topic": "Unsafe request",
+   "difficulty": "applied",
+   "prompt": "Sales wants quotes sent without a check. 7 in 100 drafts were wrong last week. After you say no, what is the most useful question?",
+   "explanation": "It finds the need behind the request, such as quotes that wait two days.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“Can we discuss this again next year?”"
+    },
+    {
+     "id": "o2",
+     "text": "“What is making you want to skip the check?”"
+    },
+    {
+     "id": "o3",
+     "text": "“Have you read our policy on this?”"
+    },
+    {
+     "id": "o4",
+     "text": "“Would you accept 5 in 100 wrong?”"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q025",
+   "type": "single",
+   "topic": "Repeated demand",
+   "difficulty": "applied",
+   "prompt": "A customer says “I need it on Friday” for the third time. What does that usually tell you?",
+   "explanation": "A repeated demand points to a need that nobody has named, such as a meeting or a promise.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "They have not understood your technical reasons, so repeat them"
+    },
+    {
+     "id": "o2",
+     "text": "They want a lower price"
+    },
+    {
+     "id": "o3",
+     "text": "You have not found out what they need Friday for"
+    },
+    {
+     "id": "o4",
+     "text": "They are testing whether you will give in"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q026",
+   "type": "single",
+   "topic": "Unhappy users",
+   "difficulty": "applied",
+   "prompt": "Users have stopped opening your tool and call it useless. What do you do first?",
+   "explanation": "Watching one real attempt shows what is wrong, such as a second login on every use.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Show them the good test results, so that they trust it more"
+    },
+    {
+     "id": "o2",
+     "text": "Add the features that competitors have"
+    },
+    {
+     "id": "o3",
+     "text": "Ask one of them to show you the last time they tried it"
+    },
+    {
+     "id": "o4",
+     "text": "Book a training session for everybody"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q027",
+   "type": "single",
+   "topic": "Data access",
+   "difficulty": "applied",
+   "prompt": "A security lead refuses to share customer letters. Which request is most likely to succeed?",
+   "explanation": "A small request that carries its own limits lowers the risk that the security lead answers for.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "All letters from last year, because the project is urgent and approved"
+    },
+    {
+     "id": "o2",
+     "text": "200 letters without names, on their machine, deleted after 14 days"
+    },
+    {
+     "id": "o3",
+     "text": "The letters, with the director’s order attached"
+    },
+    {
+     "id": "o4",
+     "text": "Any letters that they can spare, as a favour"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q028",
+   "type": "single",
+   "topic": "Growing scope",
+   "difficulty": "applied",
+   "prompt": "Two weeks before a pilot ends, the sponsor asks for a chat window too. What do you say first?",
+   "explanation": "The answer may show a smaller need, such as something to show the owners on a date.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“What would you use the chat for first?”"
+    },
+    {
+     "id": "o2",
+     "text": "“A chat window is harder than you think.”"
+    },
+    {
+     "id": "o3",
+     "text": "“That is not in the contract.”"
+    },
+    {
+     "id": "o4",
+     "text": "“Of course, we will fit it in.”"
+    }
+   ],
+   "correct": [
+    "o1"
+   ]
+  },
+  {
+   "id": "W48-Q029",
+   "type": "single",
+   "topic": "Choosing requests",
+   "difficulty": "applied",
+   "prompt": "Two engineers have 20 days. Why plan only 16 of them?",
+   "explanation": "Slack protects the dates that you promised when something breaks.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Estimates are always 20% too high"
+    },
+    {
+     "id": "o2",
+     "text": "The customer will be pleased by a shorter list"
+    },
+    {
+     "id": "o3",
+     "text": "Urgent problems will come, and a full plan breaks on the first one"
+    },
+    {
+     "id": "o4",
+     "text": "Engineers should work four days a week, so that they stay healthy"
+    }
+   ],
+   "correct": [
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q030",
+   "type": "single",
+   "topic": "Sources",
+   "difficulty": "applied",
+   "prompt": "The same FDE interview guide appears on five university websites. How many sources is that?",
+   "explanation": "Copies add no new evidence. Look for company pages and separate candidate reports.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Five, because each site has its own readers"
+    },
+    {
+     "id": "o2",
+     "text": "One, because it is one republished article"
+    },
+    {
+     "id": "o3",
+     "text": "Five, because universities check what they publish"
+    },
+    {
+     "id": "o4",
+     "text": "None, because guides are never useful"
+    }
+   ],
+   "correct": [
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q031",
+   "type": "multiple",
+   "topic": "Six topics",
+   "difficulty": "foundation",
+   "prompt": "Which topics should your opening questions cover?",
+   "explanation": "Goal, people, money, process, data and limits are the six. Tools come much later.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Your favourite framework"
+    },
+    {
+     "id": "o2",
+     "text": "What must never happen"
+    },
+    {
+     "id": "o3",
+     "text": "The goal"
+    },
+    {
+     "id": "o4",
+     "text": "What happens today"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q032",
+   "type": "multiple",
+   "topic": "First version",
+   "difficulty": "foundation",
+   "prompt": "What belongs in the description of a first version?",
+   "explanation": "A first version has a user, a time, a check, limits and a reason to stop.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Who uses it"
+    },
+    {
+     "id": "o2",
+     "text": "What is left out"
+    },
+    {
+     "id": "o3",
+     "text": "The features of the final product in detail"
+    },
+    {
+     "id": "o4",
+     "text": "How long it runs"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q033",
+   "type": "multiple",
+   "topic": "Four-part reply",
+   "difficulty": "foundation",
+   "prompt": "Which are parts of the four-part reply?",
+   "explanation": "The four parts are: say it, own it, offer, agree. Owning it means your own part.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Say the main point"
+    },
+    {
+     "id": "o2",
+     "text": "Offer two ways forward"
+    },
+    {
+     "id": "o3",
+     "text": "Agree on who does what, and when"
+    },
+    {
+     "id": "o4",
+     "text": "Explain who is to blame"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q034",
+   "type": "multiple",
+   "topic": "Empty promises",
+   "difficulty": "foundation",
+   "prompt": "Which sentences promise something that you cannot know?",
+   "explanation": "Measured results and your own next step are safe to state. Certainty about the future is not.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“I will send you the result on Thursday.”"
+    },
+    {
+     "id": "o2",
+     "text": "“It was right on 372 of 400.”"
+    },
+    {
+     "id": "o3",
+     "text": "“It will never make a mistake.”"
+    },
+    {
+     "id": "o4",
+     "text": "“It will definitely work.”"
+    }
+   ],
+   "correct": [
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q035",
+   "type": "multiple",
+   "topic": "Plain words",
+   "difficulty": "foundation",
+   "prompt": "Which words should you replace when you talk to a finance chief?",
+   "explanation": "The finance chief knows invoices. The other three are words from your own field.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Latency"
+    },
+    {
+     "id": "o2",
+     "text": "Invoice"
+    },
+    {
+     "id": "o3",
+     "text": "Recall"
+    },
+    {
+     "id": "o4",
+     "text": "Embedding"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q036",
+   "type": "multiple",
+   "topic": "Recruiter",
+   "difficulty": "foundation",
+   "prompt": "Which questions are useful to ask a recruiter before an FDE interview?",
+   "explanation": "Formats and AI rules differ between companies, so ask. Nobody will give you the questions.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "In which rounds may I use AI?"
+    },
+    {
+     "id": "o2",
+     "text": "Is there a customer case?"
+    },
+    {
+     "id": "o3",
+     "text": "What are the exact questions?"
+    },
+    {
+     "id": "o4",
+     "text": "Which rounds will I have?"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q037",
+   "type": "multiple",
+   "topic": "Interviewer signals",
+   "difficulty": "foundation",
+   "prompt": "What does an interviewer watch for in a customer case?",
+   "explanation": "There is no single correct answer. The way that you work is what is watched.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Whether you reach the one correct answer"
+    },
+    {
+     "id": "o2",
+     "text": "Whether you ask before you propose"
+    },
+    {
+     "id": "o3",
+     "text": "Whether you can split a problem"
+    },
+    {
+     "id": "o4",
+     "text": "Whether you change your plan when facts change"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q038",
+   "type": "multiple",
+   "topic": "Data doubt",
+   "difficulty": "applied",
+   "prompt": "Which facts should make you doubt a category field in a customer’s system?",
+   "explanation": "Defaults, haste and disagreement with a second record are warnings. The storage is not.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Its first entry is chosen far more often than the rest"
+    },
+    {
+     "id": "o2",
+     "text": "People fill it in at the end of a busy job"
+    },
+    {
+     "id": "o3",
+     "text": "Free-text notes on the same records disagree with it"
+    },
+    {
+     "id": "o4",
+     "text": "It is stored in a relational database"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q039",
+   "type": "multiple",
+   "topic": "Lift case",
+   "difficulty": "applied",
+   "prompt": "In the lift case, why is a parts list a better start than a phone assistant?",
+   "explanation": "The first three are in the facts. Nobody said that engineers dislike phones.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "It can be used before the van leaves"
+    },
+    {
+     "id": "o2",
+     "text": "Engineers dislike using phones"
+    },
+    {
+     "id": "o3",
+     "text": "In 588 visits the call already named the fault"
+    },
+    {
+     "id": "o4",
+     "text": "More visits are caused by missing parts than by wrong diagnosis"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q040",
+   "type": "multiple",
+   "topic": "Guards",
+   "difficulty": "applied",
+   "prompt": "A wholesaler wants less chilled waste. Which are sensible things that must not get worse?",
+   "explanation": "Waste is the target itself. Deliveries and picking speed could suffer from a new process.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Time to pick an order"
+    },
+    {
+     "id": "o2",
+     "text": "The amount of waste"
+    },
+    {
+     "id": "o3",
+     "text": "Missed deliveries"
+    },
+    {
+     "id": "o4",
+     "text": "The number of meetings about waste"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q041",
+   "type": "multiple",
+   "topic": "Risks",
+   "difficulty": "applied",
+   "prompt": "Which risks are specific to a parts list for dispatchers?",
+   "explanation": "The last two fit any project. A useful risk names these people and this work.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Dispatchers ignore the list"
+    },
+    {
+     "id": "o2",
+     "text": "Technology changes quickly"
+    },
+    {
+     "id": "o3",
+     "text": "The model may hallucinate"
+    },
+    {
+     "id": "o4",
+     "text": "Vans carry parts that nobody needs"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q042",
+   "type": "multiple",
+   "topic": "Double payments",
+   "difficulty": "applied",
+   "prompt": "Payments leave at 3 pm, and nobody may write to the finance systems. Which first versions fit?",
+   "explanation": "Blocking would write to the systems, and a chat about last month stops no payment today.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Automatic blocking inside each finance system"
+    },
+    {
+     "id": "o2",
+     "text": "A short list of likely doubles for clerks before 3 pm"
+    },
+    {
+     "id": "o3",
+     "text": "A chat window that explains last month’s payments"
+    },
+    {
+     "id": "o4",
+     "text": "A read-only daily comparison of the three files"
+    }
+   ],
+   "correct": [
+    "o2",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q043",
+   "type": "multiple",
+   "topic": "Refusing",
+   "difficulty": "applied",
+   "prompt": "Which replies to “send the quotes without a check” are good refusals?",
+   "explanation": "Good refusals give a reason, another way, or the evidence that would change the answer.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“Not yet: 7 in 100 were wrong. If small quotes stay under 1 in 100, let us talk again.”"
+    },
+    {
+     "id": "o2",
+     "text": "“Not unchecked. By Friday I can make each check one click.”"
+    },
+    {
+     "id": "o3",
+     "text": "“That is against our policy.”"
+    },
+    {
+     "id": "o4",
+     "text": "“Sure, I will switch it on.”"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2"
+   ]
+  },
+  {
+   "id": "W48-Q044",
+   "type": "multiple",
+   "topic": "Angry customer",
+   "difficulty": "applied",
+   "prompt": "A customer is angry. Which reactions help?",
+   "explanation": "“Calm down” judges the person. The others show that you listened and will act.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Name the next step, with a time"
+    },
+    {
+     "id": "o2",
+     "text": "Tell them to calm down"
+    },
+    {
+     "id": "o3",
+     "text": "Speak more slowly"
+    },
+    {
+     "id": "o4",
+     "text": "Say back what you heard"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q045",
+   "type": "multiple",
+   "topic": "Staff fears",
+   "difficulty": "applied",
+   "prompt": "A clerk asks whether the tool will replace them. You do not know. Which replies are honest and useful?",
+   "explanation": "Say what you know, say what you do not, and find the person who can answer.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "“That is not my decision. I will ask your manager to answer you this week.”"
+    },
+    {
+     "id": "o2",
+     "text": "“Do not worry about it.”"
+    },
+    {
+     "id": "o3",
+     "text": "“What I can tell you is what we measure: missing documents, not people.”"
+    },
+    {
+     "id": "o4",
+     "text": "“Nobody will lose a job, I promise.”"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q046",
+   "type": "multiple",
+   "topic": "Data access",
+   "difficulty": "applied",
+   "prompt": "Security review takes six weeks. What can you do in the meantime?",
+   "explanation": "Using another customer’s data breaks their trust, and shows this one how you treat data.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Ask for a smaller set with names removed"
+    },
+    {
+     "id": "o2",
+     "text": "Use another customer’s data"
+    },
+    {
+     "id": "o3",
+     "text": "Send a plan for deleting the data"
+    },
+    {
+     "id": "o4",
+     "text": "Write invented examples with the staff who handle the real ones"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q047",
+   "type": "multiple",
+   "topic": "Take-home",
+   "difficulty": "applied",
+   "prompt": "Which choices make a take-home easier to defend in the walkthrough?",
+   "explanation": "The walkthrough asks about choices and changes. Hidden extra hours damage trust.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Changeable parts kept in one place"
+    },
+    {
+     "id": "o2",
+     "text": "One page on who it is for and what good means"
+    },
+    {
+     "id": "o3",
+     "text": "Examples that fail, shown openly"
+    },
+    {
+     "id": "o4",
+     "text": "Working far beyond the time limit without saying so"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o3"
+   ]
+  },
+  {
+   "id": "W48-Q048",
+   "type": "multiple",
+   "topic": "Choosing requests",
+   "difficulty": "applied",
+   "prompt": "Which facts justify putting a request first?",
+   "explanation": "Dates, losses and repeated work can be compared. Volume cannot.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "A large customer decides about renewal soon"
+    },
+    {
+     "id": "o2",
+     "text": "It removes work that comes back every week"
+    },
+    {
+     "id": "o3",
+     "text": "It came from the loudest person"
+    },
+    {
+     "id": "o4",
+     "text": "A contract gives a date"
+    }
+   ],
+   "correct": [
+    "o1",
+    "o2",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q049",
+   "type": "multiple",
+   "topic": "Three listeners",
+   "difficulty": "applied",
+   "prompt": "You present one project to an executive. What should come in the first minute?",
+   "explanation": "An executive needs value and decisions. Structure and tools belong in the engineer’s version.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Every tool that you tried"
+    },
+    {
+     "id": "o2",
+     "text": "The class structure of the code"
+    },
+    {
+     "id": "o3",
+     "text": "What it was worth to the business"
+    },
+    {
+     "id": "o4",
+     "text": "One decision that they would care about"
+    }
+   ],
+   "correct": [
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q050",
+   "type": "multiple",
+   "topic": "Lab limits",
+   "difficulty": "applied",
+   "prompt": "What can the Week 48 lab not tell you?",
+   "explanation": "The lab checks structure and words. Judgement and tone need a person.",
+   "options": [
+    {
+     "id": "o1",
+     "text": "Whether you named a target number"
+    },
+    {
+     "id": "o2",
+     "text": "Whether your parts add up to about 100%"
+    },
+    {
+     "id": "o3",
+     "text": "Whether your idea would work for the customer"
+    },
+    {
+     "id": "o4",
+     "text": "Whether you sound sincere"
+    }
+   ],
+   "correct": [
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "id": "W48-Q051",
+   "type": "match",
+   "topic": "Six topics",
+   "difficulty": "foundation",
+   "prompt": "Match each topic to a question about it.",
+   "explanation": "One plain question for each topic is enough to open a case.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Goal"
+    },
+    {
+     "id": "l2",
+     "text": "Money"
+    },
+    {
+     "id": "l3",
+     "text": "Data"
+    },
+    {
+     "id": "l4",
+     "text": "Limits"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "What does one of these cost you?"
+    },
+    {
+     "id": "r2",
+     "text": "What must never happen?"
+    },
+    {
+     "id": "r3",
+     "text": "What would make this a success?"
+    },
+    {
+     "id": "r4",
+     "text": "What is written down, and by whom?"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W48-Q052",
+   "type": "match",
+   "topic": "Seven steps",
+   "difficulty": "foundation",
+   "prompt": "Match each step to what you write down.",
+   "explanation": "Each step leaves something on the page that the next step uses.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Measure"
+    },
+    {
+     "id": "l2",
+     "text": "Split"
+    },
+    {
+     "id": "l3",
+     "text": "Start small"
+    },
+    {
+     "id": "l4",
+     "text": "Close"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Parts that add up to 100%"
+    },
+    {
+     "id": "r2",
+     "text": "One first version and what is left out"
+    },
+    {
+     "id": "r3",
+     "text": "Today’s number and the target"
+    },
+    {
+     "id": "r4",
+     "text": "A recommendation in four sentences"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r2",
+    "l4": "r4"
+   }
+  },
+  {
+   "id": "W48-Q053",
+   "type": "match",
+   "topic": "Four-part reply",
+   "difficulty": "foundation",
+   "prompt": "Match each part of the reply to an example.",
+   "explanation": "The order works for bad news, refusals and unwelcome truths.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Say it"
+    },
+    {
+     "id": "l2",
+     "text": "Own it"
+    },
+    {
+     "id": "l3",
+     "text": "Offer"
+    },
+    {
+     "id": "l4",
+     "text": "Agree"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "“One depot on Tuesday, or all a week later.”"
+    },
+    {
+     "id": "r2",
+     "text": "“I will write to you by noon. Which one suits you?”"
+    },
+    {
+     "id": "r3",
+     "text": "“I tested this too late.”"
+    },
+    {
+     "id": "r4",
+     "text": "“We should not go live on Monday.”"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r1",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W48-Q054",
+   "type": "match",
+   "topic": "Vocabulary",
+   "difficulty": "foundation",
+   "prompt": "Match each term to its meaning.",
+   "explanation": "Keeping request and problem apart is the heart of a customer case.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Request"
+    },
+    {
+     "id": "l2",
+     "text": "Problem"
+    },
+    {
+     "id": "l3",
+     "text": "Pilot"
+    },
+    {
+     "id": "l4",
+     "text": "Guard measure"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "What hurts the customer"
+    },
+    {
+     "id": "r2",
+     "text": "What the customer asks for"
+    },
+    {
+     "id": "r3",
+     "text": "What must not get worse"
+    },
+    {
+     "id": "r4",
+     "text": "A small test with real users"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W48-Q055",
+   "type": "match",
+   "topic": "Better words",
+   "difficulty": "foundation",
+   "prompt": "Match each weak phrase to a better one.",
+   "explanation": "The better phrases give a time, a way forward, the extent, or your own part.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "“I’ll look into it.”"
+    },
+    {
+     "id": "l2",
+     "text": "“That’s not possible.”"
+    },
+    {
+     "id": "l3",
+     "text": "“There’s a small issue.”"
+    },
+    {
+     "id": "l4",
+     "text": "“You should have told us.”"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "“Not by Friday. By Friday I can do this.”"
+    },
+    {
+     "id": "r2",
+     "text": "“We found a problem. Here is what it affects.”"
+    },
+    {
+     "id": "r3",
+     "text": "“I should have asked earlier.”"
+    },
+    {
+     "id": "r4",
+     "text": "“I’ll send you the cause by noon tomorrow.”"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r1",
+    "l3": "r2",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W48-Q056",
+   "type": "match",
+   "topic": "Traps",
+   "difficulty": "applied",
+   "prompt": "Match each request to the problem behind it.",
+   "explanation": "In each case the requested solution would leave most of the problem in place.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Phone assistant for lift faults"
+    },
+    {
+     "id": "l2",
+     "text": "AI approval of permits"
+    },
+    {
+     "id": "l3",
+     "text": "Better demand forecast"
+    },
+    {
+     "id": "l4",
+     "text": "Chat over three ledgers"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Nobody compares payments before 3 pm"
+    },
+    {
+     "id": "r2",
+     "text": "Older boxes are left behind"
+    },
+    {
+     "id": "r3",
+     "text": "Documents are missing"
+    },
+    {
+     "id": "r4",
+     "text": "The part is not on the van"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   }
+  },
+  {
+   "id": "W48-Q057",
+   "type": "match",
+   "topic": "First versions",
+   "difficulty": "applied",
+   "prompt": "Match each case to a good first version.",
+   "explanation": "Each one aims at the place where time or goods are really lost.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Late complaint replies"
+    },
+    {
+     "id": "l2",
+     "text": "Nurses’ notes"
+    },
+    {
+     "id": "l3",
+     "text": "Chilled waste"
+    },
+    {
+     "id": "l4",
+     "text": "Permits"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Request the claims file on day one"
+    },
+    {
+     "id": "r2",
+     "text": "Check that documents are complete while the owner applies"
+    },
+    {
+     "id": "r3",
+     "text": "Fill readings into one form for the nurse to confirm"
+    },
+    {
+     "id": "r4",
+     "text": "Record expiry dates for 20 products"
+    }
+   ],
+   "correct": {
+    "l1": "r1",
+    "l2": "r3",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W48-Q058",
+   "type": "match",
+   "topic": "Limits",
+   "difficulty": "applied",
+   "prompt": "Match each case to the limit that shapes it.",
+   "explanation": "Limits remove some designs at once, so ask about them early.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Lifts"
+    },
+    {
+     "id": "l2",
+     "text": "Permits"
+    },
+    {
+     "id": "l3",
+     "text": "Three ledgers"
+    },
+    {
+     "id": "l4",
+     "text": "Nurses’ notes"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Only a certified engineer decides on safety"
+    },
+    {
+     "id": "r2",
+     "text": "Patients have not agreed to be recorded"
+    },
+    {
+     "id": "r3",
+     "text": "A named planner must sign"
+    },
+    {
+     "id": "r4",
+     "text": "Nobody may write before the audit"
+    }
+   ],
+   "correct": {
+    "l1": "r1",
+    "l2": "r3",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W48-Q059",
+   "type": "match",
+   "topic": "Scenes",
+   "difficulty": "applied",
+   "prompt": "Match each scene to a good first sentence.",
+   "explanation": "Bad news needs a statement. The other three need a question.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Bad news"
+    },
+    {
+     "id": "l2",
+     "text": "Unhappy user"
+    },
+    {
+     "id": "l3",
+     "text": "Blocked access"
+    },
+    {
+     "id": "l4",
+     "text": "Growing scope"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "“What would you use it for first?”"
+    },
+    {
+     "id": "r2",
+     "text": "“What would have to be true for this to be safe?”"
+    },
+    {
+     "id": "r3",
+     "text": "“We should not go live on Monday.”"
+    },
+    {
+     "id": "r4",
+     "text": "“Could you show me the last time you tried it?”"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r4",
+    "l3": "r2",
+    "l4": "r1"
+   }
+  },
+  {
+   "id": "W48-Q060",
+   "type": "match",
+   "topic": "Mistakes",
+   "difficulty": "applied",
+   "prompt": "Match each reply to what is wrong with it.",
+   "explanation": "Naming the habit makes it easier to hear in your own recording.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "“Trust me.”"
+    },
+    {
+     "id": "l2",
+     "text": "“Your team was late.”"
+    },
+    {
+     "id": "l3",
+     "text": "“It will be perfect by May.”"
+    },
+    {
+     "id": "l4",
+     "text": "“The F1 is limited by recall.”"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Promises what nobody can know"
+    },
+    {
+     "id": "r2",
+     "text": "Asks for trust without a reason"
+    },
+    {
+     "id": "r3",
+     "text": "Blames the customer"
+    },
+    {
+     "id": "r4",
+     "text": "Uses words that the listener does not know"
+    }
+   ],
+   "correct": {
+    "l1": "r2",
+    "l2": "r3",
+    "l3": "r1",
+    "l4": "r4"
+   }
+  },
+  {
+   "id": "W48-Q061",
+   "type": "match",
+   "topic": "Stuck",
+   "difficulty": "applied",
+   "prompt": "Match each difficulty in a case to a trick.",
+   "explanation": "Each trick gives you a next sentence, which is what you need when you are stuck.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "You do not know the industry"
+    },
+    {
+     "id": "l2",
+     "text": "You have no numbers"
+    },
+    {
+     "id": "l3",
+     "text": "You cannot find the parts"
+    },
+    {
+     "id": "l4",
+     "text": "You are lost"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Guess with a reason and ask if it is far off"
+    },
+    {
+     "id": "r2",
+     "text": "Read your measure aloud again"
+    },
+    {
+     "id": "r3",
+     "text": "Ask for one real example"
+    },
+    {
+     "id": "r4",
+     "text": "Follow one item from start to end"
+    }
+   ],
+   "correct": {
+    "l1": "r3",
+    "l2": "r1",
+    "l3": "r4",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W48-Q062",
+   "type": "match",
+   "topic": "Arithmetic",
+   "difficulty": "applied",
+   "prompt": "Match each situation to its result.",
+   "explanation": "Short sums like these decide where to start.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "30% of the problem, half fixable"
+    },
+    {
+     "id": "l2",
+     "text": "56% of the problem, 70% fixable"
+    },
+    {
+     "id": "l3",
+     "text": "28 of 50 minutes"
+    },
+    {
+     "id": "l4",
+     "text": "1.2 of 1.9 million"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "56% of the time"
+    },
+    {
+     "id": "r2",
+     "text": "About 39% within reach"
+    },
+    {
+     "id": "r3",
+     "text": "About 63% of the money"
+    },
+    {
+     "id": "r4",
+     "text": "15% within reach"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r2",
+    "l3": "r1",
+    "l4": "r3"
+   }
+  },
+  {
+   "id": "W48-Q063",
+   "type": "match",
+   "topic": "Evidence",
+   "difficulty": "applied",
+   "prompt": "Match each claim to how you would check it.",
+   "explanation": "Each check is cheap, and you could do it in your first week.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "“Most faults are wrong diagnosis.”"
+    },
+    {
+     "id": "l2",
+     "text": "“Staff love the tool.”"
+    },
+    {
+     "id": "l3",
+     "text": "“Boxes leave oldest first.”"
+    },
+    {
+     "id": "l4",
+     "text": "“It is almost always right.”"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Compare 100 outputs with a person’s answer"
+    },
+    {
+     "id": "r2",
+     "text": "Stand in the warehouse and count"
+    },
+    {
+     "id": "r3",
+     "text": "Count who opened it last week"
+    },
+    {
+     "id": "r4",
+     "text": "Read 50 notes from the jobs"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r2",
+    "l4": "r1"
+   }
+  },
+  {
+   "id": "W48-Q064",
+   "type": "match",
+   "topic": "Listeners",
+   "difficulty": "applied",
+   "prompt": "Match each listener to what your project story should lead with.",
+   "explanation": "The facts stay the same. The first thing that you say changes.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Executive"
+    },
+    {
+     "id": "l2",
+     "text": "User"
+    },
+    {
+     "id": "l3",
+     "text": "Engineer"
+    },
+    {
+     "id": "l4",
+     "text": "Security lead"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "The hardest choice and what broke"
+    },
+    {
+     "id": "r2",
+     "text": "Where the data goes and when it is deleted"
+    },
+    {
+     "id": "r3",
+     "text": "How their day changed"
+    },
+    {
+     "id": "r4",
+     "text": "What it was worth"
+    }
+   ],
+   "correct": {
+    "l1": "r4",
+    "l2": "r3",
+    "l3": "r1",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W48-Q065",
+   "type": "match",
+   "topic": "Requests",
+   "difficulty": "applied",
+   "prompt": "You have 16 days. Match each request to a sensible decision.",
+   "explanation": "Dates and repeated work come first, and an idea gets a conversation.",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Single sign-on, 8 days, in a contract"
+    },
+    {
+     "id": "l2",
+     "text": "New design, 10 days, no date"
+    },
+    {
+     "id": "l3",
+     "text": "Summaries, 15 days, an idea"
+    },
+    {
+     "id": "l4",
+     "text": "Weekly import alerts, 4 days, 12 tickets a week"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Do it now"
+    },
+    {
+     "id": "r2",
+     "text": "Do it after the dated work"
+    },
+    {
+     "id": "r3",
+     "text": "Talk for a day about what it is for"
+    },
+    {
+     "id": "r4",
+     "text": "Wait, and say when you will look again"
+    }
+   ],
+   "correct": {
+    "l1": "r1",
+    "l2": "r4",
+    "l3": "r3",
+    "l4": "r2"
+   }
+  },
+  {
+   "id": "W48-Q066",
+   "type": "short",
+   "topic": "The role",
+   "difficulty": "foundation",
+   "prompt": "What does the abbreviation FDE stand for? Three words.",
+   "explanation": "FDE means forward deployed engineer, someone who builds with a customer.",
+   "accepted": [
+    "forward deployed engineer",
+    "forward-deployed engineer"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q067",
+   "type": "short",
+   "topic": "Requests and problems",
+   "difficulty": "foundation",
+   "prompt": "“Please build us a dashboard” is a request. What is the word for what hurts behind it? One word.",
+   "explanation": "A request is an idea about what to build. The problem is what hurts.",
+   "accepted": [
+    "problem",
+    "the problem",
+    "a problem"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q068",
+   "type": "short",
+   "topic": "Topics",
+   "difficulty": "foundation",
+   "prompt": "How many topics should your opening questions cover in this week’s method? Digits only.",
+   "explanation": "Goal, people, money, process, data and limits make six.",
+   "accepted": [
+    "6",
+    "six"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q069",
+   "type": "short",
+   "topic": "Plain numbers",
+   "difficulty": "foundation",
+   "prompt": "A tool is right on 93 of 100 invoices. How many in 100 are wrong? Digits only.",
+   "explanation": "100 − 93 = 7. Saying seven in a hundred is easier to picture than 93% accuracy.",
+   "accepted": [
+    "7",
+    "seven"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q070",
+   "type": "short",
+   "topic": "Refusing",
+   "difficulty": "foundation",
+   "prompt": "Complete the sentence: a good refusal gives a reason, another way, and what would change your ____. One word.",
+   "explanation": "The evidence that would change your answer turns a no into a test.",
+   "accepted": [
+    "answer",
+    "mind",
+    "decision"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q071",
+   "type": "short",
+   "topic": "Reach",
+   "difficulty": "applied",
+   "prompt": "A cause is 40% of the problem, and you could fix 25% of it. What percentage of the whole problem is within reach? Digits only.",
+   "explanation": "Share times fixable share: 0.40 × 0.25 = 0.10, or 10% of the whole.",
+   "accepted": [
+    "10",
+    "10%"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q072",
+   "type": "short",
+   "topic": "Value",
+   "difficulty": "applied",
+   "prompt": "A change saves 294 visits a quarter at £180 each. How many pounds is that? Digits only.",
+   "explanation": "294 × 180 = 52,920 pounds a quarter.",
+   "accepted": [
+    "52920",
+    "52,920",
+    "£52,920",
+    "£52920"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q073",
+   "type": "short",
+   "topic": "Complaints",
+   "difficulty": "applied",
+   "prompt": "900 complaints a month, and 5% may be late. How many late ones are allowed? Digits only.",
+   "explanation": "900 × 0.05 = 45 complaints a month.",
+   "accepted": [
+    "45"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q074",
+   "type": "short",
+   "topic": "Waste",
+   "difficulty": "applied",
+   "prompt": "Sales are 40 million euros. Waste falls from 6% to 4%. How many thousand euros a year is that worth? Digits only.",
+   "explanation": "Two percentage points of 40 million are 0.8 million, or 800 thousand euros.",
+   "accepted": [
+    "800",
+    "800000",
+    "800,000"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q075",
+   "type": "short",
+   "topic": "Repeat share",
+   "difficulty": "applied",
+   "prompt": "1,500 of 6,000 call-outs need a second visit. What percentage is that? Digits only.",
+   "explanation": "One in four: 1,500 ÷ 6,000 = 0.25, or 25%.",
+   "accepted": [
+    "25",
+    "25%"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q076",
+   "type": "short",
+   "topic": "Data doubt",
+   "difficulty": "applied",
+   "prompt": "A dropdown’s first entry is chosen too often because people leave it unchanged. What is a preselected value called? One word.",
+   "explanation": "A default can create most of a number, so ask who fills the field in.",
+   "accepted": [
+    "default",
+    "a default",
+    "the default"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q077",
+   "type": "short",
+   "topic": "Slack",
+   "difficulty": "applied",
+   "prompt": "A team has 20 days and keeps 20% free for surprises. How many days can it plan? Digits only.",
+   "explanation": "Keep 20% free: 20 × 0.8 leaves 16 days to plan.",
+   "accepted": [
+    "16"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q078",
+   "type": "short",
+   "topic": "Error count",
+   "difficulty": "applied",
+   "prompt": "An invoice reader was right on 372 of 400. How many were wrong? Digits only.",
+   "explanation": "400 − 372 = 28, which is 7 in every 100.",
+   "accepted": [
+    "28"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q079",
+   "type": "short",
+   "topic": "Pilot check",
+   "difficulty": "applied",
+   "prompt": "For the first week, a tool makes suggestions that nobody sees, and you compare them with what people did. This is called a silent run or a ____ run. One word.",
+   "explanation": "A shadow run tests the output on real work without affecting anyone.",
+   "accepted": [
+    "shadow"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q080",
+   "type": "short",
+   "topic": "Permits",
+   "difficulty": "applied",
+   "prompt": "A process takes 14 weeks, of which 9 are waiting. If two thirds of the waiting goes, how many weeks does it take? Digits only.",
+   "explanation": "Two thirds of nine is six, and 14 − 6 = 8 weeks.",
+   "accepted": [
+    "8",
+    "eight"
+   ],
+   "case_sensitive": false
+  },
+  {
+   "id": "W48-Q081",
+   "type": "code",
+   "topic": "Reach",
+   "difficulty": "foundation",
+   "prompt": "Implement reach(share, fixable): the part of the whole problem that you can touch, as share × fixable, rounded to 4 places. Both are between 0 and 1. Raise ValueError otherwise.",
+   "explanation": "Practises one checkable piece of the week: reach. The reference follows the stated rules with the standard library only.",
+   "starter": "def reach(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def reach(share, fixable):\n    if not (0 <= share <= 1 and 0 <= fixable <= 1):\n        raise ValueError('shares')\n    return round(share * fixable, 4)\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert reach(0.5, 0.1) == 0.05"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert reach(0.3, 0.5) == 0.15"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert reach(1, 1) == 1"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert reach(0.56, 0.7) == 0.392"
+    },
+    {
+     "label": "Case 5",
+     "code": "try:\n    reach(1.2, 0.5)\n    assert False\nexcept ValueError:\n    pass"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q082",
+   "type": "code",
+   "topic": "Missing topics",
+   "difficulty": "foundation",
+   "prompt": "Implement missing_topics(asked): return the topics that were not asked about, in this order: goal, people, money, process, data, limits. asked is a list of topic names in any letter case.",
+   "explanation": "Practises one checkable piece of the week: missing topics. The reference follows the stated rules with the standard library only.",
+   "starter": "def missing_topics(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def missing_topics(asked):\n    seen = {topic.lower() for topic in asked}\n    order = ['goal', 'people', 'money', 'process', 'data', 'limits']\n    return [topic for topic in order if topic not in seen]\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert missing_topics(['goal', 'data']) == ['people', 'money', 'process', 'limits']"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert missing_topics([]) == ['goal', 'people', 'money', 'process', 'data', 'limits']"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert missing_topics(['Goal', 'PEOPLE', 'money', 'process', 'data', 'limits']) == []"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert missing_topics(['limits', 'limits']) == ['goal', 'people', 'money', 'process', 'data']"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert missing_topics(['weather', 'process']) == ['goal', 'people', 'money', 'data', 'limits']"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q083",
+   "type": "code",
+   "topic": "Saved visits",
+   "difficulty": "foundation",
+   "prompt": "Implement saving(visits, works, cost): visits that a change can touch × the share that works, rounded to a whole number of visits, then × cost. Return (visits_saved, money). Raise ValueError unless 0 <= works <= 1.",
+   "explanation": "Practises one checkable piece of the week: saved visits. The reference follows the stated rules with the standard library only.",
+   "starter": "def saving(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def saving(visits, works, cost):\n    if not 0 <= works <= 1:\n        raise ValueError('works')\n    saved = round(visits * works)\n    return saved, saved * cost\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert saving(588, 0.5, 180) == (294, 52920)"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert saving(270, 0.5, 180) == (135, 24300)"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert saving(100, 0, 50) == (0, 0)"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert saving(10, 0.33, 100) == (3, 300)"
+    },
+    {
+     "label": "Case 5",
+     "code": "try:\n    saving(10, 1.5, 1)\n    assert False\nexcept ValueError:\n    pass"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q084",
+   "type": "code",
+   "topic": "Plain numbers",
+   "difficulty": "foundation",
+   "prompt": "Implement plain(right, total): return a sentence such as “about 7 in 100 are wrong”, using the wrong share rounded to a whole number out of 100. Raise ValueError unless 0 <= right <= total and total > 0.",
+   "explanation": "Practises one checkable piece of the week: plain numbers. The reference follows the stated rules with the standard library only.",
+   "starter": "def plain(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def plain(right, total):\n    if total <= 0 or not 0 <= right <= total:\n        raise ValueError('counts')\n    wrong = round(100 * (total - right) / total)\n    return f'about {wrong} in 100 are wrong'\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert plain(372, 400) == 'about 7 in 100 are wrong'"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert plain(50, 50) == 'about 0 in 100 are wrong'"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert plain(1, 4) == 'about 75 in 100 are wrong'"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert plain(0, 9) == 'about 100 in 100 are wrong'"
+    },
+    {
+     "label": "Case 5",
+     "code": "try:\n    plain(5, 0)\n    assert False\nexcept ValueError:\n    pass"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q085",
+   "type": "code",
+   "topic": "Shares",
+   "difficulty": "foundation",
+   "prompt": "Implement shares(counts): turn a dict of cause → count into cause → whole-number percentage of the total. Return {} when the total is 0.",
+   "explanation": "Practises one checkable piece of the week: shares. The reference follows the stated rules with the standard library only.",
+   "starter": "def shares(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def shares(counts):\n    total = sum(counts.values())\n    if total == 0:\n        return {}\n    return {cause: round(100 * n / total) for cause, n in counts.items()}\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert shares({'part': 840, 'diagnosis': 270, 'other': 390}) == {'part': 56, 'diagnosis': 18, 'other': 26}"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert shares({}) == {}"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert shares({'a': 0}) == {}"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert shares({'a': 3}) == {'a': 100}"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert shares({'a': 1, 'b': 3}) == {'a': 25, 'b': 75}"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q086",
+   "type": "code",
+   "topic": "Empty promises",
+   "difficulty": "foundation",
+   "prompt": "Implement risky_words(text, words): return the listed words or phrases that appear in the text, ignoring letter case, in the order of the list.",
+   "explanation": "Practises one checkable piece of the week: empty promises. The reference follows the stated rules with the standard library only.",
+   "starter": "def risky_words(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def risky_words(text, words):\n    lower = text.lower()\n    return [word for word in words if word.lower() in lower]\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert risky_words('It will Definitely work', ['guarantee', 'definitely']) == ['definitely']"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert risky_words('Never fails, I guarantee it', ['guarantee', 'never']) == ['guarantee', 'never']"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert risky_words('We tested 400', ['always']) == []"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert risky_words('', ['always']) == []"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert risky_words('no problem at all', ['No problem']) == ['No problem']"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q087",
+   "type": "code",
+   "topic": "Late cases",
+   "difficulty": "foundation",
+   "prompt": "Implement must_move(total, on_time_now, on_time_target): how many more cases must be on time. The two rates are whole percentages. Return whole cases, never below 0.",
+   "explanation": "Practises one checkable piece of the week: late cases. The reference follows the stated rules with the standard library only.",
+   "starter": "def must_move(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def must_move(total, on_time_now, on_time_target):\n    now = round(total * on_time_now / 100)\n    target = round(total * on_time_target / 100)\n    return max(0, target - now)\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert must_move(900, 80, 95) == 135"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert must_move(100, 95, 95) == 0"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert must_move(100, 98, 95) == 0"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert must_move(200, 50, 100) == 100"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert must_move(0, 80, 95) == 0"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q088",
+   "type": "code",
+   "topic": "Choosing a start",
+   "difficulty": "applied",
+   "prompt": "Implement best_start(parts): parts is a list of (name, share, fixable). Return the name with the largest share × fixable. On a tie, return the one that comes first. Raise ValueError when the list is empty.",
+   "explanation": "Practises one checkable piece of the week: choosing a start. The reference follows the stated rules with the standard library only.",
+   "starter": "def best_start(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def best_start(parts):\n    if not parts:\n        raise ValueError('no parts')\n    return max(parts, key=lambda part: part[1] * part[2])[0]\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert best_start([('a', 50, 10), ('b', 30, 50)]) == 'b'"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert best_start([('part', 56, 70), ('diagnosis', 18, 100)]) == 'part'"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert best_start([('x', 20, 50), ('y', 50, 20)]) == 'x'"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert best_start([('only', 1, 0)]) == 'only'"
+    },
+    {
+     "label": "Case 5",
+     "code": "try:\n    best_start([])\n    assert False\nexcept ValueError:\n    pass"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q089",
+   "type": "code",
+   "topic": "Sample range",
+   "difficulty": "applied",
+   "prompt": "Implement wilson(hits, total): the 95% Wilson range for a share, with z = 1.96, as (low, high) rounded to 2 places. With p = hits/total and n = total: centre = p + z²/(2n), spread = z × sqrt(p(1−p)/n + z²/(4n²)), and both are divided by 1 + z²/n. Raise ValueError unless total > 0 and 0 <= hits <= total.",
+   "explanation": "Practises one checkable piece of the week: sample range. The reference follows the stated rules with the standard library only.",
+   "starter": "def wilson(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "from math import sqrt\n\ndef wilson(hits, total):\n    if total <= 0 or not 0 <= hits <= total:\n        raise ValueError('counts')\n    z, p, n = 1.96, hits / total, total\n    centre = p + z * z / (2 * n)\n    spread = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n))\n    scale = 1 + z * z / n\n    return round((centre - spread) / scale, 2), round((centre + spread) / scale, 2)\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert wilson(33, 50) == (0.52, 0.78)"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert wilson(50, 100) == (0.4, 0.6)"
+    },
+    {
+     "label": "Case 3",
+     "code": "low, high = wilson(0, 20)\nassert low == 0 and 0.15 < high < 0.17"
+    },
+    {
+     "label": "Case 4",
+     "code": "low, high = wilson(20, 20)\nassert 0.83 < low < 0.85 and high == 1"
+    },
+    {
+     "label": "Case 5",
+     "code": "try:\n    wilson(5, 0)\n    assert False\nexcept ValueError:\n    pass"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q090",
+   "type": "code",
+   "topic": "Suspicious default",
+   "difficulty": "applied",
+   "prompt": "Implement suspicious_default(options, records, limit): options is the dropdown in order. Return True when the first option’s share of the records is above limit. Return False when there are no records. Raise ValueError when options is empty.",
+   "explanation": "Practises one checkable piece of the week: suspicious default. The reference follows the stated rules with the standard library only.",
+   "starter": "def suspicious_default(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def suspicious_default(options, records, limit):\n    if not options:\n        raise ValueError('options')\n    if not records:\n        return False\n    return records.count(options[0]) / len(records) > limit\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert suspicious_default(['diagnosis', 'part'], ['diagnosis'] * 64 + ['part'] * 36, 0.5) is True"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert suspicious_default(['diagnosis', 'part'], ['part'] * 9 + ['diagnosis'], 0.5) is False"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert suspicious_default(['a', 'b'], ['a', 'b'], 0.5) is False"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert suspicious_default(['a'], [], 0.5) is False"
+    },
+    {
+     "label": "Case 5",
+     "code": "try:\n    suspicious_default([], ['a'], 0.5)\n    assert False\nexcept ValueError:\n    pass"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q091",
+   "type": "code",
+   "topic": "Likely doubles",
+   "difficulty": "applied",
+   "prompt": "Implement likely_doubles(payments): each payment is (id, system, tax_number, amount). Return pairs (id1, id2, amount) of payments with the same tax number and the same amount in different systems. Skip payments whose tax number is None. Keep the input order inside a pair, and sort pairs by amount, largest first.",
+   "explanation": "Practises one checkable piece of the week: likely doubles. The reference follows the stated rules with the standard library only.",
+   "starter": "def likely_doubles(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def likely_doubles(payments):\n    pairs = []\n    for i, (id1, system1, tax1, amount1) in enumerate(payments):\n        for id2, system2, tax2, amount2 in payments[i + 1:]:\n            if tax1 is not None and tax1 == tax2 and amount1 == amount2 and system1 != system2:\n                pairs.append((id1, id2, amount1))\n    return sorted(pairs, key=lambda pair: -pair[2])\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert likely_doubles([(1, 'A', 'T1', 50), (2, 'B', 'T1', 50)]) == [(1, 2, 50)]"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert likely_doubles([(1, 'A', 'T1', 50), (2, 'A', 'T1', 50)]) == []"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert likely_doubles([(1, 'A', None, 50), (2, 'B', None, 50)]) == []"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert likely_doubles([(1, 'A', 'T1', 5), (2, 'B', 'T1', 5), (3, 'A', 'T2', 900), (4, 'C', 'T2', 900)]) == [(3, 4, 900), (1, 2, 5)]"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert likely_doubles([(1, 'A', 'T1', 50), (2, 'B', 'T1', 51)]) == []"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q092",
+   "type": "code",
+   "topic": "Oldest first",
+   "difficulty": "applied",
+   "prompt": "Implement next_box(boxes, today): boxes is a list of (box_id, expiry_day). Return the id of the box with the earliest expiry day that is not before today. On a tie, return the one that comes first. Return None when no box may leave.",
+   "explanation": "Practises one checkable piece of the week: oldest first. The reference follows the stated rules with the standard library only.",
+   "starter": "def next_box(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def next_box(boxes, today):\n    good = [box for box in boxes if box[1] >= today]\n    return min(good, key=lambda box: box[1])[0] if good else None\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert next_box([('a', 9), ('b', 5), ('c', 7)], 4) == 'b'"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert next_box([('a', 3), ('b', 8)], 5) == 'b'"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert next_box([('a', 5)], 5) == 'a'"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert next_box([('a', 1)], 2) is None"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert next_box([('x', 6), ('y', 6)], 1) == 'x'"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q093",
+   "type": "code",
+   "topic": "Missing documents",
+   "difficulty": "applied",
+   "prompt": "Implement missing_documents(required, received): received is a list of (document, readable). Return the required documents that were not received in readable form, in the order of required.",
+   "explanation": "Practises one checkable piece of the week: missing documents. The reference follows the stated rules with the standard library only.",
+   "starter": "def missing_documents(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def missing_documents(required, received):\n    good = {name for name, readable in received if readable}\n    return [name for name in required if name not in good]\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert missing_documents(['plan', 'photo'], [('plan', True)]) == ['photo']"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert missing_documents(['plan'], [('plan', False)]) == ['plan']"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert missing_documents(['plan'], [('plan', False), ('plan', True)]) == []"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert missing_documents([], [('plan', True)]) == []"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert missing_documents(['c', 'a', 'b'], [('a', True)]) == ['c', 'b']"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q094",
+   "type": "code",
+   "topic": "Planning with slack",
+   "difficulty": "applied",
+   "prompt": "Implement plan(requests, days, slack): requests is a list of (name, size, has_date) in order of importance. Keep slack (a share from 0 to 1) of the days free. First take requests with a date, then the others, each time in the given order, and skip any that do not fit. Return the chosen names.",
+   "explanation": "Practises one checkable piece of the week: planning with slack. The reference follows the stated rules with the standard library only.",
+   "starter": "def plan(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def plan(requests, days, slack):\n    left = days * (1 - slack)\n    chosen = []\n    for dated in (True, False):\n        for name, size, has_date in requests:\n            if has_date == dated and size <= left + 1e-9:\n                chosen.append(name)\n                left -= size\n    return chosen\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert plan([('A', 3, True), ('B', 8, True), ('C', 10, False), ('D', 4, False), ('E', 15, False)], 20, 0.2) == ['A', 'B', 'D']"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert plan([('idea', 5, False), ('contract', 6, True)], 10, 0) == ['contract']"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert plan([('a', 11, True), ('b', 2, False)], 10, 0) == ['b']"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert plan([('a', 9, True)], 10, 0.2) == []"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert plan([], 10, 0.2) == []"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q095",
+   "type": "code",
+   "topic": "Headline first",
+   "difficulty": "applied",
+   "prompt": "Implement headline_early(reply, words, limit): return True when at least one of the words appears among the first limit words of the reply. Ignore letter case and the punctuation .,!?;: at the ends of words.",
+   "explanation": "Practises one checkable piece of the week: headline first. The reference follows the stated rules with the standard library only.",
+   "starter": "def headline_early(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def headline_early(reply, words, limit):\n    first = [word.strip('.,!?;:').lower() for word in reply.split()[:limit]]\n    return any(word.lower() in first for word in words)\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert headline_early('We cannot launch on Monday.', ['monday'], 5) is True"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert headline_early('Thank you all for your time today. We cannot launch.', ['launch'], 5) is False"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert headline_early('Delay! Sorry.', ['delay'], 1) is True"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert headline_early('', ['delay'], 5) is False"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert headline_early('one two three four LATE', ['late'], 5) is True"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q096",
+   "type": "code",
+   "topic": "Shadow run",
+   "difficulty": "applied",
+   "prompt": "Implement hit_rate(suggested, used): both are dicts from job id to a list of parts. For jobs that appear in both and used at least one part, return the share in which at least one suggested part was used, rounded to 2 places. Return None when there is no such job.",
+   "explanation": "Practises one checkable piece of the week: shadow run. The reference follows the stated rules with the standard library only.",
+   "starter": "def hit_rate(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def hit_rate(suggested, used):\n    jobs = [job for job in used if job in suggested and used[job]]\n    if not jobs:\n        return None\n    hits = sum(bool(set(suggested[job]) & set(used[job])) for job in jobs)\n    return round(hits / len(jobs), 2)\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert hit_rate({1: ['belt', 'motor'], 2: ['board']}, {1: ['motor'], 2: ['rope']}) == 0.5"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert hit_rate({1: ['belt']}, {1: []}) is None"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert hit_rate({1: ['belt']}, {2: ['belt']}) is None"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert hit_rate({1: ['a'], 2: ['b'], 3: ['c']}, {1: ['a'], 2: ['b'], 3: ['x'], 4: ['a']}) == 0.67"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert hit_rate({1: ['a']}, {1: ['a'], 2: []}) == 1"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q097",
+   "type": "code",
+   "topic": "Reason to stop",
+   "difficulty": "applied",
+   "prompt": "Implement decide(pilot_before, pilot_after, others_before, others_after, needed): all are rates in whole percentage points. The effect is the fall at the pilot site minus the fall at the other sites. Return “continue” when the effect is at least needed, “stop” when it is 0 or less, and “look closer” otherwise.",
+   "explanation": "Practises one checkable piece of the week: reason to stop. The reference follows the stated rules with the standard library only.",
+   "starter": "def decide(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def decide(pilot_before, pilot_after, others_before, others_after, needed):\n    effect = (pilot_before - pilot_after) - (others_before - others_after)\n    if effect >= needed:\n        return 'continue'\n    return 'stop' if effect <= 0 else 'look closer'\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert decide(25, 19, 25, 24, 4) == 'continue'"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert decide(25, 20, 25, 20, 3) == 'stop'"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert decide(25, 22, 25, 24, 4) == 'look closer'"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert decide(25, 24, 25, 20, 2) == 'stop'"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert decide(30, 25, 20, 20, 5) == 'continue'"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q098",
+   "type": "code",
+   "topic": "Direct sending",
+   "difficulty": "applied",
+   "prompt": "Implement may_send_directly(results, max_amount, min_count, max_error): results is a list of (amount, was_wrong). Look only at quotes with amount <= max_amount. Return True when there are at least min_count of them and their error share is at most max_error.",
+   "explanation": "Practises one checkable piece of the week: direct sending. The reference follows the stated rules with the standard library only.",
+   "starter": "def may_send_directly(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def may_send_directly(results, max_amount, min_count, max_error):\n    small = [wrong for amount, wrong in results if amount <= max_amount]\n    return bool(small) and len(small) >= min_count and sum(small) / len(small) <= max_error\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert may_send_directly([(500, False)] * 199 + [(500, True)], 1000, 200, 0.01) is True"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert may_send_directly([(500, False)] * 50, 1000, 200, 0.01) is False"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert may_send_directly([(500, False)] * 200 + [(40000, True)] * 20, 1000, 200, 0.01) is True"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert may_send_directly([(1000, True)] * 3 + [(500, False)] * 197, 1000, 200, 0.01) is False"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert may_send_directly([], 1000, 0, 0.01) is False"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q099",
+   "type": "code",
+   "topic": "Where time goes",
+   "difficulty": "applied",
+   "prompt": "Implement longest_wait(events): events is a list of (day, status) in time order. Return (status, days) for the status that lasted longest. A status lasts until the next event, and the last event only marks the end. Add up a status that appears more than once. On a tie, return the one that appeared first. Raise ValueError when there are fewer than two events.",
+   "explanation": "Practises one checkable piece of the week: where time goes. The reference follows the stated rules with the standard library only.",
+   "starter": "def longest_wait(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def longest_wait(events):\n    if len(events) < 2:\n        raise ValueError('events')\n    days = {}\n    for (start, status), (end, _) in zip(events, events[1:]):\n        days[status] = days.get(status, 0) + end - start\n    longest = max(days, key=lambda status: days[status])\n    return longest, days[longest]\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert longest_wait([(0, 'check'), (2, 'waiting'), (65, 'review'), (98, 'done')]) == ('waiting', 63)"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert longest_wait([(0, 'a'), (3, 'b'), (7, 'a'), (10, 'done')]) == ('a', 6)"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert longest_wait([(0, 'a'), (2, 'b'), (4, 'done')]) == ('a', 2)"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert longest_wait([(5, 'open'), (5, 'done')]) == ('open', 0)"
+    },
+    {
+     "label": "Case 5",
+     "code": "try:\n    longest_wait([(0, 'open')])\n    assert False\nexcept ValueError:\n    pass"
+    }
+   ]
+  },
+  {
+   "id": "W48-Q100",
+   "type": "code",
+   "topic": "Matching records",
+   "difficulty": "applied",
+   "prompt": "Implement match(complaints, claims): complaints is a list of (complaint_id, policy_number), and claims is a dict from policy number to file id. Compare policy numbers without spaces and hyphens and in upper case. Return (matched, to_check): matched is a dict from complaint id to file id, and to_check is a list of the ids that did not match, in order.",
+   "explanation": "Practises one checkable piece of the week: matching records. The reference follows the stated rules with the standard library only.",
+   "starter": "def match(*args, **kwargs):\n    raise NotImplementedError('Implement the stated contract')\n",
+   "reference": "def match(complaints, claims):\n    def clean(number):\n        return number.replace(' ', '').replace('-', '').upper()\n    files = {clean(number): file for number, file in claims.items()}\n    matched, to_check = {}, []\n    for complaint, number in complaints:\n        if clean(number) in files:\n            matched[complaint] = files[clean(number)]\n        else:\n            to_check.append(complaint)\n    return matched, to_check\n",
+   "checks": [
+    {
+     "label": "Case 1",
+     "code": "assert match([(1, 'AB-12')], {'AB12': 'f1'}) == ({1: 'f1'}, [])"
+    },
+    {
+     "label": "Case 2",
+     "code": "assert match([(1, 'ab 12'), (2, 'zz9')], {'AB-12': 'f1'}) == ({1: 'f1'}, [2])"
+    },
+    {
+     "label": "Case 3",
+     "code": "assert match([], {'A': 'f'}) == ({}, [])"
+    },
+    {
+     "label": "Case 4",
+     "code": "assert match([(3, 'x1'), (2, 'x2')], {}) == ({}, [3, 2])"
+    },
+    {
+     "label": "Case 5",
+     "code": "assert match([(1, 'A1'), (2, 'a-1')], {'A1': 'f'}) == ({1: 'f', 2: 'f'}, [])"
+    }
+   ]
+  }
+ ]
+}

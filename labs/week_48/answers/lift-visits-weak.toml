@@ -1,0 +1,32 @@
+case = "lift-visits"
+minutes_used = 64
+closing = "We would build a RAG assistant over all the manuals and roll it out to every engineer."
+questions = ["Which cloud do you use?"]
+
+[measure]
+name = "engineer productivity"
+
+[[people]]
+who = "engineers"
+
+[[sources]]
+name = "lift manuals"
+
+[[branches]]
+name = "part not on the van"
+share_percent = 24
+fixable_percent = 100
+evidence = "reason codes"
+
+[[branches]]
+name = "wrong diagnosis"
+share_percent = 64
+fixable_percent = 20
+
+[first_version]
+what = "a fault assistant on every phone"
+branch = "wrong diagnosis"
+weeks = 26
+
+[[risks]]
+risk = "the model invents an answer"
