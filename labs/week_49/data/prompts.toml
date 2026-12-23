@@ -1,0 +1,156 @@
+# Practice prompts for `drill`. Wording is original. `move` is the first thing to do or
+# say, and `strong` is what a good answer reaches.
+
+[[prompt]]
+kind = "case"
+minutes = 20
+text = "Successful UPI payments on our app fell from 96% to 91% since yesterday. Walk me through what you do."
+move = "Ask how success is counted, and whether other apps see the same thing."
+strong = "Splits by bank, app version, amount and hour. Separates a bank outage from our release. Says what to tell customers now."
+
+[[prompt]]
+kind = "case"
+minutes = 20
+text = "Daily active users are flat, and revenue is down 8%. What is going on?"
+move = "Write revenue as users × orders per user × value per order."
+strong = "Works out which factor moved before guessing why. Checks price, mix and refunds."
+
+[[prompt]]
+kind = "case"
+minutes = 20
+text = "We launched a paid membership with free delivery. How would you tell whether it works?"
+move = "Ask what it is for: more orders, loyalty, or fee income."
+strong = "One main measure per user, including non-members. Notes that keen customers join, so members against non-members is unfair. Proposes a test."
+
+[[prompt]]
+kind = "case"
+minutes = 20
+text = "A test raises orders per user by 3% and lowers the average basket by 5%. Ship it?"
+move = "Multiply: 1.03 × 0.95 = 0.9785, so sales per user fall by about 2%."
+strong = "Looks at margin rather than sales, at the intervals, and at who changed. Gives a decision and what would change it."
+
+[[prompt]]
+kind = "case"
+minutes = 25
+text = "Should we send a 100-rupee coupon to customers who left?"
+move = "Ask how many would come back without it."
+strong = "Counts only extra orders, finds the later value needed to break even, and holds back a random group."
+
+[[prompt]]
+kind = "case"
+minutes = 25
+text = "A bank wants to start small personal loans. How much money should it set aside for the first year?"
+move = "Customers × share who qualify × share who accept × average loan."
+strong = "Adds how fast loans are repaid and lent again, expected losses, and a small first launch."
+
+[[prompt]]
+kind = "case"
+minutes = 20
+text = "Search on our shopping app feels worse to customers. Which numbers would you look at?"
+move = "Describe what a good search looks like for a customer."
+strong = "Searches with a purchase or a click soon after, searches repeated in other words, empty results. Warns that more searches can be bad."
+
+[[prompt]]
+kind = "case"
+minutes = 25
+text = "Our support chatbot now closes 70% of chats without a person. The head of support is delighted. Are you?"
+move = "Ask what counts as closed."
+strong = "Checks repeat contacts within a week, customers who gave up, and the mix of questions. Samples chats by hand."
+
+[[prompt]]
+kind = "estimate"
+minutes = 8
+text = "How many flights take off from Bengaluru airport in a day?"
+move = "Take-offs only? Then passengers a year ÷ 365 ÷ passengers per flight ÷ 2."
+strong = "Gives a range near 300 to 450, and checks it with runways × flights per hour."
+
+[[prompt]]
+kind = "estimate"
+minutes = 8
+text = "How many delivery riders does a grocery app need in Pune at 7 pm?"
+move = "Orders per hour × hours per delivery = riders busy at once."
+strong = "Adds idle time and rain. Notes that the peak sets the number, not the average."
+
+[[prompt]]
+kind = "estimate"
+minutes = 8
+text = "How many cups of tea are sold at stalls in Mumbai in a day?"
+move = "People in the city × share who buy outside × cups each."
+strong = "Checks from the other side: number of stalls × cups per stall."
+
+[[prompt]]
+kind = "estimate"
+minutes = 8
+text = "How much would it cost a month to have a language model read every support ticket?"
+move = "Tickets × tokens per ticket × price per token."
+strong = "Separates input from output tokens, asks for the current price, and names the guess that matters most."
+
+[[prompt]]
+kind = "chance"
+minutes = 6
+text = "One of ten coins has two heads. You pick one, flip it three times and see three heads. What is the chance that it is the odd one?"
+move = "Imagine 80 tries: 8 with the odd coin, 72 with fair ones."
+strong = "All 8 odd ones and 9 of the 72 fair ones show three heads: 8/17, about 47%."
+
+[[prompt]]
+kind = "chance"
+minutes = 6
+text = "You roll a die. You may keep the number or roll once more and keep the second. What is it worth?"
+move = "What is one roll worth? 3.5. So keep 4, 5 and 6."
+strong = "Half the time you keep an average of 5, and half the time you get 3.5: 4.25."
+
+[[prompt]]
+kind = "chance"
+minutes = 8
+text = "On average, how many flips until you see two heads in a row?"
+move = "Name the states: nothing yet, one head, done."
+strong = "Sets up two equations and gets 6. Knows that heads then tails takes only 4."
+
+[[prompt]]
+kind = "chance"
+minutes = 5
+text = "A coin shows 8 tails in 10 flips. Is it fair?"
+move = "How often does a fair coin do something this lopsided?"
+strong = "11% of the time, counting both directions. Not enough to accuse it. Asks how many coins were tried, and flips it more."
+
+[[prompt]]
+kind = "chance"
+minutes = 6
+text = "Two friends each arrive at a random time between 6 and 7, and wait 15 minutes. What is the chance that they meet?"
+move = "Draw a square with one friend's arrival on each side."
+strong = "They miss each other in two triangles of side 45 minutes: 1 − (3/4)² = 7/16."
+
+[[prompt]]
+kind = "logic"
+minutes = 8
+text = "You have 2 eggs and a building of 100 floors. Find the highest safe floor in the fewest drops."
+move = "With one egg you must go up one floor at a time. So how should the first egg jump?"
+strong = "Jumps that shrink by one: 14, 13, 12 and so on. 14 drops at worst."
+
+[[prompt]]
+kind = "logic"
+minutes = 8
+text = "You have 25 horses and a track for 5. There is no clock. Find the fastest 3 in the fewest races."
+move = "Every horse has to run, so there are at least 5 races."
+strong = "7: five heats, a race of winners, and one race among the 5 horses that could still be second or third."
+
+[[prompt]]
+kind = "logic"
+minutes = 5
+text = "One of 9 balls is heavier. How many weighings on a balance find it?"
+move = "A weighing has three outcomes, so make three groups."
+strong = "2. In general, n weighings settle up to 3ⁿ balls."
+
+[[prompt]]
+kind = "logic"
+minutes = 5
+text = "You have a 3-litre jug, a 5-litre jug and a tap. Measure 4 litres."
+move = "Work backwards: 4 is 5 less 1. How do you make room for exactly 1?"
+strong = "Fill 5, pour into 3, empty 3, pour the 2 across, fill 5, top up the 3: 4 are left."
+
+[[prompt]]
+kind = "logic"
+minutes = 10
+text = "A camel carries at most 1,000 bananas and eats one per kilometre. You have 3,000, and the market is 1,000 km away. How many can you deliver?"
+move = "With 3,000 bananas, how many trips does the first kilometre take?"
+strong = "5 trips, then 3, then 1. So move everything 200 km, then 333 km, then walk: 533."

@@ -1657,6 +1657,43 @@ Be ready to explain:
 * Why a feature importance chart can mislead
 * What happens to a fraud model when the fraud changes
 
+## Week 49 — Data science case studies and interview puzzles
+
+For data scientist interviews. It can be taken any time. Take it early if an
+interview is close, and skip the puzzles for agentic and forward deployed roles.
+
+### Learn
+
+* How often cases, estimates, probability and puzzles are reported, by employer
+* One method for every case: clarify, aim, break down, test, recommend
+* Finding why a metric moved, and when nothing is wrong
+* Mix effects and Simpson's paradox
+* Success metrics, guardrails and how each can mislead
+* Launch and discount decisions, compared with doing nothing
+* Estimates with ranges, checked by a second route
+* Five methods for probability questions, and six ways into a logic puzzle
+
+### Build
+
+Work four invented weeks at a fictional grocery delivery app:
+
+* Diagnose two almost equal drops that have different causes
+* Show that a conversion rate fell while no group got worse
+* Work out what a coupon really earned
+* Estimate a published figure by two routes
+* Check probability answers by playing each game 20,000 times
+* Record a mock round, and score it
+
+### Interview preparation
+
+Be ready to explain:
+
+* What you do when a key metric drops 10%
+* How you would measure the success of a feature, and how that could mislead
+* Whether to ship a change that raises orders and shrinks baskets
+* How you reached an estimate, and which guess matters most
+* How you approach a puzzle you have never seen
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.
