@@ -26,7 +26,7 @@ page, three in the beginner page) and a recap.
 | Ways to look | search, language server, graph, map, embeddings | `compare`, locked table |
 | Blind spots | names in strings, settings, SQL, prose | jobs t03, t04, t05, t10, t11 |
 | Freshness | hashes and rebuilds | job t09 |
-| Real tools | CodeGraph run on the example, others described | commands in the lab README |
+| Real tools | CodeGraph and SpannerCG run on the example and compared, others described | commands in the lab README |
 | Savings claims | vendor, competitor and research figures | none, cited |
 | Commands | five tables for three tools | `how`, test that tables match the data |
 
@@ -39,6 +39,9 @@ page, three in the beginner page) and a recap.
   plausible wrong solution loses marks.
 - CodeGraph 1.6.7 was installed from npm and run from its command line on a copy
   of the example, with telemetry and its file watcher off.
+- SpannerCG 0.1.19 was installed from npm and run from its command line on a copy
+  of the example, with its local working files only. It was added on 2026-12-23,
+  when the owner asked about SpannerCG and CodeGraph.
 - Commands were checked against each vendor's documentation on 2026-12-23. The
   Claude Code pages were read in full text. The Codex and Antigravity pages were
   read through summaries of stored copies up to three weeks old.
@@ -52,6 +55,9 @@ Not yet run for this week. One can be run on request.
 - No command was tried inside a live Claude Code, Codex or Antigravity session.
 - CodeGraph was not tested with a model, so no token saving is claimed for it
   beyond the cited figures. Serena, Graphify, RTK and the others were not run.
+- SpannerCG was not run with Spanner, SCIP files, CI or a model. Its setup and
+  plugin commands come from its README. The Spanner price comes from a copy of
+  Google's page saved in October 2026.
 - The jobs were written to show each failure, by the author of the strategies.
 - Commands change often. Recheck `labs/week_45/data/commands.toml`, and change its
   `checked` date and the lesson's review date together.

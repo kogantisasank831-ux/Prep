@@ -341,7 +341,7 @@ and try it once.
 | Kind | Examples | Good at | Watch for |
 | --- | --- | --- | --- |
 | Language server | Claude Code's code intelligence plugins, Serena | exact references, live code, type errors after an edit | one server for each language; memory use |
-| Code graph | CodeGraph, code-review-graph, codebase-memory-mcp, Graphify | questions across many files, impact of a change | dynamic calls, stale indexes, extra tools in the context |
+| Code graph | CodeGraph, SpannerCG, code-review-graph, codebase-memory-mcp, Graphify | questions across many files, impact of a change | dynamic calls, stale indexes, extra tools in the context |
 | Repository map | Aider's built-in map | a quick view of an unfamiliar repository | costs tokens even when you don't need it |
 | Output filter | RTK, or a small script of your own | long test, build and git output | a filter can hide the line you needed |
 
@@ -388,6 +388,66 @@ an index of your code is a copy of your code. Pin the version, read what the
 installer changes, keep the index folder out of Git, and check whether anything
 leaves your machine.
 
+### CodeGraph or SpannerCG?
+
+**SpannerCG** is Google's version of the same idea, announced on 19 December
+2026. It is built from CodeGraph's code and is also free under the MIT licence.
+The main difference is **where the graph lives**.
+
+| | CodeGraph | SpannerCG |
+| --- | --- | --- |
+| Graph is stored | in a file on your computer | in Google Cloud's Spanner database, shared by a team |
+| Who builds it | each developer | usually one CI job, for everybody |
+| Several repositories | index each one | designed for links across repositories |
+| How links are found | reading the syntax and matching names | the same, plus optional compiler-made SCIP files, which are more exact |
+| Running cost | none | Spanner is billed for as long as the instance exists |
+| Best fit | one person, or one repository | many developers, many repositories, already on Google Cloud |
+
+Check the cost before you try it. Google's price page listed about $1.23 an hour
+for one Enterprise node in Iowa, in a copy saved in October 2026. That is near
+$900 a month if it is always on, before storage. The guided setup
+recommends an instance that scales between one and three nodes. A smaller one is
+enough for a trial. **Removing a repository from the graph does not stop the
+bill. Deleting the Spanner instance does.**
+
+SpannerCG 0.1.19 was run on the same example, using only its local working files.
+Spanner itself, SCIP files and a model were not used.
+
+| Question | CodeGraph 1.6.7 | SpannerCG 0.1.19 |
+| --- | --- | --- |
+| Who calls `calculate_fine`? | all six calls | five of the six. It missed `amount_owed`, which uses the other name, `fine_for` |
+| Who calls `send_ready`? | none found | none found |
+| Where is `max_renewals` used? | no results | no results |
+
+So a shared graph has the same blind spots, and a name match can miss a renamed
+import. SCIP files are meant to help with exact references, but that was not
+tested here.
+
+With SpannerCG, a platform team normally does the first part once:
+
+```shell
+npm install -g @google-cloud/spannercg@0.1.19
+spannercg setup       # creates or connects a Spanner instance: this can cost money
+spannercg index       # builds the graph and publishes it
+spannercg sync        # run in CI after each merge, to keep it fresh
+```
+
+Each developer then adds the plugin to their own tool:
+
+```text
+claude plugin marketplace add cloudspannerecosystem/spannercg
+claude plugin install spannercg@spannercg
+
+codex plugin marketplace add cloudspannerecosystem/spannercg
+codex plugin add spannercg@spannercg
+
+agy plugin install https://github.com/cloudspannerecosystem/spannercg/plugin
+```
+
+**Which should you choose?** For your own projects, start with CodeGraph. Consider
+SpannerCG when many people index the same large code, and the time saved is worth
+running a database.
+
 ### Do they really save tokens?
 
 Published numbers disagree, for understandable reasons.
@@ -395,6 +455,9 @@ Published numbers disagree, for understandable reasons.
 - CodeGraph's own README reports 62% fewer tokens and 44% lower cost on average
   across seven repositories. A **competitor's** test of the same tool, on one
   repository with a different agent, measured 24% fewer output tokens.
+- Google reports up to 50% fewer tokens and up to 65% fewer tool calls with
+  SpannerCG. "Up to" gives the best case, not the average. The announcement does
+  not name the repositories or models, and says that savings vary.
 - A 2026 paper, *Code Isn't Memory*, tested a structural index in one agent on
   91 real issues. Solved issues rose from 41.9% to 50.4%. The cost of each
   attempt was about the same. **The gain was in results, not in price.**
@@ -681,6 +744,7 @@ Read on 23 December 2026, some through stored copies.
 - Codex documentation: [commands](https://learn.chatgpt.com/docs/developer-commands), [command-line reference](https://learn.chatgpt.com/docs/cli/reference) and [MCP](https://learn.chatgpt.com/docs/extend/mcp).
 - Antigravity documentation: [CLI reference](https://antigravity.google/docs/cli/reference/), [cheat sheet](https://antigravity.google/docs/cheatsheet/), [mentions](https://antigravity.google/docs/at-mentions/) and [rules](https://antigravity.google/docs/rules/).
 - [CodeGraph](https://github.com/colbymchenry/codegraph), [Serena](https://github.com/oraios/serena), [RTK](https://github.com/rtk-ai/rtk) and [Aider's repository map](https://aider.chat/docs/repomap.html).
+- SpannerCG: [Google's announcement](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner), [source and README](https://github.com/cloudspannerecosystem/spannercg), [codelab](https://codelabs.developers.google.com/spannercg-code-graphs-ai-agents) and [Spanner prices](https://cloud.google.com/spanner/pricing).
 - [A comparison of four code-context tools](https://repowise.dev/blog/comparisons/serena-vs-graphify-vs-codegraph-vs-repowise), written by the maker of one of them.
 - [Code Isn't Memory: A Structural Codebase Index Inside a Coding Agent](https://arxiv.org/pdf/2606.22417) (2026).
 - [Does a Language Server Save Tokens for Coding Agents?](https://arxiv.org/html/2608.13568v1) (2026).
