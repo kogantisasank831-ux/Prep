@@ -1549,6 +1549,44 @@ Be ready to explain:
 * How a tuned model can raise the average and still make things worse
 * What has to happen to the index when the embedding model changes
 
+## Week 45 — AI coding tools: code graphs, token budgets and commands
+
+Week 45 can be taken any time, and is useful early if you already use a coding
+tool. It comes last only because it was added last. Week 42 explains how such
+tools work inside.
+
+### Learn
+
+* Why a file read early in a session costs more than one read late
+* Clearing, compacting, short logs and narrow reads
+* Text search, language servers, code graphs, repository maps and embeddings
+* How a code graph resolves imports, aliases and types, and marks its guesses
+* What a code graph cannot see, and how an old index misleads
+* Real tools, and how to judge a claim of saved tokens
+* Claude Code, Codex and Antigravity: prompts, usage, context, permissions and setup
+* Writing one short `AGENTS.md` that serves all three
+
+### Build
+
+Work on a fictional library's Python package:
+
+* Build a code graph, and ask who calls a function and what a change affects
+* Compare six ways of gathering context on twelve jobs
+* Find a function that looks unused and is not
+* Watch an old index miss a new caller
+* Work out what each habit saves in a long session
+* Look up the same command in three tools, then use it on your own repository
+
+### Interview preparation
+
+Be ready to explain:
+
+* How you use AI coding tools, and what you never hand over
+* What to do when a team's coding agent bill doubles
+* How to give an agent knowledge of a very large repository
+* When you would use a code graph, a language server, embeddings or plain search
+* Why "no callers" does not mean that code is safe to delete
+
 # What to do every week
 
 Maintain four documents throughout the roadmap.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="w45-blind-spot-title w45-blind-spot-desc">
+<title id="w45-blind-spot-title">A call that a code graph cannot see</title>
+<desc id="w45-blind-spot-desc">mark_ready calls notify. notify looks up a name in the HANDLERS dictionary and calls it. The name is a string, so the graph has no link to send_ready. A text search finds the string.</desc>
+<defs>
+<marker id="w45-blind-spot-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-blind-spot-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-blind-spot-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-blind-spot-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box" x="20" y="60" width="150" height="56" rx="10"/>
+<text class="fig-text" x="95.0" y="85.0" text-anchor="middle">mark_ready</text>
+<text class="fig-small" x="95.0" y="103.0" text-anchor="middle">holds.py</text>
+<rect class="fig-box" x="230" y="60" width="150" height="56" rx="10"/>
+<text class="fig-text" x="305.0" y="85.0" text-anchor="middle">notify</text>
+<text class="fig-small" x="305.0" y="103.0" text-anchor="middle">notices.py</text>
+<rect class="fig-box-danger" x="590" y="60" width="150" height="56" rx="10"/>
+<text class="fig-text" x="665.0" y="85.0" text-anchor="middle">send_ready</text>
+<text class="fig-small" x="665.0" y="103.0" text-anchor="middle">0 callers found</text>
+<polyline class="fig-arrow fig-arrow-accent" points="172,88 228,88" marker-end="url(#w45-blind-spot-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-danger" points="382,88 588,88" marker-end="url(#w45-blind-spot-head-danger)"/>
+<text class="fig-label fig-label-danger" x="485" y="74" text-anchor="middle">by name, at run time</text>
+<rect class="fig-box-alt" x="230" y="185" width="360" height="56" rx="10"/>
+<text class="fig-text" x="410.0" y="210.0" text-anchor="middle">"ready": "shelfmark.notices:send_ready"</text>
+<text class="fig-small" x="410.0" y="228.0" text-anchor="middle">a string in the HANDLERS dictionary</text>
+<polyline class="fig-arrow" points="305,118 305,183" marker-end="url(#w45-blind-spot-head)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="592,213 665,213 665,118" marker-end="url(#w45-blind-spot-head-alt)"/>
+<text class="fig-small" x="380" y="278" text-anchor="middle">The graph sees code that names code. A text search sees the string.</text>
+</svg>

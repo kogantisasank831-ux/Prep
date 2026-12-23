@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="w45-route-title w45-route-desc">
+<title id="w45-route-title">Choosing how to look something up</title>
+<desc id="w45-route-desc">Questions about structure go to the code graph after a freshness check. Questions about names in strings, settings or templates go to text search. Meaning written in ordinary words needs reading or a person.</desc>
+<defs>
+<marker id="w45-route-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-route-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-route-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w45-route-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-strong" x="15" y="130" width="140" height="60" rx="10"/>
+<text class="fig-text" x="85.0" y="157.0" text-anchor="middle">Question</text>
+<text class="fig-small" x="85.0" y="175.0" text-anchor="middle">what am I after?</text>
+<rect class="fig-box" x="215" y="30" width="170" height="60" rx="10"/>
+<text class="fig-text" x="300.0" y="57.0" text-anchor="middle">Is the index fresh?</text>
+<text class="fig-small" x="300.0" y="75.0" text-anchor="middle">if not, update it</text>
+<rect class="fig-box-accent" x="450" y="30" width="295" height="60" rx="10"/>
+<text class="fig-text" x="597.5" y="57.0" text-anchor="middle">Code graph</text>
+<text class="fig-small" x="597.5" y="75.0" text-anchor="middle">who calls this, what does it affect</text>
+<rect class="fig-box-alt" x="215" y="130" width="530" height="60" rx="10"/>
+<text class="fig-text" x="480.0" y="157.0" text-anchor="middle">Text search</text>
+<text class="fig-small" x="480.0" y="175.0" text-anchor="middle">strings, settings, SQL, templates, docs, comments</text>
+<rect class="fig-box" x="215" y="230" width="530" height="60" rx="10"/>
+<text class="fig-text" x="480.0" y="257.0" text-anchor="middle">Read, or ask a person</text>
+<text class="fig-small" x="480.0" y="275.0" text-anchor="middle">rules stated in ordinary words, or nowhere at all</text>
+<polyline class="fig-arrow fig-arrow-accent" points="157,150 185,150 185,60 213,60" marker-end="url(#w45-route-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-accent" points="387,60 448,60" marker-end="url(#w45-route-head-accent)"/>
+<polyline class="fig-arrow fig-arrow-alt" points="157,160 213,160" marker-end="url(#w45-route-head-alt)"/>
+<polyline class="fig-arrow" points="157,170 185,170 185,260 213,260" marker-end="url(#w45-route-head)"/>
+<text class="fig-small" x="380" y="318" text-anchor="middle">For a rename or a delete, use the first two together.</text>
+</svg>

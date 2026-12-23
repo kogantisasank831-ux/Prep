@@ -1,0 +1,139 @@
+# Twelve jobs. "need" lists the lines a careful developer would have to see.
+# kind: what is being asked. symbol: the exact name. text: what you would type
+# into a search box. edit: a change made after the index was built.
+
+[[task]]
+id = "t01"
+title = "Add a grace_days argument to calculate_fine. Which calls must change?"
+kind = "callers"
+symbol = "shelfmark.fines.calculate_fine"
+text = "calculate_fine"
+need = [
+  ["shelfmark/fines.py", "pence = calculate_fine(loan, today)"],
+  ["shelfmark/accounts.py", "fine_for(loan, today)"],
+  ["shelfmark/reports.py", "fines.calculate_fine(x, today)"],
+  ["tests/test_fines.py", "self.loan(), date(2026, 3, 9)"],
+  ["tests/test_fines.py", "self.loan(True)"],
+  ["tests/test_fines.py", "self.loan(), date(2026, 12, 1)"],
+]
+
+[[task]]
+id = "t02"
+title = "Loan.close needs a new argument. Who calls it?"
+kind = "callers"
+symbol = "shelfmark.models.Loan.close"
+text = "close"
+need = [["shelfmark/loans.py", "loan.close(today)"]]
+
+[[task]]
+id = "t03"
+title = "Nothing seems to call send_ready. Can it be deleted?"
+kind = "callers"
+symbol = "shelfmark.notices.send_ready"
+text = "send_ready"
+need = [["shelfmark/notices.py", '"ready": "shelfmark.notices:send_ready"']]
+
+[[task]]
+id = "t04"
+title = "Rename the max_renewals setting everywhere."
+kind = "text"
+symbol = ""
+text = "max_renewals"
+need = [
+  ["settings.toml", "max_renewals = 3"],
+  ["shelfmark/loans.py", 'number("max_renewals")'],
+  ["templates/account.html", "settings.max_renewals"],
+  ["docs/lending.md", "`max_renewals`"],
+]
+
+[[task]]
+id = "t05"
+title = "Rename the due_on column in the database."
+kind = "text"
+symbol = ""
+text = "due_on"
+need = [
+  ["schema.sql", "due_on TEXT NOT NULL"],
+  ["schema.sql", "ON loans (due_on)"],
+  ["shelfmark/store.py", "item_code, due_on, renewals"],
+  ["shelfmark/store.py", "AND due_on < ?"],
+  ["shelfmark/store.py", "ORDER BY due_on"],
+]
+
+[[task]]
+id = "t06"
+title = "next_open_day will also skip bank holidays. Which tests could change?"
+kind = "impact"
+symbol = "shelfmark.dates.next_open_day"
+text = "next_open_day"
+need = [
+  ["tests/test_dates.py", "due_date(date(2026, 3, 1), 21)"],
+  ["tests/test_desk.py", "desk.lend(Member("],
+]
+
+[[task]]
+id = "t07"
+title = "A member disputes a fine. How does returning an item work it out?"
+kind = "flow"
+symbol = "shelfmark.loans.return_item"
+text = "return_item"
+need = [
+  ["shelfmark/loans.py", "pence = charge_fine(ledger, loan, today)"],
+  ["shelfmark/fines.py", "if loan.member.child:"],
+  ["shelfmark/dates.py", "if day.weekday() != SUNDAY:"],
+  ["shelfmark/money.py", "return min(pence, limit)"],
+]
+
+[[task]]
+id = "t08"
+title = "Show amounts over £1,000 with a comma."
+kind = "define"
+symbol = "shelfmark.money.format_pence"
+text = "format_pence"
+need = [["shelfmark/money.py", "pence // 100"]]
+
+[[task]]
+id = "t09"
+title = "cap will take its limit from settings. Which calls must change?"
+kind = "callers"
+symbol = "shelfmark.money.cap"
+text = "cap"
+need = [
+  ["shelfmark/fines.py", "return cap(late"],
+  ["shelfmark/reports.py", "return format_pence(cap(total, 100_000))"],
+]
+edit = [
+  ["shelfmark/reports.py", "from shelfmark.money import format_pence", "from shelfmark.money import cap, format_pence"],
+  ["shelfmark/reports.py", "    return format_pence(total)", "    return format_pence(cap(total, 100_000))"],
+]
+
+[[task]]
+id = "t10"
+title = "What wording does an overdue notice use, and how is it reached?"
+kind = "flow"
+symbol = "shelfmark.nightly.run_nightly"
+text = "overdue"
+need = [
+  ["shelfmark/nightly.py", 'notify("overdue"'],
+  ["shelfmark/notices.py", '"overdue": "shelfmark.notices:send_overdue"'],
+  ["shelfmark/notices.py", "is overdue. Please return"],
+]
+
+[[task]]
+id = "t11"
+title = "Change the daily fine to 25p everywhere it is stated."
+kind = "text"
+symbol = ""
+text = "fine_per_day"
+need = [
+  ["settings.toml", "fine_per_day = 20"],
+  ["docs/lending.md", "Late items cost 20p a day"],
+]
+
+[[task]]
+id = "t12"
+title = "Are Sundays counted when an item is late?"
+kind = "define"
+symbol = "shelfmark.dates.days_late"
+text = "days_late"
+need = [["shelfmark/dates.py", "if day.weekday() != SUNDAY:"]]
