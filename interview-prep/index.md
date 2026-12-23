@@ -1,8 +1,8 @@
 ---
 layout: "week"
 status: "approved"
-version: "1.9.0"
-last_reviewed: "2026-12-22"
+version: "1.10.0"
+last_reviewed: "2026-12-23"
 header_context: "Interview preparation"
 back_label: "Interview prep"
 back_url: "/interview-prep/"
@@ -28,6 +28,10 @@ current_label: "Interview prep hub"
 Each role bank now contains 200 guided questions across Batches 1–10, with strong-answer signals, a spoken model answer, a deeper follow-up probe with its answer, and direct revision links. Batch 10 adds Foundation and hands-on Python, SQL, and statistics practice. Each role also has its own sections: engineering platforms and multimodal systems for the Agentic AI Engineer, people, roadmap, delivery, and ROI leadership for the Technical Lead, and causal, Bayesian, survival, metric-design, and optimization work for the Senior Data Scientist. All ten batches are approved. Stable IDs let you track weak areas and support later random-paper conversion.
 
 The complete 40-topic revision collection now has its own [Cheat Sheets hub]({{ '/cheat-sheets/' | relative_url }}), grouped into 10 batches from core foundations through specialized modeling and AI platform engineering.
+
+## Follow a study plan
+
+Short on time? The [12-week interview study plan]({{ '/interview-prep/study-plan/' | relative_url }}) covers data scientist, agentic AI engineer and forward deployed engineer interviews in 4 to 6 hours a week, and says what to skip.
 
 ## Timed interview builds
 
