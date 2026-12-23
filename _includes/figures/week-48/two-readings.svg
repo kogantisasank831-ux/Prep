@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" role="img" aria-labelledby="w48-two-readings-title w48-two-readings-desc">
+<title id="w48-two-readings-title">The same visits, read two ways</title>
+<desc id="w48-two-readings-desc">By dropdown, 64% of second visits are wrong diagnoses and 24% are missing parts. By the engineers’ notes, 56% are missing parts and 18% are wrong diagnoses. The smaller causes are access, worn-out equipment and jobs booked twice.</desc>
+<defs>
+<marker id="w48-two-readings-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-two-readings-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-two-readings-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-two-readings-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="fig-label" x="210" y="22" text-anchor="start">dropdown</text>
+<text class="fig-label fig-label-alt" x="320" y="22" text-anchor="start">engineers’ notes</text>
+<text class="fig-small" x="196" y="66" text-anchor="end">part not on the van</text>
+<rect class="fig-box-accent" x="210" y="40" width="168" height="18" rx="3"/>
+<text class="fig-small" x="386" y="54" text-anchor="start">24%</text>
+<rect class="fig-box-alt" x="210" y="62" width="392" height="18" rx="3"/>
+<text class="fig-small" x="610" y="76" text-anchor="start">56%</text>
+<text class="fig-small" x="196" y="122" text-anchor="end">wrong diagnosis</text>
+<rect class="fig-box-accent" x="210" y="96" width="448" height="18" rx="3"/>
+<text class="fig-small" x="666" y="110" text-anchor="start">64%</text>
+<rect class="fig-box-alt" x="210" y="118" width="126" height="18" rx="3"/>
+<text class="fig-small" x="344" y="132" text-anchor="start">18%</text>
+<text class="fig-small" x="196" y="178" text-anchor="end">could not get in</text>
+<rect class="fig-box-accent" x="210" y="152" width="56" height="18" rx="3"/>
+<text class="fig-small" x="274" y="166" text-anchor="start">8%</text>
+<rect class="fig-box-alt" x="210" y="174" width="91" height="18" rx="3"/>
+<text class="fig-small" x="309" y="188" text-anchor="start">13%</text>
+<text class="fig-small" x="196" y="234" text-anchor="end">worn-out equipment</text>
+<rect class="fig-box-accent" x="210" y="208" width="21" height="18" rx="3"/>
+<text class="fig-small" x="239" y="222" text-anchor="start">3%</text>
+<rect class="fig-box-alt" x="210" y="230" width="63" height="18" rx="3"/>
+<text class="fig-small" x="281" y="244" text-anchor="start">9%</text>
+<text class="fig-small" x="196" y="290" text-anchor="end">booked twice</text>
+<rect class="fig-box-accent" x="210" y="264" width="7" height="18" rx="3"/>
+<text class="fig-small" x="225" y="278" text-anchor="start">1%</text>
+<rect class="fig-box-alt" x="210" y="286" width="28" height="18" rx="3"/>
+<text class="fig-small" x="246" y="300" text-anchor="start">4%</text>
+<text class="fig-small" x="380" y="334" text-anchor="middle">Share of 1,500 second visits in one quarter</text>
+</svg>

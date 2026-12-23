@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 174" role="img" aria-labelledby="w48-reply-title w48-reply-desc">
+<title id="w48-reply-title">A hard message in four parts</title>
+<desc id="w48-reply-desc">Say the main point first, own your part without blame, offer two ways forward with your choice, then agree on who does what and when.</desc>
+<defs>
+<marker id="w48-reply-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-reply-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-reply-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-reply-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="16" y="34" width="164" height="92" rx="8"/>
+<text class="fig-text" x="98" y="64" text-anchor="middle">1. Say it</text>
+<text class="fig-small" x="98" y="88" text-anchor="middle">the main point,</text>
+<text class="fig-small" x="98" y="106" text-anchor="middle">in the first breath</text>
+<line class="fig-arrow" x1="182" y1="80" x2="200" y2="80" marker-end="url(#w48-reply-head)"/>
+<rect class="fig-box" x="202" y="34" width="164" height="92" rx="8"/>
+<text class="fig-text" x="284" y="64" text-anchor="middle">2. Own it</text>
+<text class="fig-small" x="284" y="88" text-anchor="middle">your part of it,</text>
+<text class="fig-small" x="284" y="106" text-anchor="middle">and no blame</text>
+<line class="fig-arrow" x1="368" y1="80" x2="386" y2="80" marker-end="url(#w48-reply-head)"/>
+<rect class="fig-box" x="388" y="34" width="164" height="92" rx="8"/>
+<text class="fig-text" x="470" y="64" text-anchor="middle">3. Offer</text>
+<text class="fig-small" x="470" y="88" text-anchor="middle">two ways forward,</text>
+<text class="fig-small" x="470" y="106" text-anchor="middle">and your choice</text>
+<line class="fig-arrow" x1="554" y1="80" x2="572" y2="80" marker-end="url(#w48-reply-head)"/>
+<rect class="fig-box-accent" x="574" y="34" width="164" height="92" rx="8"/>
+<text class="fig-text" x="656" y="64" text-anchor="middle">4. Agree</text>
+<text class="fig-small" x="656" y="88" text-anchor="middle">a question, then</text>
+<text class="fig-small" x="656" y="106" text-anchor="middle">who and when</text>
+<text class="fig-small" x="380" y="158" text-anchor="middle">Then stop talking. The customer’s answer decides what comes next.</text>
+</svg>

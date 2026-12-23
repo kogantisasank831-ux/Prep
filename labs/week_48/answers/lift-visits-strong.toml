@@ -1,0 +1,81 @@
+case = "lift-visits"
+minutes_used = 56
+stop_if = "After four weeks, Northgate's share of second visits is no lower than at the other depots."
+closing = """
+Most second visits happen because the part is not on the van, not because the engineer is wrong.
+I'd start with a parts list for dispatchers at Northgate, for four weeks. At half the known cases it would
+save about 290 visits a quarter across all depots, twice what the phone assistant could. The assistant
+stays on the list, and we decide with the pilot's numbers.
+"""
+questions = [
+  "What would make this a success in six months?",
+  "How many call-outs need a second visit today?",
+  "Can you walk me through the last one, step by step?",
+  "Who decides what goes on the van?",
+  "What is written down after each visit?",
+  "What must never happen?",
+]
+
+[measure]
+name = "second visits within 14 days"
+today = "1,500 of 6,000 call-outs a quarter"
+target = "1,200 of 6,000 a quarter"
+must_not_get_worse = "time to the first visit, and the 24-hour promise to hospitals"
+
+[[people]]
+who = "dispatchers"
+decides = "who goes, and what the van carries"
+
+[[people]]
+who = "engineers"
+decides = "what is wrong, and whether the lift is safe"
+
+[[sources]]
+name = "job records with a reason code and a note"
+owner = "operations"
+problem = "the code starts on 'diagnosis', so it is often wrong; read the notes"
+
+[[sources]]
+name = "stock on each van"
+owner = "each depot"
+problem = "updated once a week"
+
+[[branches]]
+name = "part not on the van"
+share_percent = 56
+fixable_percent = 70
+evidence = "engineers' notes; in 7 of 10 the call already named the fault"
+
+[[branches]]
+name = "wrong diagnosis"
+share_percent = 18
+fixable_percent = 100
+evidence = "engineers' notes"
+
+[[branches]]
+name = "could not get in"
+share_percent = 13
+fixable_percent = 50
+evidence = "engineers' notes"
+
+[[branches]]
+name = "worn-out equipment, or booked twice"
+share_percent = 13
+fixable_percent = 20
+evidence = "engineers' notes"
+
+[first_version]
+what = "three likely parts, shown to the dispatcher before the van leaves"
+branch = "part not on the van"
+used_by = "the dispatchers at Northgate"
+weeks = 4
+person_checks = "the dispatcher accepts or changes the list"
+left_out = ["the phone assistant", "automatic ordering", "the other five depots"]
+
+[[risks]]
+risk = "the list is wrong, and vans carry useless parts"
+control = "run it silently for one week and compare it with the parts used"
+
+[[risks]]
+risk = "dispatchers ignore it"
+control = "build it with two of them, and count accepted suggestions"

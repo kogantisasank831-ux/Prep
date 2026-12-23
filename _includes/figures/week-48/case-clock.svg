@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" role="img" aria-labelledby="w48-case-clock-title w48-case-clock-desc">
+<title id="w48-case-clock-title">A 60-minute customer case</title>
+<desc id="w48-case-clock-desc">Ask from 0 to 10 minutes, measure to 15, split to 25, data to 35, start small to 47, risks to 54, close to 60. Widths are to scale.</desc>
+<defs>
+<marker id="w48-case-clock-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-case-clock-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-case-clock-head-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="w48-case-clock-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head fig-head-danger" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="fig-box-accent" x="20" y="40" width="117" height="56" rx="6"/>
+<text class="fig-small" x="78.5" y="73" text-anchor="middle">ask</text>
+<text class="fig-small" x="20" y="116" text-anchor="middle">0</text>
+<rect class="fig-box" x="140" y="40" width="57" height="56" rx="6"/>
+<text class="fig-small" x="168.5" y="73" text-anchor="middle">measure</text>
+<text class="fig-small" x="140" y="116" text-anchor="middle">10</text>
+<rect class="fig-box-accent" x="200" y="40" width="117" height="56" rx="6"/>
+<text class="fig-small" x="258.5" y="73" text-anchor="middle">split</text>
+<text class="fig-small" x="200" y="116" text-anchor="middle">15</text>
+<rect class="fig-box" x="320" y="40" width="117" height="56" rx="6"/>
+<text class="fig-small" x="378.5" y="73" text-anchor="middle">data</text>
+<text class="fig-small" x="320" y="116" text-anchor="middle">25</text>
+<rect class="fig-box-accent" x="440" y="40" width="141" height="56" rx="6"/>
+<text class="fig-small" x="510.5" y="73" text-anchor="middle">start small</text>
+<text class="fig-small" x="440" y="116" text-anchor="middle">35</text>
+<rect class="fig-box" x="584" y="40" width="81" height="56" rx="6"/>
+<text class="fig-small" x="624.5" y="73" text-anchor="middle">risks</text>
+<text class="fig-small" x="584" y="116" text-anchor="middle">47</text>
+<rect class="fig-box" x="668" y="40" width="69" height="56" rx="6"/>
+<text class="fig-small" x="702.5" y="73" text-anchor="middle">close</text>
+<text class="fig-small" x="668" y="116" text-anchor="middle">54</text>
+<text class="fig-small" x="737" y="116" text-anchor="middle">60</text>
+<text class="fig-small" x="380" y="144" text-anchor="middle">No solution in the first 10 minutes. No new ideas in the last 6.</text>
+<text class="fig-small" x="380" y="24" text-anchor="middle">minutes in a 60-minute case</text>
+</svg>
