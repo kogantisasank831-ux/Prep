@@ -17,14 +17,10 @@ kicker_primary: "Study plan"
 kicker_secondary: "12 weeks · 4 to 6 hours a week"
 current_label: "12-week study plan"
 ---
-{% assign week46 = site.pages | where: "url", "/weeks/week-46/" | first %}
-{% assign week47 = site.pages | where: "url", "/weeks/week-47/" | first %}
-{% assign week48 = site.pages | where: "url", "/weeks/week-48/" | first %}
-{% assign week49 = site.pages | where: "url", "/weeks/week-49/" | first %}
 
 ## How the plan works
 
-The first 45 course weeks are rated at 388 hours. At 5 hours a week, that is about a year and a half. This plan takes 48 to 72 hours, so it leaves most of the course out on purpose.
+The 49 course weeks are rated at 433 hours. At 5 hours a week, that is well over a year and a half. This plan takes 48 to 72 hours, so it leaves most of the course out on purpose.
 
 It is for someone who can already write Python, has used language models at work or in projects, and has no interview booked yet. If agents are new to you, read [what to add](#if-agents-are-new-to-you) first.
 
@@ -163,8 +159,8 @@ Churn is a standard case because it touches everything: framing, leakage, rare o
 
 | Do this | Minutes |
 | --- | ---: |
-| {% if week46 %}[Week 46 lesson]({{ '/weeks/week-46/' | relative_url }}): leaks, splits by time, calibration and thresholds.{% else %}[Machine-learning sheet]({{ '/interview-prep/cheat-sheets/machine-learning/' | relative_url }}) and [feature engineering sheet]({{ '/interview-prep/cheat-sheets/data-preparation-eda-feature-engineering/' | relative_url }}). The Week 46 lesson on churn will replace them when it is published.{% endif %} | 50 |
-| {% if week46 %}In the [Week 46 lab](https://github.com/kogantisasank831-ux/Prep/tree/main/labs/week_46), run `leaks`, `splits`, `calibration` and `policies`. Before each one, write down what you expect.{% else %}Write a churn plan on paper: the prediction date, the label, ten features, the split and the metric. Mark every feature that could leak the future.{% endif %} | 70 |
+| [Week 46 lesson]({{ '/weeks/week-46/' | relative_url }}): leaks, splits by time, calibration and thresholds. | 50 |
+| In the [Week 46 lab](https://github.com/kogantisasank831-ux/Prep/tree/main/labs/week_46), run `leaks`, `splits`, `calibration` and `policies`. Before each one, write down what you expect. | 70 |
 | Answer SDS-B1-12 to 16 from the [Senior Data Scientist bank]({{ '/interview-prep/roles/senior-data-scientist/#machine-learning' | relative_url }}) aloud. | 40 |
 | Give a two-minute recommendation to a retention manager. Use no model names. | 20 |
 | Daily review | 60 |
@@ -178,8 +174,8 @@ Churn is a standard case because it touches everything: framing, leakage, rare o
 
 | Do this | Minutes |
 | --- | ---: |
-| {% if week47 %}[Week 47 lesson]({{ '/weeks/week-47/' | relative_url }}): trees, forests, boosting and imbalance.{% else %}[Rare-event modelling sheet]({{ '/interview-prep/cheat-sheets/anomaly-detection-rare-event-modeling/' | relative_url }}), and the tree sections of the [machine-learning sheet]({{ '/interview-prep/cheat-sheets/machine-learning/' | relative_url }}). The Week 47 lesson on fraud will replace them when it is published.{% endif %} | 50 |
-| {% if week47 %}In the [Week 47 lab](https://github.com/kogantisasank831-ux/Prep/tree/main/labs/week_47), run `split`, `by-hand`, `compare` and `imbalance`, one at a time.{% else %}Work one Gini split and one round of boosting by hand on eight rows you make up.{% endif %} | 60 |
+| [Week 47 lesson]({{ '/weeks/week-47/' | relative_url }}): trees, forests, boosting and imbalance. | 50 |
+| In the [Week 47 lab](https://github.com/kogantisasank831-ux/Prep/tree/main/labs/week_47), run `split`, `by-hand`, `compare` and `imbalance`, one at a time. | 60 |
 | Answer SDS-B1-11, SDS-B1-17 to 19 and SDS-B10-16 to 19 from the [Senior Data Scientist bank]({{ '/interview-prep/roles/senior-data-scientist/#machine-learning' | relative_url }}) aloud. | 50 |
 | Explain to a friend, or a recording, why accuracy is the wrong metric for fraud. | 20 |
 | Daily review | 60 |
@@ -187,7 +183,7 @@ Churn is a standard case because it touches everything: framing, leakage, rare o
 
 **Done when** you can compare the two methods in 90 seconds, including when neither is worth it.
 
-{% if week46 %}The labs for Weeks 46 and 47 need one more install: `python -m pip install -r labs/week_46/requirements.txt`.{% endif %}
+The labs for Weeks 46 and 47 need one more install: `python -m pip install -r labs/week_46/requirements.txt`.
 
 ## Steps 8 to 10: agents and design
 
@@ -245,10 +241,10 @@ Forward deployed engineer interviews add rounds on vague problems and difficult 
 
 | Do this | Minutes |
 | --- | ---: |
-| {% if week48 %}[Week 48]({{ '/weeks/week-48/' | relative_url }}): forward deployed engineer interviews. Read for one hour, starting with the vague-problem and customer rounds.{% else %}[Project and behavioural sheet]({{ '/interview-prep/cheat-sheets/project-deep-dive-behavioral-mock-interview/' | relative_url }}) and [architecture mock interview sheet]({{ '/interview-prep/cheat-sheets/end-to-end-ai-architecture-mock-interview/' | relative_url }}). A course week on forward deployed engineer interviews will replace them when it is published.{% endif %} | 60 |
+| [Week 48]({{ '/weeks/week-48/' | relative_url }}): read “The customer case” and “The role-play”. | 60 |
 | [Extract fields from a noisy model]({{ '/interview-prep/timed-builds/noisy-extraction/' | relative_url }}), without AI. It is practical coding on messy input. | 45 |
 | Grade it, score yourself and read the solution. | 35 |
-| Role-play: tell a customer that the launch will slip by two weeks. Then turn “make our support team faster with AI” into a first version you could ship in ten days. | 40 |
+| In the [Week 48 lab](https://github.com/kogantisasank831-ux/Prep/tree/main/labs/week_48), run `roleplay late-launch` and say each reply aloud. Then run `interview` on one case you have not read about. | 40 |
 | Daily review | 60 |
 | *With 6 hours:* [Review and repair an AI-written change]({{ '/interview-prep/timed-builds/review-ai-change/' | relative_url }}) with its review, then 35 minutes on the threat model in [Week 31]({{ '/weeks/week-31/' | relative_url }}). | +120 |
 
@@ -260,13 +256,13 @@ Put it together for the role you want most. Sit the rounds back to back, because
 
 | Do this | Minutes |
 | --- | ---: |
-| {% if week49 %}[Week 49]({{ '/weeks/week-49/' | relative_url }}): puzzles and data science case studies. Spend one hour on it, solving before you read.{% else %}Solve SDS-B10-11, 12, 15 and 20 from the [Senior Data Scientist bank]({{ '/interview-prep/roles/senior-data-scientist/#batch-10--fundamentals-and-hands-on-practice' | relative_url }}) on paper, then talk through one drop in a product metric. A course week on puzzles and case studies will replace this when it is published.{% endif %} | 60 |
+| [Week 49]({{ '/weeks/week-49/' | relative_url }}): read “One method for every case” and “Case type 1”. Then solve `case-1` and `case-2` in the [Week 49 lab](https://github.com/kogantisasank831-ux/Prep/tree/main/labs/week_49), guessing before each command. | 60 |
 | Rehearsal: an eight-question mock round in the [Interview Room]({{ '/interview-room/' | relative_url }}) for your first-choice role. | 25 |
-| Rehearsal: one 45-minute design from Week 37, or one churn-style case for data science. | 45 |
+| Rehearsal: one 45-minute design from Week 37. For data science, use the Week 49 mock round (`drill`). For forward deployed roles, use a Week 48 case. | 45 |
 | Rehearsal: your two-minute project story and three behavioural answers. | 20 |
 | Write down your three weakest answers and fix them. | 30 |
 | Daily review | 60 |
-| *With 6 hours:* repeat the rehearsal for your second-choice role. | +120 |
+| *With 6 hours:* for data science, the probability section of [Week 49]({{ '/weeks/week-49/' | relative_url }}) and `case-3` and `case-4`. For the other roles, one full 60-minute customer case from [Week 48]({{ '/weeks/week-48/' | relative_url }}) and a write-up. | +120 |
 
 **Done when** you have done a full set of rounds in one sitting and know what to fix.
 
@@ -322,9 +318,9 @@ Stop the plan and spend that week's hours on the role. Ask the recruiter which r
 
 | Role | The 5 hours before the interview |
 | --- | --- |
-| Data scientist | Six SQL questions from step 2 (80 min), the statistics questions from step 5 (60), the machine learning questions from steps 6 and 7 (60), one case aloud (40), your project story (30), questions for them (30) |
+| Data scientist | Six SQL questions from step 2 (80 min), the statistics questions from step 5 (60), the machine learning questions from steps 6 and 7 (60), one Week 49 case aloud (40), your project story (30), questions for them (30) |
 | Agentic AI engineer | [The looping agent build]({{ '/interview-prep/timed-builds/looping-agent/' | relative_url }}) with its review (100 min), one Week 37 mock with scoring (70), reliability and evaluation questions aloud (60), your agent failure story (40), questions for them (30) |
-| Forward deployed engineer | [The noisy extraction build]({{ '/interview-prep/timed-builds/noisy-extraction/' | relative_url }}) with its review (80 min), one Week 37 mock (70), two vague problems broken down aloud (60), a customer role-play (30), your project story (30), questions for them (30) |
+| Forward deployed engineer | [The noisy extraction build]({{ '/interview-prep/timed-builds/noisy-extraction/' | relative_url }}) with its review (80 min), one Week 37 mock (70), one Week 48 customer case aloud (60), two Week 48 role-plays (30), your project story (30), questions for them (30) |
 
 For a practice conversation, use the mock round in the [Interview Room]({{ '/interview-room/' | relative_url }}) the day before. Then stop early and sleep.
 

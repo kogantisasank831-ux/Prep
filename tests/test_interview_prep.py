@@ -400,21 +400,18 @@ def test_study_plan_fits_its_hours_and_has_no_dead_links() -> None:
         assert sum(minutes[:-1]) == 180
         assert table.count("| +120 |") == 1
 
-    # Weeks that may not be published yet sit in the first arm of a Liquid
-    # condition, so only the text outside those arms must resolve today.
-    always_shown = re.sub(r"{% if week\d+ %}.*?{% else %}", "", plan)
     permalinks = {
         match.group(1)
         for folder in ("content/weeks", "interview-prep", "interview-room")
         for page in (ROOT / folder).rglob("*.md")
         if (match := re.search(r'^permalink: "?([^"\n]+)', read(page), re.MULTILINE))
     }
-    links = re.findall(r"\{\{ '([^'#]+)(?:#[^']*)?' \| relative_url \}\}", always_shown)
+    links = re.findall(r"\{\{ '([^'#]+)(?:#[^']*)?' \| relative_url \}\}", plan)
     assert links
     for link in links:
         if link.startswith("/assessments/"):
             assert (ROOT / f"{link.strip('/')}.html").exists(), link
         else:
             assert link in permalinks, link
-    for folder in re.findall(r"/tree/main/(labs/[\w-]+)", always_shown):
+    for folder in re.findall(r"/tree/main/(labs/[\w-]+)", plan):
         assert (ROOT / folder).is_dir(), folder
